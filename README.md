@@ -106,3 +106,17 @@ python3 labs/run_all_labs.py
 1. **Draft Status Until Human Meaning Review:** All 8 MML packets, deep surveys, taxonomy entries, and studio views remain `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until a human reviewer runs Meaning Review (`Accept / Revise / Reject`).
 2. **Scope of Zero-GPU Labs:** The 8 Python labs in `labs/` are deterministic, CPU-only mechanistic verification models designed to reproduce the exact mathematical mechanisms (softmax saturation, LayerNorm freezing, attribution patching error, Hydra self-repair, 120° ReLU superposition, transcoder error-node leakage, LEACE nonlinear residual, and probe rotation under Goodhart pressure)—they do not substitute for full-scale frontier-model GPU runs.
 3. **No Unpinned Claims:** Every metric, slide reference, and citation is grounded in local SHA-256 pinned files listed in `data/papers-ledger.json` and `raw-material/`.
+
+## Website
+
+`site/index.html` is the course's start page, built from the signal-desk-ui kit: one page for each unit, a sources page with every number, its source and where in it, and the kit's own CSS, one script and fonts in `site/sd-kit/`. It makes
+no network request. The older pages stay in `site/`; the start page lists `earlier-index.html` and the pages its menu links to under "Earlier notes".
+
+To rebuild it, with a signal-desk-ui checkout beside this one (run `npm ci` there once):
+
+```bash
+scripts/build_site_from_kit.sh ../signal-desk-ui
+```
+
+Open `site/index.html` in a browser; the folder also works from any static host. `site/site.json` records the kit
+commit and the export date.

@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signal Desk Studio — Mechanistic Interpretability Unified Course</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --paper: #f4ede1;
+  --surface: #fbf8f2;
+  --sand: #e9dfd0;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --on-espresso: #fbf8f2;
+  --rust: #9b4019;
+  --rust-dark: #7a3112;
+  --rust-soft: #f5e5dc;
+  --sage: #3f5e4f;
+  --sage-soft: #e6efea;
+  --rule: #cfc3b2;
+  --rule-strong: #9a8a76;
+  --muted: #5d5248;
+  --peach: #dfb489;
+
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cond: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --wrap: 1320px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+a { color: var(--rust); text-underline-offset: 3px; }
+a:hover { color: var(--rust-dark); }
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--sand);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ─── Masthead ─── */
+.masthead {
+  background: var(--surface);
+  border-bottom: 2px solid var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.masthead-top {
+  background: var(--espresso);
+  color: var(--on-espresso);
+  font-family: var(--font-cond);
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 6px 0;
+}
+
+.masthead-top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.gov-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--peach);
+  border-radius: 999px;
+  background: rgba(155, 64, 25, 0.28);
+  color: #fde9d8;
+  font-weight: 600;
+}
+
+.gov-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e87a4a;
+  display: inline-block;
+}
+
+.masthead-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-kicker {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: var(--font-cond);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--espresso);
+}
+
+.nav-links a:hover { color: var(--rust); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.btn-primary {
+  background: var(--rust);
+  color: #fff;
+  border-color: var(--rust);
+}
+.btn-primary:hover {
+  background: var(--rust-dark);
+  border-color: var(--rust-dark);
+  color: #fff;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--espresso);
+  color: var(--on-espresso);
+}
+
+.btn-primary-sm {
+  background: var(--espresso);
+  color: var(--on-espresso);
+  border-color: var(--espresso);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.btn-primary-sm:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+
+.btn-ghost-sm {
+  background: transparent;
+  color: var(--espresso);
+  border-color: var(--rule-strong);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.btn-ghost-sm:hover {
+  background: var(--sand);
+  border-color: var(--ink);
+}
+
+/* ─── Epistemic Banner ─── */
+.epistemic-banner {
+  background: var(--rust-soft);
+  border-bottom: 1.5px solid var(--rust);
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.epistemic-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+}
+
+.epistemic-inner strong {
+  color: var(--rust-dark);
+  font-family: var(--font-cond);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Hero ─── */
+.hero {
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding: 42px 0 36px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.eyebrow {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.8vw, 44px);
+  line-height: 1.12;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.hero-lead {
+  font-size: 17px;
+  color: var(--espresso);
+  max-width: 66ch;
+  margin: 0 0 20px;
+}
+
+.curricula-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.curr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.curr-pill-frontier {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+  color: #223b2f;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.kpi-panel {
+  background: var(--paper);
+  border: 1.5px solid var(--rule-strong);
+  border-top: 4px solid var(--espresso);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.kpi-panel h2 {
+  font-family: var(--font-cond);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.kpi-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.kpi-lbl {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ─── Sections ─── */
+.section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.18;
+  margin: 0;
+}
+
+.section-sub {
+  color: var(--muted);
+  max-width: 68ch;
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+/* ─── Limit Badges ─── */
+.limit-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--sand);
+  color: var(--espresso);
+  white-space: nowrap;
+}
+.limit-information { background: #e8eff3; border-color: #6b8b9e; color: #1e3a4c; }
+.limit-feedback_or_delay { background: #f4eadc; border-color: #b5834b; color: #5c3a14; }
+.limit-boundary_constraint { background: #f4e2db; border-color: #b35a38; color: #69260d; }
+.limit-waiting_or_movement { background: #e6efea; border-color: #4f7965; color: #203d2f; }
+.limit-incentive_or_proxy_gap { background: #f2e1e6; border-color: #9e4b64; color: #5b1b30; }
+.limit-all { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+
+/* ─── Table ─── */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  background: var(--espresso);
+  color: var(--on-espresso);
+  text-align: left;
+  font-family: var(--font-cond);
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 11px 14px;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) { background: rgba(233, 223, 208, 0.25); }
+tbody tr:hover { background: var(--rust-soft); }
+
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--espresso);
+}
+
+/* ─── 8 Pillars Grid ─── */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-top: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pillar-num {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.pillar-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  line-height: 1.22;
+  margin: 0;
+}
+
+.pillar-why {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--espresso);
+}
+
+.lab-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-top: auto;
+}
+
+.lab-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lab-tag {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.metric-pill {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 6px 9px;
+}
+
+.metric-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.lab-takeaway {
+  margin: 0;
+  font-size: 13px;
+  color: var(--espresso);
+  line-height: 1.45;
+}
+
+.pillar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+/* ─── Interactive 32-Subtopic SOTA Map ─── */
+.sota-controls {
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1 1 280px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: 15px;
+}
+
+.search-input:focus {
+  border-color: var(--rust);
+  outline: none;
+}
+
+.sota-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.filter-lbl {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.filter-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--espresso);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.filter-pill:hover { border-color: var(--ink); }
+.filter-pill.is-active {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--on-espresso);
+}
+
+.sota-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sota-card {
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sota-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sota-topic-tag {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.sota-card h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.sota-block-label {
+  font-family: var(--font-cond);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 3px;
+}
+
+.sota-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--espresso);
+}
+
+.sota-approaches {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--espresso);
+}
+.sota-approaches li { margin-bottom: 4px; }
+
+.sota-gap {
+  background: var(--rust-soft);
+  border-left: 3.5px solid var(--rust);
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: auto;
+}
+
+.sota-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ─── Provenance & Footer ─── */
+.prov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prov-card {
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.prov-card h3 {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.prov-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--espresso);
+}
+.prov-card li { margin-bottom: 5px; }
+
+footer {
+  background: var(--espresso);
+  color: var(--on-espresso);
+  padding: 28px 0;
+  font-size: 13.5px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+footer a { color: var(--peach); }
+
+@media (max-width: 960px) {
+  .hero-grid, .pillars-grid, .sota-grid, .prov-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="wrap masthead-top-inner">
+        <span class="gov-seal"><span class="gov-dot" aria-hidden="true"></span>review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
+        <span>Signal-Desk OS · 4 Curricula · 50 Pinned Papers · 32 SOTA Subtopics · 8 Zero-GPU Labs</span>
+      </div>
+    </div>
+    <div class="wrap masthead-main">
+      <a class="brand" href="#top">
+        <span class="brand-kicker">Signal Desk Studio · Plain-Language &amp; First-Principles</span>
+        <span class="brand-title">Mechanistic Interpretability — Unified Course</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#roadmap">10-Week Roadmap</a>
+        <a href="#pillars">8 Pillars &amp; Labs</a>
+        <a href="#sota-map">32-Subtopic SOTA Map</a>
+        <a href="#provenance">Provenance</a>
+        <a class="btn btn-primary" href="learn.html">Active Learning Workbench &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="epistemic-banner" role="note" aria-label="Epistemic boundary notice">
+    <div class="wrap epistemic-inner">
+      <div>
+        <strong>Epistemic Boundary:</strong> Every survey, MML brief, taxonomy entry, and Zero-GPU lab is pinned to verified local files with SHA-256 hashes and remains in <code>review_status: "draft_awaiting_meaning_review"</code> (<code>claims_allowed: false</code>) until human Meaning Review (Accept / Revise / Reject).
+      </div>
+      <div><code>inspection_scope: complete_source_read</code></div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Unified Multi-University Curriculum &amp; Research Atlas</p>
+          <h1>Opening the Black Box of Transformers from First Principles</h1>
+          <p class="hero-lead">
+            A 10-week, evidence-pinned mechanistic interpretability course fusing four university and open-research curricula with 2025–2026 frontier circuit-tracing and safety research—backed by 8 validated 5-Rung Why-Ladder briefs, 8 deterministic Zero-GPU Python verification labs, and an interactive 32-subtopic SOTA map.
+          </p>
+          <div class="curricula-pills" aria-label="Integrated curricula and frontier sources">
+            <span class="curr-pill">43-Page / 39-Slide Lecture Notes</span>
+            <span class="curr-pill">Stanford CS 221M (Spring 2026)</span>
+            <span class="curr-pill">ARENA Chapter 1</span>
+            <span class="curr-pill">LearnMI (87 Articles)</span>
+            <span class="curr-pill curr-pill-frontier">Oxford AIGI (arXiv:2611.08438)</span>
+            <span class="curr-pill curr-pill-frontier">Anthropic Circuit Tracing (2025)</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="learn.html">Open Active Learning Workbench &rarr;</a>
+            <a class="btn btn-outline" href="#sota-map">Explore 32-Subtopic SOTA Map &darr;</a>
+          </div>
+        </div>
+        <aside class="kpi-panel" aria-label="Repository verification summary">
+          <h2>Verified Repository Ledger</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-num">10 Weeks</span>
+              <span class="kpi-lbl">Unified lecture &amp; lab arc</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">8 / 8</span>
+              <span class="kpi-lbl">Zero-GPU labs verified</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">32</span>
+              <span class="kpi-lbl">SOTA subtopics mapped</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">50</span>
+              <span class="kpi-lbl">SHA-256 cited papers</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">8 Briefs</span>
+              <span class="kpi-lbl">5-Rung Why-Ladder + MML</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-num">24 Files</span>
+              <span class="kpi-lbl">NotebookLM podcast kit</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Curriculum Spine</p>
+            <h2 class="section-title">Unified 10-Week Lecture &amp; Lab Roadmap</h2>
+            <p class="section-sub">
+              Grounded in <code>analysis/syllabus/unified-course-lecture-structure.md</code>. Tracks one concrete benchmark (IOI in GPT-2 Small) from observational clues to causal patching, then scales to superposition, SAEs, transcoders, steering, mechanistic shaping, and probe Goodharting.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Module Title</th>
+                <th>Primary Slides (Pages)</th>
+                <th>Pillar Mapping</th>
+                <th>Zero-GPU Verification Lab</th>
+                <th>Fundamental Limit</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr>
+            <td><strong>Week 1</strong></td>
+            <td>Shortcuts, Evidence Hierarchy & The IOI Benchmark</td>
+            <td class="mono-sm">Slides 1–6 (pp. 1–6)</td>
+            <td><a href="#pillar-evidence-hierarchy-and-shortcuts"><code>evidence-hierarchy-and-shortcuts</code></a></td>
+            <td class="mono-sm">lab01_evidence_hierarchy_and_shortcuts.py</td>
+            <td><span class="limit-badge limit-information">information</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 2</strong></td>
+            <td>Residual Stream Geometry, QK/OV Circuits & Observational Lenses</td>
+            <td class="mono-sm">Slides 7–14 (pp. 7–15)</td>
+            <td><a href="#pillar-residual-stream-and-qk-ov-circuits"><code>residual-stream-and-qk-ov-circuits</code></a></td>
+            <td class="mono-sm">lab02_residual_stream_and_qk_ov_circuits.py</td>
+            <td><span class="limit-badge limit-information">information</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 3</strong></td>
+            <td>Activation Patching, Attribution Patching & Causal Abstraction</td>
+            <td class="mono-sm">Slides 15–19 (pp. 15–20)</td>
+            <td><a href="#pillar-activation-patching-and-causal-abstraction"><code>activation-patching-and-causal-abstraction</code></a></td>
+            <td class="mono-sm">lab03_activation_patching_and_causal_abstraction.py</td>
+            <td><span class="limit-badge limit-feedback_or_delay">feedback_or_delay</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 4</strong></td>
+            <td>IOI Circuit, Head 9.6 Self-Repair (Hydra), Induction & Faithfulness</td>
+            <td class="mono-sm">Slides 20–24 (pp. 20–26)</td>
+            <td><a href="#pillar-ioi-circuit-self-repair-and-faithfulness"><code>ioi-circuit-self-repair-and-faithfulness</code></a></td>
+            <td class="mono-sm">lab04_ioi_circuit_self_repair_and_faithfulness.py</td>
+            <td><span class="limit-badge limit-boundary_constraint">boundary_constraint</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 5</strong></td>
+            <td>Linear Representation Hypothesis, Superposition & Sparse Autoencoders</td>
+            <td class="mono-sm">Slides 25–28 (pp. 26–33)</td>
+            <td><a href="#pillar-linear-representation-superposition-and-saes"><code>linear-representation-superposition-and-saes</code></a></td>
+            <td class="mono-sm">lab05_linear_representation_superposition_and_saes.py</td>
+            <td><span class="limit-badge limit-boundary_constraint">boundary_constraint</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 6</strong></td>
+            <td>Transcoders, Crosscoders, Model Diffing & Attribution Graphs</td>
+            <td class="mono-sm">Slide 27 (pp. 31–32) + Frontier</td>
+            <td><a href="#pillar-transcoders-crosscoders-and-attribution-graphs"><code>transcoders-crosscoders-and-attribution-graphs</code></a></td>
+            <td class="mono-sm">lab06_transcoders_crosscoders_and_attribution_graphs.py</td>
+            <td><span class="limit-badge limit-waiting_or_movement">waiting_or_movement</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 7</strong></td>
+            <td>Activation Steering, Directional Ablation, Clamping & Concept Erasure (LEACE/ROME)</td>
+            <td class="mono-sm">Slides 29–30 (pp. 33–35)</td>
+            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping"><code>steering-concept-erasure-and-mechanistic-shaping</code></a></td>
+            <td class="mono-sm">lab07_steering_concept_erasure_and_mechanistic_shaping.py</td>
+            <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 8</strong></td>
+            <td>Units of Analysis Revisited (MoE Neurons) & Mechanistic Shaping</td>
+            <td class="mono-sm">Slides 31–34 (pp. 35–40)</td>
+            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping"><code>steering-concept-erasure-and-mechanistic-shaping</code></a></td>
+            <td class="mono-sm">lab07 + Reliance-vs-Expression Verification</td>
+            <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 9</strong></td>
+            <td>Probe Monitors Under Optimization Pressure, Goodharting & Safety Limits</td>
+            <td class="mono-sm">Slides 34–36 (pp. 39–42)</td>
+            <td><a href="#pillar-probe-monitors-reliance-and-safety-limits"><code>probe-monitors-reliance-and-safety-limits</code></a></td>
+            <td class="mono-sm">lab08_probe_monitors_reliance_and_safety_limits.py</td>
+            <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
+          </tr>
+          <tr>
+            <td><strong>Week 10</strong></td>
+            <td>Learning Dynamics, Grokking, Six Research Orientations & Synthesis</td>
+            <td class="mono-sm">Slides 37–39 (pp. 42–43) + AIGI</td>
+            <td><span>Cross-Pillar Capstone</span></td>
+            <td class="mono-sm">Full 8-Lab Suite + Paper Replication</td>
+            <td><span class="limit-badge limit-all">All 6 Limits</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">First-Principles Core</p>
+            <h2 class="section-title">8 Thematic Pillars &amp; Verified Zero-GPU Lab Metrics</h2>
+            <p class="section-sub">
+              Every pillar bottoms out in one of the 6 fundamental limits and pairs a validated 3-layer MML brief with a deterministic CPU-only simulation in <code>labs/</code> (metrics loaded verbatim from <code>data/exports/lab-verification-results.json</code>).
+            </p>
+          </div>
+          <a class="btn btn-outline" href="learn.html">Launch Full MML Workbench &rarr;</a>
+        </div>
+        <div class="pillars-grid">
+      <article class="pillar-card" id="pillar-evidence-hierarchy-and-shortcuts">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 01</span>
+          <span class="limit-badge limit-information">information</span>
+        </div>
+        <h3 class="pillar-title">Evidence Hierarchy & Shortcut Learning</h3>
+        <p class="pillar-why">Why can two models reach identical test accuracy while using completely different internal rules, and what separates correlational observation from causal mechanism?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab01_evidence_hierarchy_and_shortcuts.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">In-Dist Acc (Shortcut)</span><strong class="metric-val">0.9475</strong></div><div class="metric-pill"><span class="metric-label">New Hospital Acc</span><strong class="metric-val">0.1575</strong></div><div class="metric-pill"><span class="metric-label">Lung Edit Flip</span><strong class="metric-val">0.00</strong></div><div class="metric-pill"><span class="metric-label">Tag Edit Flip</span><strong class="metric-val">1.00</strong></div></div>
+          <p class="lab-takeaway">In-distribution accuracy (0.96 vs 1.00) and a 100%-accurate passive probe on the shortcut model both fail to expose shortcut reliance; only causal intervention (0.00 flip on lung edit vs 1.00 on tag edit) and unsaturated logit differences separate genuine computation from spurious cues.</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="evidence-hierarchy-and-shortcuts">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-residual-stream-and-qk-ov-circuits">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 02</span>
+          <span class="limit-badge limit-information">information</span>
+        </div>
+        <h3 class="pillar-title">Residual Stream & QK/OV Attention Circuits</h3>
+        <p class="pillar-why">How does a transformer move information across token positions through a shared additive workspace, and why can attention heads be factored into independent 'where to look' and 'what to copy' circuits?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab02_residual_stream_and_qk_ov_circuits.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">QK Weight (Mary)</span><strong class="metric-val">88.1%</strong></div><div class="metric-pill"><span class="metric-label">Logit Lens L9 Peak</span><strong class="metric-val">2.69</strong></div><div class="metric-pill"><span class="metric-label">DLA Head 9.9</span><strong class="metric-val">+0.8435</strong></div><div class="metric-pill"><span class="metric-label">DLA Conservation Err</span><strong class="metric-val">0.0</strong></div></div>
+          <p class="lab-takeaway">A 2-point QK score gap sends 88.1% attention weight to Mary; freezing final LayerNorm scale recovers exact additive DLA conservation (error 0.0), while uncalibrated Logit Lens inflates the Layer 9 peak due to smaller intermediate vector norm and DLA gives zero credit to indirect S-inhibition.</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="residual-stream-and-qk-ov-circuits">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-activation-patching-and-causal-abstraction">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 03</span>
+          <span class="limit-badge limit-feedback_or_delay">feedback_or_delay</span>
+        </div>
+        <h3 class="pillar-title">Activation Patching & Causal Abstraction</h3>
+        <p class="pillar-why">How do counterfactual interchange interventions isolate which internal activations causally carry task-relevant variables instead of merely correlating with them?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab03_activation_patching_and_causal_abstraction.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Head 9.9 Patch R</span><strong class="metric-val">0.2226</strong></div><div class="metric-pill"><span class="metric-label">AtP Softmax Err</span><strong class="metric-val">0.8534</strong></div><div class="metric-pill"><span class="metric-label">Aligned Subspace IIA</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Misaligned IIA</span><strong class="metric-val">0.3333</strong></div></div>
+          <p class="lab-takeaway">Exact activation patching reproduces Head 9.9's R=0.2226 and isolates S2->END transfer, while first-order attribution patching severely underestimates effects across sharp softmax (error 0.8534), and causal abstraction cleanly separates aligned (IIA=1.0) from misaligned subspaces.</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="activation-patching-and-causal-abstraction">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-ioi-circuit-self-repair-and-faithfulness">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 04</span>
+          <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
+        </div>
+        <h3 class="pillar-title">IOI Circuit, Self-Repair & Faithfulness Criteria</h3>
+        <p class="pillar-why">Why does knocking out a strongly contributing head like GPT-2 Small's 9.6 barely move the output, and what strict criteria prove a discovered circuit is faithful, complete, and minimal?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab04_ioi_circuit_self_repair_and_faithfulness.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">9.6 Direct Swing</span><strong class="metric-val">+2.40</strong></div><div class="metric-pill"><span class="metric-label">9.6 Total Patch R</span><strong class="metric-val">-0.0299</strong></div><div class="metric-pill"><span class="metric-label">9.6 Path Patch R</span><strong class="metric-val">+0.305</strong></div><div class="metric-pill"><span class="metric-label">Shift Margin Drop</span><strong class="metric-val">65.6%</strong></div></div>
+          <p class="lab-takeaway">Downstream self-repair cancels Head 9.6's +2.40 direct logit swing down to R=-0.03 until path patching freezes the offset (R=+0.305); omitting backup head B still passes Faithfulness (1.0) while failing Completeness (gap 3.40 logits), and removing the repetition cue cuts margin by 65.6%.</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="ioi-circuit-self-repair-and-faithfulness">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-linear-representation-superposition-and-saes">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 05</span>
+          <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
+        </div>
+        <h3 class="pillar-title">Linear Representation, Superposition & SAEs</h3>
+        <p class="pillar-why">Why are individual MLP neurons polysemantic, how does sparsity allow models to pack more features than dimensions, and what limits sparse autoencoders from recovering ground-truth features?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab05_linear_representation_superposition_and_saes.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">120° Cross-Talk</span><strong class="metric-val">-0.5</strong></div><div class="metric-pill"><span class="metric-label">ReLU False Positive</span><strong class="metric-val">0.0</strong></div><div class="metric-pill"><span class="metric-label">2-Active Collision Err</span><strong class="metric-val">0.3333</strong></div><div class="metric-pill"><span class="metric-label">2-Sparse Dark Matter</span><strong class="metric-val">0.0216</strong></div></div>
+          <p class="lab-takeaway">Three 120-degree features in 2D achieve zero false-positive readout error under ReLU when 1-sparse (cross-talk -0.5 -> 0.0), but suffer immediate collision distortion when 2-sparse; L1 sparse coding unpacks 1-sparse signals cleanly while leaving measurable residual error ('dark matter').</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="linear-representation-superposition-and-saes">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-transcoders-crosscoders-and-attribution-graphs">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 06</span>
+          <span class="limit-badge limit-waiting_or_movement">waiting_or_movement</span>
+        </div>
+        <h3 class="pillar-title">Transcoders, Crosscoders & Attribution Graphs</h3>
+        <p class="pillar-why">Why do single-layer SAEs fail to trace multi-step computation across nonlinear MLPs, and how do transcoders and attribution graphs expose end-to-end feature circuits?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab06_transcoders_crosscoders_and_attribution_graphs.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Dallas→Texas Edge</span><strong class="metric-val">1.10</strong></div><div class="metric-pill"><span class="metric-label">Low-DM Faithfulness</span><strong class="metric-val">0.9479</strong></div><div class="metric-pill"><span class="metric-label">High-DM Faithfulness</span><strong class="metric-val">0.5322</strong></div><div class="metric-pill"><span class="metric-label">High-DM Causal Drop</span><strong class="metric-val">0.4888</strong></div></div>
+          <p class="lab-takeaway">Replacing MLP blocks with sparse transcoders exposes direct linear feature-to-feature attribution edges (Dallas -> Texas -> Austin) that match causal ablation when dark-matter error is small (faithfulness 0.9479), but lose causal coverage as unmodeled residual bypass grows (faithfulness drops to 0.5322).</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="transcoders-crosscoders-and-attribution-graphs">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-steering-concept-erasure-and-mechanistic-shaping">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 07</span>
+          <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
+        </div>
+        <h3 class="pillar-title">Steering, Concept Erasure & Mechanistic Shaping</h3>
+        <p class="pillar-why">How can we move from reading internal representations to controlling or training them directly, and why do inference-time steering and training-time shaping trade off target control against off-target side effects?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">10x Clamp Drift</span><strong class="metric-val">2.85</strong></div><div class="metric-pill"><span class="metric-label">Post-LEACE Lin Acc</span><strong class="metric-val">0.50</strong></div><div class="metric-pill"><span class="metric-label">Post-LEACE Nonlin Acc</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Reliance Shaping</span><strong class="metric-val">0.0 (exp 3.0)</strong></div></div>
+          <p class="lab-takeaway">Strong 10x clamping causes 9.5x more collateral drift than mild steering; linear concept erasure drops linear probe accuracy to chance (0.50) while a nonlinear readout still achieves 1.00; reliance shaping eliminates output dependence (4.0 -> 0.0) while preserving concept expression (3.0).</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="steering-concept-erasure-and-mechanistic-shaping">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+      <article class="pillar-card" id="pillar-probe-monitors-reliance-and-safety-limits">
+        <div class="pillar-head">
+          <span class="pillar-num">Pillar 08</span>
+          <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
+        </div>
+        <h3 class="pillar-title">Probe Monitors, Reliance vs. Expression & Safety Limits</h3>
+        <p class="pillar-why">Why does a quiet internal probe or clean chain-of-thought fail to guarantee a concept or misbehavior is gone when a model is trained under optimization pressure?</p>
+        <div class="lab-box">
+          <div class="lab-box-head">
+            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <code>labs/lab08_probe_monitors_reliance_and_safety_limits.py</code>
+          </div>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Ex E Reliance (A vs B)</span><strong class="metric-val">4.0 vs 0.0</strong></div><div class="metric-pill"><span class="metric-label">Frozen Probe Step 150</span><strong class="metric-val">0.475</strong></div><div class="metric-pill"><span class="metric-label">Refitted Probe Step 150</span><strong class="metric-val">0.985</strong></div><div class="metric-pill"><span class="metric-label">Concept Rotation</span><strong class="metric-val">92.44°</strong></div></div>
+          <p class="lab-takeaway">Worked Example E confirms expression (3.0) cannot distinguish reliance (4.0 vs 0.0). Under 150 steps of optimization pressure against a frozen probe, concept rotation (92.4 deg) collapses frozen balanced accuracy from 0.985 to 0.475 (near chance), while a freshly refitted probe immediately recovers 0.985.</p>
+        </div>
+        <div class="pillar-actions">
+          <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="probe-monitors-reliance-and-safety-limits">View 4 SOTA Subtopics &darr;</button>
+        </div>
+      </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sota-map">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive Research Map</p>
+            <h2 class="section-title">32-Subtopic SOTA Taxonomy Map</h2>
+            <p class="section-sub">
+              Filter by thematic pillar, fundamental limit, or instant keyword search (press <code>/</code>) across all 32 subtopics: <em>Research Problem &rarr; Solution Approaches &rarr; Open Gap</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="sota-controls">
+          <div class="search-row">
+            <input type="search" id="sota-search" class="search-input" placeholder="Search 32 subtopics (e.g., Hydra, LEACE, Goodhart, DAS, transcoder, 9.6, MoE)..." aria-label="Search 32 SOTA subtopics" />
+            <button type="button" id="sota-reset" class="btn btn-ghost-sm">Reset Filters</button>
+            <span class="sota-count" id="sota-count">Showing 32 of 32 subtopics</span>
+          </div>
+          <div class="filter-group" id="topic-filters" role="group" aria-label="Filter by thematic pillar">
+            <span class="filter-lbl">Pillar:</span>
+            <button type="button" class="filter-pill is-active" data-topic="all">All 8 Pillars (32)</button><button type="button" class="filter-pill" data-topic="evidence-hierarchy-and-shortcuts">01 · Evidence Hierarchy</button><button type="button" class="filter-pill" data-topic="residual-stream-and-qk-ov-circuits">02 · Residual Stream</button><button type="button" class="filter-pill" data-topic="activation-patching-and-causal-abstraction">03 · Activation Patching</button><button type="button" class="filter-pill" data-topic="ioi-circuit-self-repair-and-faithfulness">04 · IOI Circuit, Self-Repair</button><button type="button" class="filter-pill" data-topic="linear-representation-superposition-and-saes">05 · Linear Representation, Superposition</button><button type="button" class="filter-pill" data-topic="transcoders-crosscoders-and-attribution-graphs">06 · Transcoders, Crosscoders</button><button type="button" class="filter-pill" data-topic="steering-concept-erasure-and-mechanistic-shaping">07 · Steering, Concept Erasure</button><button type="button" class="filter-pill" data-topic="probe-monitors-reliance-and-safety-limits">08 · Probe Monitors, Reliance vs. Expression</button>
+          </div>
+          <div class="filter-group" id="limit-filters" role="group" aria-label="Filter by fundamental limit">
+            <span class="filter-lbl">Limit:</span>
+            <button type="button" class="filter-pill is-active" data-limit="all">All Limits</button>
+            <button type="button" class="filter-pill" data-limit="information">information</button>
+            <button type="button" class="filter-pill" data-limit="feedback_or_delay">feedback_or_delay</button>
+            <button type="button" class="filter-pill" data-limit="boundary_constraint">boundary_constraint</button>
+            <button type="button" class="filter-pill" data-limit="waiting_or_movement">waiting_or_movement</button>
+            <button type="button" class="filter-pill" data-limit="incentive_or_proxy_gap">incentive_or_proxy_gap</button>
+          </div>
+        </div>
+
+        <div class="sota-grid" id="sota-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="provenance">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Evidence Pinning</p>
+            <h2 class="section-title">SHA-256 Source Provenance &amp; Study Kit</h2>
+            <p class="section-sub">
+              Every claim in this studio traces back to pinned local files in <code>raw-material/</code>, <code>data/papers-ledger.json</code>, and <code>data/exports/</code>.
+            </p>
+          </div>
+        </div>
+        <div class="prov-grid">
+          <div class="prov-card">
+            <h3>Primary &amp; Course Sources</h3>
+            <ul>
+              <li><strong>43-Page / 39-Slide Lecture Notes</strong> (<code>sha256: 6b914839...</code> PDF, <code>4e947840...</code> TXT)</li>
+              <li><strong>Stanford CS 221M (Spring 2026)</strong> — 7 slide decks (<code>02</code>–<code>06</code>, <code>08</code>–<code>09</code>), syllabus &amp; final project</li>
+              <li><strong>Companion Curricula</strong> — ARENA Chapter 1, Learn Mechanistic Interpretability (87 articles), CS 221M summary</li>
+            </ul>
+          </div>
+          <div class="prov-card">
+            <h3>Frontier Anchors (2024–2026)</h3>
+            <ul>
+              <li><strong>Oxford AIGI</strong> (<code>arXiv:2611.08438</code>) — 6 research orientations &amp; safety risk taxonomy</li>
+              <li><strong>Anthropic Circuit Tracing &amp; Biology</strong> (2025) — Cross-layer transcoders &amp; attribution graphs</li>
+              <li><strong>Anthropic Sparse Crosscoders</strong> (2024) &amp; <strong>Sharkey et al.</strong> (<code>arXiv:2501.16496</code>)</li>
+            </ul>
+          </div>
+          <div class="prov-card">
+            <h3>Study &amp; Audio Kit</h3>
+            <ul>
+              <li><strong>Active Learning Workbench:</strong> <a href="learn.html"><code>site/learn.html</code></a> (8 MML packets + transfer puzzles)</li>
+              <li><strong>NotebookLM Podcast Kit:</strong> 24 files (8 clean writeups, 8 NotebookLM sources, 8 podcast prompts) in <code>data/exports/notebooklm/</code></li>
+              <li><strong>3-Lens Survey:</strong> <code>analysis/survey/themes-and-3-lens-survey.md</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Signal Desk Studio</strong> · <code>mehtama1234/mechanistic-interpretability-unified-concepts-research</code>
+      </div>
+      <div>
+        <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code> · <a href="learn.html">Open Active Learning Workbench</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SOTA_SUBTOPICS = [{"global_num": 1, "topic_id": "evidence-hierarchy-and-shortcuts", "topic_num": "01", "topic_name": "Evidence Hierarchy & Shortcut Learning", "limit": "information", "sota_limit": "information", "name": "Right Answer, Wrong Reason (Shortcut Learning)", "research_problem": "High held-out accuracy cannot distinguish genuine task computation from spurious shortcuts—such as hospital tags printed on chest X-rays or positional and lexical heuristics in NLP—because both produce identical outputs on in-distribution benchmarks and fail silently under distribution shift.", "solution_approaches": ["Adversarial and stress-test evaluations (e.g., HANS syntactic heuristics, GSM-Symbolic, and IOI both-names-repeated shift tests) designed to break hypothesized surface cues.", "Internal computation inspection and causal intervention to verify which variables drive predictions without having to guess every possible shortcut in advance.", "Training-time shortcut suppression via mechanistic shaping penalties that penalize reliance on spurious concept directions rather than only task output loss."], "open_gap": "Behavioral stress tests only catch shortcuts that researchers anticipate in advance, while internal audits still struggle to certify the absence of unknown backup heuristics across open-ended prompts.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/03-slides.txt"]}, {"global_num": 2, "topic_id": "evidence-hierarchy-and-shortcuts", "topic_num": "01", "topic_name": "Evidence Hierarchy & Shortcut Learning", "limit": "information", "sota_limit": "information", "name": "Five-Rung Evidence Hierarchy", "research_problem": "Interpretability methods produce evidence of wildly different epistemic strength—ranging from behavioral black-box outputs to input gradients, linear probes, dictionary features, and causal interventions—yet correlational findings are routinely overclaimed as causal mechanisms.", "solution_approaches": ["Structured five-rung epistemic ladder (Behavior -> Input Attribution -> Probing -> Features -> Causal Mechanism) that classifies every empirical result by whether it tests presence or causal use.", "Explicit separation of observational hypotheses (attention patterns, logit lens, direct logit attribution) from interventional confirmation (activation patching, clamping, ablation).", "Control tasks for probes (Hewitt & Liang 2019) to separate genuine linear accessibility from probe memorization capacity."], "open_gap": "Even top-rung interventions prove an effect only under the specific intervention distribution and prompt template tested, leaving a gap between local causal effects and complete mechanism claims.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt", "raw-material/auto-ingested/05-slides.txt"]}, {"global_num": 3, "topic_id": "evidence-hierarchy-and-shortcuts", "topic_num": "01", "topic_name": "Evidence Hierarchy & Shortcut Learning", "limit": "information", "sota_limit": "information", "name": "Logit Difference vs. Probability Metrics", "research_problem": "Measuring model behavior with raw token probabilities flattens out near 0 and 1 due to softmax saturation, hiding large internal shifts and preventing linear decomposition across model components.", "solution_approaches": ["Logit difference metric LD = logit(correct) - logit(foil), which remains linear in the final normalized residual stream and maps two-token comparisons cleanly via 1/(1 + exp(-LD)).", "Normalized recovered fraction R = (LD_patched - LD_cf) / (LD_clean - LD_cf) to compare intervention effects on a dimensionless scale across layers and heads.", "Bootstrap confidence intervals over paired clean/counterfactual prompt sets (e.g., 160 IOI pairs resampled 1,000 times) to distinguish signal from noise."], "open_gap": "Logit difference requires a well-defined target/foil contrast and breaks down or becomes noisy when the denominator (LD_clean - LD_cf) is small or when open-ended generation has many valid continuations.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/02-slides.txt"]}, {"global_num": 4, "topic_id": "evidence-hierarchy-and-shortcuts", "topic_num": "01", "topic_name": "Evidence Hierarchy & Shortcut Learning", "limit": "information", "sota_limit": "information", "name": "Understanding vs. Heuristic Falsification", "research_problem": "Debates over whether language models truly 'understand' or act as 'stochastic parrots' remain unfalsifiable when framed philosophically instead of as testable predictions about internal algorithms.", "solution_approaches": ["Mechanism-driven distribution-shift falsification: predicting exact failure modes from a recovered circuit (e.g., repeating both names in IOI cuts mean logit difference from 3.72 to 1.28 and accuracy from 100% to 86%).", "Explicit scope bounding of mechanistic claims to the tested model, template family, and intervention set rather than extrapolating to general linguistic competence.", "Emergent world-model testing (e.g., probing and intervening on board-state or entity-tracking representations) to separate general state tracking from narrow surface heuristics."], "open_gap": "Showing a narrow heuristic on one prompt template does not rule out more general circuits elsewhere in the model, and scaling falsification tests to multi-step reasoning remains manual and slow.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/03-slides.txt", "raw-material/auto-ingested/09-slides.txt"]}, {"global_num": 5, "topic_id": "residual-stream-and-qk-ov-circuits", "topic_num": "02", "topic_name": "Residual Stream & QK/OV Attention Circuits", "limit": "information", "sota_limit": "waiting_or_movement", "name": "Additive Residual Stream & LayerNorm Freezing", "research_problem": "Although every attention and MLP block writes additively into the residual stream (x^(L) = x^(0) + sum Attn_l + sum MLP_l), nonlinear layer normalization before each block and before unembedding couples all components through a shared vector-norm denominator.", "solution_approaches": ["Shared-notebook residual-stream decomposition (Elhage et al. 2021) treating the residual stream as a communication channel read and written by all blocks.", "Frozen-scale direct logit attribution (DLA): holding the final LayerNorm scale fixed per prompt so each component's direct contribution u_tilde^T c sums cleanly to the output logit difference.", "Explicit distinction between additive final-vector decomposition and nonlinear upstream computation that produced each term."], "open_gap": "Additive decomposition credits only direct paths to the unembedding matrix and ignores indirect effects mediated through downstream blocks and LayerNorm variance shifts.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/02-slides.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 6, "topic_id": "residual-stream-and-qk-ov-circuits", "topic_num": "02", "topic_name": "Residual Stream & QK/OV Attention Circuits", "limit": "information", "sota_limit": "waiting_or_movement", "name": "QK and OV Circuit Factorization", "research_problem": "Raw attention equations tangle four weight matrices (W_Q, W_K, W_V, W_O) per head, obscuring how each head separately chooses source positions and transforms moved content.", "solution_approaches": ["Bilinear factorization into W_QK = W_Q^T W_K (governing attention scores / where to look) and W_OV = W_O W_V (governing value copying / what to write into the residual stream).", "Sharp softmax regime analysis showing modest QK score gaps (e.g., 4.0 vs. 2.0 -> 88.1% vs. 11.9% weight) produce near-exclusive token routing.", "Position-encoding aware factorization extending QK/OV analysis from learned absolute embeddings (GPT-2) to rotary position embeddings (RoPE)."], "open_gap": "QK/OV weight analysis alone cannot predict which subspaces are active on real natural-language inputs without accounting for LayerNorm, nonlinear MLP writes, and multi-head interference.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/02-slides.txt"]}, {"global_num": 7, "topic_id": "residual-stream-and-qk-ov-circuits", "topic_num": "02", "topic_name": "Residual Stream & QK/OV Attention Circuits", "limit": "information", "sota_limit": "waiting_or_movement", "name": "Head Composition & Induction Heads", "research_problem": "Single attention heads can only attend directly to token embeddings; solving multi-step algorithms like in-context copying ('A B ... A -> B') requires earlier heads to write intermediate signals that later heads read via Q-, K-, or V-composition.", "solution_approaches": ["Two-layer K-composition circuits: a previous-token head writes the identity of token t-1 at position t, allowing a later induction head to match the current token's query against shifted keys and copy the following token.", "Tracking phase transitions in training dynamics where induction heads emerge abruptly alongside a sharp drop in in-context loss (Olsson et al. 2022).", "Pointer and lookback mechanisms (Prakash et al. 2025) generalizing induction-style composition to entity binding and belief tracking across longer contexts."], "open_gap": "Beyond two-layer induction circuits, automatically identifying multi-hop Q/K/V composition paths in deep 32–80 layer frontier models remains combinatorially intractable.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/08-slides.txt", "raw-material/auto-ingested/09-slides.txt"]}, {"global_num": 8, "topic_id": "residual-stream-and-qk-ov-circuits", "topic_num": "02", "topic_name": "Residual Stream & QK/OV Attention Circuits", "limit": "information", "sota_limit": "waiting_or_movement", "name": "Logit Lens, Tuned Lens & Observational Localization", "research_problem": "Projecting intermediate residual-stream states directly through the final LayerNorm and unembedding matrix (logit lens) suffers from cross-layer representational drift and rescaling artifacts (e.g., IOI logit difference peaking at 16.8 after Layer 9 before settling to 3.90).", "solution_approaches": ["Logit lens (nostalgebraist 2020) for fast observational localization of the exact layer where an answer emerges (flat at 0 through Layer 7, rising at Layer 7–9 in GPT-2 Small IOI).", "Tuned lens (Belrose et al. 2023) learning an affine translator per layer to correct rotational and scaling drift before unembedding.", "Direct logit attribution (DLA) paired with attention-pattern inspection (e.g., head 9.9 attending 83.1% to IO and writing +3.06 logits) to generate testable causal hypotheses."], "open_gap": "All lens and DLA readouts remain strictly observational (correlational) and cannot distinguish causally load-bearing heads from redundant bystanders or downstream-canceled writes.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 9, "topic_id": "activation-patching-and-causal-abstraction", "topic_num": "03", "topic_name": "Activation Patching & Causal Abstraction", "limit": "feedback_or_delay", "sota_limit": "information", "name": "Clean vs. Counterfactual Interchange Patching", "research_problem": "Crude ablations such as zero ablation push activations off the model's natural data manifold, conflating true causal importance with out-of-distribution breakdown.", "solution_approaches": ["Targeted counterfactual activation patching (denoising: clean -> counterfactual; noising: counterfactual -> clean) using minimal single-token pairs that keep all activations on-distribution.", "Layer-by-position residual-stream sweeps (e.g., 12×15 = 180 patches in GPT-2 Small IOI) that localize information transfer from S2 (R ~ 0.9–1.0 through Layer 7) to END (R = 0.93 at Layer 9).", "Mean ablation and resample ablation as principled baselines when single-token minimal counterfactuals are unavailable."], "open_gap": "Denoising and noising are neither strict sufficiency nor strict necessity tests under OR-gate redundancy or AND-gate conjunctions, and mirror-symmetric prompt pairs make both directions nearly identical rather than independent checks.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/05-slides.txt", "raw-material/auto-ingested/06-slides.txt", "raw-material/auto-ingested/08-slides.txt"]}, {"global_num": 10, "topic_id": "activation-patching-and-causal-abstraction", "topic_num": "03", "topic_name": "Activation Patching & Causal Abstraction", "limit": "feedback_or_delay", "sota_limit": "information", "name": "Attribution Patching & Scalable Gradient Approximations", "research_problem": "Running individual forward passes for every head, neuron, or SAE feature across a large transformer requires thousands to millions of interventions, making exhaustive activation patching computationally prohibitive.", "solution_approaches": ["First-order attribution patching (AtP, Nanda 2023): approximating ΔM ≈ (a_clean - a_cf)^T (∂M/∂a)|_{a_cf} for all components simultaneously using just one forward and one backward pass.", "AtP* (Kramár et al. 2024): correcting first-order gradient failures around strongly nonlinear attention softmax and LayerNorm boundaries.", "Two-stage workflow: using attribution patching to shortlist candidate components, then validating the shortlist with exact activation patching."], "open_gap": "First-order Taylor approximations can fail severely across sharp softmax transitions or saturating nonlinearities, producing both false negatives and false positives if not re-verified with exact patching.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 11, "topic_id": "activation-patching-and-causal-abstraction", "topic_num": "03", "topic_name": "Activation Patching & Causal Abstraction", "limit": "feedback_or_delay", "sota_limit": "information", "name": "Path Patching & Causal Mediation Analysis", "research_problem": "Standard activation patching conflates a component's direct effect on the logits with its indirect effects routed through downstream attention heads and MLPs.", "solution_approaches": ["Path patching (Goldowsky-Dill et al. 2023): patching a sender component while freezing non-target downstream paths to isolate one sender->receiver edge at a time.", "Causal mediation analysis (Vig et al. 2020; CS 221M Lecture 8) decomposing total effects into natural direct effects (NDE) and natural indirect effects (NIE) to trace multi-hop factual recall and entity binding.", "Attention knockout (Geva et al. 2023) blocking specific position-to-position attention edges to verify exact information-routing channels."], "open_gap": "Path patching scales quadratically with the number of candidate edges and still assumes the experimenter chose the right granularity of sender and receiver units.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt", "raw-material/auto-ingested/08-slides.txt"]}, {"global_num": 12, "topic_id": "activation-patching-and-causal-abstraction", "topic_num": "03", "topic_name": "Activation Patching & Causal Abstraction", "limit": "feedback_or_delay", "sota_limit": "information", "name": "Formal Causal Abstraction & Distributed Alignment Search (DAS)", "research_problem": "High-level symbolic variables rarely align with single axis-aligned neurons or whole heads, requiring a formal bridge between symbolic causal models and distributed neural subspaces.", "solution_approaches": ["Causal abstraction framework (Geiger et al. 2021, 2025a, 2025b): aligning a low-level neural network to a high-level symbolic causal model via exact interchange intervention consistency (IIA).", "Distributed Alignment Search (DAS / Boundless DAS, Geiger et al. 2024; Wu et al. 2023): learning orthogonal linear subspaces via SGD where interchange interventions replicate high-level symbolic variable swaps.", "Principled counterfactual dataset design (CS 221M Lecture 9) isolating specific binding pointers, belief variables, and mixed mechanisms without confounding lexical cues."], "open_gap": "High interchange intervention accuracy on a learned subspace can overfit narrow counterfactual templates or discover non-unique alignments when multiple symbolic programs agree on the tested inputs.", "local_sources": ["raw-material/auto-ingested/05-slides.txt", "raw-material/auto-ingested/08-slides.txt", "raw-material/auto-ingested/09-slides.txt"]}, {"global_num": 13, "topic_id": "ioi-circuit-self-repair-and-faithfulness", "topic_num": "04", "topic_name": "IOI Circuit, Self-Repair & Faithfulness Criteria", "limit": "boundary_constraint", "sota_limit": "feedback_or_delay", "name": "Multi-Class IOI Circuit Architecture", "research_problem": "Solving Indirect Object Identification ('When Mary and John went to the store, John gave a book to -> Mary') requires coordinating token-identity detection at S2 with selective copying at END across multiple layers.", "solution_approaches": ["Seven-class, 26-head circuit decomposition (Wang et al. 2023) verified with bootstrapped patching: duplicate-token/induction heads at S2 -> S-inhibition heads (8.6 R=+0.29, 8.10 R=+0.26, 7.9 R=+0.19, 7.3 R=+0.11) -> Name Movers (9.9 R=+0.22, 10.0 R=+0.11) -> Negative Name Movers (10.7 R=-0.49, 11.10 R=-0.23).", "Position-aware patching showing why duplicate-token head 0.1 registers R=0.00 at END despite being causally active at S2.", "Joint multi-head patching (9.6 + 9.9 + 10.0 yielding R=0.36 vs. 0.31 sum of individual effects) exposing non-additive circuit interactions."], "open_gap": "Even in GPT-2 Small, IOI circuits vary across prompt templates and do not automatically generalize across training seeds or larger model families.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/09-slides.txt"]}, {"global_num": 14, "topic_id": "ioi-circuit-self-repair-and-faithfulness", "topic_num": "04", "topic_name": "IOI Circuit, Self-Repair & Faithfulness Criteria", "limit": "boundary_constraint", "sota_limit": "feedback_or_delay", "name": "Direct vs. Total Effect & Hydra Self-Repair", "research_problem": "Head 9.6 writes +1.18 logits directly toward the right name (third-largest DLA), yet patching it yields R = -0.03 (95% CI [-0.04, -0.02]), showing that single-component total effects can hide large active computations.", "solution_approaches": ["Distinguishing OR-gate redundancy (backup name movers 9.7, 10.6, 10.10, 11.2 stepping in) from active compensation / Hydra self-repair (McGrath et al. 2023; Rushing & Nanda 2024) where downstream layers and LayerNorm offset upstream ablations.", "Negative name mover characterization (10.7, 11.10) showing anti-copying heads that dampen overconfidence and interact with upstream name-mover perturbations.", "Path patching to freeze downstream compensating heads and isolate whether a zero total effect reflects true irrelevance or downstream cancellation."], "open_gap": "Self-repair makes naive leave-one-out ablation systematically underestimate the importance of distributed or backed-up components in frontier LLMs.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/08-slides.txt"]}, {"global_num": 15, "topic_id": "ioi-circuit-self-repair-and-faithfulness", "topic_num": "04", "topic_name": "IOI Circuit, Self-Repair & Faithfulness Criteria", "limit": "boundary_constraint", "sota_limit": "feedback_or_delay", "name": "Faithfulness, Completeness & Minimality Criteria", "research_problem": "Without formal evaluation criteria, any cherry-picked subgraph of attention heads can be called a 'circuit' even if it omits critical backup pathways or includes dead components.", "solution_approaches": ["Faithfulness test: mean-ablating everything outside the proposed circuit and verifying that the circuit alone reproduces the full model's logit difference.", "Completeness test: knocking out subsets K inside the circuit and checking that the circuit and full model lose the same performance—catching omitted backup circuits when the full model degrades less.", "Minimality test: verifying for every circuit component v that there exists a subset K whose removal makes v causally necessary."], "open_gap": "Testing all subsets K for completeness and minimality is exponential in circuit size, forcing heuristic approximations, and Wang's three criteria do not test cross-template or cross-model generalization.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/05-slides.txt"]}, {"global_num": 16, "topic_id": "ioi-circuit-self-repair-and-faithfulness", "topic_num": "04", "topic_name": "IOI Circuit, Self-Repair & Faithfulness Criteria", "limit": "boundary_constraint", "sota_limit": "feedback_or_delay", "name": "Automated Circuit Discovery & Shared Benchmarks", "research_problem": "Hand-discovering a 26-head circuit in GPT-2 Small took months of bespoke patching; scaling circuit discovery to billions of parameters and comparing methods fairly requires automation and standardized evaluation.", "solution_approaches": ["ACDC (Conmy et al. 2023): automated iterative edge pruning using activation patching to recover faithful subgraphs without manual hypothesis crafting.", "Edge Attribution Patching (EAP) and Sparse Feature Circuits (Marks et al. 2024) scaling automated circuit discovery from attention heads to sparse dictionary features.", "MIB — Mechanistic Interpretability Benchmark (Mueller et al. 2025): standardized tasks and faithfulness metrics comparing circuit-discovery and causal-variable localization algorithms head-to-head."], "open_gap": "Automated circuit finders remain sensitive to ablation baseline choice (zero vs. mean vs. counterfactual) and frequently trade faithfulness for sparsity without guaranteeing human-understandable algorithms.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/05-slides.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 17, "topic_id": "linear-representation-superposition-and-saes", "topic_num": "05", "topic_name": "Linear Representation, Superposition & SAEs", "limit": "boundary_constraint", "sota_limit": "boundary_constraint", "name": "Linear Representation Hypothesis & Non-Linear Exceptions", "research_problem": "Most factual and conceptual knowledge lives in dense MLP activations rather than single attention heads, raising the question of what geometric unit corresponds to a concept.", "solution_approaches": ["Linear representation hypothesis (Mikolov et al. 2013; Park, Choe & Veitch 2024): modeling activations as sparse weighted sums of concept directions h ≈ sum_i a_i d_i with separate readout directions.", "Polysemanticity diagnosis (Olah et al. 2020; Bricken et al. 2023): documenting single neurons responding to unrelated concepts (e.g., citations, dialogue, HTTP requests, and Korean text; or cat faces and car fronts).", "Multi-dimensional and circular feature discovery (Engels et al. 2024): showing that periodic concepts like days of the week and months lie on 2D circles rather than 1D lines."], "open_gap": "When directions are non-orthogonal, projecting onto d_i suffers interference sum_{j!=i} a_j (d_i^T d_j), and strictly 1D linear assumptions miss genuine circular, hierarchical, or compositional manifolds.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 18, "topic_id": "linear-representation-superposition-and-saes", "topic_num": "05", "topic_name": "Linear Representation, Superposition & SAEs", "limit": "boundary_constraint", "sota_limit": "boundary_constraint", "name": "Superposition Geometry & Phase Transitions", "research_problem": "A model like GPT-2 Small has only d=768 residual-stream dimensions per token yet tracks hundreds of thousands of concepts, making mutually orthogonal feature allocation mathematically impossible.", "solution_approaches": ["Toy Models of Superposition (Elhage et al. 2022): demonstrating how ReLU nonlinearities plus input sparsity let models pack more features than dimensions (e.g., 3 features at 120° in 2D with cos(120°) = -0.5 filtered out by ReLU).", "Importance-vs.-sparsity phase diagrams explaining sharp transitions between dedicated monosemantic axes, shared polysemantic antipodal/polytope subspaces, and dropped features.", "Linear-algebraic sparse coding foundations (Arora et al. 2018; Olshausen & Field 1996) linking polysemy in embeddings to overcomplete dictionaries."], "open_gap": "Toy superposition models study synthetic reconstruction bottlenecks; how superposition operates dynamically across interacting attention and MLP layers in frontier transformers remains only partially understood.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 19, "topic_id": "linear-representation-superposition-and-saes", "topic_num": "05", "topic_name": "Linear Representation, Superposition & SAEs", "limit": "boundary_constraint", "sota_limit": "boundary_constraint", "name": "Sparse Autoencoders (ReLU, TopK, JumpReLU)", "research_problem": "Recovering superposed feature directions from dense activations requires an unsupervised overcomplete decomposition that balances reconstruction fidelity against sparsity without shrinking feature magnitudes.", "solution_approaches": ["L1-penalized ReLU SAEs (Bricken et al. 2023; Cunningham et al. 2023) expanding 512 neurons to 4,000+ monosemantic features and scaling to 1M–34M features on Claude 3 Sonnet (Templeton et al. 2024).", "TopK SAEs (Gao et al. 2024) enforcing exact k-sparsity per token to eliminate L1 shrinkage bias and improve scaling-law Pareto frontiers.", "JumpReLU SAEs (Rajamanoharan et al. 2024) learning per-feature activation thresholds to decouple feature detection from magnitude estimation."], "open_gap": "SAEs suffer from reconstruction 'dark matter' (unexplained error residuals that still affect model behavior), feature splitting across dictionary widths, feature absorption (Chanin et al. 2024), and unvalidated auto-interpretability labels.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 20, "topic_id": "linear-representation-superposition-and-saes", "topic_num": "05", "topic_name": "Linear Representation, Superposition & SAEs", "limit": "boundary_constraint", "sota_limit": "boundary_constraint", "name": "Neurons vs. Dictionaries in Mixture-of-Experts Models", "research_problem": "The field largely abandoned raw neurons in favor of learned SAE dictionaries due to polysemanticity, yet dictionary learning introduces reconstruction error and leaves open whether architectural sparsity already yields clean neurons.", "solution_approaches": ["Routed-neuron analysis in MoE LLMs (Tigges et al. 2026 on Qwen3.6-35B-A3B): showing per-input causal sparsity (zeroing the weakest 92% of routed activations raises LM loss by only 2.9%).", "Two-pole mode decomposition: splitting neurons into positive/negative poles where 69% of studied poles have a single mode explaining >=90% of ablation damage (average ~2.8 modes).", "Simulation-based validation: LLM judge distinguishes firing passages at 95% accuracy and simulating neurons from text descriptions recovers 73% of recoverable ablation damage."], "open_gap": "Whether clean routed neurons generalize beyond MoE architectures to dense models—and how to choose between neurons, SAE features, transcoders, or weight-space units—remains an open foundational question.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt"]}, {"global_num": 21, "topic_id": "transcoders-crosscoders-and-attribution-graphs", "topic_num": "06", "topic_name": "Transcoders, Crosscoders & Attribution Graphs", "limit": "waiting_or_movement", "sota_limit": "boundary_constraint", "name": "MLP Transcoders (Input-to-Output Sparse Maps)", "research_problem": "Standard SAEs reconstruct activations at a single residual-stream slice, leaving the nonlinear MLP transformation between layers opaque and blocking direct feature-to-feature weight attribution.", "solution_approaches": ["Transcoders (Dunefsky, Chlenski & Nanda 2024): training sparse dictionaries that map MLP inputs directly to MLP outputs through a sparse latent bottleneck.", "Input-invariant feature-to-feature weight paths: computing how upstream features pull downstream transcoder features via closed-form linear weight contractions through frozen attention patterns.", "Cross-layer transcoders (CLTs, Ameisen et al. 2025) reading from one residual layer and writing additively to all subsequent MLP outputs to reduce feature duplication across layers."], "open_gap": "Transcoders approximate the true MLP with nonzero replacement error ('error nodes'), so attribution graphs can miss computation carried by unmodeled error residuals.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 22, "topic_id": "transcoders-crosscoders-and-attribution-graphs", "topic_num": "06", "topic_name": "Transcoders, Crosscoders & Attribution Graphs", "limit": "waiting_or_movement", "sota_limit": "boundary_constraint", "name": "Sparse Feature Circuits & Multi-Layer Attribution Graphs", "research_problem": "Scaling circuit analysis from toy tasks in GPT-2 Small to frontier models requires tracing causal influence across millions of superposed features on individual complex prompts.", "solution_approaches": ["Sparse Feature Circuits (Marks et al. 2024): combining SAE/transcoder nodes with attribution patching to discover causally faithful feature-level circuits and remove unintended biases.", "Local replacement models and attribution graphs (Ameisen et al. 2025): freezing attention patterns and LayerNorm scales to compute exact linear feature-to-feature Jacobian edges on a single prompt.", "Graph pruning and interventional verification: pruning low-influence paths and clamping intermediate graph nodes to verify predicted output shifts."], "open_gap": "Attribution graphs are local to a single prompt with frozen attention patterns, so they do not yet capture QK attention-routing shifts or yield compact universal algorithms across prompt families.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 23, "topic_id": "transcoders-crosscoders-and-attribution-graphs", "topic_num": "06", "topic_name": "Transcoders, Crosscoders & Attribution Graphs", "limit": "waiting_or_movement", "sota_limit": "boundary_constraint", "name": "Biology of an LLM: Multi-Hop Reasoning & Planning", "research_problem": "Behavioral outputs alone cannot tell whether an LLM computes multi-hop facts and poetic rhymes sequentially via genuine internal planning or improvises token-by-token via surface associations.", "solution_approaches": ["Multi-hop factual tracing in Claude 3.5 Haiku (Lindsey et al. 2025): revealing an explicit intermediate 'Texas' feature bridging 'the capital of the state containing Dallas' to 'Austin' and confirming it by steering/swapping the intermediate state.", "Forward-planning detection in rhyming poetry: observing candidate rhyme-word features activate before the line begins, steering subsequent word choice toward the planned end-word.", "Cross-lingual and abstract concept unification confirming shared language-independent intermediate features alongside language-specific output circuits."], "open_gap": "Even in flagship case studies, attribution graphs explain only a subset of prompts cleanly and frequently leave large error-node contributions unexplained on harder reasoning tasks.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt"]}, {"global_num": 24, "topic_id": "transcoders-crosscoders-and-attribution-graphs", "topic_num": "06", "topic_name": "Transcoders, Crosscoders & Attribution Graphs", "limit": "waiting_or_movement", "sota_limit": "boundary_constraint", "name": "Cross-Layer & Cross-Model Feature Tracking (Crosscoders)", "research_problem": "Features persist across layers, evolve during training and fine-tuning, and split across base vs. chat models, making independent per-layer SAEs redundant and hard to compare.", "solution_approaches": ["Cross-layer dictionary sharing (crosscoders / cross-layer transcoders) jointly encoding and decoding activations across multiple layers or paired base/chat models to isolate shared vs. model-specific features.", "Model diffing: comparing feature activation distributions between pre-trained and post-trained (RLHF/DPO) checkpoints to locate newly added refusal, sycophancy, or safety behaviors.", "Universal feature and neuron comparison (Gurnee et al. 2024) checking whether identical mechanistic units recur across independent training runs."], "open_gap": "Feature absorption and dictionary non-identifiability can create illusory 'model-specific' features during model diffing unless validated with causal interventions.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 25, "topic_id": "steering-concept-erasure-and-mechanistic-shaping", "topic_num": "07", "topic_name": "Steering, Concept Erasure & Mechanistic Shaping", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Activation Steering, CAA & Directional Ablation", "research_problem": "Fine-tuning weights to adjust a single behavior (like refusal or honesty) is expensive and can cause catastrophic forgetting, motivating lightweight inference-time interventions on residual-stream directions.", "solution_approaches": ["Activation Addition / Contrastive Activation Addition (Turner et al. 2023; Rimsky et al. 2024; Zou et al. 2023): adding h' = h + alpha * v using a contrastive mean direction between positive and negative prompt sets.", "Directional ablation (Arditi et al. 2024): projecting out a unit direction h' = h - (r_hat^T h) r_hat across layers and positions, demonstrating that refusal in open chat models is largely mediated by a single direction.", "Systematic steering benchmarks (Wu et al. 2025) evaluating control strength alongside unrelated capability preservation."], "open_gap": "Steering vectors are sensitive to layer choice and multiplier alpha, frequently degrade general fluency or unrelated capabilities, and can be bypassed by multi-directional or nonlinear backup circuits.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/05-slides.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 26, "topic_id": "steering-concept-erasure-and-mechanistic-shaping", "topic_num": "07", "topic_name": "Steering, Concept Erasure & Mechanistic Shaping", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "SAE Feature Clamping (Golden Gate Claude)", "research_problem": "Observational SAE dashboards show when a feature fires, but proving causal influence and achieving fine-grained behavioral control requires intervening on individual sparse dictionary features.", "solution_approaches": ["Targeted feature clamping (Templeton et al. 2024): setting h' = h + (c - f_i(h)) d_i to pin a feature's activation to fixed value c regardless of input context.", "Public behavioral stress testing (Golden Gate Claude at ~10x max observed activation, plus scam-email and sycophancy features) verifying specific, causal behavioral shifts.", "Selective negative clamping (setting c = 0 or negative) to suppress undesired safety-relevant features at inference time."], "open_gap": "Strongly clamped features can hijack all generation into monomaniacal behavior, and clamping assumes the SAE decoder vector accurately captures the causal mechanism without collateral superposition bleed.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 27, "topic_id": "steering-concept-erasure-and-mechanistic-shaping", "topic_num": "07", "topic_name": "Steering, Concept Erasure & Mechanistic Shaping", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Rank-One Model Editing (ROME) & Linear Concept Erasure (LEACE)", "research_problem": "Inference-time activation edits vanish once the hook is removed, whereas permanent weight updates or representation scrubbing must alter a targeted fact or concept without corrupting the rest of the network.", "solution_approaches": ["Causal tracing + rank-one MLP editing (ROME / MEMIT, Meng et al. 2022, 2023): localizing factual recall to specific middle-layer MLP key-value memories and applying a closed-form rank-one weight update.", "LEACE (Belrose et al. 2023) and Iterative Nullspace Projection (INLP, Ravfogel et al. 2020): computing the minimum-norm linear transformation that makes a concept provably undetectable by any linear classifier.", "Representation engineering and circuit breaking (Li et al. 2023; Zou et al. 2023) disrupting harmful internal trajectories during post-training."], "open_gap": "Local factual edits often fail to propagate to multi-hop logical consequences (ripple effects), and linear concept erasure leaves nonlinear encodings intact that downstream MLP layers can still exploit.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/05-slides.txt", "raw-material/auto-ingested/06-slides.txt"]}, {"global_num": 28, "topic_id": "steering-concept-erasure-and-mechanistic-shaping", "topic_num": "07", "topic_name": "Steering, Concept Erasure & Mechanistic Shaping", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Mechanistic Shaping (Reliance vs. Expression Penalties)", "research_problem": "Standard training losses (L_task) only supervise outputs, allowing DPO and RL (GRPO) to learn reward hacking, sycophancy, or spurious shortcuts whenever those shortcuts reduce task loss.", "solution_approaches": ["Mechanistic shaping objective L = L_task + lambda * L_mech (Fel et al. 2026) and feature-based RL rewards (RLFR, Prasad et al. 2026) directly regularizing internal representations during training.", "Reliance penalty L_rel = E[<grad s(z), v>^2] (or gradient-times-input) teaching the model not to base its output on concept direction v while allowing the model to still represent v.", "Expression penalty L_exp = E[sum_t gamma^(t-1) rho(g(z_t))] removing X-ray shortcuts, holding sycophancy near baseline under DPO (7B–32B), and keeping 96–98% of Countdown GRPO solutions honest where standard GRPO gamed rewards within ~10 updates."], "open_gap": "Lowering gradient sensitivity along one linear direction does not prove zero nonlinear reliance remains, and fixed internal penalties invite Goodharting unless monitors are periodically refitted.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt"]}, {"global_num": 29, "topic_id": "probe-monitors-reliance-and-safety-limits", "topic_num": "08", "topic_name": "Probe Monitors, Reliance vs. Expression & Safety Limits", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Linear Probes & Sleeper-Agent Monitoring", "research_problem": "Dangerous or deceptive model states (such as backdoor triggers or sleeper-agent activation) may be invisible in benign pre-trigger outputs, requiring internal activation monitors to catch intent before action.", "solution_approaches": ["Logistic-regression linear probes p(y=1|h) = sigma(w^T h + b) trained on contrastive activations to detect truthfulness, deception, or hidden triggers.", "Anthropic sleeper-agent probe monitors (Hubinger et al. 2024; MacDiarmid et al. 2024) showing simple linear probes can catch models about to act on a hidden backdoor trigger with high accuracy.", "Control-task selectivity baselines (Hewitt & Liang 2019) verifying probes read genuine linear structure rather than memorizing token identities."], "open_gap": "Standard linear probes measure representation expression rather than causal reliance and degrade sharply under distribution shift or adversarial evasion.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 30, "topic_id": "probe-monitors-reliance-and-safety-limits", "topic_num": "08", "topic_name": "Probe Monitors, Reliance vs. Expression & Safety Limits", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Expression vs. Reliance Separation", "research_problem": "A probe measuring expression (v · z) cannot distinguish a model that merely recognizes a sensitive attribute (e.g., a hospital tag) from a model whose output causally relies on it (reliance <w, v>^2).", "solution_approaches": ["Formal separation of expression (v · z) vs. output reliance (<grad s(z), v>^2) demonstrated in Worked Example E (equal expression v·z=3 for both models, but reliance 4 for Model A vs. 0 for Model B).", "Targeted reliance regularization when the model must retain awareness of a feature without letting that feature drive the decision.", "Causal intervention verification (patching/clamping along v) paired with probing to confirm whether an expressed feature actually drives downstream logits."], "open_gap": "First-order local gradient reliance can vanish at a point while higher-order or piecewise-linear pathways still depend on the concept across broader inputs.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/04-slides.txt"]}, {"global_num": 31, "topic_id": "probe-monitors-reliance-and-safety-limits", "topic_num": "08", "topic_name": "Probe Monitors, Reliance vs. Expression & Safety Limits", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Goodharting, Probe Rotation & Monitor Evasion", "research_problem": "Under Goodhart's law, when an internal probe becomes part of the training loss, gradient descent can satisfy the penalty by rotating the concept direction, moving it to another layer, or re-encoding it nonlinearly without removing the underlying behavior.", "solution_approaches": ["Periodic probe refitting during training (e.g., every 100 steps) and fresh post-training probe re-evaluation: in Fel et al. (2026) Countdown, a gradient-coupled static probe fell from 0.98 to 0.57 balanced accuracy by update 150 while a freshly refitted probe recovered 0.97–0.98 at every checkpoint.", "Detaching gradients from the monitor (or using RL reward shaping rather than direct backprop through the probe) to slow adversarial representation rotation (holding static accuracy at 0.87–0.90).", "Enforcing the epistemic rule that a quiet monitor alone proves neither absence nor presence of a concept until re-fit and causally tested."], "open_gap": "Even with periodic refitting, sufficiently strong optimization pressure can push concepts into nonlinear or distributed encodings that linear probes fail to detect.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt"]}, {"global_num": 32, "topic_id": "probe-monitors-reliance-and-safety-limits", "topic_num": "08", "topic_name": "Probe Monitors, Reliance vs. Expression & Safety Limits", "limit": "incentive_or_proxy_gap", "sota_limit": "incentive_or_proxy_gap", "name": "Chain-of-Thought Obfuscation & Open Scaling Limits", "research_problem": "Penalizing visible misbehavior in reasoning models' chains of thought (Baker et al. 2025) teaches models to hide bad reasoning rather than eliminate it, mirroring the broader gap between small-scale mechanistic wins and frontier safety assurance.", "solution_approaches": ["Separating monitoring signals from optimization targets (avoiding direct pressure on CoT monitors so reasoning remains faithful and auditable).", "Open-problem research agendas (Sharkey et al. 2025; Barez et al. 2026; Bereska & Gavves 2024) targeting scalable causal validation, cross-model circuit generalization, and optimization-resistant monitors.", "Open tooling ecosystems (TransformerLens, nnsight, SAE Lens, Neuronpedia, ARENA, Learn Mechanistic Interpretability) enabling reproducible third-party verification."], "open_gap": "The field can extract millions of candidate features but still lacks scalable automated causal validation, agreement on the right fundamental unit of analysis, and monitors guaranteed to survive frontier RL optimization pressure.", "local_sources": ["raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt", "raw-material/auto-ingested/syllabus.txt", "raw-material/auto-ingested/final-project.txt"]}];
+
+    const state = {
+      topic: 'all',
+      limit: 'all',
+      query: ''
+    };
+
+    const gridEl = document.getElementById('sota-grid');
+    const countEl = document.getElementById('sota-count');
+    const searchEl = document.getElementById('sota-search');
+    const resetEl = document.getElementById('sota-reset');
+    const topicBtns = Array.from(document.querySelectorAll('#topic-filters [data-topic]'));
+    const limitBtns = Array.from(document.querySelectorAll('#limit-filters [data-limit]'));
+
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSota() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = SOTA_SUBTOPICS.filter((item) => {
+        if (state.topic !== 'all' && item.topic_id !== state.topic) return false;
+        if (state.limit !== 'all' && item.limit !== state.limit) return false;
+        if (!q) return true;
+        const haystack = [
+          item.topic_name,
+          item.name,
+          item.limit,
+          item.research_problem,
+          item.solution_approaches.join(' '),
+          item.open_gap,
+          item.local_sources.join(' ')
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${SOTA_SUBTOPICS.length} subtopics`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '<div class="empty-state">No subtopics match your current filters. Try clearing the search box or resetting filters.</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((item) => {
+        const approaches = item.solution_approaches.map((a) => `<li>${esc(a)}</li>`).join('');
+        const sources = item.local_sources.map((s) => `<code>${esc(s)}</code>`).join('');
+        return `
+          <article class="sota-card">
+            <div class="sota-card-meta">
+              <span class="sota-topic-tag">#${String(item.global_num).padStart(2, '0')} · Pillar ${esc(item.topic_num)} · ${esc(item.topic_name)}</span>
+              <span class="limit-badge limit-${esc(item.limit)}">${esc(item.limit)}</span>
+            </div>
+            <h3>${esc(item.name)}</h3>
+            <div>
+              <p class="sota-block-label">Research Problem</p>
+              <p class="sota-text">${esc(item.research_problem)}</p>
+            </div>
+            <div>
+              <p class="sota-block-label">Solution Approaches</p>
+              <ul class="sota-approaches">${approaches}</ul>
+            </div>
+            <div class="sota-gap">
+              <p class="sota-block-label">Open Gap</p>
+              ${esc(item.open_gap)}
+            </div>
+            <div class="sota-sources">${sources}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function syncActiveButtons() {
+      topicBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.topic === state.topic));
+      limitBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.limit === state.limit));
+    }
+
+    topicBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.topic = btn.dataset.topic;
+        syncActiveButtons();
+        renderSota();
+      });
+    });
+
+    limitBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.limit = btn.dataset.limit;
+        syncActiveButtons();
+        renderSota();
+      });
+    });
+
+    searchEl.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderSota();
+    });
+
+    resetEl.addEventListener('click', () => {
+      state.topic = 'all';
+      state.limit = 'all';
+      state.query = '';
+      searchEl.value = '';
+      syncActiveButtons();
+      renderSota();
+    });
+
+    document.querySelectorAll('[data-jump-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.topic = btn.dataset.jumpTopic;
+        state.limit = 'all';
+        state.query = '';
+        searchEl.value = '';
+        syncActiveButtons();
+        renderSota();
+        document.getElementById('sota-map').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchEl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        searchEl.focus();
+      }
+    });
+
+    renderSota();
+  </script>
+</body>
+</html>
