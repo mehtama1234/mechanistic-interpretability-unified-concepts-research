@@ -114,12 +114,12 @@ python3 labs/run_all_labs.py
 
 | # | Theme Slug | Fundamental Limit | Zero-GPU Lab Highlights |
 |---|---|---|---|
-| 9 |  |  | Exact 3-frequency mod-23 Fourier circuit ( all 529 pairs); weight-decay grokking (, ) |
-| 10 |  |  | Sparse crosscoder shared vs chat-only () vs base-only () latents; ROME single-hop flip vs multi-hop ripple failure |
-| 11 |  |  | Rotated mid-layer Logit Lens () vs Patchscopes (); cyclic 12-month circle 1D linear probe () vs 2D subspace () |
-| 12 |  |  | Rank-1 tPD ( weight error,  FLOPs, surgical memorization ablation with  drift); MIB Track 2 DAS () vs raw neurons () vs SAE () |
+| 9 | `induction-heads-grokking-and-learning-dynamics` | `feedback_or_delay` | Exact 3-frequency mod-23 Fourier circuit (`100%` all 529 pairs); weight-decay grokking (`test_acc: 0.053 -> 1.0`, `mem_weight_norm: 17.98 -> 0.08`) |
+| 10 | `model-diffing-memorization-and-unlearning` | `sample_support` | Sparse crosscoder shared vs chat-only (`0.999`) vs base-only (`0.0017`) latents; ROME single-hop flip vs multi-hop ripple failure |
+| 11 | `hidden-state-decoding-and-feature-geometry` | `information` | Rotated mid-layer Logit Lens (`46.7%`) vs Patchscopes (`100%`); cyclic 12-month circle 1D linear probe (`22.5%`) vs 2D subspace (`99.2%`) |
+| 12 | `weight-space-interpretability-and-eval-benchmarks` | `incentive_or_proxy_gap` | Rank-1 tPD (`0.0` weight error, `37.5%` FLOPs, surgical memorization ablation with `0.0` drift); MIB Track 2 DAS (`1.0`) vs raw neurons (`0.635`) vs SAE (`0.565`) |
 
-- **Worked Problem Sets & Hands-On Code Lab Guide (, , , ):** [](analysis/problem-sets/worked-problem-sets-and-code-labs.md)
-- **Full 48-Subtopic SOTA Taxonomy:** [](data/sota-taxonomy.json) · [](analysis/sota/sota-taxonomy.md)
-- **60-Paper SHA-256 Ledger:** [](data/papers-ledger.json)
-- **36-File NotebookLM Podcast Kit:** [](data/exports/notebooklm/INDEX.md)
+- **Worked Problem Sets & Hands-On Code Lab Guide (`TransformerLens`, `SAELens`, `nnsight`, `circuit-tracer`):** [`analysis/problem-sets/worked-problem-sets-and-code-labs.md`](analysis/problem-sets/worked-problem-sets-and-code-labs.md)
+- **Full 48-Subtopic SOTA Taxonomy:** [`data/sota-taxonomy.json`](data/sota-taxonomy.json) · [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md)
+- **60-Paper SHA-256 Ledger:** [`data/papers-ledger.json`](data/papers-ledger.json)
+- **36-File NotebookLM Podcast Kit:** [`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md)
