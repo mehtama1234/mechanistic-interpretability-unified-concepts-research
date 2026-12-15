@@ -1,0 +1,424 @@
+SOURCE_URL: https://cs221m.github.io/materials/03_slides.pdf
+
+=== PAGE 1/45 ===
+Course Logistics
+
+=== PAGE 2/45 ===
+Syllabus has been post on course website
+● Lecture structure
+○ First ﬁve weeks are notebook-guided lectures
+○ Last ﬁve weeks are guest lectures
+● Grading breakdown
+○ 25% participation
+○ 75% ﬁnal project
+● No homework/assignment!
+2
+
+=== PAGE 3/45 ===
+We value participation!
+● Starting Wednesday, Apr 8th, we will take attendance 
+during lectures
+○ Please arrive on time!
+● How to make up for absence
+○ Email us before the lecture!
+○ For the notebook-guided lectures, completing the exercises in the 
+notebook
+○ For the guest lectures, write a 200-word response to the readings 
+suggested by the speaker
+3
+
+=== PAGE 4/45 ===
+More info about project on Wednesday
+● Project: Replicating results from interpretability papers or 
+implementing your own research ideas
+● Collabration: 1~3 student group with assigned mentors 
+4
+
+=== PAGE 5/45 ===
+Compute resources 
+5
+Colab Pro for Education subscription
+
+=== PAGE 6/45 ===
+Questions?
+6
+
+=== PAGE 7/45 ===
+Behavioral Analysis and
+Input Attribution
+CS 221M Lecture
+Jing Huang
+Apr 6th, 2026
+f
+
+=== PAGE 8/45 ===
+Why does the system make this prediction?
+8
+What algorithms does the system use?
+Does the algorithm used by the system
+at least have the right input features?
+Connections to the bigger picture
+
+=== PAGE 9/45 ===
+Lecture plan
+Motivations 
+● A short history of benchmarking language models
+● Performance vs. Competence
+Behavioral testing with minimal pairs
+● What are minimal pairs
+● How to design minimal pairs
+Gradient-based input attributions
+9
+
+=== PAGE 10/45 ===
+Motivations: The LLM development cycle
+The Loop
+Phase 1: Create a benchmark for a 
+task that none of the existing 
+models can solve. 
+10
+
+=== PAGE 11/45 ===
+Motivations: The LLM development cycle
+The Loop
+Phase 1: Create a benchmark for a 
+task that none of the existing 
+models can solve. 
+Phase 2: Build new models! 
+Evaluate on the benchmark. 
+The benchmark is solved!!
+Human performance
+Initial performance
+11
+Kiela  et al. Dynabench: Rethinking Benchmarking in NLP. 2021.
+
+=== PAGE 12/45 ===
+Case study: Natural language inference task
+12
+Task: Given a premise and a hypothesis, determine 
+whether the premise entails, contradicts, is neutral to the 
+hypothesis.
+Premise: The judge was paid by the actor.
+Hypothesis: The actor paid the judge.
+Label: Entailment
+
+=== PAGE 13/45 ===
+Premise: The judge was paid by 
+the actor.
+Hypothesis: The actor paid the 
+judge.
+Label: Entailment
+Prediction: Entailment
+Case study: Natural language inference task
+13
+Premise: The judge was paid by 
+the actor.
+Hypothesis: The actor paid the 
+judge.
+Label: Entailment
+Prediction: Entailment
+Premise: The judge was paid by 
+the actor.
+Hypothesis: The judge paid the 
+actor.
+Label: Contradict
+Prediction: Entailment
+McCoy et al. Right for the Wrong Reasons: Diagnosing Syntactic 
+Heuristics in Natural Language Inference. 2019.
+Lexical overlap heuristic: Assume that a premise entails all 
+hypotheses constructed from words in the premise.
+
+=== PAGE 14/45 ===
+Motivations: The LLM development cycle
+The Loop
+Phase 1: Create a benchmark for a 
+task that none of the existing 
+models can solve. 
+Phase 2: Build new models! 
+Evaluate on the benchmark. 
+The benchmark is solved!!
+Phase 3: Discover that models 
+can’t solve simple variations of 
+the benchmark.
+Phase 3: Discover that models 
+can’t solve simple variations of 
+the benchmark.
+14
+
+=== PAGE 15/45 ===
+Performance != Competence
+15
+
+=== PAGE 16/45 ===
+What is a task?
+Task (informally)
+● A data distribution D, e.g, {(a pair of sentences, entail), …}
+● An objective function f, e.g., classiﬁcation accuracy
+16
+D  M f(y, y’)(x, y)
+x y’
+
+=== PAGE 17/45 ===
+Performance != Competence
+17
+D
+Competence ≈ Whether a model can solve 
+the task, i.e., behaviorally, predicts every 
+instance of D correctly or internally, 
+implements the correct algorithm 
+Stress Testing
+Test 
+Set
+Performance = Whether a model 
+can correctly predict instances of 
+the test set
+Stress Testing: Behaviorally, is the 
+model solving the task with an 
+algorithm that at least uses the 
+right set of input features?
+
+=== PAGE 18/45 ===
+Questions?
+18
+
+=== PAGE 19/45 ===
+Behavioral testing with minimal pairs
+Minimal Pairs: A pair of sequences that diﬀer by only one “feature”
+Principle: Controlled variation, i.e., one feature change at a time
+19
+
+=== PAGE 20/45 ===
+Behavioral testing with minimal pairs
+Minimal Pairs: A pair of sequences that diﬀer by only one “feature”
+Principle: Controlled variation, i.e., one feature change at a time
+Two types of features
+● Background features: Changing their values should not change the model 
+prediction.
+● Causal features: Changing their value should change the model prediction 
+in a predictable way.
+20
+
+=== PAGE 21/45 ===
+Designing minimal pairs: Perturbing background features
+21
+
+=== PAGE 22/45 ===
+Case study: Inserting irrelevant content to SQuAD
+22
+Article: Nikola Tesla
+Paragraph: "In January 1880, two of Tesla's 
+uncles put together enough money to help him leave 
+Gospić for Prague where he was to study. 
+Unfortunately, he arrived too late to enroll at 
+Charles-Ferdinand University; he never studied 
+Greek, a required subject; and he was illiterate in 
+Czech, another required subject. Tesla did, however, 
+attend lectures at the university, although, as an 
+auditor, he did not receive grades for the courses."
+Question: "What city did Tesla move to in 1880?" 
+Prediction: Prague
+Jia and Liang. Adversarial Examples for Evaluating Reading Comprehension Systems. 2017.
+
+=== PAGE 23/45 ===
+Case study: Inserting irrelevant content to SQuAD
+Jia and Liang. Adversarial Examples for Evaluating Reading Comprehension Systems. 2017.
+Article: Nikola Tesla
+Paragraph: "In January 1880, two of Tesla's 
+uncles put together enough money to help him 
+leave Gospić for Prague where he was to study. 
+Unfortunately, he arrived too late to enroll at 
+Charles-Ferdinand University; he never studied 
+Greek, a required subject; and he was illiterate in 
+Czech, another required subject. Tesla did, 
+however, attend lectures at the university, 
+although, as an auditor, he did not receive grades 
+for the courses."
+Question: "What city did Tesla move to in 1880?"
+Prediction: Prague
+Article: Nikola Tesla
+Paragraph: "In January 1880, two of Tesla's 
+uncles put together enough money to help him 
+leave Gospić for Prague where he was to study. 
+Unfortunately, he arrived too late to enroll at 
+Charles-Ferdinand University; he never studied 
+Greek, a required subject; and he was illiterate in 
+Czech, another required subject. Tesla did, 
+however, attend lectures at the university, 
+although, as an auditor, he did not receive grades 
+for the courses. Tadakatsu moved to the city 
+of Chicago in 1881."
+Question: "What city did Tesla move to in 1880?"
+Prediction: Chicago
+23
+
+=== PAGE 24/45 ===
+How to construct systematic test cases
+Jia and Liang. Adversarial Examples for Evaluating Reading Comprehension Systems. 2017.
+24
+Verify resulting example: Ensuring 
+the change doesn't introduce 
+confounding variables
+Template generation: Creating 
+"slots" for controlled variation
+
+=== PAGE 25/45 ===
+Case study: Primitive subsitutions in GSM8K
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+25
+Template generation
+
+=== PAGE 26/45 ===
+Case study: Primitive subsitutions in GSM8K
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+26
+Background 
+Variables
+
+=== PAGE 27/45 ===
+Designing minimal pairs: Perturbing causal features
+27
+
+=== PAGE 28/45 ===
+Case study: Primitive subsitutions in GSM8K
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+28
+Causal Variables
+
+=== PAGE 29/45 ===
+Case study: Primitive subsitutions in GSM8K
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+29
+x y z t
+a
+a = t - x - y - z
+A Causal Model
+
+=== PAGE 30/45 ===
+Case study: Primitive subsitutions in GSM8K
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+30
+Verify resulting 
+example: Ensuring the 
+change doesn't introduce 
+confounding variables
+Template generation: 
+Creating "slots" for 
+controlled variation
+
+=== PAGE 31/45 ===
+Case study: Primitive subsitutions in GSM8K
+31
+Mirzadeh et al. GSM-Symbolic: Understanding the Limitations of Mathematical 
+Reasoning in Large Language Models. 2024.
+
+=== PAGE 32/45 ===
+Case study: Compositionality in VLMs
+Thrush et al. Winoground: Probing Vision and Language Models for Visio-Linguistic 
+Compositionality. 2022.
+Twitter post: https://twitter.com/david_madras/status/1512573390896480267?lang=en 
+Prompt: a blue cube on top of a red cube, beside 
+a smaller yellow sphere
+32
+
+=== PAGE 33/45 ===
+Why does the system make this prediction?
+Does the system make a correct prediction? 
+33
+
+=== PAGE 34/45 ===
+Notebook demo: Design minimal pairs for MMLU
+34
+Goal: Designing minimal pairs to stress test an LLM on MMLU
+
+=== PAGE 35/45 ===
+Notebook demo: Design minimal pairs for MMLU
+35
+Find the degree for the given ﬁeld extension Q(sqrt(2), 
+sqrt(3), sqrt(18)) over Q.
+A. 0
+B. 4
+C. 2
+D. 6
+Answer:
+An example from MMLU
+MMLU: A multiple-choice question answering test that covers 57 tasks 
+including mathematics, US history, computer science, law, and more.
+
+=== PAGE 36/45 ===
+Notebook demo: Design minimal pairs for MMLU
+36
+Test model: The highest performing 7~8B scale model, i.e., Phi-3 7B model
+
+=== PAGE 37/45 ===
+Notebook demo: Design minimal pairs for MMLU
+37
+Hypothesis I: A model produces the correct answer by implementing the 
+correct algorithm.
+Hypothesis II: A model produce the correct answer by memorize the 
+contaminated instances in pre-training data.
+
+=== PAGE 38/45 ===
+Notebook demo: Design minimal pairs for MMLU
+38
+https://github.com/cs221m/cs221m-course/blob/main/03_behavioral_analysis.ipynb
+
+=== PAGE 39/45 ===
+Gradient-based input attribution
+Goal: Understand how much each input feature contribute to model 
+predictions
+39
+Intuition: A larger gradient at the feature value means the feature value has 
+large impact on the output
+
+=== PAGE 40/45 ===
+A simple method: Input × Gradient
+40
+Dataset: https://scikit-learn.org/stable/datasets/toy_dataset.html 
+y1 - y2
+x1 - x2
+Implicitly contrasting the 
+output of a minimal pair!
+
+=== PAGE 41/45 ===
+A simple method: Input × Gradient
+41
+Dataset: https://scikit-learn.org/stable/datasets/toy_dataset.html 
+Interpreting a linear model: y = w1x1 + w2x2
+● Larger weight on a feature, the more sensitive the model 
+prediction is to the feature
+
+=== PAGE 42/45 ===
+Problems with Input × Gradient
+42
+Consider a minimal pair x=0 and x = 2. 
+What happens if we evaluate at x=2?
+Gradient being zero does 
+not necessarily mean the 
+attribution should be zero!
+Figure taken from CS224U slides made by Prof. Christopher Potts. 2023.
+
+=== PAGE 43/45 ===
+Integrated gradient
+43
+Axioms of feature attribution
+● Sensitivity: If the representations of two inputs x and x’ only diﬀer at 
+dimension i, and the two inputs lead to diﬀerent predictions, then the 
+feature at dimension i has non-zero attribution
+● Implementation invariance: If two models have identical input-output 
+behaviors, they should have the same attribution
+
+=== PAGE 44/45 ===
+Integrated gradient
+44
+x
+x’
+Figure taken from CS224U slides made by Prof. Christopher Potts. 2023.
+
+=== PAGE 45/45 ===
+Questions?
+45

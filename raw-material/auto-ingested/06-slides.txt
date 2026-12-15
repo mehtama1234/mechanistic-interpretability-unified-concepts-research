@@ -1,0 +1,580 @@
+SOURCE_URL: https://cs221m.github.io/materials/06_slides.pdf
+
+=== PAGE 1/36 ===
+interventions
+surgically 
+editing the 
+internals of 
+neural networks
+CS 221M 
+Week 3, Lecture 5
+
+=== PAGE 2/36 ===
+Previously: “reading” activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Paris
+Goal: read information from inner workings of neural network
+
+=== PAGE 3/36 ===
+Today: “editing” activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Goal: edit information within inner workings of neural network
+…    31   41          26   …42
+Seattle
+
+=== PAGE 4/36 ===
+Surveying the literature
+Interventions for 
+removing information
+Interventions for 
+identifying causes
+Interventions for 
+controlling behavior
+
+=== PAGE 5/36 ===
+Interventions for 
+removing information
+iterative nullspace projection
+
+=== PAGE 6/36 ===
+Surveying the literature
+Interventions for 
+removing information
+Interventions for 
+identifying causes
+Interventions for 
+controlling behavior
+
+=== PAGE 7/36 ===
+motivating example: model bias
+the nurse said that
+p(she) > p(he)
+the doctor said that
+p(he) > p(she)
+minimal pair: occupation 
+changes predicted pronoun
+must be because 
+of activation over 
+“doctor”/”nurse”
+
+=== PAGE 8/36 ===
+goal: remove bias from activation
+the nurse said that
+p(she) > p(he)
+more recently, focus on harmful behavior (e.g., sycophancy) 
+and verbatim memorization (e.g., for copyright)
+p(she) = p(he)
+
+=== PAGE 9/36 ===
+iterative nullspace projection (INLP
+the nurse said that
+p(she) > p(he)
+Goal: fool all probes
+1. Train probe to predict 
+“he” vs. “she”
+2. Project activation to 
+probe’s null-space
+3. Repeat with a new probe
+…    31    41    59    26   …
+she
+nurse
+…    31    41    42    26   …
+?
+PCA 1
+PCA 2
+nullspace projection
+nullspace
+
+=== PAGE 10/36 ===
+iterative nullspace projection (INLP
+the nurse said that
+p(she) > p(he)
+Goal: fool all probes
+1. Train probe to predict 
+“he” vs. “she”
+2. Project activation to 
+probe’s null-space
+3. Repeat with a new probe
+…    31    41    59    26   …
+she
+nurse
+…    31    41    42    26   …
+?
+PCA 1
+PCA 2
+nullspace projection
+nullspace
+
+=== PAGE 11/36 ===
+iterative 
+nullspace 
+projection 
+(INLP)
+code exercise
+
+=== PAGE 12/36 ===
+types of ablation
+Zero ablation
+set activation value to 0
+• Geva et al. 2023 attention knockout
+• Merullo et al. 2023 LMs implement word2vec
+• Gurnee et al. 2024 universal neurons in gpt2
+Mean ablation
+set value to mean of activations
+• Marks et al. 2024 sparse feature 
+circuits
+• Li et al. 2023 circuit breaking
+Noise ablation
+add random noise to activation
+• Meng et al. 2022 editing facts
+
+=== PAGE 13/36 ===
+types of ablation
+Zero ablation
+set activation value to 0
+• Geva et al. 2023 attention knockout
+• Merullo et al. 2023 LMs implement word2vec
+• Gurnee et al. 2024 universal neurons in gpt2
+Mean ablation
+set value to mean of activations
+• Marks et al. 2024 sparse feature 
+circuits
+• Li et al. 2023 circuit breaking
+Noise ablation
+add random noise to activation
+• Meng et al. 2022 editing facts
+nice survey of ablations!
+https://arxiv.org/abs/2409.09951v1
+
+=== PAGE 14/36 ===
+Interventions for 
+identifying causally 
+relevant factors
+interchange interventions
+
+=== PAGE 15/36 ===
+Surveying the literature
+Interventions for 
+removing information
+Interventions for 
+identifying causes
+Interventions for 
+controlling behavior
+
+=== PAGE 16/36 ===
+Non-linear representations
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+
+=== PAGE 17/36 ===
+Non-linear representations
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+referenceinput
+
+=== PAGE 18/36 ===
+Non-linear representations
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+ℎ1 -2 2 3 5
+
+=== PAGE 19/36 ===
+Non-linear representations
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+ReLU 0 2 3 5
+resets!
+
+=== PAGE 20/36 ===
+Non-linear representations
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+2 3 5
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+5 -197ℎ2
+0
+
+=== PAGE 21/36 ===
+Non-linear representations
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+2 3 5
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+5 0ReLU
+resets!
+0
+
+=== PAGE 22/36 ===
+Non-linear representations
+3 5
+5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+2 3 5
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+5 0
+ℎ3
+0
+
+=== PAGE 23/36 ===
+Non-linear representations
+3 5
+5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+ReLU(𝑛𝑛)  = �0 𝑛𝑛 <  0 𝑛𝑛 otherwise 
+2 3 5
+max 𝑥𝑥, 𝑦𝑦 = �𝑥𝑥 𝑥𝑥 >  𝑦𝑦 𝑦𝑦 otherwise 
+ℎ1 =  ReLU
+1 −1
+−1 1
+1 0
+0 1
+𝑥𝑥 𝑦𝑦  
+ℎ2 =  ReLU −100 0 0 1 0 −100 1 0 ℎ1  
+output = ℎ3 = 1 1 ℎ2 
+goal
+implementation
+reference
+5 0
+0
+zero has a 
+special meaning!
+
+=== PAGE 24/36 ===
+towards 
+interchange 
+interventions
+code exercise
+
+=== PAGE 25/36 ===
+interventions can make assumptions!
+3 5
+5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+2 3 5
+5 0
+0
+zero has a 
+special meaning!
+
+=== PAGE 26/36 ===
+interventions can make assumptions!
+3 5
+5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+0 3 5
+5 0
+0
+zero has a 
+special meaning!
+… so zero ablation 
+gets weird
+
+=== PAGE 27/36 ===
+interventions can make assumptions!
+3 5
+5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+0 3 5
+5 3
+0
+zero has a 
+special meaning!
+… so zero ablation 
+gets weird
+
+=== PAGE 28/36 ===
+interventions can make assumptions!
+3 5
+8
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+0 3 5
+5 3
+0
+zero has a 
+special meaning!
+… so zero ablation 
+gets weird
+
+=== PAGE 29/36 ===
+interchange interventions: swap values
+2
+?
+base source
+1. swap activations
+2. record new answer
+
+=== PAGE 30/36 ===
+towards causal abstraction
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+2 3 5
+5 0
+0
+selector
+is x > y or x < y?
+x y
+x > y
+max(x, y)
+5
+
+=== PAGE 31/36 ===
+towards causal abstraction
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+2 3 5
+5 0
+0
+selector
+is x > y or x < y?
+3 5
+x y
+F
+5
+x > y
+max(x, y)
+5
+
+=== PAGE 32/36 ===
+towards causal abstraction
+3 5
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+2 3 5
+5 0
+0
+3 5
+x y
+F
+5
+x > y
+max(x, y)
+8 2
+8
+max(x, y)
+A B C D
+E F
+x y
+x - y y - x x y
+E + F
+y – 100A x – 100B
+0 8 2
+0 8
+6
+8 2
+x y
+T
+8
+06
+0 3
+53
+T
+3
+
+=== PAGE 33/36 ===
+Supervised steering
+what if we just cared about 
+controlling model behavior?
+
+=== PAGE 34/36 ===
+Surveying the literature
+Interventions for 
+removing information
+Interventions for 
+identifying causes
+Interventions for 
+controlling behavior
+
+=== PAGE 35/36 ===
+Today: “editing” activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Goal: edit information within inner workings of neural network
+…    31   41          26   …42
+Seattle
+
+=== PAGE 36/36 ===
+Surveying the literature
+Interventions for 
+removing information
+Interventions for 
+identifying causes
+Interventions for 
+controlling behavior

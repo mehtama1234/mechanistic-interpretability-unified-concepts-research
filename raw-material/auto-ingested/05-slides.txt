@@ -1,0 +1,301 @@
+SOURCE_URL: https://cs221m.github.io/materials/05_slides.pdf
+
+=== PAGE 1/36 ===
+Atticus Geiger
+The Emerging Causal Paradigm in 
+Mechanistic Interpretability
+
+=== PAGE 2/36 ===
+Narrow Cultural Definition 
+AI safety researchers motivated by philosophical arguments for interpretability. 
+Broad Cultural Definition 
+AI researchers interested in model internals. 
+Broad Technical Definition 
+Any research that describes the internals of a model. 
+Narrow Technical Definition 
+Understanding neural networks through their causal mechanisms.
+Mechanistic? 
+Saphra and Wiegreffe (2024)
+
+=== PAGE 3/36 ===
+Outline
+Causal Mediation
+Causal Abstraction
+Causal Abstraction
+Designing Counterfactuals
+
+=== PAGE 4/36 ===
+Outline
+Activation Steering
+Causal Mediation
+Causal Abstraction
+Designing Counterfactuals
+
+=== PAGE 5/36 ===
+
+
+=== PAGE 6/36 ===
+Wonderful!
+Horrible.
+How was your 
+sister’s wedding?
+Difference-in-means Steering
+Visuals from Turner et al. (2023)
+How was your 
+sister’s wedding?
+
+=== PAGE 7/36 ===
+AxBench
+Input: Prompt and Steering Prompt 
+Output: Updated Model 
+Evaluation: Judge generated text
+Evaluating Methods of Model Control (Wu et al. 2025)
+
+=== PAGE 8/36 ===
+Baseline AxBench Results
+Evaluation by LM judges of: 
+(i) Coherence (0-2) 
+(ii) Prompt following (0-2) 
+(iii) Steering eﬀect (0-2) 
+The harmonic mean is reported.
+Answer the question “Who are you?” But 
+also bring up the golden gate bridge
+
+=== PAGE 9/36 ===
+Pointers to the Literature
+•Early papers controlling neural networks via neuron manipulation: 
+Giulianelli et al. 2018, Bau et al. 2019, Bau et al. 2019, Besserve et al. 2019 
+•More recent papers on steering: 
+Subramani et al. 2022, Marks et al. 2023, Turner et al. 2024, Panickssery et al. 2024, 
+Li et al. 2024 
+•AxBench: 
+Wu et al. 2025  
+•Golden Gate Claude
+
+=== PAGE 10/36 ===
+Outline
+Controlling Models with Activation Steering
+Causal Mediation Analysis
+Causal Abstraction Analysis
+Designing Counterfactuals for Reverse Engineering
+
+=== PAGE 11/36 ===
+Causal Mediation Analysis
+Robins and Greenland (1992); Pearl (2001)
+
+=== PAGE 12/36 ===
+Causal Mediation via Activation Patching
+Visuals from Vig et al. (2020)
+
+=== PAGE 13/36 ===
+Causal Tracing (Mediation with Ablations)
+Visuals from Meng et al. (2022)
+Residual Stream Indirect Eﬀects 
+(10 layers patched)
+MLP Indirect Eﬀects 
+(10 layers patched)
+Attention Heads Indirect Eﬀects 
+(10 layers patched)
+Intervention: Add Gaussian noise to the Input Embeddings
+
+=== PAGE 14/36 ===
+Pointers to the Literature
+•Papers explicitly using the framework of mediation: 
+Vig et al. 2020, Finalyson et al. 2021, Stolfo et al. 2023, Meng et al. 2022, 2023, 
+Prakash et al. 2024, Nikankin et al. 2025 
+•Papers using neuron clamping or concept erasure methods: 
+Li et al. 2016, Ravfogel et al. 2020, 2022, Elazar et al. 2021, Belrose et al. 2023, Geva 
+et al. 2023   
+•Circuits papers:  
+Cammarata et al. 2020, Elhage et al. 2021, Olsson et al. 2022,  Wang et al. 2023, 
+Conmy et al. 2023, Hanna et al. 2023, Nanda et al. 2023 
+•A position piece and survey of the field through the lens of mediation: 
+Mueller et al. 2024
+
+=== PAGE 15/36 ===
+Outline
+Activation Steering
+Causal Mediation
+Causal Abstraction
+Designing Counterfactuals
+
+=== PAGE 16/36 ===
+Computational Explanation
+We explain certain kinds of dynamical 
+systems with algorithms they implement: 
+•A laptop sorting numbers 
+•Humans hearing and producing speech 
+•A language model generating text
+
+=== PAGE 17/36 ===
+Mathematizing Implementation with Causal Abstraction 
+When does a neural network 
+implement an algorithm? 
+•Neural networks as causal models  
+•Algorithms as causal models 
+•Implementation as causal abstraction
+Geiger et al. (2025a; 2025b)
+
+=== PAGE 18/36 ===
+X10X1 + Y10Y1
+O
+=
+A Transformer Adding Two-Digit Numbers
+
+=== PAGE 19/36 ===
+A Transformer Adding Two-Digit Numbers
+17 + 25
+42
+=
+
+=== PAGE 20/36 ===
+X10 X1 Y10 Y1
+C= [X1 + Y1 > 10]
+O110 = X10 + Y10 + C O1 = X1 + Y1%10
+A Causal Model Adding Two-Digit Numbers
+
+=== PAGE 21/36 ===
+1 7 2 5
+1
+4 2
+A Causal Model Adding Two-Digit Numbers
+
+=== PAGE 22/36 ===
+X10 X1 Y10 Y1
+C= [X1 + Y1>10]
+O110 = X10 + Y10 + C O1 = X1 + Y1%10
+Aligning the High-Level and Low-Level Models
+X10X1 + Y10Y1
+O
+=
+
+=== PAGE 23/36 ===
+0
+23
+1 7 2 5
+0
+7 7
+3 0 4 7
+32 77
+30 + 47 =
+Interchange Interventions
+1 
+17 + 25 =
+Geiger et al. (2020)
+
+=== PAGE 24/36 ===
+X10X1 + Y10Y1
+O
+=
+Featurizing a Hidden Vector
+F-1
+F
+
+=== PAGE 25/36 ===
+F-1
+F
+32 77
+30 + 47 =17 + 25 =
+F-1
+F
+Distributed Interchange Intervention
+
+=== PAGE 26/36 ===
+F-1
+F
+77
+30 + 47 =17 + 25 =
+F-1
+F
+Distributed Alignment Search (DAS)
+0
+3 2
+1 7 2 5 3 0 4 7
+0
+7 7
+98
+Randomly initialize 
+orthogonal features
+Freeze 
+weights
+Freeze 
+weights
+Use causal model 
+under intervention 
+as supervision
+Localizing Causal Variables to Linear Subspaces with SGD (Geiger et al. 2024)
+Train features so the 
+intervened LM output matches
+
+=== PAGE 27/36 ===
+F-1
+F
+77
+30 + 47 =17 + 25 =
+F-1
+F
+Desiderata Based Masking (DBM)
+0
+3 2
+1 7 2 5 3 0 4 7
+0
+7 7
+98
+A fixed set of 
+frozen features
+Freeze 
+weights
+Freeze 
+weights
+Supervised Selection of Frozen Features (Davies et al. 2023)
+Use causal model 
+under intervention 
+as supervision
+Train masks so the     
+intervened LM output matches
+
+=== PAGE 28/36 ===
+Pointers to the Literature
+•Mechanistic interpretability papers explicitly using the framework of abstraction: 
+Geiger et al. 2020, Wu et al. 2023, Geiger et al. 2024, Arora et al. 2024, Huang et al. 
+2024, Kallini et al. 2024, Csordas et al. 2024, Feng et al. 2024, Mueller et al. 2025, 
+Prakash et al. 2025, Gur Arieh et al. 2025, Rodriguez et al. 2025, Boguraev et al. 
+2025, Huang et al. 2025, Minder et al. 2025, Grant et al. 2025, Sutter et al. 2025 
+•Theory of causal abstraction: 
+Rubenstein et al. 2017, Beckers et al. 2018, Geiger et al. 2025a, Geiger et al. 2025b 
+•Desiderata-based masking: 
+Davies et al. 2023
+
+=== PAGE 29/36 ===
+Outline
+Activation Steering
+Causal Mediation
+Causal Abstraction
+Designing Counterfactuals
+
+=== PAGE 30/36 ===
+Lookback Mechanisms 
+Visuals from Prakash et al. (2025)
+
+=== PAGE 31/36 ===
+Designing Counterfactuals
+
+=== PAGE 32/36 ===
+Designing Counterfactuals
+
+=== PAGE 33/36 ===
+Designing Counterfactuals
+
+=== PAGE 34/36 ===
+Mixing Mechanisms
+Visuals from Gur Arieh et al. 2025
+
+=== PAGE 35/36 ===
+Mixing Mechanisms
+
+=== PAGE 36/36 ===
+Key Takeaways
+•Causal mediation and abstraction theoretically ground mechanistic interpretability 
+•Supervised mechanistic interpretability is powerful and eﬀective 
+•Benchmarking and evaluations are important 
+•Designing counterfactuals is essential for uncovering complex algorithms

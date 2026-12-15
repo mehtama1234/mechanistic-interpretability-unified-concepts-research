@@ -1,0 +1,470 @@
+SOURCE_URL: https://cs221m.github.io/materials/02_slides.pdf
+
+=== PAGE 1/41 ===
+Review of 
+language 
+models
+CS 221M
+Week 1, Lecture 2
+I’m sorry, but as an AI 
+language model, I cannot 
+help with that
+
+=== PAGE 2/41 ===
+cs221m.stanford.edu
+
+=== PAGE 3/41 ===
+the Eiffel Tower is in
+Paris
+The gameplan
+
+=== PAGE 4/41 ===
+the Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+tokens
+The gameplan
+logprobs
+
+=== PAGE 5/41 ===
+the Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+The gameplan
+
+=== PAGE 6/41 ===
+the Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+MLP
+attention
+Tower…
+residual 
+stream
+The gameplan
+
+=== PAGE 7/41 ===
+the Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+𝑊𝑊1
+𝑊𝑊2
+MLP
+the Eiffel Tower
+𝑄𝑄
+𝐾𝐾
+the
+Eiffel
+Tower
+how much “Tower” 
+attends to “Eiffel”
+attention
+Tower…
+residual 
+stream
+MLP
+attention
+The gameplan
+
+=== PAGE 8/41 ===
+What’s a language model?
+The Eiffel Tower is in
+Paris• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 9/41 ===
+What’s a language model?
+The Eiffel Tower is in Paris
+the• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 10/41 ===
+What’s a language model?
+The Eiffel Tower is in Paris the
+city• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 11/41 ===
+What’s a language model?
+The Eiffel Tower is in Paris the city
+of• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 12/41 ===
+What’s a language model?
+The Eiffel Tower is in Paris the
+city• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 13/41 ===
+What’s a language model?
+The Eiffel Tower is in Paris
+the• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 14/41 ===
+What’s a language model?
+The Eiffel Tower is in
+Paris• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 15/41 ===
+What’s a language model?
+The Eiffel Tower is
+tall• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 16/41 ===
+What’s a language model?
+The Eiffel Tower is in
+Paris• Autoregressive
+• Generates one token 
+at a time
+
+=== PAGE 17/41 ===
+What’s a language model?
+The Eiffel Tower is in
+Paris• Autoregressive
+• Generates one token at a 
+time
+• Processes one token at a 
+time
+https://arena.ai
+
+=== PAGE 18/41 ===
+What’s a language model?
+The Eiffel Tower is in
+Paris• Autoregressive
+• Generates one token at a 
+time
+• Processes one token at a 
+time
+https://arena.ai
+
+=== PAGE 19/41 ===
+What’s a language model?
+of• Autoregressive
+• Generates one token 
+at a time
+• Processes one token at 
+a time
+• Pre-trained
+• On next-token 
+completion across 
+internet
+The Eiffel Tower is in
+
+=== PAGE 20/41 ===
+One layer back: tokens and probabilities
+the Eiffel Tower is in
+Paris
+
+=== PAGE 21/41 ===
+One layer back: tokens and probabilities
+• Input
+• Text gets tokenized 
+into words or 
+subwords
+• Each token has a 
+unique number ID
+• Output
+• Probability distribution 
+over the next token
+• Sample one token 
+from this distributionthe Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+logprobs
+tokens
+
+=== PAGE 22/41 ===
+One layer back: tokens and probabilities
+• Input
+• Text gets tokenized 
+into words or 
+subwords
+• Each token has a 
+unique number ID
+• Output
+• Probability distribution 
+over the next token
+• Sample one token 
+from this distributionthe Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+logprobs
+tokens
+
+=== PAGE 23/41 ===
+One layer back: tokens and probabilities
+• Input
+• Text gets tokenized 
+into words or 
+subwords
+• Each token has a 
+unique number ID
+• Output
+• Probability distribution 
+over the next token
+• Sample one token 
+from this distributionthe Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+logprobs
+tokens
+
+=== PAGE 24/41 ===
+One layer back: tokens and probabilities
+the Eiffel Tower is in
+Paris
+3 14 15 92 6
+token id
+probability
+logprobs
+tokens
+Paris
+London
+
+=== PAGE 25/41 ===
+Inside the language model
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+
+=== PAGE 26/41 ===
+Parallel processing
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Parisworld Tower was tall
+
+=== PAGE 27/41 ===
+Weights vs. activations
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+weights activations
+static depend on input
+“brain structure” “neural activation”
+learned parameters 
+(matrices)
+outputs of parameters
+(vectors)
+
+=== PAGE 28/41 ===
+The residual stream
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+
+=== PAGE 29/41 ===
+The residual stream
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+2.7   0.18    2.8  …
+
+=== PAGE 30/41 ===
+The residual stream
+the Space Needle is in
+3 28 31 92 6
+token id
+probability
+Seattle
+0.16   1.8    0.3  …
+
+=== PAGE 31/41 ===
+The residual stream
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+2.7   0.18    2.8  …
+
+=== PAGE 32/41 ===
+The residual stream
+the Tokyo Tower is in
+3 42 15 92 6
+token id
+probability
+Tokyo
+6.6   2.6    0.7  …
+
+=== PAGE 33/41 ===
+The residual stream
+the glass might break ,
+the ball might break the
+let’s go eat break fast
+
+=== PAGE 34/41 ===
+The residual stream
+the glass might break ,
+the ball might break the
+let’s go eat break fast
+similarity between activations ~ 
+similarity between tokens in that context
+earlier layers: syntactic
+later layers: semantic
+last layer: next token prediction
+
+=== PAGE 35/41 ===
+Inside each layer
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+MLP
+…
+residual 
+stream
+Tower
+
+=== PAGE 36/41 ===
+Inside each layer
+the Eiffel Tower is in
+3 14 15 92 6
+token id
+probability
+Paris
+MLP
+attention
+…
+residual 
+stream
+Tower
+
+=== PAGE 37/41 ===
+Inside each layer: MLP
+MLP
+attention
+…
+residual 
+stream
+Tower
+𝑊𝑊1
+𝑊𝑊2
+local
+• only information 
+from current 
+token
+dense
+• makes up ~70% 
+of the model
+sparse
+• few neurons with 
+very large values
+distribution of MLP activations
+input
+output
+
+=== PAGE 38/41 ===
+Inside each layer: attention
+MLP
+attention
+…
+residual 
+stream
+Tower
+the Eiffel Tower
+• only way to move 
+information across 
+tokens!
+moves information
+input
+output
+
+=== PAGE 39/41 ===
+Inside each layer: attention
+MLP
+attention
+…
+residual 
+stream
+Tower
+the Eiffel Tower
+𝑄𝑄
+𝐾𝐾
+the
+Eiffel
+Tower
+how much “Tower” attends to 
+“Eiffel”
+• only way to move 
+information across 
+tokens!
+moves information
+input
+output
+
+=== PAGE 40/41 ===
+Inside each layer: attention
+MLP
+attention
+…
+residual 
+stream
+Tower the Eiffel Tower
+𝑄𝑄
+𝐾𝐾
+the
+Eiffel
+Tower
+• only way to move 
+information across 
+tokens!
+moves information
+a = a & b = b & c = c & d =
+a
+=
+a
+&
+b
+=
+b
+&
+c
+=
+c
+&
+d
+=
+“b attends to b”
+attention values
+induction head 
+copies previous tokens
+
+=== PAGE 41/41 ===
+Summary

@@ -1,0 +1,446 @@
+SOURCE_URL: https://cs221m.github.io/materials/04_slides.pdf
+
+=== PAGE 1/38 ===
+Probes
+inspecting the 
+inner workings 
+of neural 
+networks
+CS 221M 
+Week 2, Lecture 4
+
+=== PAGE 2/38 ===
+Overview: “reading” activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+
+=== PAGE 3/38 ===
+Overview: “reading” activations
+the Eiffel Tower is in
+Paris
+Paris
+monument
+1888
+French
+
+=== PAGE 4/38 ===
+Overview: “reading” activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Paris
+Goal: read information from inner workings of neural network
+
+=== PAGE 5/38 ===
+Surveying the literature
+Decoding information 
+from existing structure
+Unsupervised 
+representation learning
+Supervised 
+classification
+
+=== PAGE 6/38 ===
+Decoding information 
+from existing structure
+logit lens
+
+=== PAGE 7/38 ===
+Surveying the literature
+Decoding information 
+from existing structure
+Unsupervised 
+representation learning
+Supervised 
+classification
+
+=== PAGE 8/38 ===
+Goal: read information from activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Paris
+
+=== PAGE 9/38 ===
+Logit lens
+the Eiffel Tower is in
+Paristoken id
+probability
+unembedding 
+matrix
+…    31    41    59    26   …
+?
+
+=== PAGE 10/38 ===
+Logit lens
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+token id
+probability
+unembedding 
+matrix
+?
+
+=== PAGE 11/38 ===
+Logit lens
+code exercise
+
+=== PAGE 12/38 ===
+oh so many lenses!
+Katz et al. 2024 Backward lens
+Trace effect of gradient update on 
+intermediate tokens.
+Pal et al. 2023 Future lens
+Models plan ahead! Decoding multiple 
+tokens in advance.
+Toker et al. 2024 Diffusion lens
+Processing stages of diffusion image 
+models.
+
+=== PAGE 13/38 ===
+Unsupervised methods
+dimensionality reduction with PCA
+
+=== PAGE 14/38 ===
+Surveying the literature
+Decoding information 
+from existing structure
+Unsupervised 
+representation learning
+Supervised classification
+
+=== PAGE 15/38 ===
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Different inputs → different activations
+
+=== PAGE 16/38 ===
+May thy knife chip and
+shatter
+…    27    18    28    28   …
+Different inputs → different activations
+
+=== PAGE 17/38 ===
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+
+=== PAGE 18/38 ===
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+…
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+the Tokyo Tower is in
+Paris
+…    27    18    28    28   …
+…
+important features
+(shared structure)
+reconstruct the 
+same activations
+take in 
+activations
+
+=== PAGE 19/38 ===
+dim 1
+dim 2
+PCA 1
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+important features
+(shared structure)
+reconstruct 
+the same 
+activations
+take in 
+activations
+Dimensionality reduction: PCA
+
+=== PAGE 20/38 ===
+dim 1
+dim 2
+PCA 1
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+important features
+(shared structure)
+reconstruct 
+the same 
+activations
+take in 
+activations
+Dimensionality reduction: PCA
+
+=== PAGE 21/38 ===
+dim 1
+dim 2
+PCA 1
+PCA 1
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+the Tokyo Towe r is in
+Paris
+…    27    18    28    28   …
+…
+important features
+(shared structure)
+reconstruct 
+the same 
+activations
+take in 
+activations
+Dimensionality reduction: PCA
+
+=== PAGE 22/38 ===
+PCA in the wild
+Sofroniew et al. 2026 (Anthropic)
+UMAP (okay not PCA but still 
+dimensionality reduction!) of 
+sentences with different emotions.
+Park et al. 2024
+Language models’ activations reflect the structure of their context!
+Orhan et al. 2026
+Emergence of 
+linguistic structure in 
+neural networks
+
+=== PAGE 23/38 ===
+Supervised methods
+… and deriving interventions!
+
+=== PAGE 24/38 ===
+Surveying the literature
+Decoding information 
+from existing structure
+Unsupervised 
+representation learning
+Supervised 
+classification
+
+=== PAGE 25/38 ===
+Goal: read information from activations
+the Eiffel Tower is in
+Paris
+…    31    41    59    26   …
+Paris
+Why not just train for this directly?
+
+=== PAGE 26/38 ===
+How are you doing ?
+…    31    41    59    26   …
+¿ Como es tas ?
+…    16    18    0.3    39   …
+dim 1*
+dim 2
+* in reality, these vectors live 
+in many more dimensions!
+
+=== PAGE 27/38 ===
+PCA & 
+supervised 
+probes
+code exercise
+
+=== PAGE 28/38 ===
+a quick tangent
+deriving interventions from 
+activations
+
+=== PAGE 29/38 ===
+# assignments turned in
+average 
+grade
+passed final
+failed final
+Logistic Regression The story
+• Professor X wants to help students pass 
+their final exams
+• Students who pass the final tend to…
+• Turn in more assignments
+• Get a higher grade
+• Students who turn in more assignments 
+tends to get better grades
+• What should Prof. X do to improve 
+student’s chances of passing the final?
+
+=== PAGE 30/38 ===
+# assignments turned in
+average 
+grade
+passed final
+failed final
+Logistic Regression The story
+• Professor X wants to help students pass 
+their final exams
+• Students who pass the final tend to…
+• Turn in more assignments
+• Get a higher grade
+• Students who turn in more assignments 
+tends to get better grades
+• What should Prof. X do to improve 
+student’s chances of passing the final?
+Is raising students’ grades (and having 
+them turn in less assignments) the 
+right intervention?
+
+=== PAGE 31/38 ===
+# assignments turned in
+average 
+grade
+# assignments turned in
+passed final
+failed final
+Logistic Regression Difference in Meansvs.
+• Students who turn in more assignments tends to get better grades
+• What should Prof. X do to improve student’s chances of passing the final?
+passed final
+failed final
+
+=== PAGE 32/38 ===
+# assignments turned in
+average 
+grade
+# assignments turned in
+passed final
+failed final
+Logistic Regression Difference in Meansvs.
+• Students who turn in more assignments tends to get better grades
+• What should Prof. X do to improve student’s chances of passing the final?
+passed final
+failed final
+
+=== PAGE 33/38 ===
+# assignments turned in
+average 
+grade
+# assignments turned in
+passed final
+failed final
+Logistic Regression Difference in Meansvs.
+1. Correlation isn’t causation! Probes don’t inform causal interventions.
+2. Difference in means is an example of activation transport
+passed final
+failed final
+
+=== PAGE 34/38 ===
+okay, we’re back
+steering activations with 
+difference-in-means
+
+=== PAGE 35/38 ===
+How are you doing ?
+…    31    41    59    26   …
+¿ Como es tas ?
+…    16    18    0.3    39   …
+dim 1*
+dim 2
+* in reality, these vectors live 
+in many more dimensions!
+
+=== PAGE 36/38 ===
+Difference 
+in means 
+steering
+code exercise
+
+=== PAGE 37/38 ===
+Does this look familiar?
+Sofroniew et al. 2026 (Anthropic)
+
+=== PAGE 38/38 ===
+Surveying the literature
+Decoding information 
+from existing structure
+Unsupervised 
+representation learning
+Supervised 
+classification

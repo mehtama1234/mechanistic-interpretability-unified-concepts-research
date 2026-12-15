@@ -1,0 +1,1119 @@
+=== PAGE 1 ===
+Mechanistic Interpretability
+Opening the Black Box of Transformers
+Lecture notes
+Slide 1: Mechanistic Interpretability
+The lecture follows one small question from start to finish: how does a language model
+work out who receives something in a sentence? Every method that comes up is there
+because the question needs it. First we look inside the model to see where the answer
+forms. Then we change the model‛s internals to find out which parts produce it. Then
+we ask how models store concepts in general. Finally we look at what this knowledge
+lets us do: steer a model, monitor it, and now train it through its internals.
+The model throughout is GPT-2 Small, and the task is called indirect object identifi-
+cation (IOI). All numbers in Slides 6 to 24 come from measurements on 160 prompt
+pairs.
+Slide 2: Right answer, wrong reason
+A correct answer does not tell you how it was produced. Take two models trained to
+read chest X-rays. Both reach the same accuracy on a held-out test set. The first
+uses the evidence that should matter, the appearance of the lungs. The second has
+learned a shortcut: a cue that predicts the label in the training data but is not the
+real reason. A well-known example is a tag printed on the image by the hospital whose
+patients were, on average, sicker. On a test set drawn from the same hospitals, the
+shortcut works as well as the real signal. At a new hospital it fails.
+1
+
+=== PAGE 2 ===
+input
+X-ray, loan file, prompt
+genuine computation
+uses the real evidence
+shortcut
+uses a spurious cue
+same output
+same accuracy
+Language models do the same thing. A model may answer correctly because of a
+phrase it has seen paired with the answer, or because of where a name sits in the
+sentence, rather than because it followed the meaning. Behavioral tests can catch
+some shortcuts, but only if you guess the shortcut in advance and build inputs that
+break it. Looking at the computation itself does not need that guess.
+References. Geirhos, R., et al. (2020). Shortcut learning in deep neural networks. Nature Ma-
+chine Intelligence 2, 665–673. DeGrave, A., Janizek, J., and Lee, S.-I. (2021). AI for radiographic
+COVID-19 detection selects shortcuts over signal. Nature Machine Intelligence 3, 610–619.
+Slide 3: What is mechanistic interpretability?
+A trained network is completely specified by its weights, the numbers learned in
+training. GPT-2 Small has 124 million of them. Nobody wrote an algorithm into those
+numbers; gradient descent found one. Mechanistic interpretability tries to recover
+that algorithm in human terms, much as you might decompile a program back into
+readable source code. The goal is a description in terms of variables and operations:
+“this part detects that a name has been repeated,” “this part copies a name to the
+output.” For IOI the answer will turn out to be roughly:
+1. find the two names 2. check which one is repeated 3. copy the other one
+2
+
+=== PAGE 3 ===
+The second half of the definition matters as much as the first. A mechanistic ex-
+planation has to be tested by intervention: change an internal value on purpose and
+check that the output changes the way the explanation predicts. An explanation that
+cannot predict the effect of an intervention is a story, not a mechanism. Here we
+have an advantage over neuroscience: every internal value can be recorded exactly,
+and any experiment can be repeated identically.
+References. Olah, C. (2022). Mechanistic interpretability, variables, and the importance of in-
+terpretable bases. Transformer Circuits Thread. Olah, C., et al. (2020). Zoom in: an introduction
+to circuits. Distill.
+Slide 4: A hierarchy of evidence
+Methods for studying models give evidence of different strength. It helps to arrange
+them as a ladder, from correlational at the bottom to causal at the top.
+Behavior what the model outputs
+Input attribution which inputs mattered
+Probing what can be decoded
+Features what is represented
+Causal mechanism what is used, shown by intervention causal
+correlational
+– Behavior: what the model outputs for given inputs.
+– Input attribution: scoring which parts of the input mattered for an output, for
+example by taking gradients of the output with respect to each input token.
+– Probing: training a small classifier, a probe, on the model‛s internal values to pre-
+dict some property. If it works, the information is present and decodable. That
+3
+
+=== PAGE 4 ===
+does not mean the model uses it.
+– Features: identifying the concepts a model represents internally as distinct units.
+– Causal mechanism: showing by intervention that a specific internal computation
+is used to produce the behavior.
+The ladder is a teaching device, not a strict ranking. Some attribution methods are
+themselves interventions, and an intervention shows an effect under that interven-
+tion, which is not automatically a complete explanation. Still, it gives a good habit:
+for any result, ask which rung it stands on.
+References. Barez, F., et al. (2026). Understanding AI from the inside. arXiv:2611.08438.
+Sundararajan, M., Taly, A., and Yan, Q. (2017). Axiomatic attribution for deep networks. ICML.
+Slide 5: The task: indirect object identification
+A language model reads text as a sequence of tokens, words or pieces of words, and
+predicts the next token. Take the prompt
+When Mary and John went to the store, John gave a book to
+Any fluent reader says “Mary,” and so does GPT-2 Small (OpenAI, 2019: 12 layers, 12
+attention heads per layer, a vocabulary of 50,257 tokens). The indirect object is the
+person who receives something, so the task is called indirect object identification,
+IOI for short.
+The roles get short names. IO is the indirect object (Mary). S is the subject (John).
+John appears twice: S1 is the first mention and S2 the second, just before “gave.”
+END is the last position, where the model makes its prediction.
+4
+
+=== PAGE 5 ===
+When Mary and John went to the store, John gave a book to
+IO S1 S2 END
+predict: Mary
+The structure never changes: two names are introduced, one is repeated as the sub-
+ject of “gave,” and the answer is the other one. To get it right, the model has to
+work out which name was not repeated. IOI makes a good case study because it is
+small enough to analyze completely, it is real language rather than a toy, and there is
+a detailed published analysis to check against.
+References. Wang, K., Variengien, A., Conmy, A., Shlegeris, B., and Steinhardt, J. (2023). Inter-
+pretability in the wild: a circuit for indirect object identification in GPT-2 small. ICLR. Radford,
+A., et al. (2019). Language models are unsupervised multitask learners. OpenAI.
+Slide 6: The metric: logit difference
+At each position the model gives every vocabulary token a logit, a raw score where
+higher means more likely. Softmax turns the logits zi into probabilities:
+p(token i) = ezi P
+j ezj
+To measure how strongly the model prefers the right answer we use the logit differ-
+ence
+LD = logit(Mary) − logit(John).
+5
+
+=== PAGE 6 ===
+If we compare only the two names, softmax over two scores reduces to the logistic
+function of their difference, so the probability of Mary out of the two is 1/(1 + e−LD).
+Worked example A
+Suppose LD = 3. Then
+1
+1 + e−3 = 1 1 + 0.0498 = 0.953,
+so a gap of 3 logits puts 95.3 percent of the two-name probability on Mary.
+We use LD rather than probability for two reasons. Probabilities flatten out near 0
+and 1, so a large internal change can barely move them. And logits are a linear function
+of the model‛s final internal vector (Slide 8), which lets us split LD into contributions
+from individual components (Slide 12).
+Clean and counterfactual prompts
+The measurements use 160 prompt pairs from one template, built from 40 name pairs,
+both name orders, and both choices of which name is repeated. Each clean prompt
+has a counterfactual twin that changes exactly one token, the repeated name S2, so
+the correct answer flips:
+When Mary and John went to the store, John gave a book to → Mary
+When Mary and John went to the store, Mary gave a book to → John
+Since the two prompts differ in one token, every difference inside the model traces
+back to that token. That is what makes the experiments of Slides 15 to 24 possible.
+6
+
+=== PAGE 7 ===
+What we measured
+GPT-2 Small answers all 160 clean and all 160 counterfactual prompts correctly. With
+LD defined using the clean prompt‛s names, the mean is +3.90 (sd 1.43) on clean
+prompts and −3.97 (sd 1.44) on counterfactuals. The mean probability of the right
+name out of the two is 0.958, and the right name is the single most likely next token
+in 93.8 percent of prompts. The gap
+3.90 − (−3.97) = 7.86 logits
+is the reference used to normalize every intervention later on.
+References. Wang et al. (2023), as above. Heimersheim, S., and Nanda, N. (2024). How to use
+and interpret activation patching. arXiv:2404.15255.
+Slide 7: An analogy: a shared notebook
+Before the equations, a picture. GPT-2 is a stack of 12 layers, and each layer has
+two blocks: an attention block and an MLP block. Imagine a notebook passed down a
+row of desks. Each desk reads everything written so far, adds a note of its own, and
+passes it on. Nothing is ever erased. At the end, the model reads the last page and
+predicts the next token.
+That notebook is the residual stream (next slide). Because the last page is just the
+sum of all the notes, we can ask, for any prediction, which desk wrote the note that
+mattered. That question drives Slides 11 to 13.
+7
+
+=== PAGE 8 ===
+Slide 8: The residual stream
+At every token position there is one vector, 768 numbers in GPT-2 Small, that holds
+the model‛s current working representation of that position. This is the residual
+stream. The embedding puts a starting vector in for each token (plus one for its
+position). Each block reads the stream, computes something, and adds its output back.
+After the last layer, a final normalization rescales the vector and the unembedding
+matrix WU turns it into the 50,257 logits.
+embedding
+unembed → logits
+attention, layer 0
+read
+add
+MLP, layer 0
+read
+add
+attention, layer 1
+read
+add
+MLP, layer 1
+read
+add
+… 12 layers in all …
+residual stream
+one vector per token
+(768 numbers)
+Because every block only adds, the final vector is literally a sum:
+x(L) = x(0) + X
+ℓ
+Attnℓ +
+X
+ℓ
+MLPℓ,
+8
+
+=== PAGE 9 ===
+where x(0) is the embedding and each term is one block‛s output. This is what makes
+it meaningful to ask which block “wrote” part of the answer.
+Two cautions. First, additive is not linear: each block‛s output depends, nonlinearly, on
+everything written before it. The sum splits up the final vector, not the computation
+that produced each term. Second, layer normalization. Before each block reads the
+stream, and once more before the unembedding, the model subtracts the mean of
+the vector‛s entries, divides by their standard deviation, and applies a learned scale
+and shift. The final normalization divides by a number that depends on the whole
+vector, so any attribution of logits to blocks has to hold that scale fixed.
+The MLP blocks process each position on its own. They expand the vector to 3,072
+hidden units, called neurons, apply a nonlinearity, and project back to 768 numbers.
+One helpful reading is that an MLP is a key–value memory: each neuron‛s input weights
+detect a pattern, and its output weights are what gets written when the pattern is
+present. Much factual knowledge seems to live in MLPs. The IOI behavior, though,
+is mostly carried by attention.
+References. Elhage, N., et al. (2021). A mathematical framework for transformer circuits.
+Transformer Circuits Thread. Vaswani, A., et al. (2017). Attention is all you need. NeurIPS.
+Geva, M., et al. (2021). Transformer feed-forward layers are key-value memories. EMNLP. Ba, J.,
+Kiros, J., and Hinton, G. (2016). Layer normalization. arXiv:1607.06450.
+Slide 9: Attention is two circuits
+Attention is the only part of a transformer that moves information between positions.
+Each layer of GPT-2 Small has 12 attention heads working in parallel, 144 in total.
+9
+
+=== PAGE 10 ===
+Heads are named layer.head, counting from zero: head 9.9 is head 9 in layer 9.
+Each head does two separate jobs. The QK circuit (query and key) decides where
+to look: from the current position, it scores every earlier position. The OV circuit
+(output and value) decides what to bring back from the positions it looks at, and
+writes that into the stream.
+earlier tokens
+Mary, John, …
+QK: score
+query · key
+OV: value
+what to copy
+softmax
+scores → weights
+weighted sum
+P weight × value
+add to
+stream
+In symbols, with X the matrix whose rows are the normalized residual-stream vectors
+at each position,
+head(X) = softmax
+ 
+X WQK X⊤ p
+dk
++ M
+!
+X W⊤ OV, WQK = W⊤ QWK, WOV = WOWV.
+Here dk is the head‛s internal width (64 in GPT-2 Small); dividing by
+p
+dk keeps the
+scores in a sensible range. M is a mask that sets scores for future positions to −∞ so
+a position cannot look ahead. Biases are left out. Writing the head with the combined
+matrices WQK and WOV makes the split explicit: one matrix governs where the head
+looks, the other what it moves.
+Heads also compose. What one head writes into the stream can become part of the
+10
+
+=== PAGE 11 ===
+query, key or value of a head in a later layer, so a later head can look for something
+an earlier head computed. That is how multi-step algorithms, IOI included, get built.
+A note on position: GPT-2 adds a learned position vector to each token‛s embedding.
+Many newer models use rotary position embeddings instead, which make the QK score
+depend on the relative position of the two tokens. The QK/OV split still applies.
+References. Elhage et al. (2021), as above. Su, J., et al. (2021). RoFormer: enhanced transformer
+with rotary position embedding. arXiv:2104.09864.
+Slide 10: Attention weights: a worked example
+Worked example B
+At the last position, suppose a head scores Mary at 4.0 and John at 2.0 (ignore the
+other tokens to keep it simple). Softmax over two scores gives
+weight(Mary) = e4
+e4 + e2 = 1 1 + e−2 = 0.881, weight(John) = 0.119.
+A score gap of only 2 already sends 88 percent of the attention to Mary. The head
+then writes
+0.881 vMary + 0.119 vJohn
+into the stream, where v is each token‛s value vector after the output map.
+11
+
+=== PAGE 12 ===
+The point to take away is that attention is sharp: modest differences in score produce
+nearly exclusive attention. Slide 13 shows a real head in GPT-2 Small doing almost
+exactly this.
+Slide 11: Logit lens: where the answer emerges
+First question: at which layer does the answer appear? The logit lens asks what the
+model would predict if it stopped after a given block. Take the residual stream at the
+last position after that block, apply the final layer normalization and the unembedding,
+and read off the logit difference:
+LD(ℓ) = u⊤ LNf   x(ℓ) , u = WU[Mary] − WU[John],
+where WU[Mary] is the unembedding column for “Mary” and LNf is the final layer
+normalization.
+decode
+after L0
+decode
+after L3
+decode
+after L6
+decode
+after L8
+decode
+after L9
+decode
+final
+On the 160 IOI prompts the curve is flat at zero through layer 7: the answer is not
+yet present at the last position. It rises to about 1.5 after layer 7‛s attention, then
+jumps right after layer 9‛s attention, peaking at 16.8, before settling to the final
+value of 3.90. So the answer is written by attention heads in layers 9 and later.
+12
+
+=== PAGE 13 ===
+One caution. The peak of 16.8 does not mean the model is “more sure” at layer 9 than
+at the output. Each intermediate vector has a different overall size, and the final
+normalization rescales each one separately, so heights are not comparable across
+layers. Part of the later fall is real (some heads push against the answer, next slide),
+but the safe reading of a logit lens is where the answer appears, not how strong it is.
+The tuned lens improves on this by learning a small linear correction for each layer.
+References. nostalgebraist (2020). Interpreting GPT: the logit lens. LessWrong. Belrose, N., et
+al. (2023). Eliciting latent predictions from transformers with the tuned lens. arXiv:2303.08112.
+Slide 12: Direct logit attribution by head
+Second question: which heads write the answer? Because the residual stream is a
+sum, the final logit difference splits into one term per component, once the final
+normalization‛s scale is held fixed for each prompt (call the frozen map s):
+LD = u⊤s  x(0) + X
+c
+c
+
+=
+X
+c
+˜u⊤c + const,
+where the sum runs over the outputs c of every head and MLP, and ˜u is u adjusted for
+the frozen normalization. Each term ˜u⊤c is that component‛s direct logit attribution
+(DLA): how much its output, read straight through to the logits, favors Mary over
+John.
+Measured over the 160 clean prompts, the largest contributions are:
+13
+
+=== PAGE 14 ===
+head DLA role (Wang et al.)
+9.9 +3.06 name mover
+10.7 −2.15 negative name mover
+9.6 +1.18 name mover
+11.10 −0.87 negative name mover
+10.0 +0.69 name mover
+A few heads in layers 9 to 11 dominate. Some push toward the right name (name
+movers); some push against it (negative name movers). The limit is built into the
+definition: DLA counts only the direct path from a component to the output. A head
+that matters by changing what later heads do gets no credit here.
+References. Elhage et al. (2021). Wang et al. (2023). Both as above.
+Slide 13: Attention pattern of head 9.9
+Third question: where is head 9.9 looking? A head‛s attention pattern is the set of
+softmax weights it gives from one position to the earlier ones. From the last position,
+averaged over the 160 clean prompts:
+Mary (IO) 83.1%
+John, first mention (S1) 5.2%
+John, repeated (S2) 2.1%
+everything else 9.7%
+The median attention to Mary is 85 percent, and even the lowest prompt is 50 percent.
+This is worked example B in a real model. Put together with the previous slide, it
+suggests a hypothesis: head 9.9 finds the name that was not repeated and copies it
+to the output.
+14
+
+=== PAGE 15 ===
+But notice what kind of evidence this is. An attention pattern tells us where a head
+looks, not whether the model relies on what it finds there.
+Slide 14: Evidence so far: observational only
+Sorting what we have by the ladder of Slide 4:
+Observational evidence. The answer appears at the last position after layer 9‛s
+attention. Head 9.9 writes about three logits toward Mary and looks at Mary; head
+10.7 writes about two logits against her.
+Causal evidence. None yet.
+Supported conclusion. Only a hypothesis: name-mover heads in layers 9 and 10 copy
+the name that was not repeated.
+All of it is correlational. A head can attend to the right token and write in the right
+direction while the decision is actually carried by some other, redundant component.
+To find out what the model relies on, we have to change it and watch what happens.
+Slide 15: Activation patching: the idea
+An activation is any intermediate value the model computes: the residual stream at
+one layer and position, one head‛s output, one neuron‛s value. Activation patching
+works with the clean and counterfactual pair. Run the model on both prompts and
+store every activation. Then run the counterfactual prompt again, but swap in one
+activation from the clean run and leave everything else alone. If the output moves
+15
+
+=== PAGE 16 ===
+back toward the clean answer, that activation carries information the answer depends
+on.
+clean: “…John gave a book to”
+counterfactual: “…Mary gave a book to”
+layer 0
+layer 0
+layer 3
+layer 3
+layer 7
+layer 7
+layer 9
+layer 9
+layer 11
+layer 11
+Mary
+John → ?
+copy one activation
+Neither run is broken; they disagree because one word differs. The analogy is finding
+which part of a machine holds a setting by moving parts between two machines that
+are set differently.
+There are cruder ways to remove a component‛s contribution, all called ablation. Zero
+ablation sets the output to zero, which can push the model into states it never sees
+in normal use. Mean ablation replaces it with its average over a dataset. Resample
+ablation replaces it with its value on some other random input. Patching is a targeted
+form of resample ablation: the replacement comes from an input that differs in
+exactly the way we care about.
+References. Vig, J., et al. (2020). Investigating gender bias in language models using causal
+mediation analysis. NeurIPS. Meng, K., Bau, D., Andonian, A., and Belinkov, Y. (2022). Locating and
+editing factual associations in GPT. NeurIPS. Chan, L., et al. (2022). Causal scrubbing. Alignment
+Forum.
+16
+
+=== PAGE 17 ===
+Slide 16: Activation patching: the recovered fraction
+Normalize the effect as a recovered fraction:
+R = LDpatched − LDcf
+LDclean − LDcf
+R = 1 means the single patched activation restores the whole gap of 7.86 logits; R = 0
+means it does nothing. R can go above 1 or below 0 (a component that pushes the other
+way). The denominator has to be clearly nonzero, which here it is.
+Copying clean values into the counterfactual run is called denoising: it asks whether
+a component carries enough to bring the answer back. The reverse, copying coun-
+terfactual values into the clean run, is noising: it asks whether the clean behavior
+depends on that component. Neither is a strict test of sufficiency or necessity, for
+reasons that come up on Slide 20.
+Older papers call the second prompt “corrupted.” Counterfactual is the better word:
+it is a perfectly normal sentence that happens to have a different right answer.
+One more practical note. Patching from a real run keeps every value inside the range
+the model actually produces, and it isolates exactly the information that differs
+between two inputs. Zero ablation answers a different, usually less useful, question.
+When there are too many components to patch one by one, attribution patching esti-
+mates all of them at once with a first-order Taylor expansion:
+17
+
+=== PAGE 18 ===
+ΔM ≈
+ 
+aclean − acf
+⊤ ∂M
+∂a
+
+a=acf
+,
+where M is the metric and a an activation. One forward and one backward pass give
+an estimate for every activation. It can go badly wrong where the model is strongly
+nonlinear, around attention softmax in particular, so it is used to shortlist candidates
+that are then checked by real patching.
+References. Heimersheim and Nanda (2024), as above. Zhang, F., and Nanda, N. (2024). Towards
+best practices of activation patching in language models. ICLR. Nanda, N. (2023). Attribution
+patching. Blog post. Kramár, J., et al. (2024). AtP*: an efficient and scalable method for localiz-
+ing LLM behaviour to components. arXiv:2403.00745.
+Slide 17: Residual-stream patching by layer and position
+Patch the residual stream entering each of the 12 layers at each of the 15 positions:
+180 experiments, each colored by R. Only two columns ever light up, because the
+prompts differ only at S2, so all the distinguishing information starts there.
+entering layer patch at S2 patch at END
+0 to 7 about 0.9 to 1.0 about 0
+8 0.67 0.30
+9 0.04 0.93
+10 to 11 about 0 about 1.0
+Through layer 7, everything that tells the two prompts apart sits at S2. Between
+layers 7 and 9 it moves to END, where the prediction is made. Since only attention
+moves information between positions, heads in layers 7 to 9 must be doing the moving.
+18
+
+=== PAGE 19 ===
+The computation is localized before we have looked at a single head. (A few cells are
+very slightly negative, at most −0.03, which is noise.)
+Slide 18: Head-level patching at the final token
+Now patch each of the 144 heads separately at END. Most do nothing. The ones that
+matter fall into the classes Wang and colleagues described. The bracketed ranges
+are 95 percent confidence intervals, the range the true average plausibly lies in,
+estimated by resampling the 160 pairs 1,000 times (a bootstrap):
+head class R 95% interval
+8.6 S-inhibition +0.29 [+0.27, +0.30]
+8.10 S-inhibition +0.26 [+0.25, +0.28]
+7.9 S-inhibition +0.19 [+0.18, +0.20]
+7.3 S-inhibition +0.11 [+0.10, +0.11]
+9.9 name mover +0.22 [+0.21, +0.24]
+10.0 name mover +0.11 [+0.11, +0.12]
+10.7 negative name mover −0.49 [−0.51, −0.47]
+11.10 negative name mover −0.23 [−0.24, −0.22]
+S-inhibition heads carry the information “S is repeated” to the last position (Slide
+21). Negative name movers have negative R: putting back their clean output pushes
+the answer away from Mary, by half the gap in the case of 10.7.
+The noising direction gave the same numbers to within 0.003. That is not independent
+confirmation. The prompt set is mirror-symmetric (every clean prompt is the coun-
+terfactual of another pair), so the two directions are close to the same experiment.
+19
+
+=== PAGE 20 ===
+Slide 19: Recovered fraction at selected sites
+Worked calculation: head 9.9
+With head 9.9‛s clean output patched in, the counterfactual logit difference moves
+from −3.97 to −2.22. So
+R = −2.22 − (−3.97) 3.90 − (−3.97) = 1.75 7.86 = 0.22.
+The strongest single name mover carries about a fifth of the effect. Patching it at
+every position gives 0.23, so its effect is at the last position.
+Three more results. The whole residual stream just before layer 9 at the last position
+restores 0.93, so nearly all the relevant information passes through that point. The
+three name movers 9.6, 9.9 and 10.0 patched together restore 0.36, more than the
+0.31 you get by adding their separate effects: total effects inside a network need
+not add up. And head 0.1 restores 0.00 at END. It would be easy to call it irrelevant,
+but Wang and colleagues identify 0.1 as a duplicate-token head that works at S2, not
+at END. A zero measured at the wrong position says nothing about the head.
+Slide 20: Direct effect vs total effect: head 9.6
+One head did not behave as expected. Head 9.6 writes +1.18 logits directly toward
+the right name, the third largest direct contribution. Yet patching it changes almost
+nothing: R = −0.03, interval [−0.04, −0.02].
+Its direct effect, through its own write to the output, is large. Its total effect, in-
+20
+
+=== PAGE 21 ===
+cluding everything downstream that responds to it, is near zero. On clean prompts 9.6
+writes about +1.2; on the mirrored counterfactuals about −1.2. Patching therefore
+changes its direct contribution by roughly 2.4 logits, and the output barely moves.
+Something later cancels the change.
+redundancy
+A
+B
+A or B
+remove A: B still fires,
+effect looks like zero
+self-repair
+A
+later head
+output
+adjusts
+change A: the later head offsets it,
+so total effect < direct effect
+Worked example D
+Two mechanisms produce this pattern. In redundancy, the behavior works if any
+one of several components is active, like an OR gate: knock out A alone and B still
+does the job, so the effect looks like zero; knock out both and the behavior fails.
+In compensation, also called self-repair, a later component reads the earlier one‛s
+output and adjusts against it. Self-repair has been documented in large models as
+the “Hydra effect” and measured directly in GPT-2.
+Either way, a near-zero effect for a single component does not mean the component
+is unused. Which mechanism applies to 9.6 is not settled by these measurements.
+The experiment that would decide is path patching: patch 9.6 while holding chosen
+downstream components fixed, so that one route of influence is isolated at a time.
+References. McGrath, T., et al. (2023). The Hydra effect: emergent self-repair in language
+model computations. arXiv:2307.15771. Rushing, C., and Nanda, N. (2024). Explorations of self-
+21
+
+=== PAGE 22 ===
+repair in language models. ICML. Goldowsky-Dill, N., et al. (2023). Localizing model behavior with
+path patching. arXiv:2304.05969.
+Slide 21: The IOI circuit: measured effects
+A circuit is a small set of components that together carry out a behavior. Putting the
+measurements together reproduces the circuit Wang and colleagues described.
+duplicate-token
+and induction
+at S2
+S-inhibition
+layers 7–8
+name movers
+layers 9–10
+negative
+name movers
+layers 10–11
+logit(Mary) − logit(John)
+– Duplicate-token heads attend from S2 back to S1, an earlier copy of the same
+token, and induction heads add a similar signal. Together they mark that John
+has appeared twice. They act at S2, which is why patching at END does not see
+them; Slide 17 shows the signal sitting at S2 until layer 8.
+– S-inhibition heads (7.3, 7.9, 8.6, 8.10) carry “S is repeated” from S2 to END,
+where it reduces the name movers‛ attention to John.
+– Name movers (9.9, 10.0, and 9.6 with the caveat of Slide 20) attend to the re-
+maining name, Mary, and copy it into the logits.
+– Negative name movers (10.7, 11.10) write against the name they attend to, which
+keeps the model from being overconfident.
+In words: find the repeated name, suppress it, copy the other one. Wang‛s paper
+found 26 heads in 7 classes, including backup name movers (9.7, 10.6, 10.10, 11.2 here
+each move R by less than 0.08) that take over when the main ones are knocked out.
+22
+
+=== PAGE 23 ===
+These measurements replicate the classes active at END, with confidence intervals
+and one unexplained anomaly.
+Induction heads
+Induction heads are worth a closer look, because they appear in nearly every trans-
+former studied. They carry out a copying rule: if the text contains “A B … A,” predict
+“B.”
+Mr Dursley was … Mr ?
+induction head: attend to the token after the earlier copy
+previous-token head
+predict “Dursley”
+It takes two heads in different layers, a direct example of composition. A previous-
+token head writes, at each position, information about the token just before it. An
+induction head in a later layer uses that information in its keys: from the current
+“Mr,” it looks for earlier positions whose previous token was also “Mr,” finds “Dursley,”
+and copies it. Induction heads form during a sudden transition early in training, at
+the same time as a jump in the model‛s ability to use earlier context.
+References. Wang et al. (2023), as above. Olsson, C., et al. (2022). In-context learning and
+induction heads. Transformer Circuits Thread.
+23
+
+=== PAGE 24 ===
+Slide 22: Distribution-shift test: both names repeated
+A good explanation should predict where a behavior fails, not only where it works.
+If the model relies on “suppress the repeated name,” then a sentence in which both
+names repeat should weaken it:
+Mary and John met. Mary spoke twice, then John gave a drink to
+The right answer is still Mary, but both names now appear twice. Across 80 such
+prompts and 80 standard controls built from the same names:
+condition right name wins mean logit difference
+standard IOI 100% 3.72
+both names repeated 86% 1.28
+The model still prefers the right name most of the time, probably using other cues
+such as recency and phrasing, but the margin shrinks by about two thirds, as the
+explanation predicts. This is exploratory: one template, 80 prompts per condition.
+It shows the behavior weakens as predicted; it does not show which heads change.
+It also closes the loop with Slide 2: an explanation that predicts a failure is stronger
+than one that only describes success.
+Slide 23: Circuit evaluation criteria
+Wang and colleagues proposed three criteria for judging a proposed circuit, each
+defined with ablations.
+24
+
+=== PAGE 25 ===
+Faithfulness. With everything outside the circuit mean-ablated, does the circuit
+alone reproduce the full model‛s logit difference?
+Completeness. For any subset of circuit components that is knocked out, do the
+circuit and the full model lose about the same? If the full model loses less, it is using
+something the circuit is missing.
+Minimality. For each component, is there some subset whose removal makes that
+component matter? If not, the component is not needed.
+A fourth question, whether the mechanism holds on other templates, other training
+runs and other models, is not one of Wang‛s criteria and has to be tested separately.
+Shared benchmarks now compare circuit-finding methods on common tasks.
+References. Wang et al. (2023), as above. Mueller, A., et al. (2025). MIB: a mechanistic inter-
+pretability benchmark. ICML. Conmy, A., et al. (2023). Towards automated circuit discovery for
+mechanistic interpretability. NeurIPS.
+Slide 24: Evidence after activation patching
+Observational evidence. The answer appears at END after layer 9‛s attention. Head
+9.9 attends to Mary and writes toward her.
+Causal evidence. The distinguishing information moves from S2 to END in layers 8
+and 9. Specific heads in layers 7 to 11 carry it, in the roles Wang described, with
+tight confidence intervals. And the behavior weakens when the cue the circuit relies
+on is taken away.
+25
+
+=== PAGE 26 ===
+Supported conclusion. On this template, in this model, the last-position computation
+runs through a small, identifiable set of heads.
+Open questions. Why 9.6 shows no total effect; which heads act at S2 (we did not
+patch heads there); and whether the circuit holds on other templates. A careful
+mechanistic claim says what it covers, and stops there.
+Slide 25: The linear representation hypothesis
+IOI worked out cleanly for two reasons: the task is narrow, and the work was done by
+whole attention heads, which we could test one at a time. Most of what a model knows
+is different. A fact like “the Golden Gate Bridge is in San Francisco,” or a property
+like “this statement is false,” is not something a head carries from one position to
+another. It is stored in the activations themselves, largely written by MLP blocks.
+To study it we need a unit of analysis for concepts.
+The obvious candidate is the neuron, one hidden unit of an MLP. If each neuron stood
+for one concept, interpretation would just be labeling neurons. Unfortunately, many
+neurons are polysemantic: they respond to several unrelated things. In a small lan-
+guage model, Bricken and colleagues describe a single neuron that responds to aca-
+demic citations, English dialogue, HTTP requests and Korean text. In the vision model
+Inception v1, one neuron responds to both cat faces and the fronts of cars. A neu-
+ron that responds to one thing is called monosemantic. Polysemantic neurons make
+neuron-by-neuron interpretation unreliable.
+So Slides 25 to 27 answer three questions in turn: how is a concept stored, why are
+single neurons hard to read, and what tool recovers the stored concepts?
+26
+
+=== PAGE 27 ===
+The working answer to the first is that concepts are directions in activation space.
+A direction is a fixed pattern across all the numbers of a vector, and “how much” of
+a direction d a vector h contains is the dot product d⊤h. The linear representation
+hypothesis says an activation is roughly a weighted sum of the directions for the
+concepts present:
+h ≈
+X
+i
+ai di,
+where di is the direction for concept i and ai says how strongly it is present. The
+first evidence came from word vectors: the step from “man” to “woman” is roughly
+the same as the step from “king” to “queen.”
+There is a catch when the directions are not perpendicular. Reading concept i by
+projecting onto its direction gives
+d⊤ i h ≈ ai + X
+j̸=i
+aj d⊤ i dj.
+The second term is interference: every other active concept leaks into the reading in
+proportion to how much its direction overlaps with di. Two unit directions 60 degrees
+apart overlap by cos 60◦ = 0.5, so if both concepts are present with strength 1,
+reading either one gives 1.5. In practice concepts are read with a separately learned
+readout direction rather than the direction they were written along.
+Not every concept fits. Some are stored nonlinearly; days of the week, for example,
+sit on a circle rather than along a line.
+References. Mikolov, T., Yih, W., and Zweig, G. (2013). Linguistic regularities in continuous
+space word representations. NAACL. Park, K., Choe, Y. J., and Veitch, V. (2024). The linear
+representation hypothesis and the geometry of large language models. ICML. Bricken, T., et al.
+27
+
+=== PAGE 28 ===
+(2023). Towards monosemanticity. Transformer Circuits Thread. Olah et al. (2020), as above.
+Engels, J., et al. (2024). Not all language model features are linear. arXiv:2405.14860.
+Slide 26: Superposition: a worked example
+Why would concept directions overlap at all? Because a model needs far more con-
+cepts than it has dimensions. GPT-2 Small has 768 numbers per position and plausibly
+uses hundreds of thousands of concepts. In n dimensions there are only n mutually
+perpendicular directions, but there are very many nearly perpendicular ones.
+d1
+d2 d3
+120◦ three features in two dimensions
+every pair overlaps by cos 120◦ = −0.5
+Worked example C
+Place three feature directions 120 degrees apart in a plane. Suppose only feature 2
+is active, with strength 1. Reading feature 1 gives
+d⊤ 1 h = a1 + (−0.5)(1) = 0 − 0.5 = −0.5.
+A ReLU (keep positive values, set negative ones to zero) with a small bias turns −0.5
+into 0, so there is no false detection. The scheme only fails when two or more fea-
+tures are active at once, because their interference adds up.
+28
+
+=== PAGE 29 ===
+Most concepts are rarely active in any given stretch of text; they are sparse. So
+the occasional collision costs little, and a model can store many more features than
+it has dimensions. This is superposition. Elhage and colleagues demonstrated it in
+small “toy” models trained to reconstruct sparse inputs through a narrow bottleneck.
+Whether a feature gets its own dimension, shares one, or is dropped depends on how
+important and how sparse it is, with sharp transitions between these regimes.
+The consequence for us is that a model‛s natural units, its neurons, do not line up with
+its features. Each neuron takes part in many features, which is exactly why neurons
+look polysemantic.
+References. Elhage, N., et al. (2022). Toy models of superposition. Transformer Circuits Thread.
+Arora, S., et al. (2018). Linear algebraic structure of word senses, with applications to polysemy.
+TACL.
+Slide 27: Sparse autoencoders: undoing superposition
+If a model stores many sparse features as overlapping directions, then to read them
+we need to recover those directions from the activations. This is an old problem.
+In neuroscience, Olshausen and Field (1996) showed that learning a sparse code for
+patches of natural images produces units that look like neurons in the visual cortex.
+The general technique, finding a large set of directions (a “dictionary”) such that each
+input is a sparse combination of them, is called dictionary learning or sparse coding.
+In 2023, Anthropic (Bricken and colleagues) and, independently, Cunningham and col-
+leagues applied it to language-model activations in the form of a sparse autoencoder
+(SAE).
+29
+
+=== PAGE 30 ===
+x encoder
+ReLU(Wencx + b)
+code f(x): wide,
+almost all zero
+decoder
+Wdecf + b
+ˆx
+An SAE is a small, separate network trained on activations collected from one layer
+of the model being studied. Its two halves are
+f(x) = ReLU
+ 
+Wenc x + benc
+
+, ˆx = Wdec f(x) + bdec.
+The encoder maps an activation x with d entries to a code f(x) with m entries, where
+m is much larger than d. The decoder rebuilds the activation from the code. Training
+minimizes
+E
+h
+∥x − ˆx∥2 2 + λ ∥f(x)∥1
+i
+subject to ∥Wdec[:, i]∥2 = 1.
+The first term is the reconstruction error. The second, the L1 penalty, is the sum
+of the absolute values of the code entries; it pushes most of them to exactly zero, so
+each activation is explained by only a few code units. λ sets the trade-off between
+the two. The constraint keeps every decoder column at length one; without it the
+network could make the code tiny and the decoder huge and dodge the penalty.
+Each code unit is a candidate feature, and its column of Wdec is that feature‛s di-
+30
+
+=== PAGE 31 ===
+rection in the model‛s activation space. In Bricken and colleagues‛ paper, a layer of
+512 neurons in a one-layer transformer decomposed into more than 4,000 features,
+many of which meant one thing: DNA sequences, legal language, Hebrew text, HTTP
+requests.
+SAE features are a reconstruction under a sparsity assumption, not a readout of
+ground truth. The part of an activation an SAE fails to rebuild (sometimes called
+“dark matter”) can matter for behavior. Larger dictionaries split one feature into
+several finer ones. A general feature can fail to fire where a more specific one
+“absorbs” it. And every feature‛s label comes from reading examples, so labels have to
+be checked, ideally by intervention. Newer variants change how sparsity is enforced:
+TopK SAEs keep exactly the k largest entries; JumpReLU SAEs learn a threshold.
+Two relatives are worth knowing. A transcoder is trained to imitate an MLP block,
+mapping its input to its output through a sparse code, so that one feature‛s effect on a
+later feature can be computed directly. Stacking such transcoders across layers lets
+researchers draw attribution graphs for a single prompt: which features influence
+which. In Claude 3.5 Haiku, for “the capital of the state containing Dallas,” the graph
+shows an intermediate “Texas” feature before “Austin,” and when the model writes
+rhyming verse, features for the rhyme word light up before the line that ends with
+it.
+References. Olshausen, B., and Field, D. (1996). Emergence of simple-cell receptive field prop-
+erties by learning a sparse code for natural images. Nature 381, 607–609. Bricken et al. (2023),
+as above. Cunningham, H., et al. (2023). Sparse autoencoders find highly interpretable features
+in language models. arXiv:2309.08600. Gao, L., et al. (2024). Scaling and evaluating sparse au-
+toencoders. arXiv:2406.04093. Rajamanoharan, S., et al. (2024). Jumping ahead: improving
+reconstruction fidelity with JumpReLU sparse autoencoders. arXiv:2407.14435. Chanin, D., et al.
+(2024). A is for absorption. arXiv:2409.14507. Dunefsky, J., Chlenski, P., and Nanda, N. (2024).
+Transcoders find interpretable LLM feature circuits. NeurIPS. Ameisen, E., et al. (2025). Circuit
+31
+
+=== PAGE 32 ===
+tracing. Lindsey, J., et al. (2025). On the biology of a large language model. Both Transformer
+Circuits Thread.
+Slide 28: An SAE feature, illustrated
+This is where the Golden Gate Bridge comes in. In May 2024, Templeton and col-
+leagues at Anthropic applied SAEs to a production model, Claude 3 Sonnet, training
+dictionaries with 1 million, 4 million and 34 million features on the residual stream
+in the middle layer of the model. Many features were abstract: the same feature
+responded to a concept in different languages, in images as well as text, and in con-
+crete and abstract references alike. The paper also reported features tied to safety
+concerns, such as deception, sycophancy and dangerous content.
+One feature became famous. It fires on the Golden Gate Bridge: on mentions in
+English, on the opening sentence of the bridge‛s Wikipedia article in many languages,
+and on photographs of the bridge. It was picked out because it is concrete and easy
+for anyone to check.
+Researchers inspect a feature with a “dashboard”: the passages that activate it most
+strongly, with the activating tokens highlighted; the themes it is associated with; and
+its activation along a document, which for a good feature is zero almost everywhere
+and sharp on a few tokens. The snippets on the slide are illustrative. Other features
+found this way include DNA sequences, Arabic script, base64 strings and bugs in
+code.
+Finding such a feature is still observation. It shows the model represents the bridge.
+It does not show the model uses this direction. To test that, we do what we did with
+head 9.9 and intervene, this time on a direction rather than a head.
+32
+
+=== PAGE 33 ===
+References. Templeton, A., et al. (2024). Scaling monosemanticity: extracting interpretable
+features from Claude 3 Sonnet. Transformer Circuits Thread.
+Slide 29: Activation steering and directional ablation
+Slide 15 tested heads by changing their outputs. The same logic works for direc-
+tions: change how much of a concept is present in the residual stream and watch the
+behavior.
+steering
+h
+αv
+h′
+directional ablation
+ˆr
+h
+(ˆr⊤h) ˆr removed
+h′
+Activation steering adds a scaled direction to the residual stream during the forward
+pass:
+h′ = h + αv,
+with α setting the strength. A common way to get v is a contrastive mean: average
+the activations over examples that have some property, and subtract the average
+over examples that do not. An SAE feature‛s decoder direction can also serve.
+33
+
+=== PAGE 34 ===
+Directional ablation removes the component of an activation along a unit direction ˆr,
+at every layer and position:
+h′ = h −  ˆr⊤h  ˆr.
+The best-known result is about refusal. Arditi and colleagues computed a direction
+as the difference between mean activations on harmful and harmless instructions.
+In the open chat models they studied, ablating this one direction sharply reduced
+refusals of harmful requests, and adding it made the models refuse harmless ones:
+refusal is largely mediated by a single direction. Steering is cheap and powerful,
+but it can have side effects on unrelated behavior, so capability should be measured
+alongside the behavior being steered.
+References. Turner, A., et al. (2023). Activation addition: steering language models without
+optimization. arXiv:2308.10248. Rimsky, N., et al. (2024). Steering Llama 2 via contrastive
+activation addition. ACL. Arditi, A., et al. (2024). Refusal in language models is mediated by a
+single direction. NeurIPS. Zou, A., et al. (2023). Representation engineering. arXiv:2310.01405.
+Slide 30: Feature clamping: Golden Gate Claude
+Back to the Golden Gate Bridge feature from Slide 28. Templeton and colleagues
+tested whether the model uses it by clamping it: setting the feature‛s activation to a
+fixed value on every forward pass. With fi(h) the feature‛s current activation (from
+the SAE encoder) and di its decoder direction, clamping to a value c is
+h′ = h +   c − fi(h)  di.
+34
+
+=== PAGE 35 ===
+Unlike adding a fixed vector, this sets the feature to c whatever its current value.
+The feature was clamped to about ten times its maximum observed activation. In
+May 2024 Anthropic let the public talk to the result for about a day as “Golden Gate
+Claude.” It brought nearly every conversation around to the bridge, and when asked
+about its own physical form, it described itself as the Golden Gate Bridge. The same
+paper showed that clamping other features, for example one associated with scam
+emails, changed outputs in the matching way.
+This is causal evidence: setting one feature produced a large and very specific change
+in behavior. It also shows the risk: a single strongly clamped feature can take over
+everything a model says.
+Two related ways of acting on internals change weights rather than activations. Model
+editing methods such as ROME use causal tracing, a form of activation patching, to
+find the MLP layer where a fact like “the Eiffel Tower is in Paris” is recalled, and
+then apply a rank-one update to that layer‛s weights to change the fact. Such edits
+can be strikingly local but often fail to carry over to related facts. Concept erasure
+methods such as LEACE make the smallest change to the activations that leaves a
+concept undetectable by any linear classifier; nonlinear readouts may still find it.
+References. Templeton et al. (2024), as above. Anthropic (2024). Golden Gate Claude. Meng et
+al. (2022), as above. Belrose, N., et al. (2023). LEACE: perfect linear concept erasure in closed
+form. NeurIPS.
+Slide 31: Recent developments
+Three developments from the last few weeks build directly on the ideas above. If
+features and directions are real and causal, then it matters which unit of analysis is
+35
+
+=== PAGE 36 ===
+the right one; it becomes possible to train against directions instead of only read-
+ing them; and it becomes important to know whether a monitor built on a direction
+survives being optimized against.
+Slide 32: Neurons as a unit of analysis
+Because of polysemanticity, much of the field moved away from neurons and toward
+learned dictionaries such as SAEs. On November 10, 2026, Tigges and colleagues at
+Goodfire, an interpretability research company, reported evidence that neurons can
+be a practical unit after all, in one model.
+The model, Qwen3.6-35B-A3B, is a mixture-of-experts (MoE) model. Each layer has
+many “expert” MLPs and a learned router that sends each token to only a few of them,
+so for any given token most neurons are never computed. “Routed activations” are
+the neuron activations inside the experts the router picked. The report makes three
+claims.
+Causally sparse. Setting the weakest 92 percent of routed activations to zero, a
+set that changes with the input, raises the model‛s language-modeling loss (its aver-
+age prediction error) by only 2.9 percent. This is zeroing per input, not permanent
+pruning.
+Concisely describable. Each neuron is split into two “poles,” its positive and its nega-
+tive activation regime, and the contexts where each pole fires are grouped into modes.
+For 69 percent of the poles studied, a single mode accounts for at least 90 percent
+of the damage done by removing the neuron. The average is still about 2.8 modes, so
+not every neuron is clean.
+36
+
+=== PAGE 37 ===
+Predictable. Given only a written description of a neuron, a judge model tells passages
+where it fires apart from random text with 95 percent accuracy, and simulating the
+neuron from its description recovers 73 percent of the ablation damage that can be
+recovered.
+The conclusion is deliberately narrow. In this model and this regime, neurons are more
+usable than the polysemanticity picture suggested. It does not refute superposition,
+and it may partly reflect the architecture: routing in mixture-of-experts models
+could itself encourage cleaner neurons.
+References. Tigges et al. (2026). Neurons as an interpretable basis. Goodfire Research, Novem-
+ber 10, 2026. Cammarata, N. (2026). Neural networks are already clean. Goodfire. Shazeer, N.,
+et al. (2017). Outrageously large neural networks: the sparsely-gated mixture-of-experts layer.
+ICLR.
+Slide 33: Mechanistic shaping
+A model is trained by minimizing a loss, a number that measures how wrong it is.
+Adding a penalty term to the loss discourages some behavior. Mechanistic shaping
+defines that penalty on the model‛s internal representations:
+L = Ltask + λ Lmech,
+where λ sets how much the internal penalty counts. Fel and colleagues distinguish two
+kinds of penalty.
+Reliance measures how much the model‛s output depends on a concept. Let z be an
+internal activation, v a unit direction for the concept, and s(z) a scalar readout of
+37
+
+=== PAGE 38 ===
+the output. The simplest measure is the gradient of s along v: how much the output
+would change if the activation moved a little in the concept‛s direction. The reliance
+penalty (the paper‛s Equation 4) is
+Lrel = E
+
+ν(z, v)2 , ν = 
+∇s(z), v
+
+.
+Penalizing it teaches the model not to base its output on that direction. The paper also
+uses “gradient times input,” which multiplies the gradient along v by the projection
+of z onto v. Lowering this quantity lowers measured sensitivity along the direction;
+it does not by itself prove that no dependence remains.
+Expression measures how strongly the representation carries the concept. A reader
+g, usually a probe, scores the concept at each step t of a generated sequence τ, and
+a cost ρ of that score is summed with a discount γ (Equation 2):
+Lexp = Eτ
+hX
+t
+γ t−1ρ   g(zt) i .
+In reinforcement learning this becomes a shaped reward: the task reward minus λ
+times this cost. Depending on the experiment, the reader is refit during training
+(every 100 steps in one image experiment) or kept fixed.
+Reported results: removing a chest X-ray shortcut; keeping sycophancy (telling users
+what they want to hear) near baseline during preference training with DPO, which
+learns from pairs of preferred and rejected answers, at 7, 13 and 32 billion param-
+eters; and on Countdown, an arithmetic puzzle where the model must reach a target
+number from given numbers, trained with GRPO (a reinforcement-learning method
+that compares groups of sampled answers), ordinary training learned to game the
+38
+
+=== PAGE 39 ===
+reward within about ten updates, while expression shaping kept 96 to 98 percent of
+solutions honest. An earlier Goodfire method, RLFR, used rewards computed from
+features; shaping generalizes the idea.
+References. Fel et al. (2026). Shaping and monitoring models through their internal representa-
+tions. arXiv:2611.07071. Prasad et al. (2026). RLFR. Goodfire Research, February 2026. Rafailov,
+R., et al. (2023). Direct preference optimization. NeurIPS. Shao, Z., et al. (2024). DeepSeek-
+Math (introduces GRPO). arXiv:2402.03300. Ross, A., Hughes, M., and Doshi-Velez, F. (2017).
+Right for the right reasons. IJCAI.
+Slide 34: Reliance vs expression: a toy example
+Worked example E
+Take a concept direction v = (1, 0) and a hidden state z = (3, 1). The output is
+s(z) = w · z, so its gradient is just w. Model A has w = (2, 0); model B has w = (0, 2).
+v
+z = (3, 1)
+v · z = 3
+A B
+weights w (2, 0) (0, 2)
+expression v · z 3 3
+reliance ⟨w, v⟩2 4 0
+Expression is v · z = 3 in both models: the concept is equally present. Reliance is
+⟨w, v⟩2, which is 22 = 4 for model A and 02 = 0 for model B. Both models contain the
+concept; only A uses it.
+39
+
+=== PAGE 40 ===
+A probe trained on z measures expression, so on its own it cannot tell A from B. Penal-
+izing expression forces the representation to drop the concept. Penalizing reliance
+lets the concept stay but removes the output‛s dependence on it. The second is of-
+ten what you actually want: a model may need to know that a hospital tag is present
+without basing the diagnosis on it.
+Slide 35: Probe monitors under optimization pressure
+A probe is usually a logistic regression on activations,
+p(y = 1 | h) = σ
+ 
+w⊤h + b  , σ(z) = 1 1 + e−z ,
+where y is the property of interest and w is the learned readout direction. If a
+concept is a direction, a probe on it can act as a monitor; simple probes have, for
+example, caught “sleeper agent” models about to act on a hidden trigger.
+Goodhart‛s law says that when a measure becomes a target, it stops being a good
+measure. If training penalizes a probe‛s score, gradient descent can lower the score
+without removing the concept. The direction can rotate so the old probe misses it;
+the concept can move to a different layer; or it can be re-encoded in a form no linear
+probe can read.
+In the shaping paper‛s Countdown experiment, the worst case was the setting where
+gradients flowed through an attached probe. That probe‛s balanced accuracy (the
+average of its accuracy on each class, so 0.5 is chance) fell from 0.98 to 0.57 by up-
+date 150. Other variants held at 0.87 to 0.90, and a freshly refitted probe recovered
+0.97 to 0.98 at every checkpoint. The concept was still there and still monitorable,
+40
+
+=== PAGE 41 ===
+but only with a retrained probe.
+A related result comes from reasoning models: penalizing visible bad reasoning in the
+chain of thought led models to hide the reasoning rather than stop. A quiet monitor,
+on its own, shows neither that a concept is gone nor that it is still there. Refit it and
+test.
+References. Fel et al. (2026), as above. Goodhart, C. (1975). Problems of monetary management:
+the U.K. experience. Baker, B., et al. (2025). Monitoring reasoning models for misbehavior and the
+risks of promoting obfuscation. arXiv:2503.11926. Hubinger, E., et al. (2024). Sleeper agents.
+arXiv:2401.05566. MacDiarmid, M., et al. (2024). Simple probes can catch sleeper agents. An-
+thropic. Hewitt, J., and Liang, P. (2019). Designing and interpreting probes with control tasks.
+EMNLP.
+Slide 36: Summary of evidence
+Observational evidence. Logit lens, direct attribution and attention patterns located
+where the IOI answer forms and which heads write it. At scale, SAEs and probes
+show that models represent many concepts as directions.
+Causal evidence. Activation patching localized IOI to a small set of heads in layers
+7 to 11. Steering, ablating and clamping directions change behavior as predicted.
+Shaping trains against reliance or expression.
+Supported conclusions. For IOI on one template in GPT-2 Small, a measured and
+bounded circuit. For large models, strong evidence for specific features and direc-
+tions, but rarely a complete mechanism. And monitors built on internal signals can
+41
+
+=== PAGE 42 ===
+fail when a model is optimized against them.
+Slide 37: Do language models understand?
+A long-running argument asks whether language models understand language or only
+reproduce statistical patterns, the “stochastic parrot” view, as opposed to the view
+that they build internal models of the world. Mechanistic analysis cannot settle what
+“understanding” means; that is partly a philosophical question. It can do something
+more modest and more useful: for a specific behavior, it can tell a general algorithm
+from a heuristic.
+IOI is a small example. The circuit fits a heuristic, “predict the name that was not
+repeated,” rather than a general tracking of who did what to whom. The both-names
+test of Slide 22, where accuracy fell from 100 to 86 percent and the margin from
+3.72 to 1.28, is exactly what that heuristic predicts. It does not show that GPT-2
+never tracks roles. It shows how the question can be asked with evidence instead of
+slogans.
+References. Bender, E., Gebru, T., McMillan-Major, A., and Shmitchell, S. (2021). On the dangers
+of stochastic parrots. FAccT. Li, K., et al. (2023). Emergent world representations: exploring
+a sequence model trained on a synthetic task. ICLR. Mitchell, M., and Krakauer, D. (2023). The
+debate over understanding in AI‛s large language models. PNAS.
+Slide 38: Takeaways
+Validate before you believe. Observation suggests; intervention tests; and even a
+clean intervention result is bounded to the prompts it was run on.
+42
+
+=== PAGE 43 ===
+The right unit is still open. Neurons, dictionary features, transcoder features, or
+something defined on the weights themselves: the field has not settled which is most
+faithful and most useful.
+Interpretability is becoming a way to build models. Not only a microscope but a
+training signal, which makes monitoring and rigor matter more, not less.
+Open problems worth watching: scaling causal validation (we can find millions of fea-
+tures but rarely verify full mechanisms), generalization of circuits across prompts,
+training runs and model families, and monitors that survive optimization pressure.
+Slide 39: Further reading and tools
+To learn. Learn Mechanistic Interpretability (learnmechinterp.com) is an organized
+open reference. ARENA is a hands-on curriculum with exercises on transformers, cir-
+cuits and SAEs. The Transformer Circuits Thread (transformer-circuits.pub) hosts
+many of the papers cited here.
+To experiment. TransformerLens and nnsight are the main libraries for inspecting
+and patching model internals. SAE Lens trains and loads sparse autoencoders; Neu-
+ronpedia lets you browse features and their dashboards.
+To survey the field. Barez et al. (2026), Understanding AI from the inside,
+arXiv:2611.08438. Sharkey, L., et al. (2025), Open problems in mechanistic inter-
+pretability, arXiv:2501.16496. Bereska, L., and Gavves, E. (2024), Mechanistic inter-
+pretability for AI safety: a review, arXiv:2404.14082.
+43

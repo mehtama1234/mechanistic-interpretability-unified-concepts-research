@@ -1,0 +1,14 @@
+{
+  "source_kind": "user_uploaded_primary_lecture_notes",
+  "files": [
+    {
+      "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.pdf",
+      "extracted_text_path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+      "pages": 43,
+      "chars": 58997,
+      "sha256_pdf": "6b914839f84671a40821fc82eae02de19a5a49a89d59895dcb4922651347e109",
+      "sha256_txt": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

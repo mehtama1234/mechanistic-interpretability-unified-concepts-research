@@ -1,0 +1,706 @@
+SOURCE_URL: https://cs221m.github.io/materials/09_slides.pdf
+
+=== PAGE 1/50 ===
+designing 
+counterfactuals
+for causal 
+abstraction
+CS 221M 
+Week 5, Lecture 9
+
+=== PAGE 2/50 ===
+Course timeline
+counterfactual design
+distributed causal abstraction
+guest lecture: Chris Potts
+today
+Wednesday 
+4/29
+Monday 
+5/4
+Wednesday 
+5/13
+Friday 
+5/1project proposal due
+mid project check in
+
+=== PAGE 3/50 ===
+Attendance form
+• Participation policy
+You get full credit for submitting 
+the attendance form, even if it’s 
+incomplete
+• Just make sure it has your name!
+tinyurl.com/cs221m-lecture9
+
+=== PAGE 4/50 ===
+Motivation: transformers use pointers
+what does “memory” in transformers look like?
+Assigning variables 
+to values is a coding 
+fundamental
+In fact, it’s a 
+fundamental unit 
+of a computer
+Computers use 
+pointers to keep 
+track of variables
+We’ll show that 
+transformers do 
+the same thing
+
+=== PAGE 5/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 6/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 7/50 ===
+Indirect object 
+identification (IOI)
+How do models represent 
+anaphora?
+
+=== PAGE 8/50 ===
+Tracking memory: indirect object
+Alice and Bob went to the library. Bob gave a book to ______
+?
+Bob0x3
+option 1
+copy over 
+information 
+about Bob
+option 2
+store pointer 
+to first mention 
+of Bob
+x = 1
+y = x
+what does y 
+store?
+
+=== PAGE 9/50 ===
+Tracking memory: indirect object
+A
+Alice and Bob. … Bob. gave
+#1 #2 #3 … #n-1 #n
+first layer: literal value
+stores pointer to first 
+occurrence of Bob!
+pointer gets 
+dereferenced to literal 
+value
+Alice
+A B
+B
+name1 name2
+B
+subject
+subject 
+pointer
+A
+subject 
+value
+output
+B
+#3
+B
+A
+#3
+Wang et al. 2022 Interpretability in the Wild
+Alice and Bob went to the library. Bob gave a book to ______
+
+=== PAGE 10/50 ===
+Tracking memory: indirect object
+A B
+B
+name1 name2
+B
+subject
+subject 
+pointer
+A
+subject 
+value
+output
+#3
+Alice and Bob went to the library. 
+Bob gave a book to ______
+name1 name2 subject
+subject 
+pointer
+subject 
+value
+output
+B
+how do we change 
+just the value of the 
+subject pointer?
+A B
+#1
+B
+A
+Bob and Alice went to the library. 
+Bob gave a book to ______
+
+=== PAGE 11/50 ===
+Tracking memory: indirect object
+A B
+B
+name1 name2
+B
+subject
+subject 
+pointer
+A
+subject 
+value
+output
+#3
+Alice and Bob went to the library. 
+Bob gave a book to ______
+name1 name2 subject
+subject 
+pointer
+subject 
+value
+output
+B A B
+#1
+B
+A
+Bob and Alice went to the library. 
+Bob gave a book to ______
+#1
+A
+B
+Counterfactual 
+behavior seems 
+somewhat 
+unexpected!
+sourcebase
+
+=== PAGE 12/50 ===
+Tracking memory: indirect object
+Alice and Bob … Bob gave
+#1 #2 #3 … #n-1 #n
+Bob and Alice … Bob gave
+#1 #2 #3 … #n-1 #n
+Alice
+Alice
+Bob
+2. pointer #3 → #1
+3. output flips!
+1. intervene on pointer
+sourcebase
+Alice and Bob went to the library. 
+Bob gave a book to ______
+Bob and Alice went to the library. 
+Bob gave a book to ______
+
+=== PAGE 13/50 ===
+Let’s try it 
+out!
+exercise on 
+workbench
+
+=== PAGE 14/50 ===
+Attendance form
+• Participation policy
+You get full credit for submitting 
+the attendance form, even if it’s 
+incomplete
+• Just make sure it has your name!
+tinyurl.com/cs221m-lecture9
+
+=== PAGE 15/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 16/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 17/50 ===
+Designing 
+counterfactuals
+Revisiting hierarchical equality
+
+=== PAGE 18/50 ===
+Formalizing causal abstraction
+𝑋𝑋 ← 𝑥𝑥 𝜔𝜔 𝑋𝑋 ← 𝑥𝑥
+𝒩𝒩𝑋𝑋 ←𝑥𝑥 𝒜𝒜ω 𝑋𝑋←𝑥𝑥
+ω
+τ
+τ(𝒩𝒩𝑋𝑋 ←𝑥𝑥) = 𝒜𝒜𝜔𝜔 𝑋𝑋←𝑥𝑥
+IIA 𝜔𝜔, 𝜏𝜏; 𝐷𝐷 = �
+𝑏𝑏,𝑠𝑠 ∈𝐷𝐷
+𝟙𝟙 𝜏𝜏 𝒩𝒩𝑋𝑋𝑋←𝑥𝑥𝑠𝑠 𝑏𝑏 = 𝒜𝒜𝜔𝜔 𝑋𝑋←𝑥𝑥𝑠𝑠 𝑏𝑏
+𝒩𝒩 𝒜𝒜
+with respect to a dataset of paired inputs,
+how should we choose counterfactual pairs?
+
+=== PAGE 19/50 ===
+Criteria for counterfactuals
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained 
+by a different 
+intervention
+how should we choose counterfactual pairs?
+𝒜𝒜 𝑏𝑏 𝑋𝑋
+≠
+𝒜𝒜 𝑠𝑠 𝑋𝑋
+𝒜𝒜𝑋𝑋→𝒜𝒜 𝑠𝑠 𝑋𝑋 𝑏𝑏
+≠
+𝒜𝒜 𝑏𝑏
+𝒜𝒜𝑋𝑋→𝒜𝒜 𝑠𝑠 𝑋𝑋 𝑏𝑏
+≠
+𝒜𝒜𝑊𝑊→𝒜𝒜 𝑠𝑠 𝑊𝑊 𝑏𝑏
+this is only with respect to 𝒜𝒜!
+
+=== PAGE 20/50 ===
+Revisiting hierarchical equality
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+1 1 2 3
+T F
+F
+
+=== PAGE 21/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+? ? ? ?
+? ?
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 22/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+? ? ? ?
+F ?
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 23/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+? ? ? ?
+F ?
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 24/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+? ? ? ?
+F F
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 25/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+? ? ? ?
+F F
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 26/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+5 8 ? ?
+F F
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+
+=== PAGE 27/50 ===
+Revisiting hierarchical equality
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+5 8
+F F
+?
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+base source
+13 21
+
+=== PAGE 28/50 ===
+Revisiting hierarchical equality
+5 8
+F F
+T
+A B C D
+E := (A = B) F := (C = D)
+E = F
+Change variable
+b and s should have 
+different values for x
+Change value
+Intervention should 
+change output
+Rule out alternatives
+Can’t be explained by 
+a different intervention
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+base source
+13 21
+
+=== PAGE 29/50 ===
+What happens if we try different pairs?
+random
+• Sample different pairs of inputs
+target E
+• Sample inputs with different values 
+for E
+isolate E
+• Sample inputs with different values 
+for E and the same value for F
+1 1 2 3
+T F
+F
+A B C D
+E := (A = B) F := (C = D)
+E = F
+base
+
+=== PAGE 30/50 ===
+What happens if we try different pairs?
+random
+no criteria met
+target E 
+1 + 2
+isolate E 
+1 + 2 + 3
+
+=== PAGE 31/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 32/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 33/50 ===
+MCQA 
+example
+exercise on 
+workbench
+
+=== PAGE 34/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 35/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 36/50 ===
+Entity binding
+How do models track relations 
+between variables?
+
+=== PAGE 37/50 ===
+Tracking memory: indirect object
+Alice and Bob went to the library. Bob gave a book to ______
+?
+Bob0x3
+option 1
+copy over 
+information 
+about Bob
+option 2
+store pointer 
+to first mention 
+of Bob
+x = 1
+y = x
+what does y 
+store?
+
+=== PAGE 38/50 ===
+Tracking memory: entity binding
+Alices likes dogs. Bob likes cats. We know that Bob likes ______
+0x3
+store pointer 
+to first mention 
+of Bob
+Prakash et al. 2025 Language Models Use Lookbacks to Track Beliefs
+
+=== PAGE 39/50 ===
+Tracking memory: entity binding
+Alices likes dogs. Bob likes cats. We know that Bob likes ______base
+We know that Bob likes ______source
+Bob likes cats.Alices likes dogs.
+cats
+cats
+dogs
+
+=== PAGE 40/50 ===
+Let’s try it 
+out!
+exercise on 
+workbench
+
+=== PAGE 41/50 ===
+Replicated lookback mechanism!
+Prakash et al. 2025 Language Models Use Lookbacks to Track Beliefs
+
+=== PAGE 42/50 ===
+What about multiple mechanisms?
+• It’s often the case that we want to test 
+different hypotheses
+• The same (base, source) pair could test 
+different hypotheses
+• Hypotheses predict different counterfactual 
+outputs for the same intervention
+
+=== PAGE 43/50 ===
+Mixture of mechanisms: entity binding
+Ann loves ale. Joe loves jam. Pete loves pie. 
+We know that Ann loves ______
+Positional
+• referent stored at 
+Ann’s position
+Lexical
+• referent stored at 
+object closest to Ann
+Reflexive
+• referent stored at 
+Ann’s token
+• Where is the pointer pointing?
+Gur-Arieh et al. 2025 Mixing Mechanisms
+
+=== PAGE 44/50 ===
+Mixture of mechanisms: entity binding
+Ann loves ale. Joe loves jam. Pete loves pie. 
+We know that Ann loves ______
+Positional
+• referent stored at 
+Ann’s position
+Lexical
+• referent stored at 
+object closest to Ann
+Reflexive
+• referent stored at 
+Ann’s token
+Joe loves ale. Ann loves pie. Pete loves jam.
+We know that Ann loves ______ 
+PL R
+base
+source
+Gur-Arieh et al. 2025 Mixing Mechanisms
+
+=== PAGE 45/50 ===
+Mixture of mechanisms: entity binding
+Gur-Arieh et al. 2025 Mixing Mechanisms
+
+=== PAGE 46/50 ===
+Let’s try it 
+out!
+exercise on 
+workbench
+
+=== PAGE 47/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 48/50 ===
+Lecture overview
+example: indirect objects
+theory: designing counterfactuals
+example: entity binding
+example: MCQA
+
+=== PAGE 49/50 ===
+Conclusion
+Testing hypothesis through counterfactual pairs
+• Change variable value, change output, rule out alternatives
+The same counterfactual pair can distinguish different hypotheses
+• Because they predict different outputs for the same intervention
+We apply causal abstraction through constructing counterfactuals
+• This can help us discover algorithmic primitives, like pointer-reference 
+mechanism in transformers!
+
+=== PAGE 50/50 ===
+Course timeline
+counterfactual design
+distributed causal abstraction
+guest lecture: Chris Potts
+today
+Wednesday 
+4/29
+Monday 
+5/4
+Wednesday 
+5/13
+Friday 
+5/1project proposal due
+mid project check in
