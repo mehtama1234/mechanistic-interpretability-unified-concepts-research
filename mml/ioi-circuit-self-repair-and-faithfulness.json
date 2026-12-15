@@ -1,0 +1,111 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:ioi-circuit-self-repair-and-faithfulness",
+  "kind": "domain_synthesis",
+  "domain_id": "ioi-circuit-self-repair-and-faithfulness",
+  "title": "Why can removing a major active part of a system leave the final answer almost unchanged?",
+  "question_and_purpose": "Why can a part that pushes strongly toward the right answer show almost zero change when you swap or remove it?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "backup",
+    "offset",
+    "cancel",
+    "freeze",
+    "break"
+  ],
+  "layer_1_plain_answer": "A single knockout looks silent whenever a backup part steps in or a later part adjusts to cancel the edit. Because that hidden offset hides an active worker, a zero effect does not mean the part is unused. To tell a backup from a later offset, you freeze downstream parts while editing one route at a time, and you test where the rule should break. This answer changes when a system has no parallel backup and no downstream feedback, so every active part shows up on a single knockout.",
+  "answer_changing_condition": "In a strictly feed-forward pipeline with no redundant parallel branches and no downstream compensating heads, single-component patching matches direct attribution directly.",
+  "why_ladder": {
+    "what_changed": "Comparing Direct Logit Attribution against single-head patching to uncover the Head 9.6 paradox (+1.18 direct logits vs R = -0.03 total), then adding path patching, distribution-shift failure prediction, and Wang et al.'s three circuit criteria (faithfulness, completeness, minimality).",
+    "why_it_helps": "Separating direct effects from total effects exposes backup heads and downstream self-repair that mask active components, while testing a predicted failure mode (repeating both names shrinks the margin from 3.72 to 1.28) verifies that the circuit relies on the exact cue claimed.",
+    "why_that_matters": "Over-parameterized networks contain redundant backup paths and self-repairing downstream heads that impose a strict boundary constraint on single-site ablation: any circuit claim that ignores completeness, minimality, or failure prediction will misclassify active components or miss hidden backups.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Two generators power a hospital wing with an automatic voltage regulator downstream; shutting off one generator leaves the lights steady either because the backup generator carries the load or because the regulator boosts output to cancel the drop, so you only see the generator's real load when you freeze the regulator or test both generators together.",
+    "disproof_test": "If isolating the proposed circuit while mean-ablating everything outside fails to reproduce the model's score gap (low faithfulness), or if knocking out a subset hurts the isolated circuit much more than the full model (low completeness), or if removing the supposed cue fails to weaken the margin under distribution shift, the circuit claim is disproven."
+  },
+  "familiar_situation": {
+    "example": "A rowing crew where one strong rower stops pulling, yet the boat barely slows because a reserve rower pulls harder and the coxswain adjusts the stroke to offset the imbalance.",
+    "what_analogy_does_not_preserve": "In a rowing boat you can literally see the reserve rower lean in, whereas inside a transformer backup heads and negative name movers interact through continuous 768-dimensional vector sums, requiring path patching and subset ablations to separate parallel backup from active downstream cancellation."
+  },
+  "concepts": [
+    {
+      "word": "backup",
+      "meaning": "A parallel component that stays quiet or minor until a primary component is knocked out."
+    },
+    {
+      "word": "offset",
+      "meaning": "A downstream adjustment that pushes opposite to an edit and shrinks the visible total change."
+    },
+    {
+      "word": "cancel",
+      "meaning": "The net effect when a strong direct write is wiped out by a later opposing response."
+    },
+    {
+      "word": "freeze",
+      "meaning": "Holding selected downstream components fixed so one route of influence can be measured cleanly."
+    },
+    {
+      "word": "break",
+      "meaning": "A predicted drop in performance when an input removes the exact cue the circuit depends on."
+    }
+  ],
+  "relationships": [
+    "Head 9.6 writes +1.18 direct logits (+2.4 swing between clean and counterfactual), yet single-head patching yields R = -0.03 because downstream redundancy or self-repair cancels the change.",
+    "Completeness compares subset knockouts in the proposed circuit against the full model, revealing missed backup components whenever the full model loses less than the circuit.",
+    "Repeating both names removes the IOI circuit's repetition cue and shrinks the mean logit margin by roughly two-thirds (3.72 down to 1.28), confirming a predicted failure boundary."
+  ],
+  "mechanism": [
+    "In GPT-2 Small's IOI circuit, duplicate-token and induction heads mark the repeated name at S2, S-inhibition heads (7.3, 7.9, 8.6, 8.10) carry that signal to END, name movers (9.9, 10.0, 9.6) copy the other name, and negative name movers (10.7, 11.10) dampen overconfidence.",
+    "When a primary name mover is perturbed, either backup name movers (9.7, 10.6, 10.10, 11.2) take over (redundancy) or downstream layers adjust against the perturbation (self-repair / Hydra effect), making total effect much smaller than direct effect.",
+    "Evaluating the circuit rigorously requires path patching to isolate routes, distribution-shift tests to predict failure, and ablation checks for faithfulness, completeness, and minimality."
+  ],
+  "boundary": "Wang et al.'s three criteria (faithfulness, completeness, minimality) are measured on a chosen task template and do not by themselves establish whether the circuit holds across other templates, training seeds, or model families.",
+  "precise_terms": [
+    {
+      "term": "Direct Effect vs. Total Effect",
+      "plain_anchor": "a part's own direct write versus the net output change after later parts offset or cancel it"
+    },
+    {
+      "term": "Self-Repair (Hydra Effect)",
+      "plain_anchor": "downstream components reading a perturbation and adjusting to cancel its effect"
+    },
+    {
+      "term": "Path Patching",
+      "plain_anchor": "editing one component while freezing chosen downstream routes to isolate a single pathway"
+    },
+    {
+      "term": "Faithfulness, Completeness, and Minimality",
+      "plain_anchor": "three ablation checks testing whether a circuit alone reproduces the task, misses no backups, and contains no dead weight"
+    },
+    {
+      "term": "Induction Head",
+      "plain_anchor": "a two-layer head pair that copies the token after an earlier match (A B ... A -> B)"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md",
+    "inspection_scope": "complete_source_read",
+    "source_sha256": "82c9e282a3c13e10d4ae29e46f777bafa6e8318d6b2cd9218d1df252f793ee57",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 20-24: Head 9.6 DLA +1.18 vs R -0.03, Worked Example D redundancy vs self-repair, 26 heads / 7 classes, backup heads 9.7/10.6/10.10/11.2, induction heads, both-names-repeated 100%->86% and LD 3.72->1.28, faithfulness/completeness/minimality, MIB & ACDC)",
+      "raw-material/auto-ingested/09-slides.txt (Pages 8-12: IOI subject pointer mechanism)"
+    ],
+    "verification_lab": "labs/lab04_ioi_circuit_self_repair_and_faithfulness.py",
+    "what_proof_does_not_establish": "The lecture's single-head measurements do not settle whether Head 9.6's cancellation is redundancy or self-repair (path patching is required), do not individually patch heads at S2, and do not verify template-generalization."
+  },
+  "challenge": "An engineer prunes a high-attribution head from a circuit diagram because knocking it out alone changed the score by only 0.03, and then declares the remaining small circuit complete because it matches full-model accuracy on clean prompts. Check this by knocking out subsets of the remaining circuit in both the isolated circuit and the full model: if the full model holds up while the isolated circuit collapses, the pruned head or a hidden backup was carrying real load.",
+  "transfer": {
+    "scenario": "A cloud service has a primary cache node that logs 35% of all direct reads, plus a warm standby replica and an auto-scaler downstream. When an SRE kills the primary cache node alone during a drill, customer latency barely changes, so the SRE concludes the primary cache node is unused dead weight and deletes it from the architecture diagram.",
+    "question": "Why is the SRE's conclusion wrong, and what two tests would reveal the true role of the primary node and the standby?"
+  },
+  "rubric": {
+    "strong": "Explains that near-zero latency change on a single knockout can be caused by backup takeover or downstream auto-scaler offset rather than non-use; proposes freezing the auto-scaler (analogous to path patching) to measure the direct drop and knocking out primary plus standby together (completeness check).",
+    "partial": "Says the standby might have covered for the primary node, without explaining how to separate backup takeover from downstream auto-scaler compensation.",
+    "misconception": "Agrees that because killing the primary node caused no latency spike, it was unused and safe to omit from the system map."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

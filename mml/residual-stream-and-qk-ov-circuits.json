@@ -1,0 +1,111 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:residual-stream-and-qk-ov-circuits",
+  "kind": "domain_synthesis",
+  "domain_id": "residual-stream-and-qk-ov-circuits",
+  "title": "How can we tell which part of a layered model wrote an answer when every layer adds to the same page?",
+  "question_and_purpose": "When dozens of workers keep adding notes onto one shared page, how can you tell which worker wrote the final answer?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "notebook",
+    "note",
+    "look",
+    "copy",
+    "sum"
+  ],
+  "layer_1_plain_answer": "Each layer reads the same shared notebook and adds its own note, so the final page is the sum of every note. A reader splits its job in two: one part decides where to look, and a second part decides what to copy into the notebook. Because the final score is a sum, we can measure each note's direct push toward the answer. This answer changes when an early worker only helps by steering where a later worker will look, leaving no direct push of its own.",
+  "answer_changing_condition": "Direct note accounting fails to credit upstream components whose role is indirect: if an early block changes what a later block looks at without writing directly toward the final answer, its direct contribution reads near zero.",
+  "why_ladder": {
+    "what_changed": "Modeling a transformer as an additive residual stream read and written by factored QK (where-to-look) and OV (what-to-copy) attention circuits, then reading intermediate layers with Logit Lens and per-head writes with frozen-scale Direct Logit Attribution.",
+    "why_it_helps": "Holding the final rescaling factor fixed turns the final logit difference into an exact sum of per-head writes, isolating which late heads write directly toward the answer and which earlier tokens they attend to.",
+    "why_that_matters": "Without decomposing the shared residual sum and separating where-to-look from what-to-copy, the 768-number state across 144 heads remains an unreadable information tangle.",
+    "fundamental_limit": "information",
+    "simple_picture": "A relay team passes one clipboard down twelve desks; each desk reads the clipboard, looks back at earlier index cards, and adds one line of ink, so you can read each desk's line directly—while remembering that an early desk might have only highlighted which card a later desk should read.",
+    "disproof_test": "If holding the final normalization scale fixed fails to make the sum of all block attributions plus the starting embedding equal the model's exact final logit difference, or if an early head with zero direct attribution still flips the answer when intervened on, direct attribution alone is proven incomplete."
+  },
+  "familiar_situation": {
+    "example": "A shared ledger passed down a row of clerks where every clerk adds a line item to the running total, so an auditor can inspect each clerk's line to see who added the largest positive or negative entry.",
+    "what_analogy_does_not_preserve": "In a paper ledger, each clerk's entry can be independent of previous lines, whereas in a transformer every block computes a nonlinear function of everything already in the notebook, and a final rescaling step divides the whole page by its spread before reading the answer."
+  },
+  "concepts": [
+    {
+      "word": "notebook",
+      "meaning": "The shared running state at each word position that every layer reads from and adds to."
+    },
+    {
+      "word": "note",
+      "meaning": "The output vector a single block adds onto the shared state without erasing earlier writes."
+    },
+    {
+      "word": "look",
+      "meaning": "The scoring step that decides which earlier words deserve the most weight."
+    },
+    {
+      "word": "copy",
+      "meaning": "The moving step that extracts content from the chosen earlier words and writes it forward."
+    },
+    {
+      "word": "sum",
+      "meaning": "The combined final page formed by adding the starting entry and every block's note together."
+    }
+  ],
+  "relationships": [
+    "Every attention and feed-forward block adds its note into the residual stream, making the final vector a literal sum of component writes.",
+    "Softmax turns modest score gaps in where-to-look weights into sharp focus, causing a head like 9.9 to place 83.1% of its weight on the unrepeated name.",
+    "Direct logit attribution measures only direct writes to the final score and therefore assigns zero credit to upstream heads that act indirectly by steering later queries or keys."
+  ],
+  "mechanism": [
+    "Each token starts with an initial embedding vector in the shared residual stream and passes through 12 layers of attention and MLP blocks that only add updates.",
+    "Each attention head splits into a QK circuit that scores earlier positions via sharp softmax weights and an OV circuit that copies weighted content back into the stream.",
+    "Applying the unembedding direction after each layer (Logit Lens) shows where the answer emerges, while freezing the final normalization scale splits the final score gap into each head's Direct Logit Attribution."
+  ],
+  "boundary": "Logit Lens heights cannot be compared raw across layers because final normalization rescales different intermediate vector norms (producing a 16.8 peak at layer 9 before settling to 3.90), and DLA plus attention patterns remain purely observational until tested by intervention.",
+  "precise_terms": [
+    {
+      "term": "Residual Stream",
+      "plain_anchor": "the shared 768-number notebook at each token position that every layer reads and adds to"
+    },
+    {
+      "term": "QK Circuit (W_QK)",
+      "plain_anchor": "the where-to-look part of an attention head that scores earlier words"
+    },
+    {
+      "term": "OV Circuit (W_OV)",
+      "plain_anchor": "the what-to-copy part of an attention head that moves content into the notebook"
+    },
+    {
+      "term": "Logit Lens",
+      "plain_anchor": "reading the shared notebook early after each layer to spot where the answer first appears"
+    },
+    {
+      "term": "Direct Logit Attribution (DLA)",
+      "plain_anchor": "splitting the final score sum into each head's direct write with final rescaling held fixed"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/residual-stream-and-qk-ov-circuits.md",
+    "inspection_scope": "complete_source_read",
+    "source_sha256": "6cfcea12c32389534d58df645d1da7cfb5217c89679ce4413014339789590e5b",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 7-14: 768 dims, 144 heads, QK/OV split, Worked Example B 4.0 vs 2.0 -> 0.881, Logit Lens peak 16.8 -> 3.90, DLA 9.9 +3.06 / 10.7 -2.15 / 9.6 +1.18, Head 9.9 attention 83.1% Mary)",
+      "raw-material/auto-ingested/04-slides.txt (Pages 6-12: Logit Lens and lens variants)"
+    ],
+    "verification_lab": "labs/lab02_residual_stream_and_qk_ov_circuits.py",
+    "what_proof_does_not_establish": "Logit Lens, DLA, and attention weights are strictly observational: they cannot credit indirect upstream heads and cannot prove that a high-DLA head is causally relied on without an intervention."
+  },
+  "challenge": "A teammate sees Logit Lens peak at 16.8 after layer 9 and concludes the model was four times more confident at layer 9 than at the final output (3.90), and sees zero DLA for layer 8 heads so concludes layer 8 does nothing. Check both claims by comparing intermediate vector norms under LayerNorm and by intervening on layer 8 heads to see whether layer 9's attention collapses.",
+  "transfer": {
+    "scenario": "In a six-stage newsroom editing desk, each editor appends comments to one shared draft. Editor 5 writes the final headline directly, while Editor 3 only circles the single most important source paragraph so Editor 5 notices it. An audit scores each editor strictly by how many words from their own pen appear in the final headline.",
+    "question": "What score will Editor 3 receive under this direct-word audit, and why would firing Editor 3 still break the headline?"
+  },
+  "rubric": {
+    "strong": "Predicts Editor 3 scores zero under the direct-word audit because they wrote no headline words directly, yet firing Editor 3 breaks the headline because Editor 5 relied on Editor 3's indirect cue to know where to look.",
+    "partial": "Notes that Editor 3 is important for the workflow, without explaining that direct-output accounting structurally blinds itself to indirect routing steps.",
+    "misconception": "Assumes a zero direct-word score proves Editor 3 had no causal effect on the final headline."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

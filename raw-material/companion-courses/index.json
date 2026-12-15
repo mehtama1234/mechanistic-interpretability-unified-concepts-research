@@ -1,0 +1,27 @@
+{
+  "source_kind": "verified_companion_course_summaries",
+  "count": 3,
+  "files": [
+    {
+      "path": "raw-material/companion-courses/arena-chapter1-mech-interp.md",
+      "filename": "arena-chapter1-mech-interp.md",
+      "bytes": 3999,
+      "sha256": "edeccd788693a8461c6e8b9b09dbd255190968d6bd1a899b048f2496f471d9b2",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "raw-material/companion-courses/learn-mech-interp-textbook.md",
+      "filename": "learn-mech-interp-textbook.md",
+      "bytes": 4192,
+      "sha256": "07b56ba9a611d2d2355b1b5fce94ce73898b05613bdc07ef5531ea881411de0e",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "raw-material/companion-courses/stanford-cs221m-spring-2026.md",
+      "filename": "stanford-cs221m-spring-2026.md",
+      "bytes": 6193,
+      "sha256": "65e3fffde3af87e4fc44ecb19ddc786d77612d4bbc3950e61b20e3bb2570d9be",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}

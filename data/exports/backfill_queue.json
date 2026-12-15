@@ -1,29 +1,31 @@
 {
-  "generated_at": "2026-12-15T07:20:27+00:00",
+  "generated_at": "2026-12-15T07:33:33+00:00",
   "domain_id": "mechanistic-interpretability-unified-concepts-research",
   "source_type": "course",
   "drive_subfolder": "mechanistic-interpretability-unified-concepts-research",
-  "files_scanned": 9,
-  "new_files": 9,
+  "files_scanned": 29,
+  "new_files": 20,
   "changed_files": 0,
-  "unchanged_files": 0,
-  "existing_mml_packets": 0,
-  "cluster_count": 1,
+  "unchanged_files": 9,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
   "wave_size": 4,
   "waves": [
     {
       "wave": 1,
       "clusters": [
-        "raw-material"
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
       ]
     }
   ],
   "clusters": [
     {
       "cluster": "raw-material",
-      "file_count": 9,
+      "file_count": 18,
       "new_or_changed": 9,
-      "total_kb": 68.4,
+      "total_kb": 357.6,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
@@ -42,7 +44,59 @@
         "raw-material/auto-ingested/08-slides.txt",
         "raw-material/auto-ingested/09-slides.txt",
         "raw-material/auto-ingested/final-project.txt",
-        "raw-material/auto-ingested/syllabus.txt"
+        "raw-material/auto-ingested/syllabus.txt",
+        "raw-material/companion-courses/arena-chapter1-mech-interp.md",
+        "raw-material/companion-courses/learn-mech-interp-textbook.md",
+        "raw-material/companion-courses/stanford-cs221m-spring-2026.md",
+        "raw-material/frontier-sources/anthropic-circuit-tracing-biology-2025.md",
+        "raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md",
+        "raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md",
+        "raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md",
+        "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.pdf",
+        "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 69.4,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/activation-patching-and-causal-abstraction.md",
+        "research/deep-surveys/evidence-hierarchy-and-shortcuts.md",
+        "research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md",
+        "research/deep-surveys/linear-representation-superposition-and-saes.md",
+        "research/deep-surveys/probe-monitors-reliance-and-safety-limits.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/activation-patching-and-causal-abstraction.md",
+        "research/deep-surveys/evidence-hierarchy-and-shortcuts.md",
+        "research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md",
+        "research/deep-surveys/linear-representation-superposition-and-saes.md",
+        "research/deep-surveys/probe-monitors-reliance-and-safety-limits.md",
+        "research/deep-surveys/residual-stream-and-qk-ov-circuits.md",
+        "research/deep-surveys/steering-concept-erasure-and-mechanistic-shaping.md",
+        "research/deep-surveys/transcoders-crosscoders-and-attribution-graphs.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 3,
+      "new_or_changed": 3,
+      "total_kb": 88.1,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/sota/sota-taxonomy.md",
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/syllabus/unified-course-lecture-structure.md"
+      ],
+      "all_files": [
+        "analysis/sota/sota-taxonomy.md",
+        "analysis/survey/themes-and-3-lens-survey.md",
+        "analysis/syllabus/unified-course-lecture-structure.md"
       ]
     }
   ]

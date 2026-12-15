@@ -1,0 +1,110 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:linear-representation-superposition-and-saes",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "How can a small set of wires store far more ideas than there are wires?",
+  "question_and_purpose": "How can a small bundle of shared wires hold thousands of separate ideas without mixing them into noise?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "wires",
+    "directions",
+    "overlap",
+    "rare",
+    "filter"
+  ],
+  "layer_1_plain_answer": "A small bundle of wires stores extra ideas by pointing each idea along its own slanted directions instead of giving each idea a private wire. Because most ideas are rare on any single sentence, slight overlap between slanted directions stays quiet after a simple cutoff filter. This packing breaks down whenever two overlapping ideas fire at the same time and their signals collide.",
+  "answer_changing_condition": "If overlapping ideas fire together frequently instead of staying rare, their signals collide and the cutoff filter can no longer separate them.",
+  "why_ladder": {
+    "what_changed": "Trained an overcomplete sparse dictionary (Sparse Autoencoder) with an L1 sparsity penalty and unit-norm decoder columns to unpack dense activations into many rarely firing linear directions, instead of reading individual MLP neurons directly.",
+    "why_it_helps": "Individual neurons participate in multiple overlapping concept directions at once, so reading raw neuron values mixes unrelated triggers. Expanding activations into a wider sparse code isolates directions that fire only when a single coherent concept is present.",
+    "why_that_matters": "A transformer layer faces a strict channel-width boundary constraint (for example, 768 numbers per position in GPT-2 Small for hundreds of thousands of concepts). Unpacking overlapping directions reveals the stored concepts that were compressed inside that fixed width.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Three friends share a two-lane desk by angling three folders at 120 degrees. As long as only one friend puts a folder down at a time, a small guard rail ignores the slight negative bump on the other two angles; if two friends drop folders together, the stack jams.",
+    "disproof_test": "If an SAE dictionary fails to reduce activation reconstruction error without losing causal behavior—or if concepts such as days of the week lie on a curved loop where no sparse linear sum reproduces causal interventions—then linear sparse unpacking is insufficient for that concept."
+  },
+  "familiar_situation": {
+    "example": "A small radio tower with only a few frequency bands lets dozens of quiet emergency crews share overlapping channels because almost all crews stay silent at any given minute, and a squelch filter blocks faint bleed-through.",
+    "what_analogy_does_not_preserve": "Radio crews use fixed pre-assigned frequencies, whereas neural networks learn continuous high-dimensional vector directions whose overlap geometry changes with feature importance and sparsity—and some neural concepts form nonlinear circles rather than straight lines."
+  },
+  "concepts": [
+    {
+      "word": "wires",
+      "meaning": "The fixed number of activation slots or neurons available at a model layer."
+    },
+    {
+      "word": "directions",
+      "meaning": "Fixed patterns of weights across all slots that stand for one concept."
+    },
+    {
+      "word": "overlap",
+      "meaning": "Leakage between two non-perpendicular directions when both are read at once."
+    },
+    {
+      "word": "rare",
+      "meaning": "Active on only a tiny fraction of inputs, so collisions seldom happen."
+    },
+    {
+      "word": "filter",
+      "meaning": "A cutoff rule that zeroes out small negative or weak cross-talk."
+    }
+  ],
+  "relationships": [
+    "Narrow layer width forces a model to pack more concept directions than perpendicular axes, causing each individual neuron to fire on unrelated concepts.",
+    "High concept sparsity allows a cutoff filter to suppress small overlap interference whenever only one concept fires at a time.",
+    "An overcomplete sparse dictionary with unit-norm columns trades reconstruction fidelity against sparsity to separate packed directions."
+  ],
+  "mechanism": [
+    "Step 1: Measure how an activation vector approximates a weighted sum of concept directions, producing cross-talk proportional to the cosine overlap between active directions.",
+    "Step 2: Pack more directions than dimensions (such as three directions at 120 degrees in a 2D plane) so a ReLU cutoff cancels the -0.5 overlap whenever one feature is active.",
+    "Step 3: Train a wider encoder-decoder with an L1 sparsity penalty and unit-norm decoder columns to recover monosemantic candidate features, then check causal effect rather than trusting labels alone."
+  ],
+  "boundary": "Superposition fails when overlapping concepts co-occur frequently; linear decomposition misses nonlinear features like circular days of the week; and SAE dictionaries still leave unrecovered 'dark matter' residual error, feature splitting, and feature absorption.",
+  "precise_terms": [
+    {
+      "term": "Linear Representation Hypothesis",
+      "plain_anchor": "storing concepts as fixed slanted directions summed across shared wires"
+    },
+    {
+      "term": "Polysemanticity",
+      "plain_anchor": "one wire responding to several unrelated ideas because directions overlap"
+    },
+    {
+      "term": "Superposition",
+      "plain_anchor": "packing more rare ideas than available wires using nearly perpendicular directions and a cutoff filter"
+    },
+    {
+      "term": "Sparse Autoencoder (SAE)",
+      "plain_anchor": "an extra wide translator trained to rebuild activations using only a few active directions per input"
+    },
+    {
+      "term": "Dark Matter & Feature Absorption",
+      "plain_anchor": "leftover signal the translator misses or a narrow label swallowing a broader one"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/linear-representation-superposition-and-saes.md",
+    "source_sha256": "873b13425a680b89e91a82c107ed19725ecc782edfcfde978e5302974d60c10e",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 25-28, 32)",
+      "raw-material/auto-ingested/04-slides.txt (Pages 13-22)"
+    ],
+    "what_proof_does_not_establish": "SAE feature dashboards prove correlation with text or image triggers, not causal use by the model; SAEs do not guarantee a unique ground-truth basis, and MoE neuron sparsity results in Qwen3.6-35B-A3B do not automatically generalize to dense transformers."
+  },
+  "challenge": "If Tigges et al. (2026) found that routed neurons in a Mixture-of-Experts model are 92% causally sparse per input and often dominated by one mode, does that disprove superposition? Check: no—sparse expert routing already separates tokens across experts, and an average of 2.8 modes per pole still leaves multi-concept overlap; testing dense vs. MoE layers under matched intervention checks resolves how much cleanliness comes from routing.",
+  "transfer": {
+    "scenario": "A warehouse uses 10 barcode scanners to track 60 rare chemical hazards by assigning each hazard an overlapping pattern across scanners, with a threshold that ignores weak stray reflections. A new factory process starts shipping four hazards in the same crate every day.",
+    "question": "What happens to the warehouse alarm system, and what guard or redesign is needed?"
+  },
+  "rubric": {
+    "strong": "Predicts that simultaneous co-occurrence will cause overlapping scanner patterns to add up past the threshold, triggering false or distorted alarms, because overlapping codes rely on rarity; proposes dedicating orthogonal channels to frequently co-occurring hazards or widening the decoding dictionary.",
+    "partial": "Notes that the alarms will get noisy or confuse chemicals when crates are full, without tying the failure to the loss of sparsity and additive overlap.",
+    "misconception": "Assumes raising the threshold alone will cleanly separate all four co-occurring hazards without missing real signals."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:evidence-hierarchy-and-shortcuts",
+  "kind": "domain_synthesis",
+  "domain_id": "evidence-hierarchy-and-shortcuts",
+  "title": "Why can two models score the same on a test while one breaks in a new setting?",
+  "question_and_purpose": "Why can two models give the exact same right answers on a practice test while one falls apart in a new place?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "clue",
+    "shortcut",
+    "test",
+    "change",
+    "proof"
+  ],
+  "layer_1_plain_answer": "A test score only shows what a system guessed, not which clue it used. One system may read the real cause while another uses a hidden shortcut that happens to match in the same room. Making a deliberate change to an inner step is the only proof that the system truly relies on that clue. This answer changes when the shortcut cue stays locked to the true label in every future setting, which rarely holds in real life.",
+  "answer_changing_condition": "If a spurious cue remained permanently tied to the true label across every future deployment environment, behavioral test scores alone would stay high, though the system would still fail the moment that background correlation breaks.",
+  "why_ladder": {
+    "what_changed": "Moving from output-only accuracy checks and passive decoding probes up a five-rung evidence ladder to controlled internal interventions measured with linear score gaps on minimal single-word prompt pairs.",
+    "why_it_helps": "Comparing two normal prompts that differ by one word isolates the exact internal signal carrying the decision, and swapping that internal value directly separates cues the model actually reads from cues that merely sit alongside the answer.",
+    "why_that_matters": "Output scores and passive probes cannot reveal whether a model depends on genuine evidence or a brittle background cue, leaving an information blind spot that breaks when the environment shifts.",
+    "fundamental_limit": "information",
+    "simple_picture": "Two students ace the same spelling quiz, one by knowing the words and one by peeking at a corner mark on the teacher's flashcards; only removing or swapping that corner mark reveals who actually learned to spell.",
+    "disproof_test": "If swapping an internal activation claimed to carry the genuine signal leaves the model's output unchanged across minimal prompt pairs while swapping an unrelated background marker flips the answer, the genuine-mechanism claim is disproven."
+  },
+  "familiar_situation": {
+    "example": "A doctor reads lung shadows on a chest X-ray, while a second reader only checks a stamped hospital label from a ward with sicker patients; both score the same inside that hospital network, yet the label-reader fails at a new clinic.",
+    "what_analogy_does_not_preserve": "In a neural network, genuine evidence and shortcut cues are not separate printed stamps on paper; both are mixed across millions of continuous weights and shared internal numbers, so finding them requires targeted internal swaps rather than visual inspection."
+  },
+  "concepts": [
+    {
+      "word": "clue",
+      "meaning": "A piece of information inside an input that points toward an answer."
+    },
+    {
+      "word": "shortcut",
+      "meaning": "An easy background cue that matches the answer during practice but breaks when the setting changes."
+    },
+    {
+      "word": "test",
+      "meaning": "A check of final answers that can hide which internal clue produced them."
+    },
+    {
+      "word": "change",
+      "meaning": "A deliberate edit to an inner step used to see whether the final answer moves."
+    },
+    {
+      "word": "proof",
+      "meaning": "Evidence that an inner step truly drives the answer rather than merely accompanying it."
+    }
+  ],
+  "relationships": [
+    "Shortcut cues match genuine evidence inside the training distribution, causing behavioral test accuracy to tie while failing under distribution shift.",
+    "Passive probes read decodable information from activations, whereas deliberate internal interventions test whether downstream layers actually use that information.",
+    "Raw score gaps remain linear and unsaturated near extreme confidence, whereas probabilities flatten near zero and one and hide large internal changes."
+  ],
+  "mechanism": [
+    "Start with a behavior where two normal inputs differ by exactly one meaningful token (such as swapping the repeated name in an indirect-object sentence).",
+    "Measure the raw score gap between the two candidate answers rather than a saturated probability so internal changes remain visible and additive.",
+    "Climb the evidence ladder past output checks, input attribution, and passive probing until an intentional internal intervention predicts and verifies how the score gap shifts."
+  ],
+  "boundary": "Even a clean causal intervention only proves how the model behaves under that specific contrast and template; it does not automatically prove the same mechanism holds on unseen phrasing or other model families.",
+  "precise_terms": [
+    {
+      "term": "Shortcut Learning",
+      "plain_anchor": "relying on an easy background shortcut cue that breaks in a new setting"
+    },
+    {
+      "term": "Hierarchy of Evidence",
+      "plain_anchor": "five-step ladder from watching test answers up to proof by internal change"
+    },
+    {
+      "term": "Linear Probe",
+      "plain_anchor": "a small reader checking whether a clue can be read out, without proving the model uses it"
+    },
+    {
+      "term": "Indirect Object Identification (IOI)",
+      "plain_anchor": "a sentence test where changing one repeated name flips which person receives the object"
+    },
+    {
+      "term": "Logit Difference (LD)",
+      "plain_anchor": "the raw gap between two answer scores before probability squashing hides large shifts"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/evidence-hierarchy-and-shortcuts.md",
+    "inspection_scope": "complete_source_read",
+    "source_sha256": "01d42d3c96db6c84c0db9358143f1ba6e549d8b124ef6f5f5dc78ab8986da296",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 1-6, 14: X-ray shortcut, 5-rung ladder, 160 IOI pairs, LD +3.90 / -3.97 = 7.86, Worked Example A LD=3 -> 0.953)",
+      "raw-material/auto-ingested/04-slides.txt (Pages 1-12: probing and reading activations)",
+      "raw-material/auto-ingested/05-slides.txt (Page 2: Saphra & Wiegreffe 2024 taxonomy)"
+    ],
+    "verification_lab": "labs/lab01_evidence_hierarchy_and_shortcuts.py",
+    "what_proof_does_not_establish": "Passing behavioral checks on the 160 single-template IOI prompt pairs in GPT-2 Small does not establish which internal heads carry the answer or whether the same mechanism generalizes to other sentence templates."
+  },
+  "challenge": "A colleague argues that because a linear classifier decodes the true lung feature with 99% accuracy from layer 6 activations, the model must be using the lung feature. Check this by intervening on the lung feature versus the hospital tag: if the output follows the tag and ignores the edited lung feature, the probe only detected unused passenger information.",
+  "transfer": {
+    "scenario": "A loan-screening model achieves 96% accuracy on historical branch data, and a classifier trained on its middle-layer activations easily decodes applicant income. However, every high-approval branch in the training data also used a distinct four-digit form prefix.",
+    "question": "What could go wrong when deploying the model to a newly acquired branch with a different form prefix, and what check is missing before trusting the middle-layer income readout?"
+  },
+  "rubric": {
+    "strong": "Predicts that accuracy can collapse at the new branch if the model relies on the form-prefix shortcut, notes that decodable income in middle layers does not prove causal use, and requires an intervention swapping the form prefix versus income activations.",
+    "partial": "Warns that the new branch might have lower accuracy due to the form prefix, but treats the high middle-layer income readout as evidence that the model already uses income.",
+    "misconception": "Assumes 96% historical accuracy plus a 99% middle-layer income readout guarantees the model uses income rather than the form prefix."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

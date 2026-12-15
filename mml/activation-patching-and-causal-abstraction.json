@@ -1,0 +1,113 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:activation-patching-and-causal-abstraction",
+  "kind": "domain_synthesis",
+  "domain_id": "activation-patching-and-causal-abstraction",
+  "title": "How do we prove which internal step actually carries a decision instead of just moving along with it?",
+  "question_and_purpose": "How can you prove which inner part of a machine actually carries a decision rather than merely moving in step with it?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "pair",
+    "swap",
+    "shift",
+    "path",
+    "check"
+  ],
+  "layer_1_plain_answer": "Take a pair of normal inputs that differ in one detail and lead to opposite answers. Run one input, swap in a single inner value from the other run, and check how much the final answer shifts back. Tracking where that swap restores the answer maps the true path of the decision through layers and positions. This answer changes when a swap tests the wrong spot or when a backup part cancels the shift downstream.",
+  "answer_changing_condition": "A single-site swap reads zero whenever you patch the wrong token position (such as checking the final token for an early-token detector) or when downstream nonlinear interactions or backups absorb the edit.",
+  "why_ladder": {
+    "what_changed": "Replacing crude zero-ablation with counterfactual activation patching (interchange interventions) normalized by recovered fraction R, paired with formal causal abstraction alignment and three-criterion counterfactual design.",
+    "why_it_helps": "Swapping an activation from a valid minimal-contrast run keeps every number inside the model's real operating range and isolates the exact causal mediator carrying the single differing variable from its source token to the final prediction.",
+    "why_that_matters": "In deep multi-layer networks, a signal can sit at one token for seven layers before moving to the output position and passing through nonlinear feedback; without targeted swaps at each layer and position, we cannot trace when and where causal influence actually propagates.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Two identical thermostats are set to different rooms; instead of ripping out wires, you swap one circuit board from the warm thermostat into the cool one and watch whether the heater clicks on, proving that board carries the temperature setting.",
+    "disproof_test": "If swapping the proposed causal variable between base and source inputs that satisfy all three counterfactual criteria fails to match the high-level algorithm's predicted output shift (low Interchange Intervention Accuracy), the proposed causal alignment is disproven."
+  },
+  "familiar_situation": {
+    "example": "Troubleshooting two identical audio mixers with different EQ settings by swapping one plug-in filter card from mixer A into mixer B to see whether the sound changes, rather than yanking the card out and shorting the circuit to silence.",
+    "what_analogy_does_not_preserve": "Swapping a physical mixer card usually adds linearly with other cards, whereas in a neural network patching multiple heads together need not equal the sum of their separate effects (three name movers together recover 0.36 versus a 0.31 sum), and first-order linear approximations break near sharp softmax switches."
+  },
+  "concepts": [
+    {
+      "word": "pair",
+      "meaning": "Two normal inputs that differ in exactly one meaningful detail so their answers flip."
+    },
+    {
+      "word": "swap",
+      "meaning": "Copying one internal value from one run into the other while leaving every other part alone."
+    },
+    {
+      "word": "shift",
+      "meaning": "The fraction of the full answer gap restored after making the swap."
+    },
+    {
+      "word": "path",
+      "meaning": "The sequence of layers and word positions through which the deciding signal travels."
+    },
+    {
+      "word": "check",
+      "meaning": "Testing whether the swapped run matches the exact output predicted by a candidate rule."
+    }
+  ],
+  "relationships": [
+    "Residual-stream patching across 180 layer-position sites shows the deciding signal stays at S2 through layer 7 before moving to END in layers 8 and 9.",
+    "First-order Taylor attribution patching estimates all sites in one forward and backward pass, but diverges from exact patching across sharp attention softmax nonlinearities.",
+    "Counterfactual pairs isolate a target variable only when they change the variable, change the intervened output, and rule out rival variable hypotheses."
+  ],
+  "mechanism": [
+    "Run a clean prompt and a single-token counterfactual twin, caching all internal activations and computing the baseline logit gap (7.86 logits on the 160 IOI pairs).",
+    "Re-run the counterfactual prompt while swapping in one clean activation at a chosen layer, head, or rotated subspace, then compute the recovered fraction R.",
+    "Verify candidate high-level algorithms (such as a carry bit in addition or a positional subject pointer in IOI) by checking whether interchange interventions match the symbolic model's exact counterfactual outputs."
+  ],
+  "boundary": "A zero recovered fraction at the final token does not rule out a head that acts at an earlier token (head 0.1 scores 0.00 at END while acting at S2), and symmetric denoising/noising pairs do not provide independent confirmation.",
+  "precise_terms": [
+    {
+      "term": "Activation Patching (Interchange Intervention)",
+      "plain_anchor": "swapping one internal activation from a valid paired run to measure causal shift"
+    },
+    {
+      "term": "Recovered Fraction (R)",
+      "plain_anchor": "the fraction of the full clean-to-counterfactual answer gap restored by a swap"
+    },
+    {
+      "term": "Attribution Patching",
+      "plain_anchor": "a fast linear approximation to all swaps at once that must be checked by exact patching near sharp switches"
+    },
+    {
+      "term": "Causal Abstraction",
+      "plain_anchor": "checking whether swapping a neural subspace matches swapping a variable in a clear step-by-step rule"
+    },
+    {
+      "term": "Distributed Alignment Search (DAS)",
+      "plain_anchor": "finding a rotated internal direction whose swaps match the target rule while keeping model weights frozen"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/activation-patching-and-causal-abstraction.md",
+    "inspection_scope": "complete_source_read",
+    "source_sha256": "c687ab11b811d505d505a05ef8828a5d5de9d7fe2db5ca10b00bbf0d7289c1e5",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 15-19: recovered fraction R, attribution patching, 180-site S2->END map, head-level patching with 1000-bootstrap CIs, Head 9.9 worked calc 1.75/7.86=0.22, non-additivity 0.36 vs 0.31, Head 0.1 zero at END)",
+      "raw-material/auto-ingested/05-slides.txt (Pages 11-28: Causal Mediation, Causal Abstraction, two-digit addition carry C, DAS, DBM)",
+      "raw-material/auto-ingested/08-slides.txt (Pages 1-25: Causal Mediation Analysis, LogOdds, Eiffel/Tokyo Tower)",
+      "raw-material/auto-ingested/09-slides.txt (Pages 8-20: IOI pointer #3->#1 counterfactual, 3 criteria for counterfactual design)"
+    ],
+    "verification_lab": "labs/lab03_activation_patching_and_causal_abstraction.py",
+    "what_proof_does_not_establish": "Single-site patching cannot by itself distinguish redundancy from downstream self-repair, and causal abstraction criteria are always relative to the candidate symbolic algorithm being tested."
+  },
+  "challenge": "A researcher runs zero ablation on a middle-layer attention head, sees the model output gibberish, and declares that head the sole home of the reasoning circuit. Check this by replacing zero ablation with a counterfactual swap from a normal twin prompt: if the swap keeps the model coherent and shifts the answer by only 0.05, zero ablation was merely knocking the network off its operating manifold.",
+  "transfer": {
+    "scenario": "A logistics warehouse processes orders across three stations: intake, sorting, and packing. To test whether Station 2's barcode scanner controls the shipping label, an engineer unplugs Station 2's power cable, halting the entire belt, and concludes the scanner computes the whole route. Meanwhile, a second engineer only checks the scanner at Station 3 after packing.",
+    "question": "Why are both tests flawed, and what minimal swap test would actually isolate whether Station 2's scanner carries the destination code?"
+  },
+  "rubric": {
+    "strong": "Identifies that unplugging power is like zero ablation (breaking downstream operation out of distribution) while checking Station 3 tests the wrong position; proposes swapping the scanner's valid destination signal from a twin order at Station 2 and checking whether the final label flips cleanly.",
+    "partial": "Recognizes that unplugging the machine is too destructive, but does not design a valid paired-order swap at the right station.",
+    "misconception": "Accepts that halting the belt proves Station 2 computes the entire route, or that finding no signal at Station 3 proves the scanner is unused."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

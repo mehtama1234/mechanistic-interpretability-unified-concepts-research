@@ -1,0 +1,1041 @@
+{
+  "schema_version": "1.0",
+  "repo": "mehtama1234/mechanistic-interpretability-unified-concepts-research",
+  "title": "Mechanistic Interpretability — SHA-256 Pinned Sources, Courses & Canonical Papers Ledger",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "inspection_scope": "complete_source_read",
+  "local_ingested_files": [
+    {
+      "id": "uploaded:lecture_notes_pdf",
+      "category": "uploaded_primary_lecture_notes",
+      "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.pdf",
+      "sha256": "6b914839f84671a40821fc82eae02de19a5a49a89d59895dcb4922651347e109",
+      "bytes": 203166,
+      "pages": 43,
+      "inspection_scope": "complete_source_read",
+      "description": "Mechanistic Interpretability: Opening the Black Box of Transformers (Slides 1-39, 43 pages, GPT-2 Small IOI measurements on 160 prompt pairs, SAEs, transcoders, steering, mechanistic shaping, and probe monitor limits)."
+    },
+    {
+      "id": "uploaded:lecture_notes_txt",
+      "category": "uploaded_primary_lecture_notes",
+      "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+      "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+      "bytes": 59591,
+      "pages": 43,
+      "inspection_scope": "complete_source_read",
+      "description": "Full extracted text of Mechanistic_Interpretability_Lecture_Notes.pdf (Pages 1-43, Slides 1-39)."
+    },
+    {
+      "id": "uploaded:index_json",
+      "category": "uploaded_manifest",
+      "path": "raw-material/uploaded/index.json",
+      "sha256": "321b1b75901c4dcb5f48824bd19c338372cb291ad8425a3a83b18ca6669e0f8f",
+      "bytes": 541,
+      "inspection_scope": "complete_source_read",
+      "description": "Manifest pinning uploaded lecture notes PDF and extracted text SHA-256 hashes."
+    },
+    {
+      "id": "cs221m:syllabus",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/syllabus.pdf",
+      "path": "raw-material/auto-ingested/syllabus.txt",
+      "sha256": "827f78c5cb5c9f47cb383885aaec2619e7cb92dea28e4d33403b4f0adf501d04",
+      "bytes": 4059,
+      "pages": 2,
+      "inspection_scope": "complete_source_read",
+      "description": "Stanford CS 221M course syllabus covering probing, steering, causal abstraction, and sparse autoencoders."
+    },
+    {
+      "id": "cs221m:final_project",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/final-project.pdf",
+      "path": "raw-material/auto-ingested/final-project.txt",
+      "sha256": "68b5c4e698d23a1a4d3425aedd69bdb5bdadeac1e5deb5c4a3e5eddb8de461b0",
+      "bytes": 4092,
+      "pages": 2,
+      "inspection_scope": "complete_source_read",
+      "description": "Stanford CS 221M final project specification and NNSight walkthrough examples (Geometry of Truth, Dual Route Induction, Demystifying Memorization)."
+    },
+    {
+      "id": "cs221m:02_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/02_slides.pdf",
+      "path": "raw-material/auto-ingested/02-slides.txt",
+      "sha256": "93d03e75e1565cd9f36ad9b8e041deb3db326f516f6dcee5067edff5dae8c117",
+      "bytes": 6832,
+      "pages": 41,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Week 1 Lecture 2: Review of Language Models (transformer residual stream, attention, logits)."
+    },
+    {
+      "id": "cs221m:03_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/03_slides.pdf",
+      "path": "raw-material/auto-ingested/03-slides.txt",
+      "sha256": "4eb5804de42ae821f3c5f3bef2849d71f16cb87c756c8779e76379ec3d6c19a4",
+      "bytes": 11689,
+      "pages": 45,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Lecture 3: Behavioral evaluation limits, shortcuts, Dynabench, HANS syntactic heuristics, adversarial reading comprehension, GSM-Symbolic, and Winoground."
+    },
+    {
+      "id": "cs221m:04_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/04_slides.pdf",
+      "path": "raw-material/auto-ingested/04-slides.txt",
+      "sha256": "aed3c99591375c032f0eae0d199dea47f45e6964a63ea4b0156620c19cbbe79c",
+      "bytes": 8471,
+      "pages": 38,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Week 2 Lecture 4: Probes — inspecting the inner workings of neural networks (lenses, linear representations, probing limits)."
+    },
+    {
+      "id": "cs221m:05_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/05_slides.pdf",
+      "path": "raw-material/auto-ingested/05-slides.txt",
+      "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+      "bytes": 6646,
+      "pages": 36,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Guest/Core Lecture 5 (Atticus Geiger): The Emerging Causal Paradigm in Mechanistic Interpretability (causal abstraction, DAS, model control)."
+    },
+    {
+      "id": "cs221m:06_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/06_slides.pdf",
+      "path": "raw-material/auto-ingested/06-slides.txt",
+      "sha256": "ed92483ee158b89c78765eaab8a113b0778416af681329df57afe890e2ed22ec",
+      "bytes": 9143,
+      "pages": 36,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Week 3 Lecture 5/6: Interventions — surgically editing the internals of neural networks (INLP, LEACE, steering, attention knockout, ROME, sparse feature circuits)."
+    },
+    {
+      "id": "cs221m:08_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/08_slides.pdf",
+      "path": "raw-material/auto-ingested/08-slides.txt",
+      "sha256": "c7238a9b835ad74f722e8998a5e92e3b028210e25058e1533bd9da748655fac0",
+      "bytes": 7052,
+      "pages": 45,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Week 4 Lecture 8: Causal Mediation Analysis (ablation, interchange interventions, steering, information flow, entity binding)."
+    },
+    {
+      "id": "cs221m:09_slides",
+      "category": "course_material",
+      "course": "Stanford CS 221M: Mechanistic Interpretability",
+      "source_url": "https://cs221m.github.io/materials/09_slides.pdf",
+      "path": "raw-material/auto-ingested/09-slides.txt",
+      "sha256": "ed9c7dfee06cebb22cbafb0941bd8c36800fb848deff8dc3653d9ed47ccab51c",
+      "bytes": 12017,
+      "pages": 50,
+      "inspection_scope": "selected_sections_read",
+      "description": "CS 221M Week 5 Lecture 9: Designing Counterfactuals for Causal Abstraction (pointers, IOI, lookbacks for belief tracking, mixing mechanisms)."
+    },
+    {
+      "id": "cs221m:index_json",
+      "category": "course_manifest",
+      "path": "raw-material/auto-ingested/index.json",
+      "sha256": "5d987a12deb3057898bd2d1c424f95aa61b48b7168b103a5537de4e70b351f9f",
+      "bytes": 2433,
+      "inspection_scope": "complete_source_read",
+      "description": "Manifest pinning all auto-ingested Stanford CS 221M slide decks and syllabus SHA-256 hashes."
+    }
+  ],
+  "canonical_papers": [
+    {
+      "id": "geirhos-2020-shortcuts",
+      "authors": "Geirhos, R., et al.",
+      "year": 2020,
+      "title": "Shortcut learning in deep neural networks",
+      "venue": "Nature Machine Intelligence 2, 665-673",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 2 (Page 2)"
+        }
+      ]
+    },
+    {
+      "id": "degrave-2021-radiograph-shortcuts",
+      "authors": "DeGrave, A., Janizek, J., and Lee, S.-I.",
+      "year": 2021,
+      "title": "AI for radiographic COVID-19 detection selects shortcuts over signal",
+      "venue": "Nature Machine Intelligence 3, 610-619",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 2 (Page 2)"
+        }
+      ]
+    },
+    {
+      "id": "olah-2020-zoom-in",
+      "authors": "Olah, C., et al.",
+      "year": 2020,
+      "title": "Zoom in: an introduction to circuits",
+      "venue": "Distill",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts", "linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 3 (Page 3), Slide 25 (Page 28)"
+        }
+      ]
+    },
+    {
+      "id": "olah-2022-variables-bases",
+      "authors": "Olah, C.",
+      "year": 2022,
+      "title": "Mechanistic interpretability, variables, and the importance of interpretable bases",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts", "linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 3 (Page 3)"
+        }
+      ]
+    },
+    {
+      "id": "elhage-2021-transformer-circuits",
+      "authors": "Elhage, N., et al.",
+      "year": 2021,
+      "title": "A mathematical framework for transformer circuits",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["residual-stream-and-qk-ov-circuits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 8 (Page 9), Slide 9 (Page 11), Slide 12 (Page 14)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "olsson-2022-induction-heads",
+      "authors": "Olsson, C., et al.",
+      "year": 2022,
+      "title": "In-context learning and induction heads",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["residual-stream-and-qk-ov-circuits", "ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 21 (Page 23)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "belrose-2023-tuned-lens",
+      "authors": "Belrose, N., et al.",
+      "year": 2023,
+      "title": "Eliciting latent predictions from transformers with the tuned lens",
+      "venue": "arXiv:2303.08112",
+      "arxiv": "2303.08112",
+      "topic_ids": ["residual-stream-and-qk-ov-circuits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 11 (Page 13)"
+        }
+      ]
+    },
+    {
+      "id": "wang-2023-ioi",
+      "authors": "Wang, K., Variengien, A., Conmy, A., Shlegeris, B., and Steinhardt, J.",
+      "year": 2023,
+      "title": "Interpretability in the wild: a circuit for indirect object identification in GPT-2 small",
+      "venue": "ICLR 2023",
+      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness", "activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slides 5, 12, 18, 21, 23 (Pages 5, 14, 19, 22-25)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        },
+        {
+          "path": "raw-material/auto-ingested/09-slides.txt",
+          "sha256": "ed9c7dfee06cebb22cbafb0941bd8c36800fb848deff8dc3653d9ed47ccab51c",
+          "location": "CS 221M Lecture 9"
+        }
+      ]
+    },
+    {
+      "id": "vig-2020-causal-mediation",
+      "authors": "Vig, J., et al.",
+      "year": 2020,
+      "title": "Investigating gender bias in language models using causal mediation analysis",
+      "venue": "NeurIPS 2020",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 15 (Page 16)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "heimersheim-nanda-2024-patching",
+      "authors": "Heimersheim, S., and Nanda, N.",
+      "year": 2024,
+      "title": "How to use and interpret activation patching",
+      "venue": "arXiv:2404.15255",
+      "arxiv": "2404.15255",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 6 (Page 7), Slide 16 (Page 18)"
+        }
+      ]
+    },
+    {
+      "id": "zhang-nanda-2024-best-practices",
+      "authors": "Zhang, F., and Nanda, N.",
+      "year": 2024,
+      "title": "Towards best practices of activation patching in language models",
+      "venue": "ICLR 2024",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 16 (Page 18)"
+        }
+      ]
+    },
+    {
+      "id": "kramar-2024-atp-star",
+      "authors": "Kramar, J., et al.",
+      "year": 2024,
+      "title": "AtP*: an efficient and scalable method for localizing LLM behaviour to components",
+      "venue": "arXiv:2403.00745",
+      "arxiv": "2403.00745",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 16 (Page 18)"
+        }
+      ]
+    },
+    {
+      "id": "goldowsky-dill-2023-path-patching",
+      "authors": "Goldowsky-Dill, N., et al.",
+      "year": 2023,
+      "title": "Localizing model behavior with path patching",
+      "venue": "arXiv:2304.05969",
+      "arxiv": "2304.05969",
+      "topic_ids": ["activation-patching-and-causal-abstraction", "ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 20 (Page 22)"
+        }
+      ]
+    },
+    {
+      "id": "geiger-2021-causal-abstraction",
+      "authors": "Geiger, A., Lu, H., Icard, T., and Potts, C.",
+      "year": 2021,
+      "title": "Causal Abstractions of Neural Networks",
+      "venue": "NeurIPS 2021",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/08-slides.txt",
+          "sha256": "c7238a9b835ad74f722e8998a5e92e3b028210e25058e1533bd9da748655fac0",
+          "location": "CS 221M Lecture 8 (Page 3)"
+        }
+      ]
+    },
+    {
+      "id": "geiger-2024-das",
+      "authors": "Geiger, A., Wu, Z., Potts, C., Icard, T., and Goodman, N.",
+      "year": 2024,
+      "title": "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations (DAS)",
+      "venue": "CLeaR 2024 (Localizing Causal Variables to Linear Subspaces with SGD)",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "geiger-2025-causal-abstraction-theory",
+      "authors": "Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S., Huang, J., Arora, A., Wu, Z., Goodman, N., Potts, C., and Icard, T.",
+      "year": 2025,
+      "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability",
+      "venue": "JMLR 2025 (Geiger et al. 2025a; 2025b)",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "mcgrath-2023-hydra",
+      "authors": "McGrath, T., et al.",
+      "year": 2023,
+      "title": "The Hydra effect: emergent self-repair in language model computations",
+      "venue": "arXiv:2307.15771",
+      "arxiv": "2307.15771",
+      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 20 (Page 21)"
+        }
+      ]
+    },
+    {
+      "id": "rushing-nanda-2024-self-repair",
+      "authors": "Rushing, C., and Nanda, N.",
+      "year": 2024,
+      "title": "Explorations of self-repair in language models",
+      "venue": "ICML 2024",
+      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 20 (Pages 21-22)"
+        }
+      ]
+    },
+    {
+      "id": "conmy-2023-acdc",
+      "authors": "Conmy, A., et al.",
+      "year": 2023,
+      "title": "Towards automated circuit discovery for mechanistic interpretability",
+      "venue": "NeurIPS 2023",
+      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 23 (Page 25)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "mueller-2025-mib",
+      "authors": "Mueller, A., et al.",
+      "year": 2025,
+      "title": "MIB: a mechanistic interpretability benchmark",
+      "venue": "ICML 2025",
+      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 23 (Page 25)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "elhage-2022-superposition",
+      "authors": "Elhage, N., et al.",
+      "year": 2022,
+      "title": "Toy models of superposition",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 26 (Page 29)"
+        }
+      ]
+    },
+    {
+      "id": "park-2024-linear-representation",
+      "authors": "Park, K., Choe, Y. J., and Veitch, V.",
+      "year": 2024,
+      "title": "The linear representation hypothesis and the geometry of large language models",
+      "venue": "ICML 2024",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 25 (Page 27)"
+        },
+        {
+          "path": "raw-material/auto-ingested/04-slides.txt",
+          "sha256": "aed3c99591375c032f0eae0d199dea47f45e6964a63ea4b0156620c19cbbe79c",
+          "location": "CS 221M Lecture 4"
+        }
+      ]
+    },
+    {
+      "id": "engels-2024-nonlinear-features",
+      "authors": "Engels, J., et al.",
+      "year": 2024,
+      "title": "Not all language model features are linear",
+      "venue": "arXiv:2405.14860",
+      "arxiv": "2405.14860",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 25 (Page 28)"
+        }
+      ]
+    },
+    {
+      "id": "bricken-2023-monosemanticity",
+      "authors": "Bricken, T., et al.",
+      "year": 2023,
+      "title": "Towards monosemanticity: decomposing language models with dictionary learning",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 25 (Pages 27-28), Slide 27 (Pages 29-31)"
+        }
+      ]
+    },
+    {
+      "id": "cunningham-2023-saes",
+      "authors": "Cunningham, H., et al.",
+      "year": 2023,
+      "title": "Sparse autoencoders find highly interpretable features in language models",
+      "venue": "arXiv:2309.08600",
+      "arxiv": "2309.08600",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Page 31)"
+        }
+      ]
+    },
+    {
+      "id": "templeton-2024-scaling-monosemanticity",
+      "authors": "Templeton, A., et al.",
+      "year": 2024,
+      "title": "Scaling monosemanticity: extracting interpretable features from Claude 3 Sonnet",
+      "venue": "Transformer Circuits Thread",
+      "topic_ids": ["linear-representation-superposition-and-saes", "steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 28 (Pages 32-33), Slide 30 (Pages 34-35)"
+        }
+      ]
+    },
+    {
+      "id": "gao-2024-topk-saes",
+      "authors": "Gao, L., et al.",
+      "year": 2024,
+      "title": "Scaling and evaluating sparse autoencoders",
+      "venue": "arXiv:2406.04093",
+      "arxiv": "2406.04093",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Page 31)"
+        }
+      ]
+    },
+    {
+      "id": "rajamanoharan-2024-jumprelu",
+      "authors": "Rajamanoharan, S., et al.",
+      "year": 2024,
+      "title": "Jumping ahead: improving reconstruction fidelity with JumpReLU sparse autoencoders",
+      "venue": "arXiv:2407.14435",
+      "arxiv": "2407.14435",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Page 31)"
+        }
+      ]
+    },
+    {
+      "id": "chanin-2024-absorption",
+      "authors": "Chanin, D., et al.",
+      "year": 2024,
+      "title": "A is for absorption: studying feature splitting and absorption in sparse autoencoders",
+      "venue": "arXiv:2409.14507",
+      "arxiv": "2409.14507",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Page 31)"
+        }
+      ]
+    },
+    {
+      "id": "dunefsky-2024-transcoders",
+      "authors": "Dunefsky, J., Chlenski, P., and Nanda, N.",
+      "year": 2024,
+      "title": "Transcoders find interpretable LLM feature circuits",
+      "venue": "NeurIPS 2024",
+      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Page 31)"
+        }
+      ]
+    },
+    {
+      "id": "marks-2024-sparse-feature-circuits",
+      "authors": "Marks, S., et al.",
+      "year": 2024,
+      "title": "Sparse feature circuits: discovering and editing interpretable causal graphs in language models",
+      "venue": "arXiv:2403.19647",
+      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs", "ioi-circuit-self-repair-and-faithfulness"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/06-slides.txt",
+          "sha256": "ed92483ee158b89c78765eaab8a113b0778416af681329df57afe890e2ed22ec",
+          "location": "CS 221M Lecture 6"
+        }
+      ]
+    },
+    {
+      "id": "ameisen-2025-circuit-tracing",
+      "authors": "Ameisen, E., et al.",
+      "year": 2025,
+      "title": "Circuit tracing: revealing computational graphs in language models",
+      "venue": "Transformer Circuits Thread (Anthropic)",
+      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Pages 31-32)"
+        }
+      ]
+    },
+    {
+      "id": "lindsey-2025-biology-llm",
+      "authors": "Lindsey, J., et al.",
+      "year": 2025,
+      "title": "On the biology of a large language model",
+      "venue": "Transformer Circuits Thread (Anthropic)",
+      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 27 (Pages 31-32)"
+        }
+      ]
+    },
+    {
+      "id": "tigges-2026-neurons-basis",
+      "authors": "Tigges, C., et al.",
+      "year": 2026,
+      "title": "Neurons as an interpretable basis",
+      "venue": "Goodfire Research, November 10, 2026",
+      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 32 (Pages 36-37)"
+        }
+      ]
+    },
+    {
+      "id": "turner-2023-activation-addition",
+      "authors": "Turner, A., et al.",
+      "year": 2023,
+      "title": "Activation addition: steering language models without optimization",
+      "venue": "arXiv:2308.10248",
+      "arxiv": "2308.10248",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 29 (Page 34)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "rimsky-2024-caa",
+      "authors": "Rimsky, N., et al.",
+      "year": 2024,
+      "title": "Steering Llama 2 via contrastive activation addition",
+      "venue": "ACL 2024",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 29 (Page 34)"
+        }
+      ]
+    },
+    {
+      "id": "arditi-2024-refusal-direction",
+      "authors": "Arditi, A., et al.",
+      "year": 2024,
+      "title": "Refusal in language models is mediated by a single direction",
+      "venue": "NeurIPS 2024",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 29 (Page 34)"
+        }
+      ]
+    },
+    {
+      "id": "zou-2023-repe",
+      "authors": "Zou, A., et al.",
+      "year": 2023,
+      "title": "Representation engineering: a top-down approach to AI transparency",
+      "venue": "arXiv:2310.01405",
+      "arxiv": "2310.01405",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 29 (Page 34)"
+        }
+      ]
+    },
+    {
+      "id": "meng-2022-rome",
+      "authors": "Meng, K., Bau, D., Andonian, A., and Belinkov, Y.",
+      "year": 2022,
+      "title": "Locating and editing factual associations in GPT",
+      "venue": "NeurIPS 2022",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping", "activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 15 (Page 16), Slide 30 (Page 35)"
+        },
+        {
+          "path": "raw-material/auto-ingested/06-slides.txt",
+          "sha256": "ed92483ee158b89c78765eaab8a113b0778416af681329df57afe890e2ed22ec",
+          "location": "CS 221M Lecture 6"
+        }
+      ]
+    },
+    {
+      "id": "belrose-2023-leace",
+      "authors": "Belrose, N., et al.",
+      "year": 2023,
+      "title": "LEACE: perfect linear concept erasure in closed form",
+      "venue": "NeurIPS 2023",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 30 (Page 35)"
+        },
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        }
+      ]
+    },
+    {
+      "id": "fel-2026-mechanistic-shaping",
+      "authors": "Fel, T., et al.",
+      "year": 2026,
+      "title": "Shaping and monitoring models through their internal representations",
+      "venue": "arXiv:2611.07071",
+      "arxiv": "2611.07071",
+      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping", "probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slides 33-35 (Pages 37-41)"
+        }
+      ]
+    },
+    {
+      "id": "baker-2025-cot-obfuscation",
+      "authors": "Baker, B., et al.",
+      "year": 2025,
+      "title": "Monitoring reasoning models for misbehavior and the risks of promoting obfuscation",
+      "venue": "arXiv:2503.11926",
+      "arxiv": "2503.11926",
+      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 35 (Page 41)"
+        }
+      ]
+    },
+    {
+      "id": "hubinger-2024-sleeper-agents",
+      "authors": "Hubinger, E., et al.",
+      "year": 2024,
+      "title": "Sleeper agents: training deceptive LLMs that persist through safety training",
+      "venue": "arXiv:2401.05566",
+      "arxiv": "2401.05566",
+      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 35 (Page 41)"
+        }
+      ]
+    },
+    {
+      "id": "macdiarmid-2024-probes-sleeper",
+      "authors": "MacDiarmid, M., et al.",
+      "year": 2024,
+      "title": "Simple probes can catch sleeper agents",
+      "venue": "Anthropic",
+      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 35 (Page 41)"
+        }
+      ]
+    },
+    {
+      "id": "hewitt-liang-2019-control-tasks",
+      "authors": "Hewitt, J., and Liang, P.",
+      "year": 2019,
+      "title": "Designing and interpreting probes with control tasks",
+      "venue": "EMNLP 2019",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts", "probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 35 (Page 41)"
+        }
+      ]
+    },
+    {
+      "id": "barez-2026-understanding-ai-inside",
+      "authors": "Barez, F., et al.",
+      "year": 2026,
+      "title": "Understanding AI from the inside",
+      "venue": "arXiv:2611.08438",
+      "arxiv": "2611.08438",
+      "topic_ids": ["evidence-hierarchy-and-shortcuts", "probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 4 (Page 4), Slide 39 (Page 43)"
+        }
+      ]
+    },
+    {
+      "id": "sharkey-2025-open-problems",
+      "authors": "Sharkey, L., et al.",
+      "year": 2025,
+      "title": "Open problems in mechanistic interpretability",
+      "venue": "arXiv:2501.16496",
+      "arxiv": "2501.16496",
+      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 39 (Page 43)"
+        }
+      ]
+    },
+    {
+      "id": "bereska-gavves-2024-safety-review",
+      "authors": "Bereska, L., and Gavves, E.",
+      "year": 2024,
+      "title": "Mechanistic interpretability for AI safety: a review",
+      "venue": "arXiv:2404.14082",
+      "arxiv": "2404.14082",
+      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt",
+          "sha256": "4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b",
+          "location": "Slide 39 (Page 43)"
+        }
+      ]
+    },
+    {
+      "id": "prakash-2025-lookbacks",
+      "authors": "Prakash, N., et al.",
+      "year": 2025,
+      "title": "Language Models Use Lookbacks to Track Beliefs",
+      "venue": "2025 (CS 221M Lecture 5 & 9)",
+      "topic_ids": ["residual-stream-and-qk-ov-circuits", "activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        },
+        {
+          "path": "raw-material/auto-ingested/09-slides.txt",
+          "sha256": "ed9c7dfee06cebb22cbafb0941bd8c36800fb848deff8dc3653d9ed47ccab51c",
+          "location": "CS 221M Lecture 9"
+        }
+      ]
+    },
+    {
+      "id": "gur-arieh-2025-mixing-mechanisms",
+      "authors": "Gur-Arieh, Y., et al.",
+      "year": 2025,
+      "title": "Mixing Mechanisms",
+      "venue": "2025 (CS 221M Lecture 5 & 9)",
+      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/auto-ingested/05-slides.txt",
+          "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
+          "location": "CS 221M Lecture 5"
+        },
+        {
+          "path": "raw-material/auto-ingested/09-slides.txt",
+          "sha256": "ed9c7dfee06cebb22cbafb0941bd8c36800fb848deff8dc3653d9ed47ccab51c",
+          "location": "CS 221M Lecture 9"
+        }
+      ]
+    }
+  ]
+}

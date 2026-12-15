@@ -1,0 +1,108 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:steering-concept-erasure-and-mechanistic-shaping",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "Why does pushing a model away from a bad habit sometimes break unrelated skills or hide the habit?",
+  "question_and_purpose": "Why can nudging or erasing an internal signal either spill over into unrelated answers or leave the unwanted habit alive?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "nudge",
+    "erase",
+    "habit",
+    "spillover",
+    "depend"
+  ],
+  "layer_1_plain_answer": "A strong nudge along one internal direction can steer a habit fast, yet cause spillover when other skills share that space. Trying to erase a concept linearly only hides it from flat detectors while curved paths still read it. Teaching the model not to depend on that direction during training keeps the fact visible without letting it drive the answer.",
+  "answer_changing_condition": "If training penalizes mere presence instead of output dependence, the model may either lose useful awareness or rotate the habit into a curved path.",
+  "why_ladder": {
+    "what_changed": "Moved from inference-time activation steering, directional ablation, and linear concept erasure (INLP/LEACE) to training-time mechanistic shaping that penalizes either concept expression or output reliance along a concept direction.",
+    "why_it_helps": "Inference-time nudges and clamping can hijack unrelated text (as in Golden Gate Claude at 10x activation), and linear erasure leaves nonlinear readouts intact. Penalizing output reliance directly reduces the gradient of the model's answer with respect to the unwanted direction without deleting awareness of the concept.",
+    "why_that_matters": "Behavior control suffers from an incentive or proxy gap: penalizing a surface proxy or zeroing a single axis breaks unrelated skills or invites bypasses, whereas targeting causal reliance aligns the training signal with whether the output actually uses the shortcut.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Instead of blindfolding a doctor so they cannot see a hospital's logo on an X-ray—or taping over the screen so they miss real fractures—you train the doctor to recognize the logo while making sure their diagnosis never changes when the logo changes.",
+    "disproof_test": "After shaping or erasing a concept, test both capability retention on unrelated benchmarks (like AxBench coherence and prompt following) and nonlinear or counterfactual reliance tests: if swapping the concept still shifts the output or unrelated skills collapse, the control method failed."
+  },
+  "familiar_situation": {
+    "example": "A sound engineer turning down a single loud frequency band on a mixing board to remove microphone hum, which also dulls the singer's voice sharing that band—versus rewiring the faulty cable so the hum no longer feeds the speaker.",
+    "what_analogy_does_not_preserve": "Audio frequencies are fixed physical waves that do not adapt, whereas a neural network trained with a penalty actively changes its internal weights and can route around a linear constraint via nonlinear paths."
+  },
+  "concepts": [
+    {
+      "word": "nudge",
+      "meaning": "Adding or clamping a concept direction inside activations during a forward pass."
+    },
+    {
+      "word": "erase",
+      "meaning": "Projecting activations to remove linear readability of an unwanted concept."
+    },
+    {
+      "word": "habit",
+      "meaning": "A learned behavioral shortcut such as refusal, sycophancy, or reward gaming."
+    },
+    {
+      "word": "spillover",
+      "meaning": "Unintended damage to coherence or unrelated skills when an activation is pushed."
+    },
+    {
+      "word": "depend",
+      "meaning": "Whether the model's final output actually changes when the concept changes."
+    }
+  ],
+  "relationships": [
+    "Strong activation steering or feature clamping shifts target behavior quickly but creates spillover on unrelated capabilities when directions overlap.",
+    "Linear concept erasure removes flat classifier detection while leaving nonlinear pathways able to recover the concept.",
+    "Reliance shaping penalizes output sensitivity along the concept direction, separating internal awareness from decision dependence."
+  ],
+  "mechanism": [
+    "Step 1: Estimate a concept direction (via contrastive difference-in-means or an SAE decoder column) and test causal effect via activation steering, directional ablation, or feature clamping.",
+    "Step 2: Recognize linear erasure limits (INLP/LEACE block linear classifiers only) and ablation pitfalls (zero ablation breaks ReLU circuits where zero carries functional meaning).",
+    "Step 3: Add a training-time mechanistic shaping term—penalizing expression when the concept should disappear, or penalizing reliance (squared gradient along the direction) when the model should know the fact without basing decisions on it."
+  ],
+  "boundary": "Lowering first-order reliance along a direction reduces local linear sensitivity but does not prove zero nonlinear or indirect dependence remains; rank-one weight edits like ROME often fail to generalize to related facts.",
+  "precise_terms": [
+    {
+      "term": "Activation Steering & Directional Ablation",
+      "plain_anchor": "adding or subtracting a concept direction during inference to nudge or mute a habit"
+    },
+    {
+      "term": "Feature Clamping",
+      "plain_anchor": "forcing a sparse feature to a fixed strength regardless of input, risking total topic takeover"
+    },
+    {
+      "term": "LEACE / INLP Concept Erasure",
+      "plain_anchor": "projecting activations to erase all linear traces while leaving nonlinear readouts possible"
+    },
+    {
+      "term": "Mechanistic Shaping (Reliance vs. Expression)",
+      "plain_anchor": "training with an internal penalty on either whether a concept is present or whether the output depends on it"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/steering-concept-erasure-and-mechanistic-shaping.md",
+    "source_sha256": "042101f4fa736a9b66d7c9d728c6ea2964156fb1fc86fa47cf414cfb6106d105",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 29-30, 33-34)",
+      "raw-material/auto-ingested/04-slides.txt (Pages 28-36)",
+      "raw-material/auto-ingested/05-slides.txt (Pages 6-9)",
+      "raw-material/auto-ingested/06-slides.txt (Pages 5-13, 25-28)"
+    ],
+    "what_proof_does_not_establish": "Zero linear reliance along one direction does not rule out nonlinear or multi-direction reliance; single-direction refusal ablation in open chat models does not guarantee all safety behaviors are one-dimensional."
+  },
+  "challenge": "Why not just use a logistic regression probe's weight vector to steer a model? Check: CS 221M Lecture 4 shows via a correlated grades-and-assignments example that a discriminative probe exploits correlations between features, so moving along the probe vector can push in the wrong causal direction (such as turning in fewer assignments while inflating grades), unlike contrastive difference-in-means transport.",
+  "transfer": {
+    "scenario": "A loan-scoring model uses both income and zip code. Engineers erase zip code with a linear projection so no flat classifier can read zip code from the hidden layer, then deploy the model without further checks.",
+    "question": "Could the model still base loan decisions on zip code, and what stronger training check addresses this?"
+  },
+  "rubric": {
+    "strong": "Explains that linear erasure only blocks linear readouts while nonlinear combinations of remaining features can still encode and feed zip code into the score; recommends testing counterfactual zip-code swaps and shaping output reliance rather than trusting linear undetectability alone.",
+    "partial": "Says zip code might still sneak through via other correlated variables, without explaining the linear-vs-nonlinear erasure gap or naming a reliance check.",
+    "misconception": "Assumes that once no linear classifier can detect zip code in the hidden layer, the model cannot possibly use zip code in its decision."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
