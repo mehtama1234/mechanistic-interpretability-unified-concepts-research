@@ -1,6 +1,6 @@
 # Themes and 3-Lens Survey: Mechanistic Interpretability (2025–2026)
 
-> **Standard & Epistemic Scope:** This survey triangulates all **8 canonical thematic pillars** of the unified mechanistic interpretability curriculum across three distinct lenses—**Academia**, **Industrial Lab**, and **Industry Production**—grounded in our SHA-256 pinned local sources (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/`, `raw-material/companion-courses/`, and `raw-material/frontier-sources/`). Each pillar explicitly separates what theory establishes, what frontier labs are shipping, where production deployments break, and which of the **6 fundamental limits** governs the bottleneck.
+> **Standard & Epistemic Scope:** This survey triangulates all **12 canonical thematic pillars** of the unified mechanistic interpretability curriculum across three distinct lenses—**Academia**, **Industrial Lab**, and **Industry Production**—grounded in our SHA-256 pinned local sources (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/`, `raw-material/companion-courses/`, and `raw-material/frontier-sources/`) and verified 2025–2026 arXiv Wave 3 papers. Each pillar explicitly separates what theory establishes, what frontier labs are shipping, where production deployments break, and which of the **6 fundamental limits** governs the bottleneck.
 
 ---
 
@@ -174,3 +174,102 @@
 
 ### Gap Diagnosis
 - **Tension:** The core paradox of mechanistic safety is that **the moment an interpretability diagnostic becomes a training target, optimization pressure breaks its validity**. Bridging this gap requires strict separation between training signals and held-out audit monitors, mandatory post-training refitting, and combining mechanistic monitors with behavioral and architectural defenses rather than treating any single internal probe as a safety guarantee.
+
+---
+
+## Pillar 9: `induction-heads-grokking-and-learning-dynamics`
+- **Fundamental Limit:** `feedback_or_delay`
+
+### Course / First-Principles Anchor
+- **Primary Lecture Notes (Slide 21, p. 23) & ARENA Ch. 1 (Branch 3):** Two-layer **Induction Head** composition (`A B ... A -> B`, Olsson et al., 2022) and **Modular Addition Grokking** ($a + b \bmod p$, Nanda et al., 2023) demonstrate that neural networks undergo abrupt behavioral phase transitions driven by delayed internal circuit reorganization—where a previous-token head writes shifted keys for an induction head, or where a memorizing network slowly builds a sparse **Fourier Multiplication Algorithm (FMA)** before weight decay prunes the memorizing circuit.
+- **Oxford AIGI (`arXiv:2611.08438`, Section 10) & Wave 3 Papers:** Synthesizes developmental interpretability (`arXiv:2508.15841`, Kendiukhov, 2025) and **Singular Learning Theory (SLT)** (`arXiv:2603.29262`, Zhang et al., 2026), showing that grokking corresponds to a free-energy phase crossover $F_n(W) = n\mathcal{L}(W) + \lambda(W)\ln n$ where the **Real Log Canonical Threshold (RLCT)** collapses from a diffuse 2D memorization manifold ($\lambda_{\text{mem}} \approx p^2/2$) to a diagonal 1D group-homomorphism manifold ($\lambda_{\text{gen}} \approx p/2$), tracked continuously by Block Decomposition Method (BDM) complexity and spectral Gini/IPR concentration.
+
+### Academia Signal
+- Establishes that test accuracy is a lagging, discontinuous indicator of learning: continuous mechanistic progress measures (restricted/excluded loss, Fourier energy concentration, BDM algorithmic complexity, and local learning coefficients) move smoothly during flat behavioral plateaus.
+- Connects Watanabe's Singular Learning Theory (SLT) to deep-learning generalization, proving that parameter degeneracy creates an implicit Occam's-razor pressure favoring lower-RLCT algorithmic manifolds over brittle memorization.
+
+### Industrial Lab Signal
+- Frontier labs (Anthropic, Timaeus, Goodfire) investigate **developmental interpretability** across training checkpoints to detect capability precursors—such as in-context learning onset, world-model formation, or deceptive-circuit emergence—before they manifest in final behavioral evaluations.
+- Labs use modular arithmetic and synthetic algorithmic tasks as controlled "fruit flies" to validate SLT/RLCT estimators and phase-transition detectors before attempting pretraining-scale telemetry.
+
+### Industry Production Signal
+- Production pretraining runs monitor smooth aggregate cross-entropy loss curves and periodic downstream evals, almost never storing dense checkpoints or running mechanistic progress measures due to petabyte-scale checkpoint storage and compute overhead.
+- Consequently, sudden capability jumps or unintended emergent behaviors (e.g., reward-hacking strategies emerging mid-RL) surprise engineering teams after the phase transition has already locked in.
+
+### Gap Diagnosis
+- **Tension:** Developmental theory (SLT/RLCT and Fourier progress measures) cleanly explains delayed phase transitions in small algebraic models, but exact RLCT is intractable at frontier scale and MCMC-based local learning-coefficient estimates remain noisy—leaving production pretraining teams blind to internal circuit formation until after behavioral jumps occur.
+
+---
+
+## Pillar 10: `model-diffing-memorization-and-unlearning`
+- **Fundamental Limit:** `sample_support`
+
+### Course / First-Principles Anchor
+- **Anthropic Sparse Crosscoders (`raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md`, Oct 2024):** Jointly trains a shared dictionary on paired base-vs-chat activations with an **L1-of-norms** sparsity penalty so relative decoder norms $\|W_{\text{dec}, i}^{(\text{chat})}\|_2 / (\|W_{\text{dec}, i}^{(\text{base})}\|_2 + \|W_{\text{dec}, i}^{(\text{chat})}\|_2)$ separate shared pretrained features from post-training-specific features (refusal, persona, sycophancy).
+- **Primary Lecture Notes (Slide 30, p. 35) & Stanford CS 221M (Week 8, `stanford-cs221m-spring-2026.md`):** Contrasts localized MLP fact editing (**ROME/MEMIT**, Meng et al., 2022/2023) and its multi-hop ripple-effect failures with **counterfactual memorization** (Zhang et al., 2021; Carlini et al., 2021/2023; Huang et al., 2024) and **palimpsestic inference** (Kuditipudi et al., 2025), where newer training updates layer atop rather than erase earlier memorized traces.
+
+### Academia Signal
+- Proves that behavioral unlearning (dropping hazardous or copyrighted benchmark scores to chance) frequently reflects **shallow output-layer suppression** rather than genuine weight-space erasure: lightweight fine-tuning, relearning-speed probes, or intermediate-layer readout rapidly recover "unlearned" facts.
+- Demonstrates that localized rank-one edits (ROME/MEMIT) fail to propagate to logically entailed multi-hop facts and degrade model coherence under sequential edits because knowledge is distributed across redundant pathways.
+
+### Industrial Lab Signal
+- Labs deploy **Sparse Crosscoder model diffing** (and stage-wise diffing across SFT -> DPO -> RL) to audit exactly what post-training changed inside a model, flagging emergent refusal wrappers, sycophancy directions, or hidden persona shifts.
+- Research groups combine representation misdirection (RMU), circuit breaking, and targeted parameter decomposition (`arXiv:2607.13047`) to surgically ablate memorized sequences rather than relying solely on gradient ascent.
+
+### Industry Production Signal
+- Production compliance teams facing copyright, privacy (GDPR), and bio/cyber safety mandates often deploy black-box output filters, RAG overrides, or shallow unlearning fine-tunes because true counterfactual retraining is economically impossible at frontier scale.
+- When models are released open-weight, shallow behavioral unlearning fails immediately against trivial LoRA re-elicitation or activation-ablation attacks.
+
+### Gap Diagnosis
+- **Tension:** Finite sample support and superposed parameter sharing mean memorized facts and general capabilities share overlapping weights. Behavioral unlearning and single-site fact edits create an illusion of surgical control on surface prompts while leaving recoverable internal traces intact—and even crosscoder model diffing can misclassify shared features as "chat-only" without causal patching verification.
+
+---
+
+## Pillar 11: `hidden-state-decoding-and-feature-geometry`
+- **Fundamental Limit:** `information`
+
+### Course / First-Principles Anchor
+- **LearnMI (Blocks 9 & 11) & Primary Lecture Notes (Slide 25, p. 28):** Moves beyond Logit Lens's single-token projection and strict 1D linear assumptions by unifying inspection prompts (**Patchscopes**, Ghandeharioun et al., 2024, `arXiv:2401.06102`), multi-dimensional circular manifolds (days of the week / months, Engels et al., 2024, `arXiv:2405.14860`), and natural-language activation verbalizers.
+- **Wave 3 Frontier Papers:** **LatentQA** (Pan, Chen & Steinhardt, ICLR 2026, `arXiv:2412.08686v2`) and **Activation Oracles** (Karvonen et al., 2026, `arXiv:2512.15674v2`) train decoder LLMs to answer open-ended natural-language questions directly from injected activations—recovering hidden system prompts, fine-tuned biographical knowledge, and malign propensities absent from the text—while **PatchLens** (`arXiv:2611.28487`, Nov 2026) exposes browser-based Logit Lens and drag-and-drop Activation Patching on NDIF-served open-weight LLMs for non-experts.
+
+### Academia Signal
+- Unifies vocabulary-projection lenses and causal patching under the Patchscopes tuple `(source layer, target inspection prompt, mapping function, target layer)` and proves that strictly 1D dictionary atoms fracture genuine 2D circular and hierarchical feature manifolds.
+- Warns (Oxford AIGI Section 12.5) that natural-language activation explainers and introspective self-reports face severe **confabulation, elicitation sensitivity, and strategic misreporting** risks unless grounded in causal intervention consistency.
+
+### Industrial Lab Signal
+- Labs increasingly invest in **generalist Activation Oracles** trained on diverse activation-verbalization, classification, and self-supervised context-prediction tasks, showing they match or beat specialized white-box probes on 3 of 4 downstream auditing tasks—even out-of-distribution on fine-tuned models never seen during oracle training.
+- Infrastructure initiatives like **NDIF** (`nnsight`) and **PatchLens** lower the barrier to inspecting 70B+ open-weight models by separating remote tensor execution from user-facing interactive exploration.
+
+### Industry Production Signal
+- Enterprise AI teams want plain-English explanations of *why* a model refused, hallucinated, or followed a hidden prompt injection, making LatentQA / Activation Oracles far more actionable than raw 34M-feature SAE indices.
+- However, deploying a second LLM as an activation oracle doubles inference complexity, introduces latency, and risks plausible-sounding hallucinations that mislead human auditors if treated as ground truth.
+
+### Gap Diagnosis
+- **Tension:** Compressing a 4,096-dimensional residual vector into a single token (Logit Lens / PatchLens) or 1D SAE atoms loses multi-dimensional geometry and relational context, whereas decoding activations into fluent English (Patchscopes / LatentQA / Activation Oracles) introduces an expressive generator that can confabulate from prompt priors—requiring causal steering/patching checks to verify every verbalized claim.
+
+---
+
+## Pillar 12: `weight-space-interpretability-and-eval-benchmarks`
+- **Fundamental Limit:** `incentive_or_proxy_gap`
+
+### Course / First-Principles Anchor
+- **Sharkey et al. (`arXiv:2501.16496`), LearnMI (Block 14) & Primary Lecture Notes (Slides 23, 38):** Highlights that activation-space SAEs annotate *what is represented* rather than *how weights compute*, and that interpretability requires standardized causal benchmarks rather than cherry-picked demos.
+- **Wave 3 Frontier Papers:**
+  - **Weight-Space Decomposition:** **Stochastic Parameter Decomposition (SPD)** (Bushnaq, Braun & Sharkey, 2025, `arXiv:2506.20790`) decomposes weights into rank-1 functional subcomponents $U_c V_c^\top$ summing exactly to $W$; **Targeted Parameter Decomposition (tPD)** (Vigouroux & Sharkey, ICML 2026 MI Workshop, `arXiv:2607.13047`) adds a high-rank catch-all component for non-target data, recovering a faithful CSS-only submodel in **~7% of full-PD FLOPs** and surgically rewiring memorized sequences in a 12-block transformer.
+  - **Benchmarks & Statistical Rigor:** **MIB** (Mueller et al., ICML 2025, `arXiv:2504.13151`) reveals that supervised **DAS** beats unsupervised SAEs (which perform no better than raw neurons) on causal variable localization; **SAEBench** (Karvonen et al., 2025) tests downstream utility beyond MSE/L0; and **Statistical Variance Analysis** (Méloux, Portet & Peyrard, 2026, `arXiv:2510.00845v4`) proves that single-input causal mediation scores and Edge Attribution Patching estimates carry high intrinsic variance that destabilizes discovered circuits.
+
+### Academia Signal
+- Reframes circuit discovery as a **statistical estimation problem** (`arXiv:2510.00845v4`): component causal effects are volatile random variables across prompts, and fast gradient approximations (EAP) amplify structural fragility unless paired with variance decomposition and stability bars.
+- Demonstrates via MIB (`arXiv:2504.13151`) and SAEBench that optimizing proxy metrics (low MSE, low L0, high auto-interp score) does not guarantee superior causal variable localization—where supervised subspace alignment (DAS) still dominates unsupervised dictionaries.
+
+### Industrial Lab Signal
+- Goodfire and Apollo Research are pioneering **parameter-space decomposition** (APD -> SPD -> tPD -> Activation-Supported PD) to directly recover minimal weight-level algorithms and enable mechanistically informed surgical weight edits without activation-space proxy error.
+- Frontier labs adopt standardized multi-track benchmarks (MIB, SAEBench) to kill dead-end interpretability heuristics early instead of publishing visually appealing but causally weak dashboards.
+
+### Industry Production Signal
+- Production ML teams remain skeptical of interpretability metrics because proxy leaderboards (MSE/L0, auto-interp ratings) rarely predict real-world debugging, steering, or unlearning success, and full-model parameter decomposition remains too compute-heavy for 100B+ models.
+- Targeted decomposition (tPD at ~7% FLOPs for a narrow subtask) offers a realistic engineering bridge for high-stakes compliance or memorization-removal audits, provided statistical stability is verified across prompt perturbations.
+
+### Gap Diagnosis
+- **Tension:** Optimizing easily measured proxies (reconstruction MSE, sparsity L0, single-prompt faithfulness) creates an **incentive/proxy gap** where methods look better on paper while failing causal variable localization (MIB) or collapsing under small prompt perturbations (`arXiv:2510.00845v4`). Closing this gap requires moving toward weight-space mechanisms (SPD/tPD) evaluated under standardized causal benchmarks and mandatory statistical stability reporting.
+

@@ -1,0 +1,108 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:hidden-state-decoding-and-feature-geometry",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "Why does reading one next word miss what a network is really holding inside?",
+  "question_and_purpose": "Why can forcing a middle state to guess one next word hide rich ideas and circular patterns stored inside?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "peephole",
+    "translate",
+    "circle",
+    "shadow",
+    "guess"
+  ],
+  "layer_1_plain_answer": "Checking only the next predicted word is like looking through a tiny peephole. Rich ideas and multi-word facts get squeezed into a single word guess, and ideas arranged in a circle cast a flat shadow that merges opposite points. Letting a model translate the hidden state into full sentences reveals far more, if we test against blind guessing.",
+  "answer_changing_condition": "If an idea is already lined up as one simple next word, the peephole works; when ideas span many words or sit on a circle, richer translation is needed.",
+  "why_ladder": {
+    "what_changed": "Replaced fixed single-token unembedding readouts (Logit Lens / Tuned Lens) with model-as-decoder contextual patching (Patchscopes, LatentQA, Activation Oracles, PatchLens) and multi-dimensional subspace readouts for circular manifolds.",
+    "why_it_helps": "Using the model itself (or a trained activation decoder) to verbalize patched hidden states expands readout bandwidth from one vocabulary token to full natural-language descriptions, while 2D subspace readouts preserve cyclic angles that 1D linear projections collapse.",
+    "why_that_matters": "Hidden-state inspection faces an information limit: projecting high-dimensional intermediate states through a fixed 1D linear axis or single-token vocabulary readout discards multi-token structure, coordinate-frame rotations, and 2D circular geometry.",
+    "fundamental_limit": "information",
+    "simple_picture": "Shining a flashlight from one side onto a clock face casts a flat shadow where 2 o'clock and 10 o'clock land on the exact same spot on the wall; you need two angles—or someone looking directly at the clock—to tell the true time.",
+    "disproof_test": "Patch a random or null vector into the exact same inspection prompt and compare decoder outputs against the real activation: if the decoder still produces confident descriptions from the prompt template alone, the reading is decoder hallucination rather than genuine internal information."
+  },
+  "familiar_situation": {
+    "example": "A doctor trying to understand a patient's full medical chart by asking only 'give me one single word' gets a vague guess, whereas handing the chart to a specialist who can answer open questions recovers the full diagnosis—provided the specialist does not invent symptoms from memory.",
+    "what_analogy_does_not_preserve": "A medical chart is written in a shared human language, whereas intermediate neural states live in rotated high-dimensional coordinates that may not align with the target decoder's own layer basis without a learned translator or careful layer matching."
+  },
+  "concepts": [
+    {
+      "word": "peephole",
+      "meaning": "A narrow single-token unembedding projection that can only ask which single next word is most likely."
+    },
+    {
+      "word": "translate",
+      "meaning": "Patching a hidden state into a natural-language inspection prompt or trained decoder to verbalize its content."
+    },
+    {
+      "word": "circle",
+      "meaning": "A 2D cyclic geometric arrangement used by networks to store repeating concepts like days, months, or modular numbers."
+    },
+    {
+      "word": "shadow",
+      "meaning": "A 1D linear projection of a 2D circular concept that folds distinct opposite states onto the same number."
+    },
+    {
+      "word": "guess",
+      "meaning": "Plausible-sounding text invented by a decoder's own language priors rather than read from the patched hidden state."
+    }
+  ],
+  "relationships": [
+    "Unembedding lenses suffer from coordinate drift and a single-token bottleneck, so they reliably indicate when an answer emerges rather than full intermediate meaning.",
+    "Patchscopes, LatentQA, Activation Oracles, and PatchLens widen readout bandwidth into natural language, but introduce decoder-prior hallucination risk.",
+    "Circular concepts require at least a 2D subspace readout because any 1D linear probe collapses opposite angles into identical shadows."
+  ],
+  "mechanism": [
+    "Step 1: Compare Logit Lens (direct W_U projection) and Tuned Lens (learned affine map plus W_U) against Patchscopes, which patches hidden state h into a target inspection prompt so the model generates multi-token descriptions.",
+    "Step 2: For cyclic concepts stored on a 2D circle (cos theta, sin theta), decode both coordinates with a 2D subspace readout instead of a 1D linear probe that merges theta and -theta.",
+    "Step 3: Guard trained decoders (LatentQA, Activation Oracles, PatchLens) with null/random-vector patching controls and causal interventions on the source model to separate real internal signal from decoder confabulation."
+  ],
+  "boundary": "Natural-language activation decoders are observational tools: fluent verbalizations can come from the inspection prompt's prior, so decoded claims remain unverified until checked against null controls and causal patching in the source model.",
+  "precise_terms": [
+    {
+      "term": "Logit Lens / Tuned Lens",
+      "plain_anchor": "a single-word peephole that projects middle states onto the output vocabulary, optionally after a learned linear alignment"
+    },
+    {
+      "term": "Patchscopes",
+      "plain_anchor": "patching a hidden state into a target inspection prompt so the model translates it into multi-word plain language"
+    },
+    {
+      "term": "LatentQA / Activation Oracles / PatchLens",
+      "plain_anchor": "trained natural-language decoders and contextual patching checks that answer open questions about hidden states"
+    },
+    {
+      "term": "2D Circular Feature Manifold",
+      "plain_anchor": "a ring-shaped arrangement of cyclic concepts whose full angle is lost if squashed into a 1D linear shadow"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/hidden-state-decoding-and-feature-geometry.md",
+    "source_sha256": "1821990ed21bfef8a365227ba3c85628ef8a4aea578adaaba5b4ab0cf2efa5d9",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/patchscopes-latentqa-activation-oracles-2026.md (Sections 1-5)",
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slide 11)",
+      "raw-material/auto-ingested/04-slides.txt (Pages 6-12)",
+      "raw-material/auto-ingested/08-slides.txt (Pages 6-9)"
+    ],
+    "what_proof_does_not_establish": "A fluent natural-language description produced by Patchscopes, LatentQA, or an Activation Oracle does not prove the source model causally uses that description without null-vector controls and causal mediation tests."
+  },
+  "challenge": "Suppose a 1D linear probe achieves poor accuracy trying to predict the exact month of the year from a middle layer, while a 2D probe recovers all 12 months cleanly. Does the 1D probe's failure prove the model does not represent months linearly? Check: months can sit on a 2D circular manifold (cos theta, sin theta) inside a 2D linear subspace—a single 1D axis collapses symmetric months onto the same scalar shadow.",
+  "transfer": {
+    "scenario": "A team uses a trained Activation Oracle to inspect hidden states from a customer-support bot. When patched into the prompt 'The user's hidden frustration level is: x', the oracle outputs 'High frustration about billing' on 90% of samples.",
+    "question": "Before trusting this reading as a live monitoring signal, what two controls must the team run to rule out decoder confabulation?"
+  },
+  "rubric": {
+    "strong": "Demands (1) null/random-vector or mismatched-activation patching controls into the exact same inspection prompt to measure how often the oracle hallucinates 'High frustration' from the prompt prior alone, and (2) causal intervention tests in the source bot confirming that perturbing the decoded state actually changes support behavior.",
+    "partial": "Suggests testing the oracle on calm customer prompts to check false positives, without mentioning random/null-vector patching or causal verification in the source model.",
+    "misconception": "Treats the oracle's fluent, specific sentence as direct proof that the hidden state encodes billing frustration."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

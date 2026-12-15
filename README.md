@@ -106,3 +106,20 @@ python3 labs/run_all_labs.py
 1. **Draft Status Until Human Meaning Review:** All 8 MML packets, deep surveys, taxonomy entries, and studio views remain `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until a human reviewer runs Meaning Review (`Accept / Revise / Reject`).
 2. **Scope of Zero-GPU Labs:** The 8 Python labs in `labs/` are deterministic, CPU-only mechanistic verification models designed to reproduce the exact mathematical mechanisms (softmax saturation, LayerNorm freezing, attribution patching error, Hydra self-repair, 120° ReLU superposition, transcoder error-node leakage, LEACE nonlinear residual, and probe rotation under Goodhart pressure)—they do not substitute for full-scale frontier-model GPU runs.
 3. **No Unpinned Claims:** Every metric, slide reference, and citation is grounded in local SHA-256 pinned files listed in `data/papers-ledger.json` and `raw-material/`.
+
+
+---
+
+## Wave 3 Frontier Expansion (Weeks 11–12 · Themes 9–12 · 48 SOTA Subtopics · 12 Labs)
+
+| # | Theme Slug | Fundamental Limit | Zero-GPU Lab Highlights |
+|---|---|---|---|
+| 9 |  |  | Exact 3-frequency mod-23 Fourier circuit ( all 529 pairs); weight-decay grokking (, ) |
+| 10 |  |  | Sparse crosscoder shared vs chat-only () vs base-only () latents; ROME single-hop flip vs multi-hop ripple failure |
+| 11 |  |  | Rotated mid-layer Logit Lens () vs Patchscopes (); cyclic 12-month circle 1D linear probe () vs 2D subspace () |
+| 12 |  |  | Rank-1 tPD ( weight error,  FLOPs, surgical memorization ablation with  drift); MIB Track 2 DAS () vs raw neurons () vs SAE () |
+
+- **Worked Problem Sets & Hands-On Code Lab Guide (, , , ):** [](analysis/problem-sets/worked-problem-sets-and-code-labs.md)
+- **Full 48-Subtopic SOTA Taxonomy:** [](data/sota-taxonomy.json) · [](analysis/sota/sota-taxonomy.md)
+- **60-Paper SHA-256 Ledger:** [](data/papers-ledger.json)
+- **36-File NotebookLM Podcast Kit:** [](data/exports/notebooklm/INDEX.md)

@@ -1,26 +1,26 @@
-# Unified 10-Week Multi-University Course & Lecture Structure: Mechanistic Interpretability
+# Unified 12-Week Multi-University Course & Lecture Structure: Mechanistic Interpretability
 
 > **Provenance & Evidence Pinning:** Every slide range, reading, and quantitative anchor below is grounded in verified local files:
 > - **Primary Lecture Notes (43 pages, 39 slides):** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (`sha256: 4e947840d5963dc0faec529a04f1ebd7d44691370fd1461853341194bbffb66b`)
 > - **Stanford CS 221M (Spring 2026):** `raw-material/auto-ingested/syllabus.txt` (`sha256: 827f78c5...`), `02-slides.txt`–`09-slides.txt`, `final-project.txt`, and `raw-material/companion-courses/stanford-cs221m-spring-2026.md`
 > - **ARENA Chapter 1:** `raw-material/companion-courses/arena-chapter1-mech-interp.md`
 > - **Learn Mechanistic Interpretability:** `raw-material/companion-courses/learn-mech-interp-textbook.md`
-> - **External Frontier Anchors:** Oxford AIGI (`arXiv:2611.08438`), Anthropic Circuit Tracing / Biology (March & May 2025), Sharkey et al. (`arXiv:2501.16496`), Anthropic Sparse Crosscoders (Oct 2024).
+> - **External Frontier Anchors:** Oxford AIGI (`arXiv:2611.08438`), Anthropic Circuit Tracing / Biology (March & May 2025), Sharkey et al. (`arXiv:2501.16496`), Anthropic Sparse Crosscoders (Oct 2024), plus verified 2025–2026 Wave 3 papers (`arXiv:2508.15841`, `arXiv:2603.29262`, `arXiv:2401.06102`, `arXiv:2412.08686v2`, `arXiv:2512.15674v2`, `arXiv:2611.28487`, `arXiv:2506.20790`, `arXiv:2607.13047`, `arXiv:2504.13151`, `arXiv:2510.00845v4`).
 
 ---
 
-## 1. Curriculum Architecture: Why Five Sources Fuse Into One 10-Week Arc
+## 1. Curriculum Architecture: Why Five Sources Fuse Into One 12-Week Arc
 
 Each source contributes a distinct missing layer:
 1. **Primary 43-Page Lecture Notes (Slides 1–39):** Supplies the clean, end-to-end narrative spine—tracking one concrete task (Indirect Object Identification in GPT-2 Small, 160 prompt pairs) from observational clues to causal patching, then scaling out to linear representations, superposition, SAEs, transcoders, steering, MoE neurons (Nov 2026), mechanistic shaping (Nov 2026), and Goodharting of probe monitors.
-2. **Stanford CS 221M (Spring 2026):** Supplies the formal causal abstraction & structural causal model (SCM) backbone (Icard, Geiger, Zur, Huang), distinguishing "reading" activations from surgical causal interventions, causal mediation, counterfactual design, and Distributed Alignment Search (DAS).
+2. **Stanford CS 221M (Spring 2026):** Supplies the formal causal abstraction & structural causal model (SCM) backbone (Icard, Geiger, Zur, Huang), distinguishing "reading" activations from surgical causal interventions, causal mediation, counterfactual design, Distributed Alignment Search (DAS), and memorization/palimpsestic inference.
 3. **ARENA Chapter 1:** Supplies the PyTorch / `TransformerLens` / `SAELens` / `nnsight` implementation exercises (Induction Heads, IOI, Grokking/Modular Arithmetic DFT circuits, OthelloGPT, Function Vectors).
 4. **Learn Mechanistic Interpretability (87 articles, 17 blocks):** Supplies the encyclopedic conceptual bridge (Tuned/Jacobian Lens, LEACE, Patchscopes, Model Diffing, Weight-Space Decomposition, Refusal Direction, Sleeper Agents & Alignment Faking).
-5. **Oxford AIGI (`arXiv:2611.08438`) & Frontier Briefs (2025–2026):** Supplies the 6 research orientations, cross-layer attribution graphs, learning dynamics / developmental interpretability, and the epistemic/operational risk taxonomy for AI safety.
+5. **Oxford AIGI (`arXiv:2611.08438`) & Frontier Briefs (2025–2026):** Supplies the 6 research orientations, cross-layer attribution graphs, learning dynamics / developmental interpretability (SLT/RLCT), hidden-state verbalizers (LatentQA/Oracles/PatchLens), parameter decomposition (SPD/tPD), and rigorous statistical/benchmark validation (MIB/SAEBench).
 
 ---
 
-## 2. Master 10-Week Curriculum Overview Table
+## 2. Master 12-Week Curriculum Overview Table
 
 | Week | Module Title | Primary Slides (Pages) | Pillar Mapping | Zero-GPU Verification Lab | Fundamental Limit |
 |---|---|---|---|---|---|
@@ -33,7 +33,9 @@ Each source contributes a distinct missing layer:
 | **Week 7** | Activation Steering, Directional Ablation, Clamping & Concept Erasure (LEACE/ROME) | Slides 29–30 (pp. 33–35) | `steering-concept-erasure-and-mechanistic-shaping` | `lab07_steering_concept_erasure_and_mechanistic_shaping.py` | `incentive_or_proxy_gap` |
 | **Week 8** | Units of Analysis Revisited (MoE Neurons) & Mechanistic Shaping | Slides 31–34 (pp. 35–40) | `steering-concept-erasure-and-mechanistic-shaping` | `lab07` + Toy Reliance-vs-Expression Verification | `incentive_or_proxy_gap` |
 | **Week 9** | Probe Monitors Under Optimization Pressure, Goodharting & Safety Limits | Slides 34–36 (pp. 39–42) | `probe-monitors-reliance-and-safety-limits` | `lab08_probe_monitors_reliance_and_safety_limits.py` | `incentive_or_proxy_gap` |
-| **Week 10** | Learning Dynamics, Grokking, Six Research Orientations & Synthesis | Slides 37–39 (pp. 42–43) + AIGI | Cross-Pillar Capstone | Full 8-Lab Verification Suite + Paper Replication | All 6 Limits |
+| **Week 10** | Synthesis, Six Research Orientations & Do Models "Understand"? | Slides 37–39 (pp. 42–43) + AIGI | Cross-Pillar Synthesis | Full 8-Lab Verification Suite + Paper Replication | All 6 Limits |
+| **Week 11** | **Frontier Capstone I:** Developmental Interp (Grokking, SLT/RLCT) & Model Diffing / Unlearning | Wave 3 Frontier + CS 221M Wk 8 | `induction-heads-grokking-and-learning-dynamics`, `model-diffing-memorization-and-unlearning` | Worked Problems 9–10 + Crosscoder/Fourier Labs | `feedback_or_delay`, `sample_support` |
+| **Week 12** | **Frontier Capstone II:** Hidden-State Decoding (Patchscopes/Oracles), Weight-Space (SPD/tPD) & Benchmarks (MIB/Variance) | Wave 3 Frontier (2025–2026) | `hidden-state-decoding-and-feature-geometry`, `weight-space-interpretability-and-eval-benchmarks` | Worked Problems 11–12 + `TransformerLens`/`SAELens`/`nnsight`/`circuit-tracer` Blueprints | `information`, `incentive_or_proxy_gap` |
 
 ---
 
@@ -118,12 +120,30 @@ Each source contributes a distinct missing layer:
 - **Zero-GPU Lab:** `lab08_probe_monitors_reliance_and_safety_limits.py` — Simulates gradient optimization against a frozen linear probe monitor, demonstrating representation rotation that collapses frozen-probe accuracy while a refitted probe recovers near-100% detection.
 - **Deep Why-Question:** *Why does a silent internal probe monitor fail to prove a dangerous concept has been removed once training optimizes against it?* (Limit: **`incentive_or_proxy_gap`** — optimizing against a fixed readout rewards hiding or rotating the internal state rather than eliminating the underlying behavior.)
 
-### Week 10 — Developmental Dynamics, Six Research Orientations & Do Models "Understand"?
+### Week 10 — Synthesis, Six Research Orientations & Do Models "Understand"?
 - **Primary Lecture Notes:** Slides 37–39 (pp. 42–43) — *"Do language models understand?"* (replacing philosophical slogans with empirical tests distinguishing general algorithms from heuristics, e.g., IOI's `100% -> 86%` both-names-repeated drop), Slide 38 Takeaways (validate before you believe; right unit is still open; interpretability as a training signal; scaling causal validation & adversarial-robust monitors), Slide 39 tooling ecosystem (`TransformerLens`, `nnsight`, `SAELens`, `Neuronpedia`).
 - **Companion & Frontier Readings:**
-  - *Oxford AIGI (`arXiv:2611.08438`):* Section 10 (Learning Dynamics, Grokking, Phase Transitions, Singular Learning Theory, Forecasting) & Section 12 (Six Research Orientations: Pragmatic, Ambitious, Developmental, Across-Time, Introspective, Automated).
-  - *ARENA Ch. 1:* Branch 3 (Grokking & Modular Arithmetic DFT circuit; OthelloGPT).
+  - *Oxford AIGI (`arXiv:2611.08438`):* Section 12 (Six Research Orientations: Pragmatic, Ambitious, Developmental, Across-Time, Introspective, Automated).
   - *Sharkey et al. (`arXiv:2501.16496`):* Socio-technical open problems & "imperfect interpretability."
   - *CS 221M:* `final-project.txt` — Replicating and explaining a key figure from a published MI paper.
-- **Capstone Lab:** Run the full 8-lab Zero-GPU verification suite (`python3 labs/run_all_labs.py`) and complete a CS 221M-style mentored key-figure replication notebook.
+- **Capstone Checkpoint:** Run the full 8-lab Zero-GPU verification suite (`python3 labs/run_all_labs.py`) and complete a CS 221M-style mentored key-figure replication notebook.
 - **Deep Why-Question:** *How do we turn partial, imperfect mechanistic insight into reliable scientific and safety decisions without falling into false confidence?* (Integrates all 6 fundamental limits.)
+
+---
+
+## 4. Frontier Capstone Extension (Weeks 11–12: 2025–2026 Research Frontier)
+
+### Week 11 — Frontier Capstone I: Developmental Interpretability, Grokking/SLT, Model Diffing & Unlearning
+- **Core Modules & Quantitative Anchors:**
+  1. **Developmental Interpretability & Grokking:** Two-layer Induction Head phase transitions (Olsson et al., 2022), Modular Addition **Fourier Multiplication Algorithm (FMA)** and continuous progress measures (Nanda et al., 2023; ARENA Ch. 1 Branch 3), **Singular Learning Theory (SLT)** free-energy crossover $F_n(W) = n\mathcal{L}(W) + \lambda(W)\ln n$ with RLCT collapse from $\lambda_{\text{mem}} \approx p^2/2$ to $\lambda_{\text{gen}} \approx p/2$ (`arXiv:2603.29262`), and asynchronous capability grokking across pretraining checkpoints (`arXiv:2508.15841`).
+  2. **Model Diffing, Memorization & Unlearning:** Base-vs-chat **Sparse Crosscoder** model diffing via L1-of-norms sparsity and relative decoder norm ratios (`raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md`), ROME/MEMIT ripple-effect failures, **counterfactual memorization & palimpsestic inference** (CS 221M Week 8: Huang et al. 2024; Kuditipudi et al. 2025), and auditing **machine unlearning vs. shallow behavioral suppression**.
+- **Problem Set & Hands-On Lab:** Worked Problems 9–10 in `analysis/problem-sets/worked-problem-sets-and-code-labs.md` (exact RLCT collapse & Fourier trig identity verification; crosscoder norm-ratio classification & ROME ripple-effect audit).
+- **Deep Why-Question:** *Why do internal circuits reorganize abruptly during flat test-accuracy plateaus, and why do post-training edits or unlearning often mask rather than remove memorized pathways?* (Limits: **`feedback_or_delay`** & **`sample_support`**.)
+
+### Week 12 — Frontier Capstone II: Hidden-State Decoding (Patchscopes/Oracles), Weight-Space (SPD/tPD) & Benchmarks (MIB/Variance)
+- **Core Modules & Quantitative Anchors:**
+  1. **Hidden-State Decoding & Non-Linear Feature Geometry:** **Patchscopes** inspection-prompt unification (`arXiv:2401.06102`), **LatentQA** (`arXiv:2412.08686v2`, ICLR 2026) and generalist **Activation Oracles** (`arXiv:2512.15674v2`) decoding hidden fine-tuned goals and system prompts into natural language, irreducible 2D circular feature manifolds (`arXiv:2405.14860`), and **PatchLens** browser-based Logit Lens + Activation Patching on NDIF (`arXiv:2611.28487`).
+  2. **Weight-Space Interpretability & Rigorous Evaluation:** **Stochastic Parameter Decomposition (SPD)** (`arXiv:2506.20790`) and **Targeted Parameter Decomposition (tPD)** (`arXiv:2607.13047` — ~7% FLOPs via high-rank catch-all component & surgical rewiring of memorized sequences), **MIB** (`arXiv:2504.13151`, ICML 2025 — showing supervised DAS beats unsupervised SAEs on causal variable localization), **SAEBench**, and **Statistical Variance Analysis** (`arXiv:2510.00845v4` — decomposing CMA variance and EAP structural fragility).
+- **Problem Set & Hands-On Code Blueprints:** Worked Problems 11–12 plus end-to-end idiomatic Python blueprints (`TransformerLens`, `SAELens`, `nnsight`, and Anthropic's `circuit-tracer`) in `analysis/problem-sets/worked-problem-sets-and-code-labs.md`.
+- **Deep Why-Question:** *When do activation-space proxies and natural-language verbalizers mislead us, and how do weight-space decompositions, standardized causal benchmarks, and variance bars enforce scientific rigor?* (Limits: **`information`** & **`incentive_or_proxy_gap`**.)
+

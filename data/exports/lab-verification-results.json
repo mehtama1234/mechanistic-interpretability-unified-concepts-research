@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T07:37:06+00:00",
-  "lab_count": 8,
+  "generated_at": "2026-12-15T08:17:01+00:00",
+  "lab_count": 12,
   "labs": [
     {
       "lab_id": "lab01_evidence_hierarchy_and_shortcuts",
@@ -137,6 +137,76 @@
         "concept_rotation_degrees": 92.44
       },
       "takeaway": "Worked Example E confirms expression (3.0) cannot distinguish reliance (4.0 vs 0.0). Under 150 steps of optimization pressure against a frozen probe, concept rotation (92.4 deg) collapses frozen balanced accuracy from 0.985 to 0.475 (near chance), while a freshly refitted probe immediately recovers 0.985."
+    },
+    {
+      "lab_id": "lab09_induction_heads_grokking_and_learning_dynamics",
+      "topic": "Induction Heads, Grokking, and Learning Dynamics",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "modulus_p": 23,
+        "fourier_exact_all_pairs_acc": 1.0,
+        "fourier_mean_logit_margin": 1.6894,
+        "step10_train_acc": 1.0,
+        "step10_test_acc": 0.0528,
+        "step10_restricted_fourier_loss": 3.0382,
+        "step40_test_acc": 0.0943,
+        "step40_restricted_fourier_loss": 2.0004,
+        "step70_test_acc": 0.2981,
+        "step70_restricted_fourier_loss": 0.1798,
+        "step120_test_acc": 1.0,
+        "step120_restricted_fourier_loss": 0.0547,
+        "step10_mem_weight_norm": 17.983,
+        "step120_mem_weight_norm": 0.077
+      },
+      "takeaway": "The 3-frequency Fourier Multiplication circuit solves 100% of all 529 modular addition pairs (mean logit margin 1.689). During simulated weight-decay grokking, train accuracy hits 1.00 by step 10 while test accuracy stays near 0.05 through step 40 (0.09); yet internal restricted Fourier loss is already dropping (3.038 -> 0.180) before cleanup cuts memorization norm (17.98 -> 0.08) and test accuracy snaps to 1.00."
+    },
+    {
+      "lab_id": "lab10_model_diffing_memorization_and_unlearning",
+      "topic": "Model Diffing, Memorization, and Unlearning",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "crosscoder_shared_feat0_chat_ratio": 0.5,
+        "crosscoder_shared_feat1_chat_ratio": 0.5003,
+        "crosscoder_chat_only_feat2_chat_ratio": 0.999,
+        "crosscoder_base_only_feat3_chat_ratio": 0.0017,
+        "rome_exact_prompt_seattle_cos": 1.0,
+        "rome_multihop_still_france_cos": 1.0,
+        "rome_multihop_updated_usa_cos": -0.7071,
+        "memorization_exact_trigger_score": 1.0,
+        "memorization_paraphrase_trigger_score": 0.15
+      },
+      "takeaway": "The L1-norm-sum sparse crosscoder cleanly separates shared features (chat norm ratio 0.50, 0.50) from chat-only (1.00) and base-only (0.00) latents. A rank-one ROME edit flips the exact city prompt to Seattle (cos=1.00) while leaving the multi-hop country query stuck on France (cos=1.00), and verbatim memorization drops from 1.00 to 0.15 when the exact trigger is paraphrased."
+    },
+    {
+      "lab_id": "lab11_hidden_state_decoding_and_feature_geometry",
+      "topic": "Hidden-State Decoding and Feature Geometry",
+      "fundamental_limit": "information",
+      "metrics": {
+        "logit_lens_rotated_midlayer_acc": 0.4667,
+        "patchscopes_contextual_decoder_acc": 1.0,
+        "patchscopes_null_vector_control_acc": 0.3083,
+        "circular_months_1d_linear_probe_acc": 0.225,
+        "circular_months_2d_subspace_probe_acc": 0.9917
+      },
+      "takeaway": "On rotated middle-layer states, raw Logit Lens collapses to 0.467 accuracy, while Patchscopes contextual decoding recovers 1.000 (vs. 0.308 on random-vector null controls). On 12 cyclic months embedded on a 2D circle, a 1D linear probe stalls at 0.225 because opposite angles cast the same shadow, whereas a 2D subspace readout recovers 0.992 exact-month accuracy."
+    },
+    {
+      "lab_id": "lab12_weight_space_interpretability_and_eval_benchmarks",
+      "topic": "Weight-Space Interpretability and Evaluation Benchmarks",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "tpd_weight_reconstruction_frob_err": 0.0,
+        "tpd_target_submodel_flops_fraction": 0.375,
+        "tpd_target_submodel_mse": 0.0,
+        "tpd_memorized_output_before_ablation": 2.0,
+        "tpd_memorized_output_after_ablation": 0.0,
+        "tpd_target_drift_after_ablation": 0.0,
+        "mib_track2_raw_neurons_iia": 0.635,
+        "mib_track2_unsupervised_sae_iia": 0.565,
+        "mib_track2_supervised_das_iia": 1.0,
+        "das_recovered_angle_deg": 30.0
+      },
+      "takeaway": "Rank-1 parameter decomposition reconstructs W exactly (err=0.0e+00), extracts a target submodel at 37.5% FLOPs (MSE=0.0e+00), and surgically zeroes the memorized component (2.00 -> 0.00) with 0.0e+00 target drift. On held-out MIB Track 2 swaps, supervised DAS recovers 30 deg and hits 1.000 IIA, whereas unsupervised SAE features (0.565) fail to beat raw neurons (0.635)."
     }
   ]
 }

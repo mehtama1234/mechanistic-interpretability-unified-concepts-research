@@ -1,0 +1,108 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:weight-space-interpretability-and-eval-benchmarks",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "Why can a clean feature dictionary still fail to beat raw neurons on causal tests?",
+  "question_and_purpose": "Why can tools that score well on neat reconstruction charts still lose to raw units on real cause-and-effect tests?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "scorecard",
+    "blueprint",
+    "parts",
+    "swap",
+    "noise"
+  ],
+  "layer_1_plain_answer": "A tidy scorecard for rebuilding snapshots does not guarantee you found the real working parts. When you swap pieces in a true cause-and-effect test, a dictionary trained only on neat snapshots can fail to beat raw parts. Splitting the actual blueprint directly and checking scores on fresh data keeps us from mistaking noise for a real mechanism.",
+  "answer_changing_condition": "If a tool is trained directly to match swap tests on held-out examples, it can beat raw parts; optimizing neat reconstruction alone does not align with cause and effect.",
+  "why_ladder": {
+    "what_changed": "Shifted evaluation from unsupervised reconstruction-sparsity curves to standardized causal benchmarks (MIB Track 1/2, SAEBench, statistical estimation with held-out splits) and shifted decomposition from activation snapshots to direct weight-space parameter decomposition (APD, SPD, tPD).",
+    "why_it_helps": "Benchmarking methods head-to-head on counterfactual interchange interventions and held-out prompt splits exposes when unsupervised dictionaries fail to beat raw neurons, while rank-1 weight decomposition isolates minimal causal submodels directly in parameters.",
+    "why_that_matters": "Interpretability tooling faces an incentive or proxy gap: optimizing an unsupervised reconstruction proxy (L0 vs. MSE) or evaluating a circuit mask on its own discovery prompts rewards statistical artifacts and feature absorption rather than true causal alignment.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "A car mechanic who only grades blueprints by how neatly the parts list fits on one page may still unplug the wrong wire; you only know you found the brake circuit when cutting that wire stops the wheels on a fresh test track.",
+    "disproof_test": "Compare unsupervised SAE latents, raw neurons, and supervised DAS on MIB Track 2 counterfactual interchange accuracy on held-out prompts: if unsupervised SAEs fail to beat raw neurons while supervised DAS wins, then unsupervised reconstruction sparsity is an insufficient proxy for causal variable localization."
+  },
+  "familiar_situation": {
+    "example": "A hospital ranks diagnostic software by how cleanly it compresses patient X-rays into small files, only to find on a blind clinical trial that the best compressor misses tumors that a raw unprocessed scan catches.",
+    "what_analogy_does_not_preserve": "X-ray compression is explicitly lossy image storage, whereas neural networks store overlapping causal mechanisms in weight superposition where both raw neurons and unsupervised dictionaries can be misaligned with the true rotated causal subspace."
+  },
+  "concepts": [
+    {
+      "word": "scorecard",
+      "meaning": "An evaluation metric—either an unsupervised reconstruction proxy or a direct causal benchmark like MIB and SAEBench."
+    },
+    {
+      "word": "blueprint",
+      "meaning": "The model's actual weight matrices, which parameter decomposition factors directly instead of only inspecting activation snapshots."
+    },
+    {
+      "word": "parts",
+      "meaning": "Candidate units of analysis such as raw neurons, SAE features, supervised rotated subspaces, or rank-1 weight subcomponents."
+    },
+    {
+      "word": "swap",
+      "meaning": "A counterfactual interchange intervention that replaces an internal piece between two inputs to test whether it causally controls the output."
+    },
+    {
+      "word": "noise",
+      "meaning": "Finite-sample prompt variance and multiple-comparisons selection bias that make accidental masks look faithful on discovery data."
+    }
+  ],
+  "relationships": [
+    "Optimizing unsupervised reconstruction and sparsity does not monotonically improve downstream causal tasks, and in MIB Track 2 unsupervised SAEs fail to beat raw neurons.",
+    "Direct parameter decomposition (SPD, tPD) factors weights W into rank-1 subcomponents U_c V_c^T that can extract compact causal submodels and surgically ablate memorized sequences.",
+    "Treating mechanistic discovery as statistical estimation requires held-out prompt splits, confidence intervals, and simple baselines to filter out selection noise."
+  ],
+  "mechanism": [
+    "Step 1: Benchmark candidate units on MIB (2 tracks, 4 tasks, 5 models) and SAEBench—contrasting unsupervised SAE latents, raw neurons, attribution/mask optimization (Track 1), and supervised DAS (Track 2).",
+    "Step 2: Factor weight matrices directly via Stochastic Parameter Decomposition (SPD) or Targeted Parameter Decomposition (tPD: W = sum U_c V_c^T) to extract sparse causal submodels (such as a 28M CSS submodel at ~7% FLOPs) or surgically ablate memorized pathways in 12-block transformers.",
+    "Step 3: Report discovery vs. held-out evaluation splits and estimator variance across prompt samples so finite-sample overfitting is not mistaken for a real circuit."
+  ],
+  "boundary": "Targeted parameter decomposition (tPD) is currently demonstrated up to 4-block (28M) and 12-block transformers rather than frontier 70B+ models, and benchmark scores on 4-8 tasks establish necessary baselines rather than complete safety coverage.",
+  "precise_terms": [
+    {
+      "term": "MIB (Mechanistic Interpretability Benchmark)",
+      "plain_anchor": "a standardized causal scorecard across 2 tracks, 4 tasks, and 5 models comparing circuit and variable localization"
+    },
+    {
+      "term": "SAEBench",
+      "plain_anchor": "a downstream task scorecard showing that neat reconstruction curves do not guarantee unlearning or prevent feature absorption"
+    },
+    {
+      "term": "SPD / tPD (Parameter Decomposition)",
+      "plain_anchor": "splitting the weight blueprint directly into minimal rank-1 parts U_c V_c^T that sum back to the original weights"
+    },
+    {
+      "term": "Supervised DAS (Distributed Alignment Search)",
+      "plain_anchor": "optimizing a rotated subspace directly on counterfactual swaps rather than relying on unsupervised snapshots"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/weight-space-interpretability-and-eval-benchmarks.md",
+    "source_sha256": "cc72245cf289591415c6964a209b39e428eacdb56c08f64ad4021f9256d4f7ed",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/parameter-decomposition-spd-tpd-2026.md (Sections 1-4)",
+      "raw-material/frontier-sources/mib-saebench-variance-eval-2026.md (Sections 1-4)",
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slides 23, 38)",
+      "raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md (Section 1)"
+    ],
+    "what_proof_does_not_establish": "Passing MIB or SAEBench on standard tasks does not guarantee coverage of all real-world safety failure modes, and tPD results on 12-block models do not yet prove turnkey scaling to 70B+ frontier weights."
+  },
+  "challenge": "A research lab publishes a new Sparse Autoencoder that sets a record on reconstruction loss at L0 = 20 and claims it is the best tool for finding causal concepts. What empirical result from MIB and SAEBench directly challenges this claim? Check: MIB Track 2 found unsupervised SAE features did not beat raw neurons on causal variable localization (while supervised DAS won), and SAEBench showed reconstruction-sparsity curves do not monotonically predict downstream utility.",
+  "transfer": {
+    "scenario": "A biotech team trains an unsupervised sparse dictionary on protein-folding activations and picks the winning dictionary because it achieves the lowest reconstruction error. They then use its top-ranked features to claim they found the causal binding-site circuit on a set of 60 proteins.",
+    "question": "What two methodological flaws threaten this claim, and how should the team redesign their evaluation?"
+  },
+  "rubric": {
+    "strong": "Identifies (1) the proxy gap—optimizing unsupervised reconstruction error does not guarantee causal alignment over raw neurons or supervised alignment (DAS)—and (2) finite-sample selection bias from discovering and evaluating on the same 60 proteins; recommends counterfactual swap tests against raw-neuron and supervised baselines on held-out proteins with variance bounds.",
+    "partial": "Points out that 60 proteins is a small sample or that reconstruction is not causation, without recommending both held-out splits with variance reporting and counterfactual causal baselines.",
+    "misconception": "Assumes the dictionary with the cleanest reconstruction error automatically isolates the true causal binding-site mechanism."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

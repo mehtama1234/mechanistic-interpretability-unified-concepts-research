@@ -1,0 +1,108 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:induction-heads-grokking-and-learning-dynamics",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "Why can a network seem stuck at guessing and then suddenly master a rule?",
+  "question_and_purpose": "Why can test scores stay flat for a long time after practice answers are memorized, and then jump all at once?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "cram",
+    "rule",
+    "shrink",
+    "hidden",
+    "delay"
+  ],
+  "layer_1_plain_answer": "At first, the learner chooses to cram every practice answer by memory, which fails on new questions. Underneath, a simple rule is quietly taking shape, even though it stays hidden behind the louder memorized answers. A steady pull to shrink heavy memory habits slowly clears them away, so the rule takes over after a long delay.",
+  "answer_changing_condition": "If nothing rewards simpler habits over heavy memorization, the learner can stay stuck on crammed answers and never make the jump.",
+  "why_ladder": {
+    "what_changed": "Tracked internal progress measures—Fourier frequency restricted/excluded loss, weight-norm concentration, two-layer induction-head attention scores, and Singular Learning Theory Local Learning Coefficients (LLC)—across training checkpoints instead of watching only external validation accuracy.",
+    "why_it_helps": "Measuring internal circuit strength directly separates fast high-norm memorization from slow low-norm rule formation, exposing continuous structural growth while external test scores remain flat.",
+    "why_that_matters": "Training dynamics hit a feedback or delay limit: external validation accuracy lags behind internal circuit formation because oversized memorizing weights mask the emerging generalizing subnetwork until weight decay or loss-landscape volume tips the balance.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "A student memorizes an answer key for fifty practice math problems while slowly figuring out the actual addition rule on scratch paper; on new tests the student keeps guessing until the teacher bans the answer sheet, and the student's score jumps overnight.",
+    "disproof_test": "Track restricted Fourier loss (keeping only key frequencies) and weight norms during modular-addition training: if restricted loss drops smoothly long before test accuracy jumps and removing weight decay prevents the jump, then the delay came from cleanup rather than a sudden epiphany."
+  },
+  "familiar_situation": {
+    "example": "A new commuter memorizes turn-by-turn landmarks for one route while gradually learning the city's grid layout; only when construction blocks the memorized landmarks does the driver switch to the grid and suddenly navigate any detour.",
+    "what_analogy_does_not_preserve": "A human driver consciously notices roadblocks and decides to use a map, whereas gradient descent with weight decay shifts automatically from high-norm memorization to lower-norm trigonometric or compositional circuits purely through loss minimization and basin volume."
+  },
+  "concepts": [
+    {
+      "word": "cram",
+      "meaning": "Storing individual training examples in high-norm lookup weights without learning the underlying pattern."
+    },
+    {
+      "word": "rule",
+      "meaning": "A compact, generalizable internal mechanism such as modular trigonometric addition or two-layer copying."
+    },
+    {
+      "word": "shrink",
+      "meaning": "Steady downward pressure from weight decay that penalizes heavy memorizing weights more than compact rules."
+    },
+    {
+      "word": "hidden",
+      "meaning": "Active internal circuit growth that does not yet move external test accuracy because memorization dominates the output."
+    },
+    {
+      "word": "delay",
+      "meaning": "The gap between when a generalizing mechanism begins forming inside and when external test scores finally jump."
+    }
+  ],
+  "relationships": [
+    "Memorizing training examples reaches zero training loss faster than building a compact generalizing rule, creating a long plateau on unseen inputs.",
+    "Weight decay and lower effective geometric complexity steadily shrink heavy memorizing weights while preserving the compact rule.",
+    "Internal progress measures detect the hidden rule forming well before external validation curves register a phase transition."
+  ],
+  "mechanism": [
+    "Step 1: In modular addition (a + b) mod P, the network first memorizes training pairs with large-norm weights while test accuracy stays near chance.",
+    "Step 2: Simultaneously, embeddings align on key trigonometric frequencies cos(wk*a), sin(wk*a) and MLP neurons compute angle-addition identities, steadily lowering restricted Fourier loss.",
+    "Step 3: Weight decay prunes the higher-norm memorization weights during cleanup; once the lower-norm Fourier circuit dominates logits, test accuracy snaps to near 100%, mirroring how two-layer induction heads emerge in a sharp phase change up to 13B transformers."
+  ],
+  "boundary": "Exact per-neuron Fourier reverse-engineering holds on algorithmic tasks like modular addition; at 13B+ LLM scale, developmental indicators such as Local Learning Coefficients and induction scores track macroscopic transitions and must be corroborated with causal ablations.",
+  "precise_terms": [
+    {
+      "term": "Grokking",
+      "plain_anchor": "a long delay after cramming training answers where test scores suddenly jump once a compact rule takes over"
+    },
+    {
+      "term": "Fourier Multiplication Algorithm",
+      "plain_anchor": "the trigonometric wave rule that adds angles on circles to compute modular sums with small weights"
+    },
+    {
+      "term": "Induction Head",
+      "plain_anchor": "a two-step copying rule that looks for an earlier matching cue and repeats what followed it"
+    },
+    {
+      "term": "Local Learning Coefficient (RLCT / LLC)",
+      "plain_anchor": "a geometric complexity score from Singular Learning Theory measuring how compact and favored a hidden rule basin is"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/induction-heads-grokking-and-learning-dynamics.md",
+    "source_sha256": "da40366d9d4ec6d50c6a434713d93bc9c13a757d8b6d2e0b8903f9800b26eee9",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/developmental-interp-slt-grokking-2026.md (Sections 1-4)",
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slide 21)",
+      "raw-material/auto-ingested/02-slides.txt (Page 40)",
+      "raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md"
+    ],
+    "what_proof_does_not_establish": "Macroscopic LLC trajectories and loss bumps in large language models do not by themselves prove every neuron's exact algorithm without targeted causal ablations."
+  },
+  "challenge": "If a model's validation loss has been completely flat for 5,000 steps after training loss hit zero, does that prove the model is no longer learning anything useful? Check: Nanda et al.'s restricted Fourier loss and SLT LLC trajectories show compact generalizing circuits can form continuously underneath flat external test scores before cleanup triggers a sudden jump.",
+  "transfer": {
+    "scenario": "A robotics team trains a small policy with mild weight decay on 40% of possible warehouse grid layouts. After 1,000 updates, training success hits 100% while held-out layout success stays at 5% for the next 8,000 updates. A junior engineer wants to stop training early.",
+    "question": "Before stopping training, what internal signals should the team inspect to tell whether a general navigation rule is quietly forming underneath memorization?"
+  },
+  "rubric": {
+    "strong": "Recommends tracking internal progress measures—such as parameter-norm decay, low-dimensional coordinate/frequency structure, or local geometric complexity (LLC)—to check whether a lower-norm general rule is growing underneath flat test scores while weight decay cleans up memorizing weights.",
+    "partial": "Suggests training longer because grokking might happen later, without naming an internal progress measure or explaining the cleanup role of weight decay.",
+    "misconception": "Assumes flat validation accuracy after zero training loss proves internal learning has stopped and no general circuit can be forming."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

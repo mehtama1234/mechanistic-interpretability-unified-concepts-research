@@ -1,6 +1,6 @@
 {
   "source_kind": "verified_external_sota_frontier_briefs",
-  "count": 4,
+  "count": 8,
   "files": [
     {
       "path": "raw-material/frontier-sources/anthropic-circuit-tracing-biology-2025.md",
@@ -17,10 +17,38 @@
       "inspection_scope": "complete_source_read"
     },
     {
+      "path": "raw-material/frontier-sources/developmental-interp-slt-grokking-2026.md",
+      "filename": "developmental-interp-slt-grokking-2026.md",
+      "bytes": 6751,
+      "sha256": "84ea037e95afbfadcb417cadd80b19735c0c2e940544785f52e414ad71e2b471",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "raw-material/frontier-sources/mib-saebench-variance-eval-2026.md",
+      "filename": "mib-saebench-variance-eval-2026.md",
+      "bytes": 5885,
+      "sha256": "c58ca9319226bc559a63cb0448336ea2709eabe30bc58b7a8594bea21d49e3b5",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md",
       "filename": "oxford-aigi-understanding-ai-from-inside-2026.md",
       "bytes": 4908,
       "sha256": "e2e98d5464352acb741befeb9e4d8f42d68485a91aa518ceb544a34e79238062",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "raw-material/frontier-sources/parameter-decomposition-spd-tpd-2026.md",
+      "filename": "parameter-decomposition-spd-tpd-2026.md",
+      "bytes": 5460,
+      "sha256": "b3fcf8fd728ba83ee5cef36de669f2367b24db3757b4d83f19132da2b60cf92a",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "raw-material/frontier-sources/patchscopes-latentqa-activation-oracles-2026.md",
+      "filename": "patchscopes-latentqa-activation-oracles-2026.md",
+      "bytes": 6440,
+      "sha256": "875affb8904f86f2aa1579d67636281345d073196097630360ccced94c6bb650",
       "inspection_scope": "complete_source_read"
     },
     {

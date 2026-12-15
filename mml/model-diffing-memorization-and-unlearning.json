@@ -1,0 +1,108 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:model-diffing-memorization-and-unlearning",
+  "kind": "domain_synthesis",
+  "domain_id": "mechanistic-interpretability-unified-concepts-research",
+  "title": "Why does erasing one memorized answer leave the old habit alive elsewhere?",
+  "question_and_purpose": "Why can patching a single wrong fact or checking a few replies still leave old memorized habits hidden inside a tuned model?",
+  "prior_understanding": "unknown",
+  "everyday_words": [
+    "copy",
+    "patch",
+    "spread",
+    "compare",
+    "trigger"
+  ],
+  "layer_1_plain_answer": "A single fact or memorized passage rarely lives in just one neat box. When you patch one phrasing, related clues stay spread across other pathways, so a slightly different trigger still wakes up the old copy. To see what truly changed after tuning, you must compare both models side by side rather than trusting one prompt.",
+  "answer_changing_condition": "If a memorized line depends on one narrow trigger and you cut out its exact pathway, rephrasing will not bring it back; if clues are spread widely, local edits fail.",
+  "why_ladder": {
+    "what_changed": "Combined joint base-vs-chat sparse crosscoder diffing (using L1 sum of per-model decoder norms) with counterfactual paraphrase tests and weight-space surgical ablation (tPD) instead of relying solely on local rank-one edits (ROME) or single-layer linear erasure (INLP/LEACE).",
+    "why_it_helps": "Reading both models through one shared sparse dictionary separates shared knowledge from fine-tuning-specific additions, while paraphrase and multi-hop ripple checks expose where local edits failed to update related pathways.",
+    "why_that_matters": "Auditing fine-tuning, memorization, and unlearning hits a sample support limit: behavioral tests only probe a tiny slice of triggers, and local edits modify only one narrow cue while leaving correlated pathways and nonlinear encodings untouched.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Changing a store's address on one printed flyer does not update the sign on the highway or the map in your neighbor's drawer; anyone who takes a different road still drives to the old building.",
+    "disproof_test": "Apply a local fact edit (such as ROME) or linear erasure (LEACE/INLP), then test multi-hop follow-up questions, paraphrases, and nonlinear readouts: if the edited prompt flips while related inferences still recall the old fact, the edit was purely local."
+  },
+  "familiar_situation": {
+    "example": "An editor fixes a misspelled character name on page 12 of a printed novel using correction tape, leaving the old spelling intact on every other page and in the index.",
+    "what_analogy_does_not_preserve": "Words in a book sit at discrete, readable page numbers, whereas neural facts and memorized sequences are stored in overlapping distributed weights where editing one key-value association can silently distort unrelated associations or leave nonlinear backups intact."
+  },
+  "concepts": [
+    {
+      "word": "copy",
+      "meaning": "A verbatim memorized sequence or stored factual association recalled from training data."
+    },
+    {
+      "word": "patch",
+      "meaning": "A targeted local edit to one weight or activation site intended to alter a single fact."
+    },
+    {
+      "word": "spread",
+      "meaning": "How factual associations and fine-tuning habits distribute across multiple layers, cues, and related inferences."
+    },
+    {
+      "word": "compare",
+      "meaning": "Jointly decomposing a base model and fine-tuned model in one shared space to isolate what tuning added or removed."
+    },
+    {
+      "word": "trigger",
+      "meaning": "The specific wording, prefix, or multi-hop query that wakes up a memorized continuation or hidden behavior."
+    }
+  ],
+  "relationships": [
+    "Training a shared crosscoder across base and chat models separates shared concepts from chat-specific features via relative decoder norms.",
+    "Local rank-one fact edits flip the exact target phrasing but often miss related multi-hop inferences because surrounding knowledge remains unedited.",
+    "Linear erasure removes linear readability at one layer without guaranteeing that nonlinear readouts or weight-space pathways cannot still trigger the memorized copy."
+  ],
+  "mechanism": [
+    "Step 1: Train a shared sparse crosscoder jointly on base and fine-tuned activations with an L1 sum of per-model decoder norms so shared features keep balanced norms while chat-only features concentrate norm in the fine-tuned model.",
+    "Step 2: Contrast narrow verbatim memorization (sensitive to rare prefix triggers) against localized fact edits (ROME) by evaluating exact prompts alongside multi-hop and paraphrased ripple queries.",
+    "Step 3: Move beyond surface refusal or linear nullspace projection (INLP/LEACE) toward weight-space rank-1 subcomponent ablation (tPD) and verify unlearning across adversarial paraphrases."
+  ],
+  "boundary": "Crosscoder diffing surfaces candidate model-specific features but still requires causal ablation to prove behavioral impact; surgical rank-1 unlearning via tPD is validated up to 12-block transformers rather than frontier 70B+ models.",
+  "precise_terms": [
+    {
+      "term": "Sparse Crosscoder Model Diffing",
+      "plain_anchor": "comparing a base model and a tuned model through one shared dictionary to separate shared habits from newly added ones"
+    },
+    {
+      "term": "ROME (Rank-One Model Editing)",
+      "plain_anchor": "a localized weight patch at one memory site that flips a single fact phrasing without updating related inferences"
+    },
+    {
+      "term": "LEACE / INLP Concept Erasure",
+      "plain_anchor": "projecting out linear directions so linear alarms stop firing, even if nonlinear pathways still hold the copy"
+    },
+    {
+      "term": "Counterfactual Memorization",
+      "plain_anchor": "measuring how much a verbatim continuation relies on an exact rare trigger rather than general reasoning"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/model-diffing-memorization-and-unlearning.md",
+    "source_sha256": "a59c32a7f79c95fb87ec5313445e64eb2406e3cfa985bc65be1d3c9e222a03ed",
+    "inspection_scope": "complete_source_read",
+    "source_spans": [
+      "raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md (Sections 1-3)",
+      "raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt (Slide 30)",
+      "raw-material/auto-ingested/06-slides.txt (Pages 2-13)",
+      "raw-material/frontier-sources/parameter-decomposition-spd-tpd-2026.md (Section 3)"
+    ],
+    "what_proof_does_not_establish": "Decoder-norm separation in a crosscoder does not by itself prove causal necessity without ablations, and localized edits or linear erasure do not prove complete unlearning under paraphrase or retraining."
+  },
+  "challenge": "After editing 'The Eiffel Tower is in Paris' to 'Seattle' using a rank-one update, the model answers 'Seattle' to that exact sentence. Why might it still answer 'France' when asked 'What country is the Eiffel Tower in?' Check: ROME updates a single local MLP key-value association without updating the broader spread of related multi-hop facts.",
+  "transfer": {
+    "scenario": "A legal team asks an AI vendor to remove a copyrighted novel excerpt from a deployed assistant. The vendor applies a localized weight patch so the opening sentence no longer triggers the excerpt, and shows a passing test on that exact prompt.",
+    "question": "Why is that single-prompt pass insufficient proof of unlearning, and what two checks should the legal team demand?"
+  },
+  "rubric": {
+    "strong": "Explains that local patches only alter one narrow trigger while memorized pathways and related clues remain spread across the model; demands paraphrase/shifted-trigger stress tests (including multi-hop or prefix perturbations) plus a model-diffing or causal weight audit comparing before and after.",
+    "partial": "Notes that rewording the prompt might still reproduce the excerpt, without connecting the failure to distributed pathways or recommending a before-vs-after internal comparison.",
+    "misconception": "Accepts the passing test on the opening sentence as proof that the copyrighted passage has been permanently erased from the model."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

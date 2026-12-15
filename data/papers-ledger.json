@@ -160,7 +160,9 @@
       "year": 2020,
       "title": "Shortcut learning in deep neural networks",
       "venue": "Nature Machine Intelligence 2, 665-673",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -176,7 +178,9 @@
       "year": 2021,
       "title": "AI for radiographic COVID-19 detection selects shortcuts over signal",
       "venue": "Nature Machine Intelligence 3, 610-619",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -192,7 +196,10 @@
       "year": 2020,
       "title": "Zoom in: an introduction to circuits",
       "venue": "Distill",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts", "linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts",
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -208,7 +215,10 @@
       "year": 2022,
       "title": "Mechanistic interpretability, variables, and the importance of interpretable bases",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts", "linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts",
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -224,7 +234,9 @@
       "year": 2021,
       "title": "A mathematical framework for transformer circuits",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["residual-stream-and-qk-ov-circuits"],
+      "topic_ids": [
+        "residual-stream-and-qk-ov-circuits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -245,7 +257,11 @@
       "year": 2022,
       "title": "In-context learning and induction heads",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["residual-stream-and-qk-ov-circuits", "ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "residual-stream-and-qk-ov-circuits",
+        "ioi-circuit-self-repair-and-faithfulness",
+        "induction-heads-grokking-and-learning-dynamics"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -267,7 +283,9 @@
       "title": "Eliciting latent predictions from transformers with the tuned lens",
       "venue": "arXiv:2303.08112",
       "arxiv": "2303.08112",
-      "topic_ids": ["residual-stream-and-qk-ov-circuits"],
+      "topic_ids": [
+        "residual-stream-and-qk-ov-circuits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -283,7 +301,10 @@
       "year": 2023,
       "title": "Interpretability in the wild: a circuit for indirect object identification in GPT-2 small",
       "venue": "ICLR 2023",
-      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness", "activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "ioi-circuit-self-repair-and-faithfulness",
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -309,7 +330,9 @@
       "year": 2020,
       "title": "Investigating gender bias in language models using causal mediation analysis",
       "venue": "NeurIPS 2020",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -331,7 +354,9 @@
       "title": "How to use and interpret activation patching",
       "venue": "arXiv:2404.15255",
       "arxiv": "2404.15255",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -347,7 +372,9 @@
       "year": 2024,
       "title": "Towards best practices of activation patching in language models",
       "venue": "ICLR 2024",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -364,7 +391,9 @@
       "title": "AtP*: an efficient and scalable method for localizing LLM behaviour to components",
       "venue": "arXiv:2403.00745",
       "arxiv": "2403.00745",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -381,7 +410,10 @@
       "title": "Localizing model behavior with path patching",
       "venue": "arXiv:2304.05969",
       "arxiv": "2304.05969",
-      "topic_ids": ["activation-patching-and-causal-abstraction", "ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction",
+        "ioi-circuit-self-repair-and-faithfulness"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -397,7 +429,9 @@
       "year": 2021,
       "title": "Causal Abstractions of Neural Networks",
       "venue": "NeurIPS 2021",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -413,7 +447,9 @@
       "year": 2024,
       "title": "Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations (DAS)",
       "venue": "CLeaR 2024 (Localizing Causal Variables to Linear Subspaces with SGD)",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -429,7 +465,9 @@
       "year": 2025,
       "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability",
       "venue": "JMLR 2025 (Geiger et al. 2025a; 2025b)",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -446,7 +484,9 @@
       "title": "The Hydra effect: emergent self-repair in language model computations",
       "venue": "arXiv:2307.15771",
       "arxiv": "2307.15771",
-      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "ioi-circuit-self-repair-and-faithfulness"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -462,7 +502,9 @@
       "year": 2024,
       "title": "Explorations of self-repair in language models",
       "venue": "ICML 2024",
-      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "ioi-circuit-self-repair-and-faithfulness"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -478,7 +520,9 @@
       "year": 2023,
       "title": "Towards automated circuit discovery for mechanistic interpretability",
       "venue": "NeurIPS 2023",
-      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "ioi-circuit-self-repair-and-faithfulness"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -498,8 +542,11 @@
       "authors": "Mueller, A., et al.",
       "year": 2025,
       "title": "MIB: a mechanistic interpretability benchmark",
-      "venue": "ICML 2025",
-      "topic_ids": ["ioi-circuit-self-repair-and-faithfulness"],
+      "venue": "ICML 2025 (arXiv:2504.13151)",
+      "topic_ids": [
+        "ioi-circuit-self-repair-and-faithfulness",
+        "weight-space-interpretability-and-eval-benchmarks"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -512,7 +559,8 @@
           "sha256": "b04db55be3db35bd9f4e29071ce331362de8d668bc9fa91067686905106f523d",
           "location": "CS 221M Lecture 5"
         }
-      ]
+      ],
+      "arxiv": "2504.13151"
     },
     {
       "id": "elhage-2022-superposition",
@@ -520,7 +568,9 @@
       "year": 2022,
       "title": "Toy models of superposition",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -536,7 +586,9 @@
       "year": 2024,
       "title": "The linear representation hypothesis and the geometry of large language models",
       "venue": "ICML 2024",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -558,7 +610,10 @@
       "title": "Not all language model features are linear",
       "venue": "arXiv:2405.14860",
       "arxiv": "2405.14860",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes",
+        "hidden-state-decoding-and-feature-geometry"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -574,7 +629,9 @@
       "year": 2023,
       "title": "Towards monosemanticity: decomposing language models with dictionary learning",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -591,7 +648,9 @@
       "title": "Sparse autoencoders find highly interpretable features in language models",
       "venue": "arXiv:2309.08600",
       "arxiv": "2309.08600",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -607,7 +666,10 @@
       "year": 2024,
       "title": "Scaling monosemanticity: extracting interpretable features from Claude 3 Sonnet",
       "venue": "Transformer Circuits Thread",
-      "topic_ids": ["linear-representation-superposition-and-saes", "steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes",
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -624,7 +686,9 @@
       "title": "Scaling and evaluating sparse autoencoders",
       "venue": "arXiv:2406.04093",
       "arxiv": "2406.04093",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -641,7 +705,9 @@
       "title": "Jumping ahead: improving reconstruction fidelity with JumpReLU sparse autoencoders",
       "venue": "arXiv:2407.14435",
       "arxiv": "2407.14435",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -658,7 +724,9 @@
       "title": "A is for absorption: studying feature splitting and absorption in sparse autoencoders",
       "venue": "arXiv:2409.14507",
       "arxiv": "2409.14507",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -674,7 +742,9 @@
       "year": 2024,
       "title": "Transcoders find interpretable LLM feature circuits",
       "venue": "NeurIPS 2024",
-      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "topic_ids": [
+        "transcoders-crosscoders-and-attribution-graphs"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -690,7 +760,10 @@
       "year": 2024,
       "title": "Sparse feature circuits: discovering and editing interpretable causal graphs in language models",
       "venue": "arXiv:2403.19647",
-      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs", "ioi-circuit-self-repair-and-faithfulness"],
+      "topic_ids": [
+        "transcoders-crosscoders-and-attribution-graphs",
+        "ioi-circuit-self-repair-and-faithfulness"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -706,7 +779,9 @@
       "year": 2025,
       "title": "Circuit tracing: revealing computational graphs in language models",
       "venue": "Transformer Circuits Thread (Anthropic)",
-      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "topic_ids": [
+        "transcoders-crosscoders-and-attribution-graphs"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -722,7 +797,9 @@
       "year": 2025,
       "title": "On the biology of a large language model",
       "venue": "Transformer Circuits Thread (Anthropic)",
-      "topic_ids": ["transcoders-crosscoders-and-attribution-graphs"],
+      "topic_ids": [
+        "transcoders-crosscoders-and-attribution-graphs"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -738,7 +815,9 @@
       "year": 2026,
       "title": "Neurons as an interpretable basis",
       "venue": "Goodfire Research, November 10, 2026",
-      "topic_ids": ["linear-representation-superposition-and-saes"],
+      "topic_ids": [
+        "linear-representation-superposition-and-saes"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -755,7 +834,9 @@
       "title": "Activation addition: steering language models without optimization",
       "venue": "arXiv:2308.10248",
       "arxiv": "2308.10248",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -776,7 +857,9 @@
       "year": 2024,
       "title": "Steering Llama 2 via contrastive activation addition",
       "venue": "ACL 2024",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -792,7 +875,9 @@
       "year": 2024,
       "title": "Refusal in language models is mediated by a single direction",
       "venue": "NeurIPS 2024",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -809,7 +894,9 @@
       "title": "Representation engineering: a top-down approach to AI transparency",
       "venue": "arXiv:2310.01405",
       "arxiv": "2310.01405",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -825,7 +912,11 @@
       "year": 2022,
       "title": "Locating and editing factual associations in GPT",
       "venue": "NeurIPS 2022",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping", "activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping",
+        "activation-patching-and-causal-abstraction",
+        "model-diffing-memorization-and-unlearning"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -846,7 +937,9 @@
       "year": 2023,
       "title": "LEACE: perfect linear concept erasure in closed form",
       "venue": "NeurIPS 2023",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -868,7 +961,10 @@
       "title": "Shaping and monitoring models through their internal representations",
       "venue": "arXiv:2611.07071",
       "arxiv": "2611.07071",
-      "topic_ids": ["steering-concept-erasure-and-mechanistic-shaping", "probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "steering-concept-erasure-and-mechanistic-shaping",
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -885,7 +981,9 @@
       "title": "Monitoring reasoning models for misbehavior and the risks of promoting obfuscation",
       "venue": "arXiv:2503.11926",
       "arxiv": "2503.11926",
-      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -902,7 +1000,9 @@
       "title": "Sleeper agents: training deceptive LLMs that persist through safety training",
       "venue": "arXiv:2401.05566",
       "arxiv": "2401.05566",
-      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -918,7 +1018,9 @@
       "year": 2024,
       "title": "Simple probes can catch sleeper agents",
       "venue": "Anthropic",
-      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -934,7 +1036,10 @@
       "year": 2019,
       "title": "Designing and interpreting probes with control tasks",
       "venue": "EMNLP 2019",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts", "probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts",
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -951,7 +1056,10 @@
       "title": "Understanding AI from the inside",
       "venue": "arXiv:2611.08438",
       "arxiv": "2611.08438",
-      "topic_ids": ["evidence-hierarchy-and-shortcuts", "probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "evidence-hierarchy-and-shortcuts",
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -968,7 +1076,9 @@
       "title": "Open problems in mechanistic interpretability",
       "venue": "arXiv:2501.16496",
       "arxiv": "2501.16496",
-      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -985,7 +1095,9 @@
       "title": "Mechanistic interpretability for AI safety: a review",
       "venue": "arXiv:2404.14082",
       "arxiv": "2404.14082",
-      "topic_ids": ["probe-monitors-reliance-and-safety-limits"],
+      "topic_ids": [
+        "probe-monitors-reliance-and-safety-limits"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -1001,7 +1113,10 @@
       "year": 2025,
       "title": "Language Models Use Lookbacks to Track Beliefs",
       "venue": "2025 (CS 221M Lecture 5 & 9)",
-      "topic_ids": ["residual-stream-and-qk-ov-circuits", "activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "residual-stream-and-qk-ov-circuits",
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -1022,7 +1137,9 @@
       "year": 2025,
       "title": "Mixing Mechanisms",
       "venue": "2025 (CS 221M Lecture 5 & 9)",
-      "topic_ids": ["activation-patching-and-causal-abstraction"],
+      "topic_ids": [
+        "activation-patching-and-causal-abstraction"
+      ],
       "citation_status": "cited_in_pinned_local_source",
       "cited_in": [
         {
@@ -1034,6 +1151,143 @@
           "path": "raw-material/auto-ingested/09-slides.txt",
           "sha256": "ed9c7dfee06cebb22cbafb0941bd8c36800fb848deff8dc3653d9ed47ccab51c",
           "location": "CS 221M Lecture 9"
+        }
+      ]
+    },
+    {
+      "id": "bushnaq-2025-spd",
+      "authors": "Bushnaq, L., Braun, D., and Sharkey, L.",
+      "year": 2025,
+      "title": "Stochastic Parameter Decomposition",
+      "venue": "arXiv:2506.20790",
+      "arxiv": "2506.20790",
+      "topic_ids": [
+        "weight-space-interpretability-and-eval-benchmarks"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2506.20790"
+    },
+    {
+      "id": "vigouroux-2026-tpd",
+      "authors": "Vigouroux, A., and Sharkey, L.",
+      "year": 2026,
+      "title": "Targeted Recovery of Weight-Space Mechanisms From Neural Networks",
+      "venue": "ICML 2026 Mechanistic Interpretability Workshop (arXiv:2607.13047)",
+      "arxiv": "2607.13047",
+      "topic_ids": [
+        "weight-space-interpretability-and-eval-benchmarks",
+        "model-diffing-memorization-and-unlearning"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2607.13047"
+    },
+    {
+      "id": "ghandeharioun-2024-patchscopes",
+      "authors": "Ghandeharioun, A., Caciularu, A., Pearce, A., Dixon, L., and Geva, M.",
+      "year": 2024,
+      "title": "Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models",
+      "venue": "ICML 2024 (arXiv:2401.06102)",
+      "arxiv": "2401.06102",
+      "topic_ids": [
+        "hidden-state-decoding-and-feature-geometry"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2401.06102"
+    },
+    {
+      "id": "pan-2026-latentqa",
+      "authors": "Pan, A., Chen, L., and Steinhardt, J.",
+      "year": 2026,
+      "title": "LatentQA: Teaching LLMs to Decode Activations Into Natural Language",
+      "venue": "ICLR 2026 (arXiv:2412.08686v2)",
+      "arxiv": "2412.08686v2",
+      "topic_ids": [
+        "hidden-state-decoding-and-feature-geometry"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2412.08686"
+    },
+    {
+      "id": "karvonen-2026-activation-oracles",
+      "authors": "Karvonen, A., Chua, J., Dumas, C., Fraser-Taliente, K., Kantamneni, S., Minder, J., Ong, E., Sharma, A. S., Wen, D., Evans, O., and Marks, S.",
+      "year": 2026,
+      "title": "Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers",
+      "venue": "arXiv:2512.15674v2",
+      "arxiv": "2512.15674v2",
+      "topic_ids": [
+        "hidden-state-decoding-and-feature-geometry"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2512.15674"
+    },
+    {
+      "id": "patchlens-2026",
+      "authors": "PatchLens Authors",
+      "year": 2026,
+      "title": "PatchLens: Adapting Mechanistic Interpretability Techniques for Non-Experts",
+      "venue": "arXiv:2611.28487",
+      "arxiv": "2611.28487",
+      "topic_ids": [
+        "hidden-state-decoding-and-feature-geometry"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/html/2611.28487v1"
+    },
+    {
+      "id": "kendiukhov-2025-developmental-interp",
+      "authors": "Kendiukhov, I.",
+      "year": 2025,
+      "title": "A Review of Developmental Interpretability in Large Language Models",
+      "venue": "arXiv:2508.15841",
+      "arxiv": "2508.15841",
+      "topic_ids": [
+        "induction-heads-grokking-and-learning-dynamics"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2508.15841"
+    },
+    {
+      "id": "zhang-2026-grokking-slt",
+      "authors": "Zhang, J., Shen, Z., Xiong, G., and Dong, X.",
+      "year": 2026,
+      "title": "Grokking From Abstraction to Intelligence",
+      "venue": "arXiv:2603.29262",
+      "arxiv": "2603.29262",
+      "topic_ids": [
+        "induction-heads-grokking-and-learning-dynamics"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2603.29262"
+    },
+    {
+      "id": "meloux-2026-variance-analysis",
+      "authors": "Méloux, M., Portet, F., and Peyrard, M.",
+      "year": 2026,
+      "title": "Mechanistic Interpretability as Statistical Estimation: A Variance Analysis",
+      "venue": "arXiv:2510.00845v4",
+      "arxiv": "2510.00845v4",
+      "topic_ids": [
+        "weight-space-interpretability-and-eval-benchmarks"
+      ],
+      "citation_status": "verified_external_arxiv",
+      "url": "https://arxiv.org/abs/2510.00845"
+    },
+    {
+      "id": "lindsey-2024-sparse-crosscoders",
+      "authors": "Lindsey, J., Templeton, A., Marcus, J., Conerly, T., Batson, J., and Olah, C.",
+      "year": 2024,
+      "title": "Sparse Crosscoders for Cross-Layer Features and Model Diffing",
+      "venue": "Transformer Circuits Thread (Anthropic)",
+      "topic_ids": [
+        "transcoders-crosscoders-and-attribution-graphs",
+        "model-diffing-memorization-and-unlearning"
+      ],
+      "citation_status": "cited_in_pinned_local_source",
+      "cited_in": [
+        {
+          "path": "raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md",
+          "sha256": "59fd2b1c9e1108c60a18fbbaba1bd1f4c53aa06768cf666ed1cc53c6440fc11b",
+          "location": "Full brief"
         }
       ]
     }

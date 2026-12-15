@@ -1,9 +1,9 @@
-# Mechanistic Interpretability — 32-Subtopic SOTA Taxonomy
+# Mechanistic Interpretability — 48-Subtopic SOTA Taxonomy
 
 > **Status:** `draft_awaiting_meaning_review` | **Claims Allowed:** `false` | **Inspection Scope:** `complete_source_read`
 > **Source JSON:** `data/sota-taxonomy.json` | **SHA-256 Ledger:** `data/papers-ledger.json`
 
-## Overview (8 Canonical Topics × 4 Subtopics = 32 Subtopics)
+## Overview (12 Canonical Topics × 4 Subtopics = 48 Subtopics)
 
 | # | Topic ID | Topic | Fundamental Limit | Subtopics |
 |---|---|---|---|---|
@@ -15,6 +15,10 @@
 | 06 | `transcoders-crosscoders-and-attribution-graphs` | Transcoders, Crosscoders & Attribution Graphs | `boundary_constraint` | MLP Transcoders (Input-to-Output Sparse Maps); Sparse Feature Circuits & Multi-Layer Attribution Graphs; Biology of an LLM: Multi-Hop Reasoning & Planning; Cross-Layer & Cross-Model Feature Tracking (Crosscoders) |
 | 07 | `steering-concept-erasure-and-mechanistic-shaping` | Steering, Concept Erasure & Mechanistic Shaping | `incentive_or_proxy_gap` | Activation Steering, CAA & Directional Ablation; SAE Feature Clamping (Golden Gate Claude); Rank-One Model Editing (ROME) & Linear Concept Erasure (LEACE); Mechanistic Shaping (Reliance vs. Expression Penalties) |
 | 08 | `probe-monitors-reliance-and-safety-limits` | Probe Monitors, Reliance vs. Expression & Safety Limits | `incentive_or_proxy_gap` | Linear Probes & Sleeper-Agent Monitoring; Expression vs. Reliance Separation; Goodharting, Probe Rotation & Monitor Evasion; Chain-of-Thought Obfuscation & Open Scaling Limits |
+| 09 | `induction-heads-grokking-and-learning-dynamics` | Induction Heads, Grokking & Learning Dynamics | `feedback_or_delay` | Induction Head Composition & Phase Changes; Modular Addition Fourier Multiplication Algorithm (Nanda et al.); Singular Learning Theory (SLT) & RLCT Complexity Collapse (arXiv:2603.29262); Asynchronous Capability Grokking & Developmental Dynamics in Pretraining (arXiv:2508.15841) |
+| 10 | `model-diffing-memorization-and-unlearning` | Model Diffing, Memorization & Unlearning | `sample_support` | Sparse Crosscoder Base-vs-Chat Model Diffing; Localized Fact Editing (ROME/MEMIT) & Ripple-Effect Pitfalls; Counterfactual Memorization & Palimpsestic Inference (CS 221M Wk 8); Machine Unlearning vs. Shallow Behavioral Suppression |
+| 11 | `hidden-state-decoding-and-feature-geometry` | Hidden-State Decoding & Feature Geometry | `information` | Patchscopes & Inspection-Prompt Unification (arXiv:2401.06102); LatentQA & Activation Oracles (arXiv:2412.08686v2, arXiv:2512.15674v2); Non-Linear & Circular Feature Manifolds Beyond 1D Directions; PatchLens & Accessible Hidden-State Decoding (arXiv:2611.28487) |
+| 12 | `weight-space-interpretability-and-eval-benchmarks` | Weight-Space Interpretability & Evaluation Benchmarks | `incentive_or_proxy_gap` | Attribution-Based & Stochastic Parameter Decomposition (APD/SPD, arXiv:2506.20790); Targeted Parameter Decomposition (tPD, arXiv:2607.13047 — 7% FLOPs & Surgical Rewiring); MIB Circuit vs. Causal Variable Localization (arXiv:2504.13151 — DAS Beats SAEs); SAEBench & Statistical Variance Analysis (arXiv:2510.00845v4) |
 
 ## 01. Evidence Hierarchy & Shortcut Learning (`evidence-hierarchy-and-shortcuts`)
 
@@ -375,3 +379,183 @@
   - Open tooling ecosystems (TransformerLens, nnsight, SAE Lens, Neuronpedia, ARENA, Learn Mechanistic Interpretability) enabling reproducible third-party verification.
 - **Open Gap:** The field can extract millions of candidate features but still lacks scalable automated causal validation, agreement on the right fundamental unit of analysis, and monitors guaranteed to survive frontier RL optimization pressure.
 - **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/syllabus.txt`, `raw-material/auto-ingested/final-project.txt`
+
+## 09. Induction Heads, Grokking & Learning Dynamics (`induction-heads-grokking-and-learning-dynamics`)
+
+- **Fundamental Limit:** `feedback_or_delay`
+- **Core Why Question:** Why do neural networks undergo abrupt phase transitions—such as induction-head emergence and delayed grokking—long after training loss plateaus, and what geometric or complexity quantities predict them?
+
+### 09.1 Induction Head Composition & Phase Changes
+
+- **Research Problem:** In-context learning capability does not emerge smoothly with training steps; instead, transformers exhibit a sharp loss bump and phase transition coinciding with the formation of two-layer K-composed induction circuits.
+- **Solution Approaches:**
+  - Tracking prefix-matching scores and copying scores across training checkpoints to observe the simultaneous emergence of previous-token heads and induction heads (Olsson et al. 2022).
+  - Formalizing Q-, K-, and V-composition paths across layers to explain why single-layer transformers cannot form induction heads while two-layer models transition abruptly.
+  - Using developmental interpretability checkpoints to monitor circuit precursors before behavioral in-context learning metrics jump.
+- **Open Gap:** Predicting the exact training step and compute threshold at which multi-layer composition circuits crystallize in frontier-scale pretraining remains largely empirical.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/companion-courses/arena-chapter1-mech-interp.md`, `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`
+
+### 09.2 Modular Addition Fourier Multiplication Algorithm (Nanda et al.)
+
+- **Research Problem:** Small transformers trained on modular arithmetic (a + b mod p) memorize the training split early at 100% train / ~0% test accuracy, then suddenly generalize ('grok') thousands of epochs later without any change in data or architecture.
+- **Solution Approaches:**
+  - Reverse-engineering the generalizing circuit into the Fourier Multiplication Algorithm (FMA): mapping integers to sparse trigonometric frequencies cos(w_k a), sin(w_k a), multiplying via attention/MLP nonlinearities using trig addition identities, and reading out cos(w_k(a+b-c)) (Nanda et al. 2023).
+  - Defining continuous mechanistic progress measures—excluded loss, restricted loss, and Gini concentration of Fourier weight energy—that reveal steady circuit formation during the flat test-accuracy plateau.
+  - Separating the three training phases (memorization, circuit formation, and weight-decay-driven cleanup) via ablation of non-key frequencies.
+- **Open Gap:** Clean closed-form algorithmic reverse-engineering like the Fourier circuit has succeeded on algebraic toy tasks, but scaling analogous continuous progress measures to naturalistic language capabilities remains unsolved.
+- **Local Sources:** `raw-material/companion-courses/arena-chapter1-mech-interp.md`, `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`
+
+### 09.3 Singular Learning Theory (SLT) & RLCT Complexity Collapse (arXiv:2603.29262)
+
+- **Research Problem:** Standard generalization bounds rely on parameter count and regular statistical models, failing to explain why heavily overparameterized singular neural networks spontaneously abandon memorization for lower-complexity generalizing solutions.
+- **Solution Approaches:**
+  - Applying Watanabe's Singular Learning Theory free-energy principle F_n(W) = n*L(W) + lambda(W)*ln(n), where the Real Log Canonical Threshold (RLCT, lambda) measures effective dimensionality in degenerate parameter landscapes (Zhang et al. 2026, arXiv:2603.29262).
+  - Modeling the grokking transition as spectral crystallization where the RLCT collapses from a diffuse 2D memorization manifold (lambda_mem ~ p^2 / 2) to a diagonal 1D group-homomorphism manifold (lambda_gen ~ p / 2).
+  - Tracking Block Decomposition Method (BDM) algorithmic complexity and inverse participation ratio (IPR) alongside RLCT to show continuous internal compression during seemingly stagnant training intervals.
+- **Open Gap:** Exact RLCT estimation is intractable for multi-billion-parameter transformers, forcing reliance on local learning-coefficient (LLC) MCMC estimators whose sensitivity to hyperparameters can distort phase-boundary detection.
+- **Local Sources:** `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`
+
+### 09.4 Asynchronous Capability Grokking & Developmental Dynamics in Pretraining (arXiv:2508.15841)
+
+- **Research Problem:** Static post-hoc inspection of a final checkpoint hides how capabilities form, compete, and replace one another asynchronously during pretraining—especially transient learning strategies and sudden emergent abilities.
+- **Solution Approaches:**
+  - Developmental interpretability synthesis (Kendiukhov 2025, arXiv:2508.15841): combining representational probing, causal tracing, and circuit analysis across dense training checkpoints.
+  - Charting biphasic knowledge acquisition, transient in-context learning dynamics, and asynchronous phase transitions across distinct skills within the same pretraining run.
+  - Using developmental precursor tracking as a proactive AI safety signal to detect emerging deceptive or hazardous circuits before behavioral benchmarks spike.
+- **Open Gap:** Storing and mechanistically auditing dense checkpoints at frontier scale is compute- and storage-intensive, and distinguishing harmless transient structures from genuine safety-critical precursors remains an open forecasting problem.
+- **Local Sources:** `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`, `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md`
+
+## 10. Model Diffing, Memorization & Unlearning (`model-diffing-memorization-and-unlearning`)
+
+- **Fundamental Limit:** `sample_support`
+- **Core Why Question:** How do fine-tuning, localized edits, and unlearning actually alter internal representations versus merely masking memorized behaviors at the surface?
+
+### 10.1 Sparse Crosscoder Base-vs-Chat Model Diffing
+
+- **Research Problem:** Standard behavioral evaluation of RLHF or DPO post-training cannot tell whether alignment created genuinely new internal circuits, repurposed pretrained features, or merely added a shallow refusal wrapper.
+- **Solution Approaches:**
+  - Jointly training a Sparse Crosscoder on paired activations from a base model and its chat/instruct counterpart using an L1-of-norms sparsity penalty (Lindsey et al. 2024; Bricken et al. 2024).
+  - Classifying features into shared vs. model-specific populations via relative decoder weight norms ||W_dec,i^(chat)|| / (||W_dec,i^(base)|| + ||W_dec,i^(chat)||) to isolate newly formed refusal, persona, and sycophancy features.
+  - Stage-wise model diffing across sequential post-training stages (SFT -> DPO -> RL) to localize exactly which training phase introduced an unintended behavior.
+- **Open Gap:** Feature shrinkage, differential firing frequency, and dictionary non-identifiability can produce spurious 'chat-only' features that turn out to exist in the base model under causal patching verification.
+- **Local Sources:** `raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 10.2 Localized Fact Editing (ROME/MEMIT) & Ripple-Effect Pitfalls
+
+- **Research Problem:** Updating a factual association in a pretrained LLM via rank-one or multi-edit MLP weight updates (ROME/MEMIT) often succeeds on the edited prompt while failing to update logically entailed multi-hop facts or degrading unrelated capabilities.
+- **Solution Approaches:**
+  - Causal tracing to pinpoint middle-layer MLP key-value association sites, followed by closed-form rank-one updates (ROME, Meng et al. 2022) or batched multi-layer updates (MEMIT, Meng et al. 2023).
+  - Evaluating edits on specificity, paraphrase generalization, and multi-hop ripple-effect benchmarks rather than only exact-prompt recall.
+  - Comparing weight-space fact editing against retrieval-augmented generation (RAG) and in-context editing to establish when internal localization is genuinely causal vs. brittle.
+- **Open Gap:** Factual knowledge is often distributed across multiple layers and attention/MLP pathways, so single-site weight edits leave stale copies intact and fail to propagate through logical inference chains.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/06-slides.txt`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 10.3 Counterfactual Memorization & Palimpsestic Inference (CS 221M Wk 8)
+
+- **Research Problem:** Verbatim training-data extraction and copyright/privacy audits struggle to distinguish true per-example memorization from generalizable linguistic prediction or overlapping statistical patterns.
+- **Solution Approaches:**
+  - Counterfactual memorization definitions (Zhang et al. 2021; Carlini et al. 2021/2023) measuring the performance gap on an example when it is included vs. excluded from the training corpus.
+  - Mechanistic localization of memorization (Huang et al. 2024, CS 221M Week 8 & final-project walkthrough): contrasting distributed general circuits against narrow, brittle memorization pathways.
+  - Palimpsestic inference analysis (Kuditipudi et al. 2025, CS 221M Week 8) investigating how newer training data overwrites or layers atop earlier memorized traces in finite parameter capacity.
+- **Open Gap:** Exact counterfactual retraining is impossible at frontier scale, and mechanistic signatures that cleanly separate rare factual generalization from verbatim memorization across all layers remain incomplete.
+- **Local Sources:** `raw-material/companion-courses/stanford-cs221m-spring-2026.md`, `raw-material/auto-ingested/final-project.txt`
+
+### 10.4 Machine Unlearning vs. Shallow Behavioral Suppression
+
+- **Research Problem:** Unlearning algorithms (gradient ascent, RMU, NPO) routinely drop hazardous or copyrighted benchmark scores to random chance, yet lightweight fine-tuning, jailbreaks, or internal probing rapidly recover the 'forgotten' knowledge.
+- **Solution Approaches:**
+  - White-box mechanistic audits (linear probing, logit lens, activation steering, and relearning-speed attacks) to distinguish genuine weight-space erasure from shallow output-layer suppression.
+  - Representation Misdirection for Unlearning (RMU) and circuit-breaking interventions targeting early/middle internal representations rather than only final-token logits.
+  - Gradient routing and targeted parameter decomposition to isolate and surgically ablate memorized subcircuits with minimal collateral capability loss.
+- **Open Gap:** No current unlearning method provides a formal guarantee against knowledge recovery under adversarial fine-tuning or input-space re-elicitation when knowledge is superposed across shared features.
+- **Local Sources:** `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`, `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+## 11. Hidden-State Decoding & Feature Geometry (`hidden-state-decoding-and-feature-geometry`)
+
+- **Fundamental Limit:** `information`
+- **Core Why Question:** How can we translate high-dimensional hidden activations into faithful natural language or geometric structures without falling for confabulation or forcing non-linear concepts into 1D lines?
+
+### 11.1 Patchscopes & Inspection-Prompt Unification (arXiv:2401.06102)
+
+- **Research Problem:** Direct vocabulary projections like Logit Lens fail on early layers and can only output single next-token distributions, missing multi-token entities, relational attributes, and abstract latent states.
+- **Solution Approaches:**
+  - Patchscopes (Ghandeharioun et al. 2024, arXiv:2401.06102): patching a source hidden state h_l into a target inspection prompt (e.g., identity or few-shot description prompts) so the LLM decodes its own representation into natural language.
+  - Unifying Logit Lens, Tuned Lens, and causal interventions under one framework parameterized by (source layer, target prompt, mapping function, target layer).
+  - Cross-model inspection and multi-hop reasoning error correction by patching intermediate entity representations into stronger or better-prompted target runs.
+- **Open Gap:** Patchscope outputs depend sensitively on inspection-prompt phrasing and target-layer choice, and the target LLM can hallucinate plausible-sounding descriptions that reflect prompt priors rather than the patched vector.
+- **Local Sources:** `raw-material/companion-courses/learn-mech-interp-textbook.md`, `raw-material/auto-ingested/04-slides.txt`
+
+### 11.2 LatentQA & Activation Oracles (arXiv:2412.08686v2, arXiv:2512.15674v2)
+
+- **Research Problem:** Scalar probes and single-token lenses cannot answer open-ended questions about complex latent states—such as hidden system prompts, fine-tuned personas, or malign propensities absent from the input text.
+- **Solution Approaches:**
+  - LatentQA (Pan, Chen & Steinhardt 2024/2026, arXiv:2412.08686v2): fine-tuning a decoder LLM on paired (activation, QA) datasets to answer open-ended natural-language questions about target activations and steer unseen behaviors.
+  - Activation Oracles (Karvonen et al. 2025/2026, arXiv:2512.15674v2): scaling LatentQA with diverse classification and self-supervised context-prediction tasks so generalist explainers recover hidden fine-tuned goals and biographical facts far out-of-distribution.
+  - Evaluating verbalizer fidelity against white-box and black-box baselines on ground-truth hidden-state auditing tasks.
+- **Open Gap:** Trained activation explainers risk introspective confabulation, elicitation sensitivity, and failure under adversarial obfuscation when the inspected model is optimized to hide its internal state.
+- **Local Sources:** `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 11.3 Non-Linear & Circular Feature Manifolds Beyond 1D Directions
+
+- **Research Problem:** The strict 1D Linear Representation Hypothesis assumes every concept corresponds to a single vector direction, failing when models encode periodic, hierarchical, or continuous relational variables on multi-dimensional manifolds.
+- **Solution Approaches:**
+  - Discovering irreducible multi-dimensional circular representations (Engels et al. 2024, arXiv:2405.14860) for days of the week, months of the year, and years in Mistral/Llama residual streams.
+  - Analyzing hierarchical causal inner-product geometry (Park, Choe & Veitch 2024) where parent-child taxonomies form orthogonal cones and polytopes rather than independent 1D lines.
+  - Developing multi-dimensional subspace decomposition and group-representation probes that respect rotational or manifold structure instead of splitting circles into redundant 1D SAE atoms.
+- **Open Gap:** Most scalable dictionary-learning pipelines (SAEs, transcoders) still enforce 1D non-negative sparse atoms, fracturing genuine multi-dimensional manifolds into brittle clusters of overlapping features.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 11.4 PatchLens & Accessible Hidden-State Decoding (arXiv:2611.28487)
+
+- **Research Problem:** Research-grade mechanistic interpretability tools (TransformerLens, nnsight) require PyTorch expertise and GPU clusters, leaving non-experts and cross-disciplinary auditors locked out of direct observational and interventional inspection.
+- **Solution Approaches:**
+  - PatchLens (arXiv:2611.28487, Nov 2026): a browser-based interface backed by the National Deep Inference Fabric (NDIF) exposing both Logit Lens (click to inspect) and Activation Patching (drag-and-drop cell patching) on open-weight research-scale LLMs.
+  - Unified token-space interaction surface where every layer's hidden state is projected into readable vocabulary coordinates, paired with in-place plain-language caveats distinguishing representation from causal use.
+  - Guided-to-independent scaffolding evaluated in a 61-participant controlled study showing users author their own prompts (21/32 vs 1/29) with lower mental demand.
+- **Open Gap:** Projecting hidden states into top-1 vocabulary tokens simplifies interaction for non-experts but inherits Logit Lens early-layer distortion and cannot expose subtle sub-vocabulary or multi-dimensional features without additional translation layers.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/companion-courses/stanford-cs221m-spring-2026.md`
+
+## 12. Weight-Space Interpretability & Evaluation Benchmarks (`weight-space-interpretability-and-eval-benchmarks`)
+
+- **Fundamental Limit:** `incentive_or_proxy_gap`
+- **Core Why Question:** Why are activation-space decompositions insufficient to capture parameter-space mechanisms, and how do rigorous benchmarks and variance analyses separate real mechanistic progress from noisy proxies?
+
+### 12.1 Attribution-Based & Stochastic Parameter Decomposition (APD/SPD, arXiv:2506.20790)
+
+- **Research Problem:** SAEs decompose activations (what is represented) rather than weights (the actual computational mechanisms reading and transforming representations), leaving parameter superposition and weight-level circuits unaddressed.
+- **Solution Approaches:**
+  - Attribution-Based Parameter Decomposition (APD, Braun et al. 2025) and Stochastic Parameter Decomposition (SPD, Bushnaq, Braun & Sharkey 2025, arXiv:2506.20790): decomposing each weight matrix into rank-1 functional subcomponents U_c V_c^T that sum exactly to the original weights.
+  - Jointly training a causal-importance auxiliary network so inactive subcomponents can be stochastically ablated in any combination without changing outputs while activating a minimal number of simple components per input.
+  - Demonstrating exact recovery of ground-truth weight-space mechanisms in toy superposition models and multi-block language models without requiring separate post-hoc circuit stitching.
+- **Open Gap:** Full-model parameter decomposition is optimization-sensitive and computationally expensive to scale directly to multi-billion-parameter frontier models.
+- **Local Sources:** `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 12.2 Targeted Parameter Decomposition (tPD, arXiv:2607.13047 — 7% FLOPs & Surgical Rewiring)
+
+- **Research Problem:** Decomposing every mechanism across an entire LLM's training distribution wastes vast compute when an auditor only needs to reverse-engineer or edit a specific capability, prompt family, or memorized sequence.
+- **Solution Approaches:**
+  - Targeted Parameter Decomposition (tPD, Vigouroux & Sharkey 2026, arXiv:2607.13047): isolating only mechanisms active on target data by absorbing all non-target computation into a high-rank catch-all component.
+  - Achieving ~7% of full-PD FLOPs to extract a faithful CSS-only submodel from a 4-block Pile-trained transformer while improving cross-seed reproducibility.
+  - Performing surgical weight-space ablation and rewiring of memorized sequences in a 12-block transformer with negligible side effects on non-target inputs.
+- **Open Gap:** Targeted decomposition depends on defining a representative target/non-target data split and has yet to be proven on 70B+ frontier models with deeply entangled reasoning circuits.
+- **Local Sources:** `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md`, `raw-material/companion-courses/learn-mech-interp-textbook.md`
+
+### 12.3 MIB Circuit vs. Causal Variable Localization (arXiv:2504.13151 — DAS Beats SAEs)
+
+- **Research Problem:** Without standardized benchmarks spanning multiple tasks and models, interpretability papers rely on cherry-picked case studies and incompatible metrics, making it impossible to tell which methods genuinely improve causal localization.
+- **Solution Approaches:**
+  - MIB — Mechanistic Interpretability Benchmark (Mueller et al. 2025, arXiv:2504.13151, ICML 2025): two standardized tracks (circuit localization and causal variable localization) across four tasks and five models.
+  - Head-to-head empirical findings: attribution and mask-optimization methods lead on circuit localization, while supervised Distributed Alignment Search (DAS) wins on causal variable localization.
+  - Sobering baseline comparison showing unsupervised SAE features do not outperform raw non-featurized neurons on MIB's causal variable localization track.
+- **Open Gap:** Even standardized benchmarks like MIB currently cover relatively structured tasks with known symbolic abstractions, leaving open how well leaderboard rankings transfer to open-ended safety auditing.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/05-slides.txt`, `raw-material/companion-courses/stanford-cs221m-spring-2026.md`
+
+### 12.4 SAEBench & Statistical Variance Analysis (arXiv:2510.00845v4)
+
+- **Research Problem:** Proxy metrics like reconstruction MSE and L0 sparsity correlate poorly with downstream interpretability utility, and single-run circuit discovery pipelines hide massive statistical variance across prompts and hyperparameters.
+- **Solution Approaches:**
+  - SAEBench (Karvonen et al. 2025): multi-axis evaluation of SAE architectures across absorption, spurious-correlation removal, targeted probing, unlearning, and sparse feature circuits rather than MSE/L0 alone.
+  - Statistical Variance Analysis of MI (Méloux, Portet & Peyrard 2025/2026, arXiv:2510.00845v4): reframing circuit discovery as statistical estimation over causal mediation analysis (CMA) and decomposing intrinsic single-input variance vs. approximation noise from Edge Attribution Patching.
+  - Mandating routine confidence intervals, bootstrap resampling, and structural stability reporting so fragile prompt-sensitive circuits are not mistaken for fixed architectural laws.
+- **Open Gap:** Most published circuit and SAE papers still report point estimates without variance decomposition or cross-seed/cross-dataset stability bars, risking non-reproducible mechanistic claims.
+- **Local Sources:** `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md`
