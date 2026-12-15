@@ -1,6 +1,6 @@
 {
   "kit": "signal-desk-ui",
-  "kitCommit": "9de2a3d2d43117bc043be1e3d2eb0dc2ad93d7b6",
+  "kitCommit": "1d6015d5033e7eebd28858de88ee99e4814201df",
   "set": "courses/mech-interp-unified",
   "exported": "2026-12-15",
   "pages": [
@@ -14,6 +14,10 @@
     "unit-6.html",
     "unit-7.html",
     "unit-8.html",
+    "unit-9.html",
+    "unit-10.html",
+    "unit-11.html",
+    "unit-12.html",
     "sources.html",
     "site.json"
   ]
