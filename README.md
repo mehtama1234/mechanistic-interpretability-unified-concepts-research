@@ -123,3 +123,18 @@ python3 labs/run_all_labs.py
 - **Full 48-Subtopic SOTA Taxonomy:** [`data/sota-taxonomy.json`](data/sota-taxonomy.json) · [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md)
 - **60-Paper SHA-256 Ledger:** [`data/papers-ledger.json`](data/papers-ledger.json)
 - **36-File NotebookLM Podcast Kit:** [`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md)
+
+---
+
+## Conference Whitepaper, 18-Slide Keynote Deck & 2.5D Illustrations
+
+- **Flagship Conference Whitepaper (6,776 words, plain-language 5-Whys, zero clichés):**
+  - Markdown: [`whitepaper/mechanistic-interpretability-big-picture-whitepaper.md`](whitepaper/mechanistic-interpretability-big-picture-whitepaper.md)
+  - Printable Editorial HTML: [`site/whitepaper.html`](site/whitepaper.html)
+- **18-Slide Big-Picture Conference Keynote Deck (16:9 interactive + speaker notes + PDF print):**
+  - Presenter Script: [`slides/conference-keynote-deck.md`](slides/conference-keynote-deck.md)
+  - Interactive Slide Deck: [`site/deck.html`](site/deck.html)
+- **Bespoke Coffee-Cream-Espresso 2.5D Architectural Plates:**
+  - `assets/illustrations/mech_interp_big_picture_25d.jpg` (Transformer Shared Notebook, Causal Clamp & Sparse Prism)
+  - `assets/illustrations/mech_interp_probe_rotation_25d.jpg` (92.44° Probe Nullspace Rotation)
+  - `assets/illustrations/mech_interp_sota_frontier_25d.jpg` (Fourier Grokking, Attribution Bridge, Circular Manifold & Rank-1 Weight Decomposition)
