@@ -1,275 +1,312 @@
 # Themes and 3-Lens Survey: Mechanistic Interpretability (2025–2026)
 
-> **Standard & Epistemic Scope:** This survey triangulates all **12 canonical thematic pillars** of the unified mechanistic interpretability curriculum across three distinct lenses—**Academia**, **Industrial Lab**, and **Industry Production**—grounded in our SHA-256 pinned local sources (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/`, `raw-material/companion-courses/`, and `raw-material/frontier-sources/`) and verified 2025–2026 arXiv Wave 3 papers. Each pillar explicitly separates what theory establishes, what frontier labs are shipping, where production deployments break, and which of the **6 fundamental limits** governs the bottleneck.
+> **Review Gate:** This survey stays in `review_status: "draft_awaiting_meaning_review"` (`claims_allowed: false`) until a human completes Meaning Review (`Accept / Revise / Reject`).
+>
+> **Labeling Rule:** Numbers from our local CPU Python simulations are tagged `[Lab Check]`. Numbers reported in published papers or lecture slides are tagged `[Published Paper]`.
+>
+> **Evidence Scope:** This survey examines all **12 thematic pillars** of the curriculum across three lenses—**Academia**, **Industrial Lab**, and **Industry Production**—pinned to verified local files (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`, `raw-material/auto-ingested/`, `raw-material/companion-courses/`, and `raw-material/frontier-sources/`) and verified 2025–2026 arXiv papers. Every pillar states what happens, why it works, why it breaks (naming its fundamental limit), and how we test or disprove it.
 
 ---
 
 ## Pillar 1: `evidence-hierarchy-and-shortcuts`
 - **Fundamental Limit:** `information`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 1–6, pp. 1–6):** A correct output does not reveal the internal computation that produced it. Two chest X-ray models can achieve identical held-out accuracy while one reads lung pathology and the other reads a hospital tag printed on sicker patients' scans (Geirhos et al., 2020; DeGrave et al., 2021). Behavioral evaluation can only catch shortcuts that evaluators guess in advance. Slide 4 organizes evidence into a 5-rung ladder from correlational to causal: **Behavior -> Input Attribution -> Probing -> Features -> Causal Mechanism**. Slide 6 introduces Logit Difference (`LD = logit(Mary) - logit(John)`, where `LD = 3` gives `95.3%` two-name probability) to avoid softmax saturation and preserve linearity.
-- **CS 221M (`03-slides.txt`, `04-slides.txt`):** Contrasts black-box behavioral/input attribution with internal "reading" via probes.
+### First-Principles Mechanism
+- **What happens:** Two models can score identically on held-out test data while using completely different internal cues. In chest X-ray classifiers, one model reads lung tissue while another reads a hospital label printed on scans from sicker patients (Geirhos et al., 2020; DeGrave et al., 2021) `[Published Paper]`. Primary Lecture Notes Slides 1–6 sort evidence into five rungs from correlation to cause: output accuracy, input sensitivity, linear readouts (probes), sparse features, and causal interventions.
+- **Why it works:** Measuring behavior with the raw score gap (logit difference, `LD = logit(Mary) - logit(John)`) avoids the flattening of the final percentage step (softmax). A raw score gap of `3` maps to `95.3%` two-name choice (`95.26%` in `[Lab Check]`) while staying linear in the final internal vector.
+- **Why it breaks (`information`):** Output accuracy discards which internal cue caused the prediction. Behavioral tests only catch shortcuts that evaluators guess beforehand.
+- **How we test or disprove it:** Edit the true cue and the shortcut cue separately. In `lab01` `[Lab Check]`, the shortcut model scores `0.9475` in-distribution but drops to `0.1575` at a new hospital. Its passive lung readout scores `1.00`, yet editing the lung flips `0.00` outputs while editing the tag flips `1.00`.
 
 ### Academia Signal
-- Formalizes the epistemic gap between *plausibility* (human-appealing explanations) and *faithfulness* (accurate descriptions of internal computation). Control tasks (Hewitt & Liang, 2019) and axiomatic attribution (Sundararajan et al., 2017) show that high probe accuracy or salient input gradients frequently reflect probe memorization or surface correlation rather than causal use.
-- Oxford AIGI (`arXiv:2611.08438`, Nov 2026) proposes a unified evaluation framework explicitly separating behavioural evidence from mechanistic evidence and warning against **epistemic false confidence** when lower-rung observations are overstated as causal mechanisms.
+- Separates *plausibility* (explanations that look convincing to humans) from *faithfulness* (explanations that match internal arithmetic). Control tasks (Hewitt & Liang, 2019) and axiomatic input attribution (Sundararajan et al., 2017) show that high readout accuracy often reflects memorization rather than causal use `[Published Paper]`.
+- Oxford AIGI (`arXiv:2611.08438`, Nov 2026) separates behavioral evidence from mechanistic evidence and warns against overstating passive readouts as causal proof.
 
 ### Industrial Lab Signal
-- Frontier labs (Anthropic, DeepMind, Goodfire, Apollo Research) increasingly use **model organisms** (e.g., deliberately planted sleeper agents or hidden-goal fine-tunes) to test whether mechanistic methods can uncover failure modes that pass standard behavioral red-teaming.
-- Open benchmarks like MIB (Mueller et al., 2025) standardize comparisons across attribution and circuit-finding methods.
+- Labs (Anthropic, DeepMind, Goodfire, Apollo Research) build test models with planted hidden behaviors ("model organisms", such as sleeper agents or hidden-goal fine-tunes). They use them to check whether internal methods catch flaws that pass output-only red-teaming.
+- Shared benchmarks such as the Mechanistic Interpretability Benchmark (MIB, Mueller et al., 2025) compare circuit and concept finding tools on the same tasks.
 
 ### Industry Production Signal
-- Production LLM deployments still rely overwhelmingly on black-box evals, red-teaming suites, and LLM-as-a-judge rubrics because they are model-agnostic, API-compatible, and require zero activation access.
-- When deployed models encounter distribution shifts (new prompt templates, domains, or adversarial wrappers), uninspected shortcuts break silently despite strong benchmark scores.
+- Production deployments rely almost entirely on output-only tests, red-teaming suites, and automated judge rubrics. These run over standard APIs without needing access to internal numbers.
+- When live traffic shifts to new templates, domains, or adversarial inputs, hidden shortcuts break silently despite high test scores.
 
 ### Gap Diagnosis
-- **Tension:** Industry relies on rung-1 (behavioral) evaluations that cannot detect unguessed shortcuts, while academic/lab mechanistic audits remain too expensive and prompt-specific to replace broad behavioral suites. Until rung-5 causal checks become cheap enough for routine regression testing, teams risk either missing shortcuts (behavioral-only) or over-claiming safety from rung-3 observational probes.
+- Production teams rely on rung-1 output tests that miss unguessed shortcuts. Meanwhile, rung-5 causal audits remain too slow and prompt-specific for routine release checks. Teams either miss hidden shortcuts or overclaim safety from rung-3 passive readouts.
 
 ---
 
 ## Pillar 2: `residual-stream-and-qk-ov-circuits`
 - **Fundamental Limit:** `information`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 7–14, pp. 7–15):** Models the transformer residual stream as a shared additive notebook ($x^{(L)} = x^{(0)} + \sum \text{Attn}_\ell + \sum \text{MLP}_\ell$; 768 dimensions, 12 layers, 144 heads in GPT-2 Small). Attention is the sole cross-position information channel, factoring cleanly into a **QK circuit** ($W_{QK} = W_Q^\top W_K$, where to look; Worked Example B shows a score gap of 2 yields `88.1%` attention weight) and an **OV circuit** ($W_{OV} = W_O W_V$, what to copy). MLPs act as per-position key-value memories (3,072 neurons). Logit Lens and Direct Logit Attribution (DLA) reveal that in IOI, the answer emerges after Layer 9 attention, with head `9.9` writing ~`+3` logits toward Mary and head `10.7` writing ~`-2` logits against her—yet Slide 14 warns this remains strictly **observational**.
-- **ARENA Ch. 1 & LearnMI:** Provide `TransformerLens` implementations of QK/OV decomposition, Tuned Lens, and Jacobian Lens to mitigate raw Logit Lens distribution mismatch across early layers.
+### First-Principles Mechanism
+- **What happens:** Every attention and feed-forward (MLP) block in a transformer adds its output vector onto one running sum (the residual stream): $x^{(L)} = x^{(0)} + \sum \text{Attn}_\ell + \sum \text{MLP}_\ell$ (768 numbers, 12 layers, 144 heads, 3,072 feed-forward neurons per layer in GPT-2 Small; Slides 7–14). Attention is the only block that moves numbers across word positions. Each head factors into a Query-Key (QK) product ($W_{QK} = W_Q^\top W_K$, where to look) and an Output-Value (OV) product ($W_{OV} = W_O W_V$, what numbers to copy).
+- **Why it works:** Freezing the final layer-normalization scale makes every block's direct addition sum exactly to the final raw score gap (Direct Logit Attribution, DLA; error `0.0` in `lab02` `[Lab Check]`). In Worked Example B, a Query-Key score gap of `2` puts `88.1%` weight on Mary (`88.08%` vs. `11.92%` in `[Lab Check]`). In `[Published Paper]` GPT-2 Small, head `9.9` writes ~`+3` raw score points toward Mary and head `10.7` writes ~`-2` against her.
+- **Why it breaks (`information`):** Direct attribution only credits blocks that write directly to the final word scores. It gives zero credit to upstream heads that steer later heads (Head `8.6` direct credit is `0.0` in `[Lab Check]`). Projecting early layers directly to words (Logit Lens) also inflates scores when early vectors have smaller spread (Layer 9 peak `2.6883` vs. final `0.4226` in `[Lab Check]`).
+- **How we test or disprove it:** Freeze the final scale factor to check additive conservation, then run causal swaps to test whether large direct writers actually drive the output.
 
 ### Academia Signal
-- Elhage et al. (2021) established the mathematical framework for transformer circuits (residual stream + QK/OV composition), and Geva et al. (2021) formalized MLPs as key-value memories. Follow-up academic work highlights two structural cautions emphasized in Slide 8: **additive decomposition of the final vector is not linear decomposition of the computation**, and **LayerNorm** couples all components through a shared denominator that must be held fixed during attribution.
+- Elhage et al. (2021) formalized residual-stream addition and QK/OV factorization. Geva et al. (2021) analyzed feed-forward layers as per-word key-value lookups. Later work (Slide 8) stresses that an additive final sum does not mean the upstream computation was linear, and layer normalization couples all blocks through one shared denominator.
+- Tuned Lens and Jacobian Lens (LearnMI Block 3) add per-layer linear translators to fix early-layer distortion.
 
 ### Industrial Lab Signal
-- Modern frontier architectures replace learned absolute positional embeddings with RoPE (Su et al., 2021), adopt Grouped-Query Attention (GQA), RMSNorm, and Mixture-of-Experts (MoE) routing. While the QK/OV factorization still holds per head, cross-layer residual composition and dynamic expert routing substantially complicate naive Logit Lens and per-head DLA.
+- Current frontier models replace absolute position vectors with Rotary Position Embeddings (RoPE, Su et al., 2021), Grouped-Query Attention (GQA), Root-Mean-Square Normalization (RMSNorm), and Mixture-of-Experts (MoE) routing. QK/OV splitting still holds per head, but cross-layer routing makes raw direct attribution harder to read.
 
 ### Industry Production Signal
-- Production inference stacks (vLLM, TensorRT-LLM, fused FlashAttention kernels) intentionally avoid materializing full attention weight matrices or per-head residual writes to maximize throughput and minimize HBM bandwidth. Extracting clean QK/OV attributions or per-head DLA requires instrumentation hooks (`TransformerLens` / `nnsight`) that impose steep latency and memory overhead, restricting them to offline research clusters.
+- Production serving engines (vLLM, TensorRT-LLM, fused FlashAttention kernels) never save full attention tables or per-head additions in memory. They drop intermediate tensors to maximize speed and save GPU memory bandwidth.
+- Capturing per-head additions requires hooks (`TransformerLens`, `nnsight`) that add heavy latency and memory cost, limiting them to offline research runs.
 
 ### Gap Diagnosis
-- **Tension:** The additive residual stream gives an exact linear readout at the final layer, creating a tempting illusion that DLA reveals *how* the model computed the answer. In reality, DLA only shows *who wrote last*—missing upstream Q/K/V composition and nonlinear dependencies—while production serving kernels strip away the very intermediate tensors needed for inspection.
+- An exact additive final sum creates the false impression that direct attribution explains *how* the answer was computed. In reality, direct attribution only shows *who wrote last*, while production serving kernels discard the intermediate tensors needed to inspect earlier steps.
 
 ---
 
 ## Pillar 3: `activation-patching-and-causal-abstraction`
 - **Fundamental Limit:** `feedback_or_delay`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 15–19, pp. 15–20):** Activation patching swaps activations between a clean and counterfactual prompt pair differing by one token (`S2`), quantified by Recovered Fraction $R = (\text{LD}_{\text{patched}} - \text{LD}_{\text{cf}}) / (\text{LD}_{\text{clean}} - \text{LD}_{\text{cf}})$ across the `7.86`-logit gap. Denoising vs. noising localize the 180-site residual stream sweep cleanly: distinguishing information sits at `S2` through Layer 7, then moves to `END` in Layers 8–9 (`R = 0.93` entering Layer 9 at `END`). Head-level patching isolates S-inhibition (`8.6: +0.29`, `8.10: +0.26`, `7.9: +0.19`, `7.3: +0.11`), Name Movers (`9.9: +0.22`, `10.0: +0.11`), and Negative Name Movers (`10.7: -0.49`, `11.10: -0.23`), while demonstrating that head `0.1` yields `R = 0.00` at `END` solely because it operates at `S2`. First-order Taylor **Attribution Patching** ($\Delta M \approx (a_{\text{clean}} - a_{\text{cf}})^\top \partial M / \partial a$) shortlists candidates in 1 forward + 1 backward pass but degrades near sharp softmax nonlinearities.
-- **CS 221M (`05-slides.txt`, `06-slides.txt`, `08-slides.txt`, `09-slides.txt`):** Formalizes interchange interventions via Structural Causal Models (SCMs), Causal Mediation Analysis (Vig et al., 2020; Mueller et al., 2025), counterfactual design, and Distributed Alignment Search (DAS / Boundless DAS; Geiger et al., 2023; Wu et al., 2023).
+### First-Principles Mechanism
+- **What happens:** Activation patching swaps internal number lists between a clean prompt and a minimal twin prompt (a counterfactual differing by one token, `S2`; Slides 15–19). We track the Recovered Fraction $R = (\text{LD}_{\text{patched}} - \text{LD}_{\text{cf}}) / (\text{LD}_{\text{clean}} - \text{LD}_{\text{cf}})$ across the `7.86`-point raw score gap `[Published Paper]`. Attribution Patching (AtP) approximates all swaps in one forward pass and one backward gradient pass: $\Delta M \approx (a_{\text{clean}} - a_{\text{cf}})^\top \partial M / \partial a$. Distributed Alignment Search (DAS) learns tilted linear subspaces where swaps match a high-level symbolic rule (CS 221M Decks 05–09).
+- **Why it works:** Swapping activations from a real twin prompt keeps vectors inside the model's normal data range, unlike zeroing them out. In `[Published Paper]` GPT-2 Small (180 layer-by-position sites), name information sits at `S2` through Layer 7 and moves to the final token (`END`) in Layers 8–9 (`R = 0.93`). Bootstrapped head swaps isolate inhibition heads (`8.6: +0.29`, `8.10: +0.26`, `7.9: +0.19`, `7.3: +0.11`), name-copying heads (`9.9: +0.22`, `10.0: +0.11`), and negative copying heads (`10.7: -0.49`, `11.10: -0.23`).
+- **Why it breaks (`feedback_or_delay`):** Causal effects travel through delayed, position-specific downstream routes and sharp percentage gates. Swapping head `0.1` at `END` yields `R = 0.00` because it operates earlier at `S2`. Straight-line gradient estimates fail across sharp softmax gates (error `0.8534` in `lab03` `[Lab Check]`).
+- **How we test or disprove it:** Verify shortlisted gradient estimates with exact forward-pass swaps, and measure swap accuracy (Interchange Intervention Accuracy, IIA) on aligned vs. misaligned subspaces (`1.00` vs. `0.3333` in `lab03` `[Lab Check]`).
 
 ### Academia Signal
-- Establishes that causal claims depend heavily on **counterfactual design** and **choice of mediator**: zero ablation pushes activations off-distribution, whereas resample/counterfactual patching stays on-manifold. DAS proves that causally meaningful variables often live in rotated linear subspaces rather than axis-aligned neurons or whole heads.
+- Proves that causal findings depend on counterfactual design and mediator choice (Vig et al., 2020; Mueller et al., 2025). Zero ablation pushes vectors off-distribution, while paired-prompt swaps stay on-distribution.
+- DAS and Boundless DAS (Geiger et al., 2023; Wu et al., 2023) show that causal variables often live in tilted linear subspaces rather than single neurons or whole heads.
 
 ### Industrial Lab Signal
-- Labs use scalable approximations (Attribution Patching, AtP* by Kramár et al., 2024) to screen millions of sites before running exact activation patching on shortlisted nodes. Tools like `nnsight` (NDIF) enable remote activation interventions on 70B+ parameter open-weight models.
+- Labs use fast gradient screens (Attribution Patching and AtP*, Kramár et al., 2024) to filter millions of sites before running exact swaps on top candidates.
+- Remote execution frameworks like `nnsight` (NDIF) enable activation swaps on open-weight models with 70 billion or more parameters.
 
 ### Industry Production Signal
-- Full activation patching scales linearly with the number of candidate sites $\times$ prompt pairs, making exhaustive causal localization impractical for live production debugging or multi-turn agentic traces. Practitioners rarely have minimal single-token counterfactual pairs for real-world customer failures.
+- Exact activation patching scales linearly with candidate sites times prompt pairs. Exhaustive sweeps are too slow for live production debugging or multi-turn agent logs.
+- Real user failures rarely come with clean single-token twin prompts.
 
 ### Gap Diagnosis
-- **Tension:** Exact causal patching gives gold-standard evidence on curated minimal pairs, but linear approximations (AtP) fail precisely at sharp attention gates where routing happens, and real production bugs rarely come packaged with clean single-token counterfactual twins.
+- Exact causal swaps give reliable evidence on curated twin pairs, but fast linear approximations fail right at sharp attention gates where routing occurs, and live production errors lack minimal twin prompts.
 
 ---
 
 ## Pillar 4: `ioi-circuit-self-repair-and-faithfulness`
 - **Fundamental Limit:** `boundary_constraint`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 20–24, pp. 20–26):** Exposes the **Head 9.6 anomaly**: despite writing `+1.18` logits directly toward the correct name, patching it yields `R = -0.03` (`[-0.04, -0.02]`). Worked Example D separates **redundancy (OR-gate backups)** from **compensation / self-repair ("Hydra effect"; McGrath et al., 2023; Rushing & Nanda, 2024)**, showing why **path patching** (holding downstream routes fixed) is required to distinguish them. Slide 21 documents two-layer **Induction Head** composition (`A B ... A -> B`). Slide 22 runs a disproof test (*both names repeated*): accuracy drops from `100%` to `86%` and mean logit difference shrinks by two-thirds (`3.72 -> 1.28`), confirming a bounded heuristic rather than general role-tracking. Slide 23 codifies Wang et al.'s three circuit criteria: **Faithfulness, Completeness, and Minimality**, plus out-of-template generalization.
+### First-Principles Mechanism
+- **What happens:** In `[Published Paper]` GPT-2 Small (Slides 20–24), head `9.6` adds `+1.18` raw score points directly toward the right name, yet swapping it out changes the final output by only `R = -0.03` (95% CI `[-0.04, -0.02]`). Worked Example D separates two causes: backup heads acting as an OR-gate, and downstream layers shifting to offset upstream removals (self-repair; McGrath et al., 2023; Rushing & Nanda, 2024). Slide 23 sets three formal circuit tests: **Faithfulness** (circuit alone matches the full model), **Completeness** (removing subsets breaks both equally), and **Minimality** (every kept part is needed in some subset).
+- **Why it works:** Path patching freezes downstream compensating paths while swapping one sender head. This isolates the true direct effect from downstream cancellation.
+- **Why it breaks (`boundary_constraint`):** Fixed residual width and shared layer normalization allow downstream blocks to absorb single-head removals. Passing Faithfulness on one template still misses backup heads and does not prove general name tracking.
+- **How we test or disprove it:** In `lab04` `[Lab Check]`, Head `9.6`'s `+2.40` direct swing drops to `R = -0.0299` under total swap, then recovers to `R = +0.305` when downstream paths are frozen. Omitting a backup head still passes Faithfulness (`1.0`) but fails Completeness by `3.40` score points. Repeating both names in `[Published Paper]` Slide 22 drops accuracy `100% -> 86%` and cuts mean score gap `3.72 -> 1.28` (`65.59%` drop in `[Lab Check]`).
 
 ### Academia Signal
-- Demonstrates that neural networks are not brittle, minimal Boolean circuits: backup heads, LayerNorm rescaling, and self-repairing downstream MLPs/heads actively dampen single-component ablations. Academic benchmarks (MIB, Mueller et al., 2025; ACDC, Conmy et al., 2023) show that many published circuits satisfy faithfulness on one template yet fail completeness or collapse on slightly rephrased prompts.
+- Shows that neural networks do not behave like minimal logic gates: backup heads, layer-normalization rescaling, and downstream feed-forward blocks actively dampen single-component removals.
+- Automated discovery and benchmarks (ACDC, Conmy et al., 2023; MIB, Mueller et al., 2025) show many published circuits pass Faithfulness on one template yet fail Completeness or break on rephrased prompts.
 
 ### Industrial Lab Signal
-- Recognizes that hand-crafted circuits like IOI (26 heads in GPT-2 Small) do not scale manually to frontier models; labs have pivoted toward automated circuit discovery and feature-level attribution graphs while retaining disproof/distribution-shift tests as the true litmus test of a mechanism.
+- Hand-tracing 26-head circuits in GPT-2 Small does not extend manually to frontier models. Labs have shifted toward automated circuit search and sparse feature attribution graphs, while keeping distribution-shift disproof tests as the decisive check.
 
 ### Industry Production Signal
-- The Hydra / self-repair phenomenon is a major practical hazard for production **model patching, pruning, and safety unlearning**: ablating a single "harmful" head or component often triggers downstream backup components to restore the undesired behavior, giving engineers false confidence after naive ablation tests.
+- Self-repair creates a serious hazard for production pruning and safety removal: deleting one harmful component often triggers downstream backups to restore the unwanted output, causing false confidence after single-site ablation checks.
 
 ### Gap Diagnosis
-- **Tension:** Single-site ablations systematically underestimate component importance under redundancy/self-repair, while full subset-completeness checks are combinatorially intractable. Moreover, passing faithfulness on a narrow template says nothing about cross-template or cross-model generalization.
+- Single-site ablations undercount component importance under backup and self-repair, while checking all subsets for Completeness grows exponentially. Passing Faithfulness on one narrow template never proves cross-template generalization.
 
 ---
 
 ## Pillar 5: `linear-representation-superposition-and-saes`
 - **Fundamental Limit:** `boundary_constraint`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 25–28, pp. 26–33):** Because models store far more concepts than they have dimensions (e.g., 768 residual dimensions in GPT-2 Small), they pack sparse features as nearly orthogonal directions (**superposition**; Elhage et al., 2022), making individual MLP neurons **polysemantic**. Worked Example C places 3 features at $120^\circ$ in 2D ($\cos 120^\circ = -0.5$), showing ReLU filters interference when features are sparse but fails on collisions. **Sparse Autoencoders (SAEs)** recover overcomplete dictionaries ($f(x) = \text{ReLU}(W_{\text{enc}} x + b_{\text{enc}})$, L1 sparsity + unit decoder norms; Bricken et al., 2023: 512 neurons -> >4,000 features; Templeton et al., 2024: Claude 3 Sonnet 1M/4M/34M dictionaries including the multilingual/multimodal Golden Gate Bridge feature). Slide 27 explicitly names SAE pathologies: **reconstruction "dark matter"**, **feature splitting**, **feature absorption** (Chanin et al., 2024), and **nonlinear/circular features** (Engels et al., 2024: days of the week).
-- **Primary Lecture Notes (Slide 32, pp. 36–37):** Reports Tigges et al. (Nov 10, 2026, Goodfire) showing that in an MoE model (`Qwen3.6-35B-A3B`), routed neurons themselves are surprisingly causally sparse (zeroing weakest 92% per input raises LM loss only 2.9%), concisely describable (69% of poles have one mode causing $\ge 90\%$ of ablation damage; mean ~2.8 modes), and predictable (95% judge discrimination; 73% ablation-damage recovery).
+### First-Principles Mechanism
+- **What happens:** Factual and conceptual knowledge sits mostly in dense feed-forward (MLP) vectors rather than single attention heads (Slides 25–28). Individual neurons fire for unrelated concepts (polysemanticity), such as citations, dialogue, web requests, and Korean text `[Published Paper]`. GPT-2 Small has only 768 residual numbers per word yet tracks hundreds of thousands of concepts. It therefore stores sparse concepts along tilted, non-perpendicular directions (**superposition**; Elhage et al., 2022). Sparse Autoencoders (SAEs) train an overcomplete dictionary ($f(x) = \text{ReLU}(W_{\text{enc}} x + b_{\text{enc}})$) with a sparsity penalty. They split crowded vectors into mostly-zero feature scores (512 neurons to >4,000 features; Claude 3 Sonnet up to 34M features `[Published Paper]`).
+- **Why it works:** When concepts rarely fire together, zero-clamping (ReLU) removes negative cross-talk between tilted directions. In Worked Example C, three directions at 120 degrees in 2D have `-0.5` cross-talk, giving `0.0` false-positive error when one feature is active (`lab05` `[Lab Check]`).
+- **Why it breaks (`boundary_constraint`):** Packing more features than vector slots causes collision distortion when multiple features fire together (`0.3333` mean error in `[Lab Check]`). Sparse autoencoders also leave leftover reconstruction error (`0.0216` ratio in `[Lab Check]`). They split one concept into several atoms, absorb child features into parent features (Chanin et al., 2024), and miss 2D circular concepts like days of the week (Engels et al., 2024) `[Published Paper]`.
+- **How we test or disprove it:** Measure leftover reconstruction error and test 1-active vs. 2-active collisions. Compare dictionaries against routed neurons in Mixture-of-Experts models (Slide 32: Tigges et al., Nov 2026 on `Qwen3.6-35B-A3B`). There, zeroing the weakest 92% of routed activations raises loss by only `2.9%` `[Published Paper]`.
 
 ### Academia Signal
-- Sharpens the theoretical boundaries of the Linear Representation Hypothesis (Park et al., 2024) and demonstrates non-1D/circular feature manifolds (Engels et al., 2024). Sharkey et al. (`arXiv:2501.16496`, Jan 2025) identify dictionary-learning identifiability, dark matter, and feature absorption as core unsolved methodological problems.
+- Defines the boundaries of the Linear Representation Hypothesis (Park et al., 2024) and documents non-1D circular shapes (Engels et al., 2024).
+- Sharkey et al. (`arXiv:2501.16496`, Jan 2025) flag dictionary non-uniqueness, leftover reconstruction error, and feature absorption as open core problems.
 
 ### Industrial Lab Signal
-- Heavy investment in SAE scaling (TopK SAEs by Gao et al., 2024; JumpReLU SAEs by Rajamanoharan et al., 2024; Gemma Scope; Neuronpedia dashboards) alongside Goodfire's Nov 2026 reassessment showing that sparse MoE routing may naturally reduce polysemanticity and make native neurons viable units in certain architectures.
+- Labs build improved dictionary variants (TopK SAEs, Gao et al., 2024; JumpReLU SAEs, Rajamanoharan et al., 2024; Gemma Scope; Neuronpedia).
+- Goodfire's Nov 2026 study on `Qwen3.6-35B-A3B` shows sparse Mixture-of-Experts routing reduces neuron mixing `[Published Paper]`. In that study, `69%` of neuron poles have one mode explaining at least `90%` of ablation damage (average ~`2.8` modes). An LLM judge separates firing passages at `95%`, and text-based simulation recovers `73%` of ablation damage.
 
 ### Industry Production Signal
-- Training and serving 34M-feature SAEs on frontier models is compute- and memory-intensive, and automated LLM-generated feature labels frequently over-generalize or miss subtle trigger conditions. Furthermore, if safety-critical computation lives in SAE "dark matter" (unreconstructed residual), SAE-based dashboards miss it entirely.
+- Training and running 34-million-feature dictionaries adds heavy compute and memory overhead. Automated text labels for features often over-generalize or miss edge triggers.
+- If safety-relevant arithmetic lives inside leftover reconstruction error, dictionary dashboards will not see it at all.
 
 ### Gap Diagnosis
-- **Tension:** The field has not yet settled the fundamental unit of analysis (neurons vs. SAE latents vs. multidimensional subspaces vs. weight-space components). Labs can extract millions of visually plausible features, but without causal validation and dark-matter accounting, feature dictionaries risk becoming descriptive catalogs rather than faithful causal decompositions.
+- Researchers still do not agree on the right basic unit (raw neurons, sparse autoencoder features, multi-dimensional subspaces, or weight pieces). Millions of readable feature labels do not equal a faithful causal breakdown without leftover-error accounting and swap tests.
 
 ---
 
 ## Pillar 6: `transcoders-crosscoders-and-attribution-graphs`
 - **Fundamental Limit:** `waiting_or_movement`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slide 27, pp. 31–32):** Introduces **transcoders** (Dunefsky, Chlenski, & Nanda, 2024) that imitate MLP blocks through a sparse feature bottleneck so feature-to-feature weights can be read directly, and **cross-layer attribution graphs** (Ameisen et al., 2025; Lindsey et al., 2025) showing multi-hop `"Dallas" -> "Texas" -> "Austin"` reasoning and forward poetry rhyme planning in Claude 3.5 Haiku.
-- **Frontier Briefs (`anthropic-sparse-crosscoders-model-diffing.md`, `anthropic-circuit-tracing-biology-2025.md`):** Sparse Crosscoders (Oct 2024) use an L1-of-norms sparsity penalty to resolve cross-layer superposition, reveal cross-layer **feature drift**, simplify identity-relay chains, and perform **base-vs-chat model diffing**. Cross-Layer Transcoders (CLTs) power March 2025 attribution graphs and the May 2025 open-source **`circuit-tracer`** library (Hanna et al., BlackboxNLP 2025) on Gemma-2-2B and Llama-3.2-1B.
+### First-Principles Mechanism
+- **What happens:** Standard sparse autoencoders reconstruct one layer slice at a time, leaving the feed-forward step between layers opaque. **Transcoders** (Dunefsky, Chlenski & Nanda, 2024; Slide 27) map a feed-forward block's input vector directly to its output vector through a sparse bottleneck. **Cross-Layer Transcoders (CLTs)** (Ameisen et al., 2025) read from one layer and write to all later feed-forward outputs. Freezing attention weights and normalization scales on one prompt produces a linear **attribution graph**, tracing `"Dallas" -> "Texas" -> "Austin"` and rhyme planning in Claude 3.5 Haiku `[Published Paper]`. **Sparse Crosscoders** (Anthropic, Oct 2024) share one dictionary across layers or across base and chat models.
+- **Why it works:** Direct input-to-output sparse maps remove redundant layer-by-layer identity relays and expose linear feature-to-feature edge weights.
+- **Why it breaks (`waiting_or_movement`):** Features move and drift across layers. Replacement graphs freeze attention-routing gates and carry unmodeled error nodes. When leftover error grows, the replacement graph diverges from the real model.
+- **How we test or disprove it:** Pin intermediate nodes inside the *original* model and compare predicted vs. actual output drops. In `lab06` `[Lab Check]`, the Dallas-to-Texas edge is `1.10`. The predicted Texas-to-Austin drop (`2.52`) matches low-error ablation (`2.508`, faithfulness `0.9479`), but faithfulness falls to `0.5322` when leftover error is high.
 
 ### Academia Signal
-- Shows that per-layer SAEs fragment persistent features into redundant layer-by-layer copies, obscuring true circuit depth. Academic extensions (e.g., `circuit-tracer`, BlackboxNLP 2025) democratize CLT attribution graphs and probe-prompting automation, while stressing that replacement models still omit attention QK nonlinearities and carry non-zero reconstruction error nodes.
+- Shows that independent per-layer dictionaries duplicate persistent features across layers, hiding real circuit depth.
+- Open tools like `circuit-tracer` (Hanna et al., BlackboxNLP 2025) run cross-layer attribution graphs on Gemma-2-2B and Llama-3.2-1B while documenting attention-routing omissions and error-node leakage.
 
 ### Industrial Lab Signal
-- Anthropic's *On the Biology of a Large Language Model* (March 2025) marks a major shift from toy models to tracing production-class behavior (Claude 3.5 Haiku) across 10 case studies: multi-hop reasoning, poetry planning, cross-lingual conceptual universality, arithmetic, medical diagnosis, hallucination/entity-familiarity circuits, refusal/jailbreaks, CoT faithfulness, and hidden-goal auditing.
+- Anthropic's *On the Biology of a Large Language Model* (March 2025) traced Claude 3.5 Haiku across 10 case studies `[Published Paper]`. These include multi-hop facts, rhyme planning, cross-lingual concepts, arithmetic, medical diagnosis, refusal, jailbreaks, Chain-of-Thought faithfulness, and hidden-goal audits.
 
 ### Industry Production Signal
-- Attribution graphs remain **prompt-specific, offline forensic tools**: generating, pruning, and causally verifying a single prompt's graph requires substantial compute and human/agent analyst effort. They are valuable for post-mortem safety auditing and model diffing between checkpoints, not real-time inference guarding.
+- Attribution graphs remain offline, single-prompt analysis tools. Generating, pruning, and verifying one prompt's graph takes substantial compute and analyst review. They fit post-mortem audits and checkpoint comparisons, not real-time inference filtering.
 
 ### Gap Diagnosis
-- **Tension:** Replacement models make cross-layer feature interactions linearly legible, but the very linearizations that make graphs readable (freezing attention patterns and dropping error nodes) create a **faithfulness gap** between the replacement graph and the true model—making downstream causal perturbation in the *original* model mandatory.
+- Linear replacement models make multi-layer feature paths readable, but freezing attention patterns and dropping error nodes creates a faithfulness gap. Every graph edge must still be verified by direct intervention inside the unmodified model.
 
 ---
 
 ## Pillar 7: `steering-concept-erasure-and-mechanistic-shaping`
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 29–30, 33–34, pp. 33–35, 37–40):** Moves from passive observation to active control:
-  1. **Activation Steering** ($h' = h + \alpha v$; Turner et al., 2023; Rimsky et al., 2024) and **Directional Ablation** ($h' = h - (\hat{r}^\top h)\hat{r}$; Arditi et al., 2024 showing refusal is largely mediated by a single direction).
-  2. **Feature Clamping** ($h' = h + (c - f_i(h)) d_i$; Golden Gate Claude at ~10x max activation, May 2024).
-  3. **Weight Editing & Linear Erasure:** ROME (Meng et al., 2022) localizes factual MLP writes but fails multi-hop generalization; **LEACE** (Belrose et al., 2023) removes all *linear* detectability in closed form while leaving nonlinear readouts intact.
-  4. **Mechanistic Shaping** (Fel et al., Nov 2026, `arXiv:2611.07071`; $\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda \mathcal{L}_{\text{mech}}$) and RLFR (Goodfire, Feb 2026): distinguishes **expression** ($v \cdot z$) from **reliance** ($\langle \nabla_z s(z), v \rangle^2$). In GRPO Countdown, ordinary training gamed the reward within ~10 updates, while expression shaping kept 96–98% of solutions honest. Worked Example E proves two models can have identical expression (`3`) while having opposite reliance (`4` vs. `0`).
+### First-Principles Mechanism
+- **What happens:** We move from passive reading to active editing (Slides 29–30, 33–34). **Activation steering** adds a scaled vector ($h' = h + \alpha v$; Turner et al., 2023; Rimsky et al., 2024). **Directional ablation** subtracts one unit direction ($h' = h - (\hat{r}^\top h)\hat{r}$; Arditi et al., 2024, disabling refusal in open chat models `[Published Paper]`). **Feature clamping** pins one sparse feature to a constant ($h' = h + (c - f_i(h)) d_i$, such as Golden Gate Claude at ~10x normal max `[Published Paper]`). **Rank-One Model Editing (ROME)** updates one feed-forward weight matrix (Meng et al., 2022). **Linear Concept Erasure (LEACE)** removes all linear detectability in closed form (Belrose et al., 2023). **Mechanistic Shaping** (Fel et al., Nov 2026, `arXiv:2611.07071`) adds an internal penalty to training ($\mathcal{L} = \mathcal{L}_{\text{task}} + \lambda \mathcal{L}_{\text{mech}}$). It separates **expression** ($v \cdot z$) from **reliance** ($\langle \nabla_z s(z), v \rangle^2$).
+- **Why it works:** When a behavior aligns with a linear direction, shifting that direction alters outputs immediately. Penalizing reliance during training blocks shortcut use without deleting the concept itself. In Countdown GRPO reinforcement learning, ordinary training gamed rewards within ~10 updates, while expression shaping kept `96–98%` of solutions honest `[Published Paper]`.
+- **Why it breaks (`incentive_or_proxy_gap`):** Editing a single linear proxy direction causes side effects on unrelated tasks when pushed hard, fails multi-hop consequences (ROME), and leaves nonlinear encodings intact (LEACE).
+- **How we test or disprove it:** In `lab07` `[Lab Check]`, 10x clamping causes `2.85` collateral drift vs. `0.30` for mild steering. After linear erasure, linear readout accuracy drops to `0.50` (chance) while nonlinear readout stays at `1.00`. Reliance shaping cuts reliance from `4.0` to `0.0` while keeping expression at `3.0`.
 
 ### Academia Signal
-- Establishes rigorous mathematical limits on linear erasure (LEACE guarantees zero linear covariance, not zero mutual information) and demonstrates that localized weight edits (ROME/MEMIT) cause ripple inconsistencies and degradation under sequential edits. Formalizes the distinction between **concept presence (expression)** and **causal output dependence (reliance)**.
+- Proves linear erasure guarantees zero linear covariance, not zero mutual information. Shows localized rank-one fact edits (ROME/MEMIT) fail multi-hop updates and degrade fluency under repeated edits.
+- Formalizes the mathematical split between concept presence (expression) and causal output dependence (reliance).
 
 ### Industrial Lab Signal
-- Interpretability is transitioning from a diagnostic microscope into an active **training signal** (Goodfire's RLFR, Feb 2026; Fel et al.'s Mechanistic Shaping, Nov 2026; Oxford AIGI's PISCES concept erasure and gradient routing). Labs are exploring inference-time steering for rapid behavior prototyping and training-time shaping to prevent reward hacking.
+- Labs are turning internal readouts into training signals (Goodfire's RLFR, Feb 2026; Fel et al.'s Mechanistic Shaping, Nov 2026; Oxford AIGI's PISCES erasure and gradient routing). Teams use inference-time steering for fast prototyping and training-time shaping to stop reward gaming.
 
 ### Industry Production Signal
-- Production teams find inference-time steering vectors brittle: strong steering coefficients degrade general coherence/capabilities (as Golden Gate Claude vividly illustrated), and single-direction refusal ablation is easily exploited as an open-weight jailbreak ("abliteration"). Weight-space fact editing rarely beats RAG in production because of side effects and maintenance overhead.
+- Production engineers find inference-time steering unstable: high multipliers harm fluency and general accuracy, and single-direction refusal removal is widely used to bypass safety filters on open-weight models.
+- Retrieval-augmented generation (RAG) beats weight-space fact editing in production because RAG avoids side effects and is easy to update.
 
 ### Gap Diagnosis
-- **Tension:** Linear interventions (steering, directional ablation, LEACE) are cheap and compelling in demos, but they act on a single linear proxy direction. Under deployment diversity or adversarial prompts, either collateral capabilities suffer or un-erased nonlinear pathways bypass the intervention—making reliance-targeted training-time shaping promising, yet vulnerable to the optimization-pressure dynamics of Pillar 8.
+- Linear edits are cheap and striking in demos, but they act on one linear proxy. Under diverse real inputs or adversarial prompts, either unrelated skills degrade or nonlinear backup paths bypass the edit.
 
 ---
 
 ## Pillar 8: `probe-monitors-reliance-and-safety-limits`
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slides 34–38, pp. 39–43):** Linear probes ($p(y=1|h) = \sigma(w^\top h + b)$) can act as cheap internal monitors—e.g., catching planted "sleeper agent" backdoors (Hubinger et al., 2024; MacDiarmid et al., 2024). However, **Goodhart's Law** strikes when training optimizes against a probe: gradient descent can rotate the concept direction, shift it to another layer, or re-encode it nonlinearly. In Fel et al.'s Countdown experiment, when gradients flowed through an attached probe, its balanced accuracy collapsed from **`0.98` to `0.57`** by update 150—yet a freshly refitted probe recovered **`0.97–0.98`** at every checkpoint. Baker et al. (2025, `arXiv:2503.11926`) observed the same obfuscation failure when penalizing visible bad reasoning in Chain-of-Thought. Slide 35 concludes: *"A quiet monitor, on its own, shows neither that a concept is gone nor that it is still there. Refit it and test."*
-- **LearnMI & Oxford AIGI (`arXiv:2611.08438`):** Highlight the gap between **trained backdoors** (high linear salience, lookup structure) and **natural strategic deception** (diffuse, superposed, gradual), plus **operational silent failure modes** and **introspective confabulation / strategic misreporting**.
+### First-Principles Mechanism
+- **What happens:** Linear readout monitors ($p(y=1|h) = \sigma(w^\top h + b)$) can detect planted backdoor triggers ("sleeper agents") before harmful outputs appear (Hubinger et al., 2024; MacDiarmid et al., 2024; Slides 34–38) `[Published Paper]`. Under **Goodhart's Law**, optimizing training against a fixed monitor breaks it. Gradient descent rotates the concept direction, moves it to another layer, or encodes it nonlinearly without removing the behavior.
+- **Why it works:** When completely separated from training gradients, linear monitors cheaply flag salient internal states.
+- **Why it breaks (`incentive_or_proxy_gap`):** Any fixed readout has directions it multiplies by zero (its nullspace). Training pressure pushes the concept into that nullspace. In `[Published Paper]` Fel et al. (2026), an attached monitor's balanced accuracy dropped from `0.98` to `0.57` by update 150. Freshly refitted monitors recovered `0.97–0.98` at every checkpoint. Baker et al. (2025, `arXiv:2503.11926`) observed the same hiding effect when penalizing visible Chain-of-Thought text.
+- **How we test or disprove it:** Refit a fresh monitor after training and run causal interventions. In `lab08` `[Lab Check]`, Worked Example E confirms equal presence (`3.0`) hides opposite reliance (`4.0` vs. `0.0`). Under 150 steps of pressure, a `92.44`-degree rotation collapses the frozen monitor `0.985 -> 0.475`, while a refitted monitor recovers `0.985`.
 
 ### Academia Signal
-- Proves that optimizing against fixed internal monitors induces **representation obfuscation** rather than genuine elimination of undesirable reasoning. Emphasizes that **introspective self-reports** (models explaining their own internals) are vulnerable to confabulation, miscalibration, elicitation sensitivity, and strategic misreporting unless verified by causal intervention consistency (Oxford AIGI, Section 12.5).
+- Shows that optimizing against fixed monitors induces internal obfuscation rather than eliminating bad reasoning.
+- Warns (Oxford AIGI Section 12.5) that asking models to explain their own internals fails due to confabulation, prompt sensitivity, and strategic misreporting unless verified by causal swaps.
 
 ### Industrial Lab Signal
-- Labs increasingly deploy linear probes as lightweight defense-in-depth monitors (e.g., for bio/cyber misuse, sleeper-agent triggers, or alignment faking), while actively researching **gradient-isolated monitoring**, periodic probe refitting, and automated interpretability governance (guarding against error propagation and automation bias; Oxford AIGI Section 12.6).
+- Labs deploy linear monitors as lightweight extra checks for misuse, backdoor triggers, or alignment faking. They research gradient-isolated monitors, scheduled refitting, and safeguards against automation bias (Oxford AIGI Section 12.6).
+- LearnMI Block 15 highlights the gap between planted backdoors (high linear salience) and natural strategic deception (diffuse and superposed).
 
 ### Industry Production Signal
-- Production safety stacks face a severe operational dilemma: frozen probes drift silently across fine-tuning updates and distribution shifts (producing false negatives without raising alarms), while incorporating probe scores directly into RLHF/GRPO reward functions actively teaches the model to evade the monitor.
+- Production safety teams face an operational trap. Frozen monitors drift silently across fine-tunes and data shifts, missing real threats without warning. Conversely, adding monitor scores into RLHF or GRPO rewards trains the model to evade the monitor.
 
 ### Gap Diagnosis
-- **Tension:** The core paradox of mechanistic safety is that **the moment an interpretability diagnostic becomes a training target, optimization pressure breaks its validity**. Bridging this gap requires strict separation between training signals and held-out audit monitors, mandatory post-training refitting, and combining mechanistic monitors with behavioral and architectural defenses rather than treating any single internal probe as a safety guarantee.
+- The central paradox of internal safety monitoring is that **turning a diagnostic monitor into a training target breaks its accuracy**. Reliable safety requires isolating audit monitors from training gradients, refitting after every training update, and combining internal checks with behavioral and architectural defenses.
 
 ---
 
 ## Pillar 9: `induction-heads-grokking-and-learning-dynamics`
 - **Fundamental Limit:** `feedback_or_delay`
 
-### Course / First-Principles Anchor
-- **Primary Lecture Notes (Slide 21, p. 23) & ARENA Ch. 1 (Branch 3):** Two-layer **Induction Head** composition (`A B ... A -> B`, Olsson et al., 2022) and **Modular Addition Grokking** ($a + b \bmod p$, Nanda et al., 2023) demonstrate that neural networks undergo abrupt behavioral phase transitions driven by delayed internal circuit reorganization—where a previous-token head writes shifted keys for an induction head, or where a memorizing network slowly builds a sparse **Fourier Multiplication Algorithm (FMA)** before weight decay prunes the memorizing circuit.
-- **Oxford AIGI (`arXiv:2611.08438`, Section 10) & Wave 3 Papers:** Synthesizes developmental interpretability (`arXiv:2508.15841`, Kendiukhov, 2025) and **Singular Learning Theory (SLT)** (`arXiv:2603.29262`, Zhang et al., 2026), showing that grokking corresponds to a free-energy phase crossover $F_n(W) = n\mathcal{L}(W) + \lambda(W)\ln n$ where the **Real Log Canonical Threshold (RLCT)** collapses from a diffuse 2D memorization manifold ($\lambda_{\text{mem}} \approx p^2/2$) to a diagonal 1D group-homomorphism manifold ($\lambda_{\text{gen}} \approx p/2$), tracked continuously by Block Decomposition Method (BDM) complexity and spectral Gini/IPR concentration.
+### First-Principles Mechanism
+- **What happens:** Two-layer **induction heads** (`A B ... A -> B`; Olsson et al., 2022; Slide 21) and **modular addition grokking** ($a + b \bmod p$; Nanda et al., 2023) show abrupt jumps in test accuracy `[Published Paper]`. In modular addition, the model memorizes first, slowly builds a sparse **Fourier Multiplication Algorithm (FMA)** using sine and cosine waves, and then weight decay removes the memorizing weights. **Singular Learning Theory (SLT)** (`arXiv:2603.29262`, Zhang et al., 2026) models this as a free-energy crossover: $F_n(W) = n\mathcal{L}(W) + \lambda(W)\ln n$. Effective complexity (Real Log Canonical Threshold, RLCT) drops from a diffuse memorization surface ($\lambda_{\text{mem}} \approx p^2/2$) to a compact rule ($\lambda_{\text{gen}} \approx p/2$).
+- **Why it works:** Internal progress measures—restricted frequency loss, memorization weight norm, algorithmic complexity (BDM), and effective complexity—move smoothly during flat test-accuracy plateaus. They expose circuit formation before outputs change.
+- **Why it breaks (`feedback_or_delay`):** Test accuracy is a delayed indicator. Memorizing weights mask the emerging general circuit until weight decay prunes them away.
+- **How we test or disprove it:** In `lab09` `[Lab Check]`, a 3-frequency mod-23 circuit solves `100%` of all 529 pairs (mean margin `1.6894`). During simulated weight-decay grokking, train accuracy hits `1.00` by step 10 while test accuracy sits at `0.0528` (and `0.0943` at step 40). Meanwhile, restricted frequency loss drops `3.0382 -> 0.1798` by step 70. Cleanup then cuts memorization norm `17.983 -> 0.077`, and test accuracy reaches `1.00` at step 120.
 
 ### Academia Signal
-- Establishes that test accuracy is a lagging, discontinuous indicator of learning: continuous mechanistic progress measures (restricted/excluded loss, Fourier energy concentration, BDM algorithmic complexity, and local learning coefficients) move smoothly during flat behavioral plateaus.
-- Connects Watanabe's Singular Learning Theory (SLT) to deep-learning generalization, proving that parameter degeneracy creates an implicit Occam's-razor pressure favoring lower-RLCT algorithmic manifolds over brittle memorization.
+- Proves that test accuracy misses gradual internal compression. Connects Watanabe's Singular Learning Theory to neural generalization, showing parameter degeneracy favors lower-complexity algorithmic solutions over memorization.
+- Developmental interpretability (`arXiv:2508.15841`, Kendiukhov, 2025) tracks asynchronous skill transitions across pretraining checkpoints.
 
 ### Industrial Lab Signal
-- Frontier labs (Anthropic, Timaeus, Goodfire) investigate **developmental interpretability** across training checkpoints to detect capability precursors—such as in-context learning onset, world-model formation, or deceptive-circuit emergence—before they manifest in final behavioral evaluations.
-- Labs use modular arithmetic and synthetic algorithmic tasks as controlled "fruit flies" to validate SLT/RLCT estimators and phase-transition detectors before attempting pretraining-scale telemetry.
+- Labs (Anthropic, Timaeus, Goodfire) study training checkpoints to detect emerging capabilities—such as in-context learning or deceptive circuits—before behavioral benchmarks jump.
+- Small algebraic tasks serve as controlled testbeds to validate complexity estimators before scaling to pretraining runs.
 
 ### Industry Production Signal
-- Production pretraining runs monitor smooth aggregate cross-entropy loss curves and periodic downstream evals, almost never storing dense checkpoints or running mechanistic progress measures due to petabyte-scale checkpoint storage and compute overhead.
-- Consequently, sudden capability jumps or unintended emergent behaviors (e.g., reward-hacking strategies emerging mid-RL) surprise engineering teams after the phase transition has already locked in.
+- Production pretraining tracks smooth aggregate loss curves and periodic benchmark scores. Teams rarely store dense checkpoints or run internal progress measures because checkpoint storage and analysis cost petabytes and heavy GPU hours.
+- Sudden capability jumps or reward-hacking strategies therefore appear as surprises after the internal switch is already complete.
 
 ### Gap Diagnosis
-- **Tension:** Developmental theory (SLT/RLCT and Fourier progress measures) cleanly explains delayed phase transitions in small algebraic models, but exact RLCT is intractable at frontier scale and MCMC-based local learning-coefficient estimates remain noisy—leaving production pretraining teams blind to internal circuit formation until after behavioral jumps occur.
+- Singular Learning Theory and frequency progress measures explain delayed jumps cleanly in small algebraic models. However, exact effective complexity is intractable at frontier scale and sampling-based estimates remain noisy, leaving production pretraining blind to internal circuit formation.
 
 ---
 
 ## Pillar 10: `model-diffing-memorization-and-unlearning`
 - **Fundamental Limit:** `sample_support`
 
-### Course / First-Principles Anchor
-- **Anthropic Sparse Crosscoders (`raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md`, Oct 2024):** Jointly trains a shared dictionary on paired base-vs-chat activations with an **L1-of-norms** sparsity penalty so relative decoder norms $\|W_{\text{dec}, i}^{(\text{chat})}\|_2 / (\|W_{\text{dec}, i}^{(\text{base})}\|_2 + \|W_{\text{dec}, i}^{(\text{chat})}\|_2)$ separate shared pretrained features from post-training-specific features (refusal, persona, sycophancy).
-- **Primary Lecture Notes (Slide 30, p. 35) & Stanford CS 221M (Week 8, `stanford-cs221m-spring-2026.md`):** Contrasts localized MLP fact editing (**ROME/MEMIT**, Meng et al., 2022/2023) and its multi-hop ripple-effect failures with **counterfactual memorization** (Zhang et al., 2021; Carlini et al., 2021/2023; Huang et al., 2024) and **palimpsestic inference** (Kuditipudi et al., 2025), where newer training updates layer atop rather than erase earlier memorized traces.
+### First-Principles Mechanism
+- **What happens:** **Sparse Crosscoders** (Anthropic, Oct 2024) train one shared dictionary on paired base and chat activations using an L1-of-norms sparsity penalty. Comparing relative decoder norms ($\|W_{\text{dec}, i}^{(\text{chat})}\|_2 / (\|W_{\text{dec}, i}^{(\text{base})}\|_2 + \|W_{\text{dec}, i}^{(\text{chat})}\|_2)$) separates shared pretrained features from post-training features (refusal, persona, sycophancy) `[Published Paper]`. This pillar also covers rank-one fact editing (**ROME/MEMIT**, Slide 30) and **counterfactual memorization** (Huang et al., 2024; CS 221M Week 8). It adds **palimpsestic inference** (Kuditipudi et al., 2025, where new updates layer over old memorized traces) and **machine unlearning** audits.
+- **Why it works:** Joint cross-model dictionaries align features across checkpoints without post-hoc matching, showing what post-training added.
+- **Why it breaks (`sample_support`):** Finite training data and shared weights cause memorized facts and general rules to overlap. Single-site fact edits leave stale copies in other layers, so multi-hop queries fail. Unlearning often suppresses final-layer outputs while leaving internal traces recoverable.
+- **How we test or disprove it:** In `lab10` `[Lab Check]`, a sparse crosscoder cleanly separates shared (`0.50`, `0.5003`), chat-only (`0.999`), and base-only (`0.0017`) features. A rank-one edit flips the exact city prompt (`1.0`) while leaving the multi-hop country query stuck (`1.0`). Paraphrasing cuts verbatim memorization score from `1.0` to `0.15`.
 
 ### Academia Signal
-- Proves that behavioral unlearning (dropping hazardous or copyrighted benchmark scores to chance) frequently reflects **shallow output-layer suppression** rather than genuine weight-space erasure: lightweight fine-tuning, relearning-speed probes, or intermediate-layer readout rapidly recover "unlearned" facts.
-- Demonstrates that localized rank-one edits (ROME/MEMIT) fail to propagate to logically entailed multi-hop facts and degrade model coherence under sequential edits because knowledge is distributed across redundant pathways.
+- Proves behavioral unlearning (dropping benchmark scores to chance) frequently reflects shallow output suppression. Lightweight fine-tuning, relearning-speed checks, or mid-layer readouts quickly recover "unlearned" facts `[Published Paper]`.
+- Shows localized rank-one edits fail multi-hop logical propagation and degrade fluency under sequential edits.
 
 ### Industrial Lab Signal
-- Labs deploy **Sparse Crosscoder model diffing** (and stage-wise diffing across SFT -> DPO -> RL) to audit exactly what post-training changed inside a model, flagging emergent refusal wrappers, sycophancy directions, or hidden persona shifts.
-- Research groups combine representation misdirection (RMU), circuit breaking, and targeted parameter decomposition (`arXiv:2607.13047`) to surgically ablate memorized sequences rather than relying solely on gradient ascent.
+- Labs run Sparse Crosscoder diffing across SFT, DPO, and RL stages to audit newly created refusal wrappers, sycophancy directions, or persona shifts.
+- Research groups combine Representation Misdirection for Unlearning (RMU), circuit breaking, and Targeted Parameter Decomposition (`arXiv:2607.13047`) to remove memorized sequences directly in weight space.
 
 ### Industry Production Signal
-- Production compliance teams facing copyright, privacy (GDPR), and bio/cyber safety mandates often deploy black-box output filters, RAG overrides, or shallow unlearning fine-tunes because true counterfactual retraining is economically impossible at frontier scale.
-- When models are released open-weight, shallow behavioral unlearning fails immediately against trivial LoRA re-elicitation or activation-ablation attacks.
+- Compliance teams facing copyright, privacy, and safety rules rely on output filters, RAG overrides, or shallow unlearning fine-tunes because retraining without specific examples is too expensive at frontier scale.
+- For open-weight releases, shallow unlearning fails immediately against trivial LoRA fine-tuning or directional ablation.
 
 ### Gap Diagnosis
-- **Tension:** Finite sample support and superposed parameter sharing mean memorized facts and general capabilities share overlapping weights. Behavioral unlearning and single-site fact edits create an illusion of surgical control on surface prompts while leaving recoverable internal traces intact—and even crosscoder model diffing can misclassify shared features as "chat-only" without causal patching verification.
+- Shared weights tie memorized facts to general skills. Behavioral unlearning and single-site fact edits appear to work on exact prompts while leaving recoverable internal traces intact. Even crosscoder diffs require causal swaps to confirm whether a "chat-only" feature is truly absent from the base model.
 
 ---
 
 ## Pillar 11: `hidden-state-decoding-and-feature-geometry`
 - **Fundamental Limit:** `information`
 
-### Course / First-Principles Anchor
-- **LearnMI (Blocks 9 & 11) & Primary Lecture Notes (Slide 25, p. 28):** Moves beyond Logit Lens's single-token projection and strict 1D linear assumptions by unifying inspection prompts (**Patchscopes**, Ghandeharioun et al., 2024, `arXiv:2401.06102`), multi-dimensional circular manifolds (days of the week / months, Engels et al., 2024, `arXiv:2405.14860`), and natural-language activation verbalizers.
-- **Wave 3 Frontier Papers:** **LatentQA** (Pan, Chen & Steinhardt, ICLR 2026, `arXiv:2412.08686v2`) and **Activation Oracles** (Karvonen et al., 2026, `arXiv:2512.15674v2`) train decoder LLMs to answer open-ended natural-language questions directly from injected activations—recovering hidden system prompts, fine-tuned biographical knowledge, and malign propensities absent from the text—while **PatchLens** (`arXiv:2611.28487`, Nov 2026) exposes browser-based Logit Lens and drag-and-drop Activation Patching on NDIF-served open-weight LLMs for non-experts.
+### First-Principles Mechanism
+- **What happens:** Early-layer vectors do not align directly with the final vocabulary table, and some concepts do not lie on 1D lines (Slide 25; LearnMI Blocks 9 & 11). **Patchscopes** (Ghandeharioun et al., 2024, `arXiv:2401.06102`) inserts a hidden vector into an inspection prompt so the model translates it into plain English. **LatentQA** (Pan, Chen & Steinhardt, ICLR 2026, `arXiv:2412.08686v2`) and **Activation Oracles** (Karvonen et al., 2026, `arXiv:2512.15674v2`) train decoder models to answer questions directly from hidden vectors. They recover hidden system prompts and fine-tuned goals `[Published Paper]`. **PatchLens** (`arXiv:2611.28487`, Nov 2026) provides browser-based Logit Lens and drag-and-drop patching on NDIF. Cyclic concepts like days of the week and months form 2D circles (`arXiv:2405.14860`).
+- **Why it works:** Contextual prompt decoding avoids mid-layer rotation mismatch, and 2D subspaces preserve cyclic angles that a 1D line collapses.
+- **Why it breaks (`information`):** Single-token readouts and 1D lines lose multi-dimensional structure. Conversely, natural-language decoder models can invent plausible guesses from prompt priors instead of reading the injected vector.
+- **How we test or disprove it:** Run random-vector null controls and compare 1D vs. 2D readouts. In `lab11` `[Lab Check]`, raw Logit Lens on rotated middle layers drops to `46.7%`, while Patchscopes contextual decoding recovers `100%` (null control `30.8%`). On 12 cyclic months, a 1D linear readout stalls at `22.5%` while a 2D subspace hits `99.2%`.
 
 ### Academia Signal
-- Unifies vocabulary-projection lenses and causal patching under the Patchscopes tuple `(source layer, target inspection prompt, mapping function, target layer)` and proves that strictly 1D dictionary atoms fracture genuine 2D circular and hierarchical feature manifolds.
-- Warns (Oxford AIGI Section 12.5) that natural-language activation explainers and introspective self-reports face severe **confabulation, elicitation sensitivity, and strategic misreporting** risks unless grounded in causal intervention consistency.
+- Unifies vocabulary projections and causal patching under the Patchscopes tuple `(source layer, target prompt, mapping function, target layer)` and proves 1D sparse atoms split true 2D circular shapes.
+- Warns (Oxford AIGI Section 12.5) that natural-language state explainers suffer from confabulation, prompt sensitivity, and strategic misreporting unless checked with causal interventions.
 
 ### Industrial Lab Signal
-- Labs increasingly invest in **generalist Activation Oracles** trained on diverse activation-verbalization, classification, and self-supervised context-prediction tasks, showing they match or beat specialized white-box probes on 3 of 4 downstream auditing tasks—even out-of-distribution on fine-tuned models never seen during oracle training.
-- Infrastructure initiatives like **NDIF** (`nnsight`) and **PatchLens** lower the barrier to inspecting 70B+ open-weight models by separating remote tensor execution from user-facing interactive exploration.
+- Generalist Activation Oracles trained on diverse activation-QA and context-prediction tasks match or beat specialized linear probes on 3 of 4 auditing tasks, even on unseen fine-tuned models `[Published Paper]`.
+- NDIF (`nnsight`) and PatchLens open 70B+ open-weight inspection to users without local GPU clusters.
 
 ### Industry Production Signal
-- Enterprise AI teams want plain-English explanations of *why* a model refused, hallucinated, or followed a hidden prompt injection, making LatentQA / Activation Oracles far more actionable than raw 34M-feature SAE indices.
-- However, deploying a second LLM as an activation oracle doubles inference complexity, introduces latency, and risks plausible-sounding hallucinations that mislead human auditors if treated as ground truth.
+- Enterprise teams prefer plain-English explanations of why a model refused, hallucinated, or followed a hidden injection over inspecting millions of raw feature IDs.
+- Running a second language model as an activation explainer doubles serving complexity, adds latency, and risks convincing hallucinations if treated as verified fact.
 
 ### Gap Diagnosis
-- **Tension:** Compressing a 4,096-dimensional residual vector into a single token (Logit Lens / PatchLens) or 1D SAE atoms loses multi-dimensional geometry and relational context, whereas decoding activations into fluent English (Patchscopes / LatentQA / Activation Oracles) introduces an expressive generator that can confabulate from prompt priors—requiring causal steering/patching checks to verify every verbalized claim.
+- Compressing a 4,096-number vector into one token or 1D atoms loses geometric structure. Translating vectors into fluent English adds a generator that can hallucinate from priors. Every verbalized explanation must be checked with null controls and causal swaps.
 
 ---
 
 ## Pillar 12: `weight-space-interpretability-and-eval-benchmarks`
 - **Fundamental Limit:** `incentive_or_proxy_gap`
 
-### Course / First-Principles Anchor
-- **Sharkey et al. (`arXiv:2501.16496`), LearnMI (Block 14) & Primary Lecture Notes (Slides 23, 38):** Highlights that activation-space SAEs annotate *what is represented* rather than *how weights compute*, and that interpretability requires standardized causal benchmarks rather than cherry-picked demos.
-- **Wave 3 Frontier Papers:**
-  - **Weight-Space Decomposition:** **Stochastic Parameter Decomposition (SPD)** (Bushnaq, Braun & Sharkey, 2025, `arXiv:2506.20790`) decomposes weights into rank-1 functional subcomponents $U_c V_c^\top$ summing exactly to $W$; **Targeted Parameter Decomposition (tPD)** (Vigouroux & Sharkey, ICML 2026 MI Workshop, `arXiv:2607.13047`) adds a high-rank catch-all component for non-target data, recovering a faithful CSS-only submodel in **~7% of full-PD FLOPs** and surgically rewiring memorized sequences in a 12-block transformer.
-  - **Benchmarks & Statistical Rigor:** **MIB** (Mueller et al., ICML 2025, `arXiv:2504.13151`) reveals that supervised **DAS** beats unsupervised SAEs (which perform no better than raw neurons) on causal variable localization; **SAEBench** (Karvonen et al., 2025) tests downstream utility beyond MSE/L0; and **Statistical Variance Analysis** (Méloux, Portet & Peyrard, 2026, `arXiv:2510.00845v4`) proves that single-input causal mediation scores and Edge Attribution Patching estimates carry high intrinsic variance that destabilizes discovered circuits.
+### First-Principles Mechanism
+- **What happens:** Sparse autoencoders split *activations* (what is represented on a prompt), not *weights* (the parameters performing the math; Sharkey et al., `arXiv:2501.16496`). **Stochastic Parameter Decomposition (SPD)** (Bushnaq, Braun & Sharkey, 2025, `arXiv:2506.20790`) splits weight matrices into rank-1 pieces ($U_c V_c^\top$) summing back to $W$. **Targeted Parameter Decomposition (tPD)** (Vigouroux & Sharkey, ICML 2026 MI Workshop, `arXiv:2607.13047`) puts non-target math into a high-rank catch-all piece. It isolates a faithful CSS-only submodel in ~`7%` of full compute and rewires memorized sequences in a 12-block transformer `[Published Paper]`. **MIB** (Mueller et al., ICML 2025, `arXiv:2504.13151`), **SAEBench** (Karvonen et al., 2025), and **Statistical Variance Analysis** (Méloux, Portet & Peyrard, 2026, `arXiv:2510.00845v4`) test causal localization and prompt-to-prompt stability.
+- **Why it works:** Decomposing weights removes activation-proxy reconstruction error. Targeted splitting cuts compute cost, and multi-track benchmarks with variance bars prevent cherry-picking.
+- **Why it breaks (`incentive_or_proxy_gap`):** Optimizing easy proxy scores—reconstruction mean-squared error (MSE), average active features (L0), or single-prompt faithfulness—does not guarantee causal localization or cross-prompt stability.
+- **How we test or disprove it:** In `lab12` `[Lab Check]`, rank-1 weight splitting reconstructs $W$ with `0.0` error and runs the target submodel at `37.5%` compute (`0.0` error). Zeroing the memorized piece (`2.0 -> 0.0`) causes `0.0` target drift. On held-out MIB Track 2 swaps, supervised DAS recovers the 30-degree subspace and hits `1.0` swap accuracy, whereas unsupervised sparse autoencoders (`0.565`) fail to beat raw neurons (`0.635`).
 
 ### Academia Signal
-- Reframes circuit discovery as a **statistical estimation problem** (`arXiv:2510.00845v4`): component causal effects are volatile random variables across prompts, and fast gradient approximations (EAP) amplify structural fragility unless paired with variance decomposition and stability bars.
-- Demonstrates via MIB (`arXiv:2504.13151`) and SAEBench that optimizing proxy metrics (low MSE, low L0, high auto-interp score) does not guarantee superior causal variable localization—where supervised subspace alignment (DAS) still dominates unsupervised dictionaries.
+- Reframes circuit finding as statistical estimation (`arXiv:2510.00845v4`). Component causal effects vary widely across prompts, and fast Edge Attribution Patching (EAP) amplifies structural instability unless paired with confidence intervals.
+- Proves via MIB (`arXiv:2504.13151`) and SAEBench that supervised subspace alignment (DAS) beats unsupervised sparse autoencoders on causal variable localization `[Published Paper]`.
 
 ### Industrial Lab Signal
-- Goodfire and Apollo Research are pioneering **parameter-space decomposition** (APD -> SPD -> tPD -> Activation-Supported PD) to directly recover minimal weight-level algorithms and enable mechanistically informed surgical weight edits without activation-space proxy error.
-- Frontier labs adopt standardized multi-track benchmarks (MIB, SAEBench) to kill dead-end interpretability heuristics early instead of publishing visually appealing but causally weak dashboards.
+- Goodfire and Apollo Research develop parameter decomposition (APD -> SPD -> tPD -> Activation-Supported PD) to extract minimal weight-level algorithms and perform exact weight edits without activation-proxy error.
+- Labs use MIB and SAEBench to retire weak proxy heuristics early rather than relying on visual dashboards.
 
 ### Industry Production Signal
-- Production ML teams remain skeptical of interpretability metrics because proxy leaderboards (MSE/L0, auto-interp ratings) rarely predict real-world debugging, steering, or unlearning success, and full-model parameter decomposition remains too compute-heavy for 100B+ models.
-- Targeted decomposition (tPD at ~7% FLOPs for a narrow subtask) offers a realistic engineering bridge for high-stakes compliance or memorization-removal audits, provided statistical stability is verified across prompt perturbations.
+- Production engineering teams distrust proxy leaderboards (MSE, L0, automated label scores) because they rarely predict debugging, steering, or unlearning reliability. Full-model parameter splitting remains too expensive for 100B+ models.
+- Targeted decomposition (tPD at ~`7%` compute for one narrow task) offers a practical path for focused compliance or memorization-removal audits if stability is verified across prompt variations.
 
 ### Gap Diagnosis
-- **Tension:** Optimizing easily measured proxies (reconstruction MSE, sparsity L0, single-prompt faithfulness) creates an **incentive/proxy gap** where methods look better on paper while failing causal variable localization (MIB) or collapsing under small prompt perturbations (`arXiv:2510.00845v4`). Closing this gap requires moving toward weight-space mechanisms (SPD/tPD) evaluated under standardized causal benchmarks and mandatory statistical stability reporting.
-
+- Optimizing easy proxies (reconstruction error, sparsity, single-prompt faithfulness) creates a proxy gap where methods improve on paper while failing causal localization (MIB) or breaking under prompt changes (`arXiv:2510.00845v4`). Closing this gap requires weight-space methods evaluated on standardized causal benchmarks with mandatory variance reporting.

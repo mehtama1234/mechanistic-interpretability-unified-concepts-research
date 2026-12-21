@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Reading the Inner Numbers of Transformers — 18-Slide Conference Keynote Deck</title>
+  <title>Reading the Inner Numbers of Language Models — 18-Slide Conference Keynote Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -20,10 +20,9 @@
       --muted: #5d5147;
       --rust: #9b4019;
       --rust-soft: #f6e7df;
-      --peach: #e3b98f;
+      --crema: #e3b98f;
       --forest: #266541;
       --forest-soft: #e6f1ea;
-      --slate: #3b556b;
       --font-serif: 'Source Serif 4', Georgia, serif;
       --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
       --font-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -45,9 +44,7 @@
     /* ─── Top Chrome Bar ─── */
     .deck-bar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 52px;
       background: var(--espresso);
       color: var(--sheet);
@@ -60,19 +57,14 @@
       gap: 12px;
       font-size: 13px;
     }
-
-    .deck-bar-left, .deck-bar-center, .deck-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .deck-bar-left, .deck-bar-center, .deck-bar-right { display: flex; align-items: center; gap: 8px; }
 
     .brand-pill {
       font-family: var(--font-cond);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--peach);
+      color: var(--crema);
       font-size: 14px;
       padding-right: 10px;
       border-right: 1px solid rgba(251, 248, 242, 0.22);
@@ -88,10 +80,7 @@
       transition: background 0.15s, color 0.15s;
       white-space: nowrap;
     }
-    .nav-link:hover {
-      background: rgba(251, 248, 242, 0.12);
-      color: #fff;
-    }
+    .nav-link:hover { background: rgba(251, 248, 242, 0.12); color: #fff; }
 
     .ctrl-btn, .slide-select {
       background: rgba(251, 248, 242, 0.1);
@@ -106,37 +95,20 @@
       transition: background 0.15s, border-color 0.15s;
       white-space: nowrap;
     }
-    .ctrl-btn:hover, .slide-select:hover {
-      background: rgba(251, 248, 242, 0.2);
-      border-color: var(--peach);
-    }
-    .ctrl-btn.active {
-      background: var(--rust);
-      border-color: var(--peach);
-      color: #fff;
-    }
-    .slide-select {
-      background: var(--espresso-deep);
-      max-width: 250px;
-    }
+    .ctrl-btn:hover, .slide-select:hover { background: rgba(251, 248, 242, 0.2); border-color: var(--crema); }
+    .ctrl-btn.active { background: var(--rust); border-color: var(--crema); color: #fff; }
+    .slide-select { background: var(--espresso-deep); max-width: 260px; }
 
     .progress-track {
       position: fixed;
-      top: 52px;
-      left: 0;
-      right: 0;
+      top: 52px; left: 0; right: 0;
       height: 4px;
       background: var(--frame);
       z-index: 99;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--rust);
-      width: 5.55%;
-      transition: width 0.25s ease;
-    }
+    .progress-fill { height: 100%; background: var(--rust); width: 5.55%; transition: width 0.25s ease; }
 
-    /* ─── Presentation Stage ─── */
+    /* ─── Stage & 16:9 Slide Frame ─── */
     .stage {
       padding-top: 56px;
       min-height: 100vh;
@@ -156,7 +128,6 @@
       transform-origin: center center;
     }
 
-    /* ─── Slide Sheet (1280x720 16:9 Frame) ─── */
     .slide {
       display: none;
       width: 1280px;
@@ -165,17 +136,13 @@
       border: 1.5px solid var(--frame);
       border-radius: 6px;
       box-shadow: 0 20px 54px rgba(58, 46, 38, 0.14), 0 2px 8px rgba(58, 46, 38, 0.08);
-      padding: 40px 50px 52px 50px;
+      padding: 36px 46px 44px 46px;
       position: relative;
       overflow: hidden;
       flex-direction: column;
       justify-content: space-between;
     }
-
-    .slide.active {
-      display: flex;
-    }
-
+    .slide.active { display: flex; }
     .slide.dark {
       background: var(--espresso);
       color: var(--sheet);
@@ -183,45 +150,39 @@
       box-shadow: 0 24px 60px rgba(36, 28, 23, 0.34);
     }
 
-    /* ─── Slide Header ─── */
+    /* ─── Header ─── */
     .slide-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 20px;
       border-bottom: 1.5px solid var(--frame);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .slide.dark .slide-head {
-      border-bottom-color: rgba(227, 185, 143, 0.28);
-    }
+    .slide.dark .slide-head { border-bottom-color: rgba(227, 185, 143, 0.28); }
 
     .kicker {
       font-family: var(--font-cond);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--rust);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
-    .slide.dark .kicker {
-      color: var(--peach);
-    }
+    .slide.dark .kicker { color: var(--crema); }
 
     .slide-title {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       line-height: 1.14;
       margin: 0;
       color: var(--ink);
       letter-spacing: -0.01em;
     }
-    .slide.dark .slide-title {
-      color: var(--sheet);
-    }
+    .slide.dark .slide-title { color: var(--sheet); }
 
     .limit-badge {
       font-family: var(--font-mono);
@@ -238,478 +199,264 @@
     .slide.dark .limit-badge {
       background: rgba(227, 185, 143, 0.14);
       border-color: rgba(227, 185, 143, 0.4);
-      color: var(--peach);
+      color: var(--crema);
     }
 
-    /* ─── Slide Body Layouts ─── */
-    .slide-body {
-      flex: 1;
-      display: grid;
-      gap: 26px;
-      min-height: 0;
-    }
-    .cols-2 {
-      grid-template-columns: 1.04fr 1fr;
-      align-items: center;
-    }
-    .cols-visual-wide {
-      grid-template-columns: 1.28fr 0.92fr;
-      align-items: center;
-    }
-    .cols-3 {
-      grid-template-columns: repeat(3, 1fr);
-      align-items: stretch;
-    }
+    /* ─── Body Layouts ─── */
+    .slide-body { flex: 1; display: grid; gap: 24px; min-height: 0; }
+    .cols-2 { grid-template-columns: 1fr 1.08fr; align-items: center; }
+    .cols-2-eq { grid-template-columns: 1fr 1fr; align-items: center; }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    .stack { grid-template-columns: 1fr; align-content: center; gap: 16px; }
 
-    /* ─── Crisp Projector Bullets ─── */
     .bullets {
       list-style: none;
       margin: 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
     .bullets li {
       position: relative;
       padding-left: 20px;
-      font-size: 19px;
-      line-height: 1.38;
+      font-size: 18px;
+      line-height: 1.4;
       color: var(--ink);
     }
-    .slide.dark .bullets li {
-      color: rgba(251, 248, 242, 0.94);
-    }
+    .slide.dark .bullets li { color: rgba(251, 248, 242, 0.92); }
     .bullets li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
+      top: 9px;
       width: 8px;
       height: 8px;
       border-radius: 2px;
       background: var(--rust);
     }
-    .slide.dark .bullets li::before {
-      background: var(--peach);
-    }
+    .slide.dark .bullets li::before { background: var(--crema); }
 
     .vnum {
       font-family: var(--font-mono);
       font-weight: 600;
-      color: var(--forest);
-      background: var(--forest-soft);
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-size: 0.9em;
-    }
-    .slide.dark .vnum {
-      color: #a9e5be;
-      background: rgba(38, 101, 65, 0.35);
-    }
-
-    .focus-callout {
-      margin-top: 16px;
-      padding: 12px 15px;
-      background: var(--rust-soft);
-      border-left: 4px solid var(--rust);
-      border-radius: 0 4px 4px 0;
-      font-size: 16px;
-      line-height: 1.38;
-      color: var(--ink);
-    }
-    .focus-callout strong {
+      font-size: 0.92em;
       color: var(--rust);
     }
+    .slide.dark .vnum { color: var(--crema); }
 
-    .visual-card {
-      background: #fffdf9;
-      border: 1.5px solid var(--frame);
+    .visual-box {
+      background: var(--paper);
+      border: 1px solid var(--frame);
       border-radius: 6px;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       height: 100%;
-      max-height: 500px;
     }
-    .visual-card svg {
+    .visual-box svg, .visual-box img {
       width: 100%;
       height: auto;
-      max-height: 445px;
+      max-height: 470px;
       display: block;
-    }
-    .visual-caption {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .hero-img-frame {
-      background: #fffdf9;
-      border: 1.5px solid var(--frame);
-      border-radius: 6px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-    .hero-img-frame img {
-      width: 100%;
-      max-height: 455px;
-      object-fit: contain;
       border-radius: 4px;
-      display: block;
     }
 
-    /* ─── Hero & Closing Specific ─── */
-    .hero-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 24px;
-    }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: 54px;
-      font-weight: 700;
-      line-height: 1.06;
-      margin: 0;
-      color: var(--sheet);
-      max-width: 980px;
-    }
-    .hero-sub {
-      font-size: 23px;
-      line-height: 1.4;
-      color: rgba(251, 248, 242, 0.85);
-      max-width: 860px;
-      margin: 0;
-    }
-    .stat-strip {
+    /* ─── Hero & Grid Cards ─── */
+    .hero-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 22px;
     }
-    .stat-box {
+    .hero-card {
       background: rgba(251, 248, 242, 0.07);
-      border: 1px solid rgba(227, 185, 143, 0.32);
+      border: 1px solid rgba(227, 185, 143, 0.3);
+      border-top: 3px solid var(--crema);
       border-radius: 6px;
       padding: 16px 18px;
     }
-    .stat-val {
+    .hero-card .hc-num {
       font-family: var(--font-mono);
-      font-size: 32px;
+      font-size: 26px;
       font-weight: 600;
-      color: var(--peach);
-      line-height: 1.1;
+      color: var(--crema);
+      margin-bottom: 4px;
     }
-    .stat-lbl {
-      font-family: var(--font-cond);
-      font-size: 15px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(251, 248, 242, 0.82);
-      margin-top: 4px;
+    .hero-card .hc-label {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: rgba(251, 248, 242, 0.88);
     }
 
-    /* ─── Spine / Grid Cards ─── */
-    .spine-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .spine-item {
-      background: var(--sand);
-      border: 1px solid var(--frame);
-      border-left: 4px solid var(--rust);
-      border-radius: 0 5px 5px 0;
-      padding: 10px 14px;
-    }
-    .spine-item h4 {
-      margin: 0 0 2px 0;
-      font-family: var(--font-cond);
-      font-size: 16px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--rust);
-    }
-    .spine-item p {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.32;
-      color: var(--ink);
-    }
-
-    .limits-grid {
+    .limits-6-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 16px;
-      flex: 1;
-    }
-    .limit-card {
-      background: #fffdf9;
-      border: 1.5px solid var(--frame);
-      border-top: 4px solid var(--rust);
-      border-radius: 5px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .limit-card.forest-top {
-      border-top-color: var(--forest);
-    }
-    .limit-card h3 {
-      margin: 0 0 6px 0;
-      font-family: var(--font-serif);
-      font-size: 20px;
-      color: var(--ink);
-    }
-    .limit-card .mods {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--forest);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .limit-card p {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.36;
-      color: var(--muted);
-    }
-
-    .tool-card {
-      background: #fffdf9;
-      border: 1.5px solid var(--frame);
-      border-radius: 6px;
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .tool-card h3 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--ink);
-      border-bottom: 1px solid var(--frame);
-      padding-bottom: 8px;
-    }
-    .tool-card ul {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 16px;
-      line-height: 1.38;
-    }
-    .tool-card code {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      background: var(--sand);
-      padding: 1px 5px;
-      border-radius: 3px;
-      color: var(--espresso);
-    }
-
-    .closing-links {
-      display: flex;
       gap: 14px;
-      margin-top: 14px;
-      flex-wrap: wrap;
     }
-    .closing-btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 5px;
-      font-weight: 700;
-      font-size: 15px;
-      text-decoration: none;
-      background: var(--peach);
-      color: var(--espresso-deep);
-      border: 1px solid var(--peach);
+    .l6-card {
+      background: var(--paper);
+      border: 1px solid var(--frame);
+      border-left: 4px solid var(--rust);
+      border-radius: 6px;
+      padding: 14px 16px;
     }
-    .closing-btn.secondary {
-      background: rgba(251, 248, 242, 0.1);
-      color: var(--sheet);
-      border-color: rgba(227, 185, 143, 0.45);
-    }
-
-    /* ─── Draft Footer ─── */
-    .slide-foot {
-      position: absolute;
-      left: 50px;
-      right: 50px;
-      bottom: 16px;
+    .l6-head {
       display: flex;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .l6-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--espresso);
+      color: var(--crema);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .l6-title {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+    .l6-card p { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ink); }
+
+    .tool-card {
+      background: var(--paper);
+      border: 1px solid var(--frame);
+      border-top: 3px solid var(--espresso);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .tool-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 10px;
+      color: var(--espresso);
+    }
+    .tool-card ul { margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.48; }
+    .tool-card li { margin-bottom: 8px; }
+
+    .closing-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .closing-btn {
+      display: inline-block;
+      background: var(--rust);
+      color: #fff;
+      text-decoration: none;
+      font-family: var(--font-cond);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 4px;
+      border: 1px solid var(--crema);
+    }
+    .closing-btn.secondary { background: rgba(251, 248, 242, 0.1); }
+    .closing-btn:hover { opacity: 0.9; }
+
+    /* ─── Footer & Notes ─── */
+    .slide-foot {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--muted);
       border-top: 1px solid var(--frame);
-      padding-top: 8px;
+      padding-top: 9px;
+      margin-top: 12px;
     }
-    .slide.dark .slide-foot {
-      color: rgba(251, 248, 242, 0.68);
-      border-top-color: rgba(227, 185, 143, 0.25);
-    }
-    .slide-num {
-      font-weight: 600;
-      color: var(--rust);
-    }
-    .slide.dark .slide-num {
-      color: var(--peach);
-    }
-
-    /* ─── Speaker Notes Drawer ─── */
-    .speaker-notes-panel {
-      display: none;
-      width: min(1100px, 94vw);
-      margin-top: 14px;
-      background: var(--sheet);
-      border: 1.5px solid var(--frame-strong);
-      border-left: 5px solid var(--espresso);
-      border-radius: 6px;
-      padding: 14px 20px;
-      box-shadow: 0 8px 24px rgba(58, 46, 38, 0.1);
-    }
-    body.show-notes .speaker-notes-panel {
-      display: block;
-    }
-    .speaker-notes-label {
-      font-family: var(--font-cond);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--rust);
-      margin-bottom: 4px;
-    }
-    .speaker-notes-text {
-      margin: 0;
-      font-size: 15.5px;
-      line-height: 1.48;
-      color: var(--ink);
-    }
+    .slide.dark .slide-foot { color: rgba(251, 248, 242, 0.65); border-top-color: rgba(227, 185, 143, 0.25); }
+    .slide-num { font-weight: 600; color: var(--espresso); }
+    .slide.dark .slide-num { color: var(--crema); }
     .slide-note-data { display: none; }
 
-    /* ─── Overview / All Slides Grid Mode ─── */
-    body.overview-mode .stage {
-      display: block;
-      padding: 78px 28px 48px 28px;
+    .speaker-notes-panel {
+      display: none;
+      width: min(1280px, 96vw);
+      margin-top: 14px;
+      background: var(--espresso);
+      color: var(--sheet);
+      border: 1px solid var(--crema);
+      border-radius: 6px;
+      padding: 12px 18px;
     }
+    body.show-notes .speaker-notes-panel { display: block; }
+    .speaker-notes-label {
+      font-family: var(--font-cond);
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crema);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .speaker-notes-text { margin: 0; font-size: 14.5px; line-height: 1.48; }
+
+    /* ─── Overview Grid Mode ─── */
+    body.overview-mode .stage { justify-content: flex-start; padding-top: 74px; }
     body.overview-mode .deck-viewport {
-      width: 100% !important;
-      height: auto !important;
-      transform: none !important;
+      width: 100%;
+      max-width: 1360px;
+      height: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
-      gap: 28px;
-      max-width: 1440px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
     }
     body.overview-mode .slide {
-      display: flex !important;
+      display: flex;
       width: 100%;
       height: auto;
-      aspect-ratio: 16 / 9;
-      padding: 24px 28px 36px 28px;
+      min-height: 240px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      padding: 18px 20px;
     }
-    body.overview-mode .slide:hover {
-      transform: translateY(-3px);
-      border-color: var(--rust);
-    }
-    body.overview-mode .slide-title { font-size: 20px; }
-    body.overview-mode .hero-title { font-size: 32px; }
-    body.overview-mode .hero-sub { font-size: 14px; }
-    body.overview-mode .bullets li { font-size: 12.5px; padding-left: 14px; }
-    body.overview-mode .bullets li::before { width: 5px; height: 5px; top: 6px; }
-    body.overview-mode .focus-callout { font-size: 11px; padding: 7px 10px; margin-top: 8px; }
-    body.overview-mode .slide-foot { left: 28px; right: 28px; bottom: 8px; font-size: 9px; }
-    body.overview-mode .stat-val { font-size: 20px; }
-    body.overview-mode .stat-lbl { font-size: 10px; }
-    body.overview-mode .spine-item { padding: 6px 8px; }
-    body.overview-mode .spine-item h4 { font-size: 11px; }
-    body.overview-mode .spine-item p { font-size: 10.5px; }
-    body.overview-mode .limit-card { padding: 9px 10px; }
-    body.overview-mode .limit-card h3 { font-size: 13px; }
-    body.overview-mode .limit-card p { font-size: 10px; }
-    body.overview-mode .tool-card { padding: 10px 12px; }
-    body.overview-mode .tool-card h3 { font-size: 14px; }
-    body.overview-mode .tool-card ul { font-size: 10.5px; }
-    body.overview-mode .speaker-notes-panel { display: none !important; }
+    body.overview-mode .slide-title { font-size: 19px; }
+    body.overview-mode .bullets li { font-size: 13px; }
+    body.overview-mode .visual-box { display: none; }
 
-    /* ─── Print 16:9 PDF Mode (1 slide per page) ─── */
     @media print {
-      @page {
-        size: 1280px 720px;
-        margin: 0;
-      }
-      html, body {
-        background: #fff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .deck-bar, .progress-track, .speaker-notes-panel {
-        display: none !important;
-      }
-      .stage {
-        padding: 0 !important;
-        display: block !important;
-      }
-      .deck-viewport {
-        width: 1280px !important;
-        height: auto !important;
-        transform: none !important;
-        display: block !important;
-      }
+      .deck-bar, .progress-track, .speaker-notes-panel { display: none !important; }
+      body, html { background: #fff; }
+      .stage { padding: 0; display: block; }
+      .deck-viewport { transform: none !important; width: auto; height: auto; }
       .slide {
         display: flex !important;
-        width: 1280px !important;
-        height: 720px !important;
-        margin: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
         page-break-after: always;
         break-after: page;
-      }
-      .slide:last-child {
-        page-break-after: auto;
-        break-after: auto;
+        box-shadow: none;
+        margin: 0 auto 12px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
     }
   </style>
 </head>
 <body>
-  <header class="deck-bar" role="banner">
+  <header class="deck-bar">
     <div class="deck-bar-left">
-      <span class="brand-pill">Signal Desk Keynote</span>
-      <a class="nav-link" href="index.html">Course Portal</a>
+      <span class="brand-pill">Keynote Deck · 18 Slides</span>
+      <a class="nav-link" href="index.html">Portal</a>
       <a class="nav-link" href="whitepaper.html">Whitepaper</a>
-      <a class="nav-link" href="learn.html">Active Learning</a>
+      <a class="nav-link" href="learn.html">Practice</a>
     </div>
     <div class="deck-bar-center">
-      <button class="ctrl-btn" id="btnPrev" title="Previous Slide (←)">← Prev</button>
+      <button class="ctrl-btn" id="btnPrev" type="button">← Prev</button>
       <select class="slide-select" id="slideSelect" aria-label="Jump to slide"></select>
-      <button class="ctrl-btn" id="btnNext" title="Next Slide (→ or Space)">Next →</button>
+      <button class="ctrl-btn" id="btnNext" type="button">Next →</button>
     </div>
     <div class="deck-bar-right">
-      <button class="ctrl-btn" id="btnOverview" title="Toggle Overview Grid (O)">Overview</button>
-      <button class="ctrl-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Speaker Notes</button>
-      <button class="ctrl-btn" id="btnPrint" title="Print 16:9 PDF">Print 16:9 PDF</button>
+      <button class="ctrl-btn" id="btnOverview" type="button">Overview (O)</button>
+      <button class="ctrl-btn" id="btnNotes" type="button">Notes (N)</button>
+      <button class="ctrl-btn" id="btnPrint" type="button">Print / PDF</button>
     </div>
   </header>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -717,1014 +464,973 @@
   <main class="stage">
     <div class="deck-viewport" id="deckViewport">
 
-      <!-- SLIDE 01: Dark Hero -->
-      <section class="slide dark active" data-slide="1" data-title="01 · Reading the Inner Numbers of Transformers">
+      <!-- SLIDE 01 -->
+      <section class="slide dark active" data-slide="1" data-title="01 · Title: Reading Inner Numbers">
         <div class="slide-head">
           <div>
-            <div class="kicker">Conference Keynote · Signal Desk Research</div>
+            <div class="kicker">2025–2026 Conference Keynote · Zero Assumed Background</div>
+            <h1 class="slide-title" style="font-size:40px; max-width:24ch;">Reading the Inner Numbers of Language Models Without Fooling Ourselves</h1>
           </div>
-          <div class="limit-badge">MECHANISTIC INTERPRETABILITY · 2026 SYNTHESIS</div>
+          <div class="limit-badge">DRAFT · HUMAN REVIEW</div>
         </div>
-        <div class="hero-wrap">
-          <h1 class="hero-title">Reading the Inner Numbers of Transformers</h1>
-          <p class="hero-sub">A plain-language, first-principles map from outer answers and controlled swaps to 120-degree packing, safety monitor limits, and weight-matrix splitting.</p>
-          <div class="stat-strip">
-            <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">Core Modules</div></div>
-            <div class="stat-box"><div class="stat-val">48</div><div class="stat-lbl">Verified Topics</div></div>
-            <div class="stat-box"><div class="stat-val">12</div><div class="stat-lbl">Zero-GPU Checks</div></div>
-            <div class="stat-box"><div class="stat-val">60</div><div class="stat-lbl">SHA-256 Papers</div></div>
+        <div class="slide-body stack">
+          <p style="font-size:21px; line-height:1.45; color:rgba(251,248,242,0.9); max-width:62ch; margin:0;">A plain-English, first-principles guide starting from the five arithmetic steps inside a language model and climbing to causal swaps, backup self-repair, 92.44-degree monitor rotation, and direct weight splitting.</p>
+          <div class="hero-grid">
+            <div class="hero-card">
+              <div class="hc-num">5 Steps</div>
+              <div class="hc-label">Starts with zero assumed machine-learning or math background.</div>
+            </div>
+            <div class="hero-card">
+              <div class="hc-num">12 / 48</div>
+              <div class="hc-label">Twelve core modules and 48 topics tied to 6 fundamental limits.</div>
+            </div>
+            <div class="hero-card">
+              <div class="hc-num">12 Labs</div>
+              <div class="hc-label">Deterministic Zero-GPU Python checks verifying every exact number.</div>
+            </div>
+            <div class="hero-card">
+              <div class="hc-num">60 Papers</div>
+              <div class="hc-label">SHA-256 pinned primary papers and lecture sources.</div>
+            </div>
           </div>
         </div>
-        <div class="slide-note-data">Welcome. Today we trace how to read and test the inner numbers and weights of a transformer without fooling ourselves. Every number in this talk comes from a pinned paper or our 12 deterministic Zero-GPU Python checks.</div>
+        <div class="slide-note-data">Welcome. You do not need prior machine-learning training for this talk. We start with the five arithmetic steps a language model runs to predict the next word, then climb to 2026 weight splitting and causal swap benchmarks.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">01 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 02: End-to-End Map -->
-      <section class="slide" data-slide="2" data-title="02 · The End-to-End Map">
+      <!-- SLIDE 02: 5 PLAIN STEPS FOUNDATION -->
+      <section class="slide" data-slide="2" data-title="02 · Foundation: 5 Plain Arithmetic Steps">
         <div class="slide-head">
           <div>
-            <div class="kicker">Big-Picture Map · 5-Stage Spine</div>
-            <h2 class="slide-title">The End-to-End Map: From Outer Outputs to Weight Matrices</h2>
+            <div class="kicker">Zero-Background Foundation · Start Here</div>
+            <h2 class="slide-title">How a Language Model Computes an Answer (In 5 Plain Steps)</h2>
           </div>
-          <div class="limit-badge">MODULES 01–12</div>
+          <div class="limit-badge">START HERE</div>
         </div>
-        <div class="slide-body cols-visual-wide">
-          <div class="hero-img-frame">
-            <img src="assets/mech_interp_big_picture_25d.png" alt="End-to-end map of mechanistic interpretability from outer behavior to weight matrices" />
-            <div class="visual-caption">End-to-End Map · Behavior → Swaps → Sparse Features → Control Limits → Weight Matrices</div>
+        <div class="slide-body stack">
+          <div class="visual-box" style="padding:14px;">
+            <svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five repeated arithmetic steps inside a language model">
+              <rect width="1120" height="220" fill="#fbf8f2" rx="4"/>
+              <!-- Step 1 -->
+              <rect x="16" y="24" width="194" height="142" rx="6" fill="#f4ede1" stroke="#bfa98c" stroke-width="1.5"/>
+              <rect x="16" y="24" width="194" height="30" rx="6" fill="#3a2e26"/>
+              <text x="113" y="44" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#e3b98f">1. WORD LOOKUP</text>
+              <text x="113" y="82" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14.5" font-weight="700" fill="#241c17">Each word becomes</text>
+              <text x="113" y="102" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14.5" font-weight="700" fill="#241c17">a list of numbers</text>
+              <text x="113" y="138" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">768 numbers / word</text>
+              <line x1="210" y1="95" x2="234" y2="95" stroke="#9b4019" stroke-width="2.5"/><polygon points="234,89 246,95 234,101" fill="#9b4019"/>
+
+              <!-- Step 2 -->
+              <rect x="246" y="24" width="194" height="142" rx="6" fill="#f4ede1" stroke="#9b4019" stroke-width="1.5"/>
+              <rect x="246" y="24" width="194" height="30" rx="6" fill="#9b4019"/>
+              <text x="343" y="44" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#fbf8f2">2. ATTENTION HEADS</text>
+              <text x="343" y="78" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">Score which earlier</text>
+              <text x="343" y="98" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">word to read, then</text>
+              <text x="343" y="118" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">copy &amp; add numbers</text>
+              <text x="343" y="148" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#5d5147">12 heads / layer</text>
+              <line x1="440" y1="95" x2="464" y2="95" stroke="#9b4019" stroke-width="2.5"/><polygon points="464,89 476,95 464,101" fill="#9b4019"/>
+
+              <!-- Step 3 -->
+              <rect x="476" y="24" width="194" height="142" rx="6" fill="#f4ede1" stroke="#bfa98c" stroke-width="1.5"/>
+              <rect x="476" y="24" width="194" height="30" rx="6" fill="#3a2e26"/>
+              <text x="573" y="44" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#e3b98f">3. PER-WORD BLOCK</text>
+              <text x="573" y="78" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">Multiply by weights,</text>
+              <text x="573" y="98" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">zero negatives, add</text>
+              <text x="573" y="118" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">result to the list</text>
+              <text x="573" y="148" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#5d5147">3,072 units / layer</text>
+              <line x1="670" y1="95" x2="694" y2="95" stroke="#9b4019" stroke-width="2.5"/><polygon points="694,89 706,95 694,101" fill="#9b4019"/>
+
+              <!-- Step 4 -->
+              <rect x="706" y="24" width="174" height="142" rx="6" fill="#f4ede1" stroke="#bfa98c" stroke-width="1.5"/>
+              <rect x="706" y="24" width="174" height="30" rx="6" fill="#3a2e26"/>
+              <text x="793" y="44" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#e3b98f">4. RE-SCALING</text>
+              <text x="793" y="84" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">Divide list by its</text>
+              <text x="793" y="104" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">spread so values</text>
+              <text x="793" y="124" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">stay balanced</text>
+              <line x1="880" y1="95" x2="904" y2="95" stroke="#266541" stroke-width="2.5"/><polygon points="904,89 916,95 904,101" fill="#266541"/>
+
+              <!-- Step 5 -->
+              <rect x="916" y="24" width="188" height="142" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
+              <rect x="916" y="24" width="188" height="30" rx="6" fill="#266541"/>
+              <text x="1010" y="44" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#fbf8f2">5. FINAL WORD TABLE</text>
+              <text x="1010" y="80" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">Output one raw score</text>
+              <text x="1010" y="100" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">per word, then turn</text>
+              <text x="1010" y="120" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" font-weight="700" fill="#241c17">scores into 0%–100%</text>
+              <text x="1010" y="148" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#266541">next-word choice</text>
+
+              <!-- Loop arrow -->
+              <path d="M 793 166 L 793 196 L 343 196 L 343 174" fill="none" stroke="#5d5147" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <polygon points="338,176 343,166 348,176" fill="#5d5147"/>
+              <text x="568" y="191" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#5d5147">Steps 2–4 repeat across all layers (12 layers in GPT-2 Small)</text>
+            </svg>
           </div>
-          <div class="spine-list">
-            <div class="spine-item">
-              <h4>1. Evidence &amp; Additive Layers (M1–M2)</h4>
-              <p>Separate real rules from shortcuts; sum each layer's additions to the running number list.</p>
-            </div>
-            <div class="spine-item">
-              <h4>2. Causal Swaps &amp; Backups (M3–M4)</h4>
-              <p>Swap inner numbers between paired inputs; freeze downstream paths to catch self-repair.</p>
-            </div>
-            <div class="spine-item">
-              <h4>3. Packed Directions &amp; Graphs (M5–M6)</h4>
-              <p>Unpack 120° crowded directions with sparse dictionaries and cross-layer feature maps.</p>
-            </div>
-            <div class="spine-item">
-              <h4>4. Control &amp; Safety Limits (M7–M8)</h4>
-              <p>Measure steering drift, nonlinear leakage, and 92.44° monitor rotation under training pressure.</p>
-            </div>
-            <div class="spine-item">
-              <h4>5. Training, Decoding &amp; Weights (M9–M12)</h4>
-              <p>Track delayed generalization, diff checkpoints, read 2D circles, and split weight matrices.</p>
-            </div>
-          </div>
+          <ul class="bullets" style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px;">
+            <li>Every interpretability tool reads, swaps, or edits these exact number lists and stored weight tables.</li>
+            <li><strong>Core thesis:</strong> An inner explanation is only as trustworthy as the controlled edit test that could prove it wrong.</li>
+            <li><strong>Evidence separation:</strong> Lab checks verify exact toy math; published numbers stay tied to pinned papers.</li>
+            <li><strong>6 Fundamental Limits:</strong> Every failure across all 12 modules bottoms out in 6 physical or math limits.</li>
+          </ul>
         </div>
-        <div class="slide-note-data">Mechanistic interpretability follows five linked stages: separating outer accuracy from inner cause, running controlled swaps, unpacking 120-degree crowded directions, testing where steering and safety monitors break, and splitting weight matrices directly.</div>
+        <div class="slide-note-data">Every language model repeats five simple arithmetic steps: words become number lists, attention copies from earlier words, per-word blocks transform each list, re-scaling keeps spreads steady, and a final word table scores every next word.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">02 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 03: Module 1 -->
-      <section class="slide" data-slide="3" data-title="03 · M1: Why Right Answers Come From Wrong Reasons">
+      <!-- SLIDE 03: MODULE 01 -->
+      <section class="slide" data-slide="3" data-title="03 · Module 1: Shortcuts & Evidence Ladder">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 01 · Evidence Ladder &amp; Shortcut Learning</div>
+            <div class="kicker">Module 01 · Lab 01 Verified</div>
             <h2 class="slide-title">Why Right Answers Come From Wrong Reasons</h2>
           </div>
-          <div class="limit-badge">LIMIT: INFORMATION</div>
+          <div class="limit-badge">LIMIT: information</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Shortcut model hits <span class="vnum">94.75%</span> at home but crashes to <span class="vnum">15.75%</span> at a new hospital.</li>
-              <li>Passive linear readout detects lung pixels at <span class="vnum">100.0%</span> yet misses the shortcut.</li>
-              <li>Direct edit flips outputs <span class="vnum">0.0%</span> on lung changes vs <span class="vnum">100.0%</span> on hospital-tag edits.</li>
-              <li>Raw score gaps (correct minus foil before softmax) stay linear (<span class="vnum">0.3808</span> vs <span class="vnum">0.0058</span> shift).</li>
-            </ul>
-            <div class="focus-callout"><strong>Core Rule:</strong> High test accuracy and accurate readouts prove a signal is present, never that the model uses it.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5-Step Evidence Ladder and Shortcut Collapse">
-              <text x="18" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">5-STEP EVIDENCE LADDER</text>
-              <g font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600">
-                <rect x="18" y="40" width="235" height="46" rx="5" fill="#9b4019"/>
-                <text x="30" y="60" fill="#fbf8f2">5. Controlled Edits</text>
-                <text x="30" y="77" font-size="11" fill="#f6e7df" font-weight="400">Paired swaps, frozen paths</text>
+          <ul class="bullets">
+            <li>Shortcut model scores <span class="vnum">94.75%</span> at its home hospital but drops to <span class="vnum">15.75%</span> at a new hospital.</li>
+            <li>Passive inner readout still detects lung pixels at <span class="vnum">100.0%</span> accuracy yet misses the shortcut.</li>
+            <li>Causal edit flips outputs <span class="vnum">0.0%</span> on lung changes versus <span class="vnum">100.0%</span> on hospital-tag edits.</li>
+            <li>Raw score gaps stay linear; probabilities flatten (<span class="vnum">+0.3808</span> near 0 vs <span class="vnum">+0.0058</span> near 5).</li>
+            <li>Name-picking gap of <span class="vnum">3.0</span> equals <span class="vnum">95.26%</span> probability; clean-vs-altered full gap is <span class="vnum">7.87</span>.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 01 hospital shortcut collapse and causal flip rates">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 01 · SHORTCUT MODEL: PASSIVE VS CAUSAL TESTS</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
+              <!-- Y grid -->
+              <line x1="60" y1="280" x2="532" y2="280" stroke="#3a2e26" stroke-width="1.5"/>
+              <line x1="60" y1="180" x2="532" y2="180" stroke="#efe7d8"/>
+              <line x1="60" y1="80" x2="532" y2="80" stroke="#efe7d8"/>
+              <text x="52" y="284" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">0%</text>
+              <text x="52" y="184" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">50%</text>
+              <text x="52" y="84" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">100%</text>
 
-                <rect x="18" y="96" width="235" height="44" rx="5" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-                <text x="30" y="116" fill="#241c17">4. Sparse Feature Lists</text>
-                <text x="30" y="132" font-size="11" fill="#5d5147" font-weight="400">SAEs, transcoders, directions</text>
+              <!-- Bars -->
+              <rect x="78" y="90.5" width="66" height="189.5" fill="#3a2e26" rx="3"/>
+              <text x="111" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#3a2e26">94.75%</text>
+              <text x="111" y="302" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">Home</text>
+              <text x="111" y="317" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">Hospital</text>
 
-                <rect x="18" y="150" width="235" height="44" rx="5" fill="#efe7d8" stroke="#dccfba"/>
-                <text x="30" y="170" fill="#241c17">3. Inner Linear Readouts</text>
-                <text x="30" y="186" font-size="11" fill="#5d5147" font-weight="400">Present != causally used</text>
+              <rect x="170" y="248.5" width="66" height="31.5" fill="#9b4019" rx="3"/>
+              <text x="203" y="240" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#9b4019">15.75%</text>
+              <text x="203" y="302" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">New</text>
+              <text x="203" y="317" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">Hospital</text>
 
-                <rect x="18" y="204" width="235" height="44" rx="5" fill="#efe7d8" stroke="#dccfba"/>
-                <text x="30" y="224" fill="#241c17">2. Input Highlights</text>
-                <text x="30" y="240" font-size="11" fill="#5d5147" font-weight="400">Input slopes and weights</text>
+              <rect x="262" y="80" width="66" height="200" fill="#bfa98c" rx="3"/>
+              <text x="295" y="72" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#5d5147">100%</text>
+              <text x="295" y="302" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">Passive</text>
+              <text x="295" y="317" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">Lung Read</text>
 
-                <rect x="18" y="258" width="235" height="44" rx="5" fill="#efe7d8" stroke="#dccfba"/>
-                <text x="30" y="278" fill="#241c17">1. Outer Behavior</text>
-                <text x="30" y="294" font-size="11" fill="#5d5147" font-weight="400">Test accuracy only</text>
-              </g>
-              <text x="18" y="330" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9b4019">↑ Climb to Step 5 for causal proof</text>
+              <rect x="354" y="275" width="66" height="5" fill="#266541" rx="2"/>
+              <text x="387" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#266541">0.0%</text>
+              <text x="387" y="302" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">Lung Edit</text>
+              <text x="387" y="317" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">Flip Rate</text>
 
-              <line x1="274" y1="20" x2="274" y2="355" stroke="#dccfba" stroke-width="1.5"/>
-              <text x="292" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 01 · SHORTCUT DROP</text>
-              <line x1="295" y1="275" x2="520" y2="275" stroke="#3a2e26" stroke-width="1.5"/>
-              <rect x="315" y="85" width="70" height="190" rx="4" fill="#266541"/>
-              <text x="350" y="76" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#266541">94.8%</text>
-              <text x="350" y="295" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#241c17">Home</text>
-              <text x="350" y="310" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5d5147">Hospital</text>
-              <rect x="425" y="243" width="70" height="32" rx="4" fill="#9b4019"/>
-              <text x="460" y="233" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#9b4019">15.8%</text>
-              <text x="460" y="295" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#241c17">New</text>
-              <text x="460" y="310" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5d5147">Hospital</text>
-              <rect x="295" y="328" width="225" height="44" rx="4" fill="#f6e7df" stroke="#9b4019" stroke-width="1"/>
-              <text x="407" y="347" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">Lung Edit Flip: 0.0%</text>
-              <text x="407" y="363" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">Tag Edit Flip: 100.0%</text>
+              <rect x="446" y="80" width="66" height="200" fill="#9b4019" rx="3"/>
+              <text x="479" y="72" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#9b4019">100%</text>
+              <text x="479" y="302" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">Tag Edit</text>
+              <text x="479" y="317" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">Flip Rate</text>
+
+              <text x="280" y="346" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Presence (100% passive readout) does not prove causal use (0% flip rate).</text>
             </svg>
-            <div class="visual-caption">Lab 01 Verified · Genuine model holds 100% → 100%; shortcut model drops 94.75% → 15.75%.</div>
           </div>
         </div>
-        <div class="slide-note-data">High test accuracy shows agreement on familiar data, not the inner rule. Even a 100%-accurate linear readout on lung pixels fails to expose the shortcut; only editing the lung versus the tag proves what drove the output.</div>
+        <div class="slide-note-data">High test accuracy shows agreement on familiar data, not the inner rule. In Lab 01, a passive readout detects lung pixels at 100% inside the shortcut model, while causal edits prove the hospital tag drives 100% of flips.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">03 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 04: Module 2 -->
-      <section class="slide" data-slide="4" data-title="04 · M2: Additive Layer Lists & QK/OV Routing">
+      <!-- SLIDE 04: MODULE 02 -->
+      <section class="slide" data-slide="4" data-title="04 · Module 2: Running Lists & Direct Sums">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 02 · Running Layer List &amp; QK/OV Routing</div>
-            <h2 class="slide-title">Additive Layer Lists &amp; QK/OV Attention Routing</h2>
+            <div class="kicker">Module 02 · Lab 02 Verified</div>
+            <h2 class="slide-title">Running Number Lists, Attention Routing &amp; Direct Score Sums</h2>
           </div>
-          <div class="limit-badge">LIMIT: WAITING OR MOVEMENT</div>
+          <div class="limit-badge">LIMIT: information + movement</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Each attention head and feed-forward (MLP) block reads and adds to one running list of numbers.</li>
-              <li>Attention splits into two matrix products: <strong>QK</strong> (where to look) and <strong>OV</strong> (what to copy).</li>
-              <li>Worked Example B: 2-point QK advantage sends <span class="vnum">0.8808</span> weight to Mary vs <span class="vnum">0.1192</span> to John.</li>
-              <li>Freezing the final LayerNorm scale makes direct score sums exact with <span class="vnum">0.0</span> error.</li>
-              <li>Uncalibrated early readout inflates Layer 9 (<span class="vnum">2.6883</span> vs <span class="vnum">0.4226</span>) due to <span class="vnum">0.4744×</span> spread.</li>
-            </ul>
-            <div class="focus-callout"><strong>Watch Out:</strong> Direct sums credit Head 9.9 (<span class="vnum">+0.8435</span>) and Head 10.7 (<span class="vnum">-0.7863</span>) but give <span class="vnum">0.0</span> to indirect Head 8.6.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Additive Running Layer List and QK OV Attention">
-              <polygon points="35,235 455,235 505,190 85,190" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.8"/>
-              <polygon points="35,235 455,235 455,252 35,252" fill="#dccfba" stroke="#3a2e26" stroke-width="1.5"/>
-              <polygon points="455,235 505,190 505,207 455,252" fill="#bfa98c" stroke="#3a2e26" stroke-width="1.5"/>
-              <text x="245" y="219" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">RUNNING LAYER LIST:  x^(L) = x^(0) + Σ Attn + Σ MLP</text>
+          <ul class="bullets">
+            <li>Each layer reads one running list of numbers per word and <strong>adds</strong> its update without erasing earlier values.</li>
+            <li>Attention heads split into two multiplications: <strong>which earlier word to read</strong> and <strong>what numbers to copy</strong>.</li>
+            <li>A 2-point match advantage sends <span class="vnum">88.1%</span> weight to Mary versus <span class="vnum">11.9%</span> to John.</li>
+            <li>Freezing the final re-scaling factor makes direct score sums exact with <span class="vnum">0.0</span> error.</li>
+            <li>Uncalibrated early readout inflates Layer 9 (<span class="vnum">2.6883</span> vs <span class="vnum">0.4226</span>) due to its <span class="vnum">0.4744×</span> spread.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 02 direct score accounting and early readout inflation">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 02 · DIRECT SCORE CONTRIBUTIONS (FROZEN RE-SCALING)</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
+              <!-- Zero baseline -->
+              <line x1="60" y1="210" x2="532" y2="210" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="52" y="214" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">0.0</text>
+              <text x="52" y="94" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">+1.0</text>
+              <text x="52" y="324" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">-1.0</text>
+              <line x1="60" y1="90" x2="532" y2="90" stroke="#efe7d8"/>
+              <line x1="60" y1="320" x2="532" y2="320" stroke="#efe7d8"/>
 
-              <rect x="28" y="112" width="84" height="52" rx="5" fill="#3a2e26"/>
-              <text x="70" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#e3b98f">x^(0)</text>
-              <text x="70" y="153" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#fbf8f2">Input Word</text>
-              <path d="M70,164 L70,196" stroke="#3a2e26" stroke-width="2"/>
+              <!-- Head 8.6 = 0.0 -->
+              <rect x="86" y="207" width="82" height="6" fill="#bfa98c" rx="2"/>
+              <text x="127" y="196" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#5d5147">0.0000</text>
+              <text x="127" y="246" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#241c17">Head 8.6</text>
+              <text x="127" y="262" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">(Indirect helper)</text>
 
-              <rect x="148" y="42" width="160" height="106" rx="6" fill="#fffdf9" stroke="#9b4019" stroke-width="2"/>
-              <text x="228" y="64" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="15" font-weight="700" fill="#9b4019">ATTENTION HEAD</text>
-              <rect x="160" y="74" width="136" height="28" rx="4" fill="#f6e7df"/>
-              <text x="228" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">W_QK: Mary 88.1%</text>
-              <rect x="160" y="110" width="136" height="28" rx="4" fill="#e6f1ea"/>
-              <text x="228" y="128" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">W_OV: Copy Value</text>
-              <path d="M188,195 L188,150" stroke="#5d5147" stroke-width="1.8" stroke-dasharray="4,3"/>
-              <path d="M268,148 L268,196" stroke="#9b4019" stroke-width="2.5"/>
-              <text x="284" y="176" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">+add</text>
+              <!-- Head 9.9 = +0.8435 -->
+              <rect x="208" y="109" width="82" height="101" fill="#266541" rx="3"/>
+              <text x="249" y="100" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">+0.8435</text>
+              <text x="249" y="246" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#241c17">Head 9.9</text>
+              <text x="249" y="262" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">(Copies Mary)</text>
 
-              <rect x="336" y="64" width="98" height="84" rx="6" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.6"/>
-              <text x="385" y="95" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="15" font-weight="700" fill="#3a2e26">MLP BLOCK</text>
-              <text x="385" y="116" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#5d5147">Per-Word</text>
-              <text x="385" y="131" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#5d5147">Update</text>
-              <path d="M385,148 L385,196" stroke="#3a2e26" stroke-width="2"/>
+              <!-- Head 10.7 = -0.7863 -->
+              <rect x="330" y="210" width="82" height="94" fill="#9b4019" rx="3"/>
+              <text x="371" y="320" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">-0.7863</text>
+              <text x="371" y="196" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#241c17">Head 10.7</text>
+              <text x="371" y="180" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">(Pushes back)</text>
 
-              <rect x="450" y="112" width="76" height="52" rx="5" fill="#266541"/>
-              <text x="488" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#fbf8f2">Frozen LN</text>
-              <text x="488" y="153" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11" fill="#e6f1ea">Word Table</text>
-              <path d="M488,190 L488,166" stroke="#266541" stroke-width="2.2"/>
+              <!-- Final Gap = +0.4226 -->
+              <rect x="444" y="159" width="76" height="51" fill="#3a2e26" rx="3"/>
+              <text x="482" y="150" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#3a2e26">+0.4226</text>
+              <text x="482" y="246" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#241c17">Final Gap</text>
+              <text x="482" y="262" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11" fill="#5d5147">(Sum err: 0.0)</text>
 
-              <rect x="35" y="280" width="470" height="88" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="52" y="304" font-family="Barlow Condensed, sans-serif" font-size="15" font-weight="700" fill="#266541">LAB 02 VERIFIED · FROZEN-LN DIRECT SCORE SUMS</text>
-              <text x="52" y="328" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#241c17">Head 9.9: +0.8435   |   Head 10.7: -0.7863   |   Head 8.6 (indirect): 0.0000</text>
-              <text x="52" y="352" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#266541">Sum Error vs Final Gap (0.4226): 0.0   |   Worked Ex B Mary: 0.8808</text>
+              <text x="280" y="346" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Direct sums are exact (0.0 error), but give 0.0 credit to indirect Head 8.6.</text>
             </svg>
-            <div class="visual-caption">Lab 02 Verified · Additive accounting is exact with frozen LayerNorm, while upstream routing stays indirect.</div>
           </div>
         </div>
-        <div class="slide-note-data">A transformer adds each layer's update to one running list of numbers per word. Freezing the final LayerNorm scale makes direct score sums exact with 0.0 error, while raw early readouts exaggerate Layer 9 because its vector spread is smaller.</div>
+        <div class="slide-note-data">Each layer adds a vector to one running list of numbers. Freezing the final re-scaling factor makes direct score sums exact with 0.0 error, though direct sums still give 0.0 credit to indirect upstream heads like Head 8.6.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">04 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 05: Module 3 -->
-      <section class="slide" data-slide="5" data-title="05 · M3: Testing Cause With Paired Inner Swaps">
+      <!-- SLIDE 05: MODULE 03 -->
+      <section class="slide" data-slide="5" data-title="05 · Module 3: Paired Inner Swaps">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 03 · Paired Inner Swaps &amp; Causal Rules</div>
+            <div class="kicker">Module 03 · Lab 03 Verified</div>
             <h2 class="slide-title">Testing Cause Directly With Paired Inner Swaps</h2>
           </div>
-          <div class="limit-badge">LIMIT: FEEDBACK OR DELAY</div>
+          <div class="limit-badge">LIMIT: feedback_or_delay</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Paired swaps paste inner numbers from a clean input into an altered input in normal operating ranges.</li>
-              <li>Exact swapping on Indirect Object Identification recovers <span class="vnum">R = 0.2226</span> for Head 9.9.</li>
-              <li>Position matters: S2→END transfer hits <span class="vnum">R = 1.0</span>; swapping Head 0.1 at END gives <span class="vnum">0.0</span>.</li>
-              <li>Fast linear slope approximation (AtP) misses sharp softmax jumps (<span class="vnum">0.8534</span> error).</li>
-              <li>Swapping carry=0 into <code>17 + 25</code> outputs <span class="vnum">32</span>; aligned subspace hits <span class="vnum">1.0</span> vs <span class="vnum">0.3333</span>.</li>
-            </ul>
-            <div class="focus-callout"><strong>Workflow:</strong> Screen fast with linear slopes, then verify every causal claim with exact paired swaps.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paired Inner Swap and Two-Digit Addition Carry Swap">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">PAIRED INNER NUMBER SWAP (ACTIVATION PATCHING)</text>
-              <rect x="20" y="42" width="150" height="44" rx="5" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="95" y="61" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#266541">Clean Input</text>
-              <text x="95" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#241c17">...John gave → Mary</text>
+          <ul class="bullets">
+            <li>Paired inner swaps paste clean-sentence numbers into an altered run inside normal ranges.</li>
+            <li>Exact swapping recovers <span class="vnum">22.26%</span> of the answer for Head <span class="vnum">9.9</span> on the name-picking test.</li>
+            <li>Position matters: repeated name to last word hits <span class="vnum">100%</span>; Head 0.1 at the last word gives <span class="vnum">0.0%</span>.</li>
+            <li>Fast straight-line slope guesses miss sharp probability jumps by <span class="vnum">85.34%</span> error (<span class="vnum">14.66%</span> predicted).</li>
+            <li>Swapping carry=0 into <code>17 + 25</code> outputs <span class="vnum">32</span>; aligned rotated swap hits <span class="vnum">100.0%</span> vs <span class="vnum">33.33%</span>.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 03 exact swaps vs straight-line guess and rotated swap match rates">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 03 · EXACT SWAPS VS STRAIGHT-LINE GUESS &amp; ROTATED SWAPS</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <line x1="170" y1="64" x2="225" y2="64" stroke="#266541" stroke-width="2"/>
-              <rect x="225" y="44" width="110" height="40" rx="5" fill="#266541"/>
-              <text x="280" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#fbf8f2">Head 9.9 (clean)</text>
+              <!-- Horizontal bars -->
+              <text x="24" y="82" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#241c17">Exact Swap (Last Word L9)</text>
+              <rect x="210" y="66" width="270" height="24" fill="#266541" rx="3"/>
+              <text x="488" y="83" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">100.0%</text>
 
-              <rect x="20" y="114" width="150" height="44" rx="5" fill="#efe7d8" stroke="#bfa98c" stroke-width="1.5"/>
-              <text x="95" y="133" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#3a2e26">Altered Input</text>
-              <text x="95" y="149" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">...Mary gave → John</text>
+              <text x="24" y="130" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Fast Straight-Line Guess</text>
+              <rect x="210" y="114" width="40" height="24" fill="#9b4019" rx="3"/>
+              <text x="258" y="131" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">14.66% (85.34% err)</text>
 
-              <line x1="170" y1="136" x2="225" y2="136" stroke="#5d5147" stroke-width="2"/>
-              <rect x="225" y="116" width="110" height="40" rx="5" fill="#f6e7df" stroke="#9b4019" stroke-width="2"/>
-              <text x="280" y="140" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">PASTE HERE</text>
+              <text x="24" y="178" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#3a2e26">Head 9.9 Exact Recovery</text>
+              <rect x="210" y="162" width="60" height="24" fill="#3a2e26" rx="3"/>
+              <text x="278" y="179" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#3a2e26">22.26%</text>
 
-              <path d="M280,84 L280,114" stroke="#9b4019" stroke-width="3"/>
-              <polygon points="274,108 286,108 280,116" fill="#9b4019"/>
+              <line x1="24" y1="208" x2="536" y2="208" stroke="#dccfba" stroke-dasharray="4 3"/>
+              <text x="24" y="232" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">TWO-DIGIT ADDITION CARRY SWAP (17 + 25 → 32, 18 VALID PAIRS)</text>
 
-              <line x1="335" y1="136" x2="380" y2="136" stroke="#9b4019" stroke-width="2"/>
-              <rect x="380" y="106" width="142" height="60" rx="5" fill="#3a2e26"/>
-              <text x="451" y="130" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#e3b98f">R = 0.2226</text>
-              <text x="451" y="151" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#fbf8f2">Exact Head 9.9 Share</text>
+              <text x="24" y="268" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#266541">Aligned Rotated Plane</text>
+              <rect x="210" y="252" width="270" height="24" fill="#266541" rx="3"/>
+              <text x="488" y="269" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">100.0%</text>
 
-              <line x1="20" y1="194" x2="520" y2="194" stroke="#dccfba" stroke-width="1.5"/>
-
-              <text x="20" y="220" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">CAUSAL ABSTRACTION · CS 221M CARRY SWAP</text>
-              <rect x="20" y="236" width="150" height="62" rx="5" fill="#efe7d8" stroke="#dccfba"/>
-              <text x="95" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#241c17">17 + 25 = 42</text>
-              <text x="95" y="282" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5d5147">Base run (carry = 1)</text>
-
-              <rect x="195" y="236" width="150" height="62" rx="5" fill="#f6e7df" stroke="#9b4019" stroke-width="1.5"/>
-              <text x="270" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">Swap carry ← 0</text>
-              <text x="270" y="282" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5d5147">From 12 + 21</text>
-
-              <rect x="370" y="236" width="150" height="62" rx="5" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="445" y="260" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="600" fill="#266541">Output: 32</text>
-              <text x="445" y="282" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#266541">Aligned IIA: 1.0</text>
-
-              <rect x="20" y="318" width="500" height="52" rx="5" fill="#fffdf9" stroke="#dccfba"/>
-              <text x="36" y="340" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">Exact Swap (S2 L5 &amp; END L9): <tspan fill="#266541" font-weight="600">R = 1.000</tspan>   |   Misaligned Subspace IIA: <tspan fill="#9b4019" font-weight="600">0.333</tspan></text>
-              <text x="36" y="360" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">Linear Slope Shortcut (AtP): <tspan fill="#9b4019" font-weight="600">R = 0.1466</tspan> (Softmax Error = <tspan fill="#9b4019" font-weight="600">0.8534</tspan>)</text>
+              <text x="24" y="314" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Misaligned Axis Plane</text>
+              <rect x="210" y="298" width="90" height="24" fill="#9b4019" rx="3"/>
+              <text x="308" y="315" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">33.33%</text>
             </svg>
-            <div class="visual-caption">Lab 03 Verified · Paired swaps verify Head 9.9 (R=0.2226) and exact carry-bit alignment (IIA=1.0).</div>
           </div>
         </div>
-        <div class="slide-note-data">Zeroing inner numbers pushes a network outside normal operating ranges. Paired swaps stay in range, verify Head 9.9's 0.2226 recovery, and align rotated subspaces with exact variables like the carry bit in 17+25.</div>
+        <div class="slide-note-data">Paired inner swaps stay inside normal number ranges. In Lab 03, exact swapping recovers Head 9.9's 22.26% share, while fast straight-line slope guesses miss sharp probability jumps by 85.34% error.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">05 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 06: Module 4 -->
-      <section class="slide" data-slide="6" data-title="06 · M4: Backup Self-Repair & Circuit Tests">
+      <!-- SLIDE 06: MODULE 04 -->
+      <section class="slide" data-slide="6" data-title="06 · Module 4: Self-Repair & Circuit Tests">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 04 · IOI Circuit, Backup Self-Repair &amp; Three Circuit Tests</div>
-            <h2 class="slide-title">When Backup Parts Hide the Cause: Self-Repair &amp; Circuit Tests</h2>
+            <div class="kicker">Module 04 · Lab 04 Verified</div>
+            <h2 class="slide-title">When Backup Parts Hide the Cause (Self-Repair &amp; 3 Tests)</h2>
           </div>
-          <div class="limit-badge">LIMIT: BOUNDARY CONSTRAINT</div>
+          <div class="limit-badge">LIMIT: boundary_constraint</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Head 9.6 adds <span class="vnum">+2.40</span> directly to the score, yet total swapping gives <span class="vnum">R = -0.0299</span>.</li>
-              <li>Downstream backup heads and LayerNorm rescaling increase output to offset removed heads.</li>
-              <li>Freezing downstream paths (path patching) reveals Head 9.6's true share (<span class="vnum">+0.305</span>).</li>
-              <li>Dropping backup Head B passes Faithfulness (<span class="vnum">1.0</span>) but fails Completeness (<span class="vnum">3.40</span> gap).</li>
-              <li>Repeating both names cuts margin by <span class="vnum">65.59%</span>, showing the circuit uses a repetition rule.</li>
-            </ul>
-            <div class="focus-callout"><strong>Three-Part Test:</strong> Faithfulness (works alone) + Completeness (catches backups) + Minimality (removes unused parts).</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Head 9.6 Total Swap vs Frozen-Path Swap and Completeness Gap">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 04 · HEAD 9.6 BACKUP SELF-REPAIR (RECOVERED FRACTION R)</text>
-              <line x1="50" y1="215" x2="500" y2="215" stroke="#3a2e26" stroke-width="1.5"/>
-              <text x="40" y="219" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">0.0</text>
-              <line x1="50" y1="115" x2="500" y2="115" stroke="#dccfba" stroke-dasharray="4,4"/>
-              <text x="40" y="119" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">+0.25</text>
+          <ul class="bullets">
+            <li>Head <span class="vnum">9.6</span> adds <span class="vnum">+2.40</span> directly to the raw score gap, yet total swapping gives <span class="vnum">-2.99%</span>.</li>
+            <li>Later backup heads and re-scaling steps increase their output to cancel the removed head.</li>
+            <li>Holding later paths fixed (frozen-path swap) exposes Head 9.6's true share (<span class="vnum">+30.5%</span>).</li>
+            <li>Dropping backup Head B still passes Faithfulness (<span class="vnum">100%</span>) but fails Completeness by <span class="vnum">3.40</span> points.</li>
+            <li>Repeating both names cuts the score margin by <span class="vnum">65.59%</span>, proving reliance on repetition.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 04 Head 9.6 self-repair and frozen-path swap recovery">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 04 · BACKUP SELF-REPAIR HIDES HEAD 9.6 UNTIL PATHS ARE FROZEN</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <rect x="105" y="215" width="115" height="14" rx="3" fill="#9b4019"/>
-              <text x="162" y="248" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#9b4019">R = -0.03</text>
-              <text x="162" y="268" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#241c17">Total Swap</text>
-              <text x="162" y="284" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#5d5147">(Backups Active)</text>
+              <line x1="62" y1="245" x2="532" y2="245" stroke="#3a2e26" stroke-width="1.5"/>
+              <text x="52" y="249" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">0%</text>
+              <text x="52" y="165" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">+20%</text>
+              <text x="52" y="85" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">+40%</text>
+              <line x1="62" y1="165" x2="532" y2="165" stroke="#efe7d8"/>
+              <line x1="62" y1="85" x2="532" y2="85" stroke="#efe7d8"/>
 
-              <rect x="310" y="93" width="115" height="122" rx="4" fill="#266541"/>
-              <text x="367" y="83" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" fill="#266541">R = +0.305</text>
-              <text x="367" y="236" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700" fill="#241c17">Frozen-Path Swap</text>
-              <text x="367" y="252" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#5d5147">(Downstream Frozen)</text>
+              <!-- Bar 1: Total swap = -2.99% -->
+              <rect x="108" y="245" width="110" height="14" fill="#9b4019" rx="2"/>
+              <text x="163" y="278" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13.5" font-weight="600" fill="#9b4019">-2.99%</text>
+              <text x="163" y="232" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#241c17">Total Swap</text>
+              <text x="163" y="298" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5d5147">(Backups cancel edit)</text>
 
-              <rect x="75" y="45" width="210" height="34" rx="4" fill="#efe7d8" stroke="#bfa98c"/>
-              <text x="180" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#3a2e26">Direct Score Swing: +2.40</text>
+              <!-- Bar 2: Frozen-path swap = +30.5% -->
+              <rect x="268" y="123" width="110" height="122" fill="#266541" rx="3"/>
+              <text x="323" y="112" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13.5" font-weight="600" fill="#266541">+30.5%</text>
+              <text x="323" y="268" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#241c17">Frozen-Path Swap</text>
+              <text x="323" y="284" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5d5147">(True causal share)</text>
 
-              <rect x="24" y="304" width="492" height="72" rx="6" fill="#fffdf9" stroke="#dccfba"/>
-              <text x="40" y="326" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26">CIRCUIT AUDIT · FAITHFULNESS vs COMPLETENESS vs MINIMALITY</text>
-              <text x="40" y="348" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#241c17">Missing Backup B: Faithfulness <tspan fill="#266541" font-weight="600">1.0</tspan>, Completeness Gap <tspan fill="#9b4019" font-weight="600">3.40 pts</tspan> (Full: 0.0)</text>
-              <text x="40" y="366" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#241c17">Minimality Max Effect: Backup B = <tspan fill="#266541" font-weight="600">3.40</tspan>   |   Unused Head D = <tspan fill="#9b4019" font-weight="600">0.00</tspan></text>
+              <!-- Callout box right -->
+              <rect x="404" y="88" width="128" height="144" rx="5" fill="#f4ede1" stroke="#bfa98c"/>
+              <text x="468" y="112" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13.5" font-weight="700" fill="#3a2e26">3 CIRCUIT TESTS</text>
+              <text x="468" y="138" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#241c17">1. Faithfulness</text>
+              <text x="468" y="164" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#9b4019">2. Completeness</text>
+              <text x="468" y="182" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#9b4019">(gap 3.40 → 0.0)</text>
+              <text x="468" y="210" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#241c17">3. Minimality</text>
+
+              <text x="280" y="340" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Head 9.6 direct swing is +2.40 raw score points before backup offset.</text>
             </svg>
-            <div class="visual-caption">Lab 04 Verified · Single removals hide backed-up heads until downstream paths are frozen.</div>
           </div>
         </div>
-        <div class="slide-note-data">Removing one head at a time fails whenever backup heads compensate. Head 9.6 adds +2.40 directly, yet total swapping drops to -0.0299 until frozen-path swapping exposes +0.305. Completeness testing catches missing backups.</div>
+        <div class="slide-note-data">Single-part removals fail whenever backup parts compensate. Freezing later paths exposes Head 9.6's true +30.5% share, and Completeness catches missing backup Head B (3.40 gap).</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">06 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 07: Module 5 -->
-      <section class="slide" data-slide="7" data-title="07 · M5: 120° Packing & Sparse Dictionaries">
+      <!-- SLIDE 07: MODULE 05 -->
+      <section class="slide" data-slide="7" data-title="07 · Module 5: 120° Packing & Dictionaries">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 05 · Packed Directions &amp; Sparse Autoencoders</div>
-            <h2 class="slide-title">Packing 3 Signals Into 2 Coordinates at 120° &amp; Sparse Dictionaries</h2>
+            <div class="kicker">Module 05 · Lab 05 Verified</div>
+            <h2 class="slide-title">Wide-Angle Direction Packing (120°) &amp; Sparse Dictionaries</h2>
           </div>
-          <div class="limit-badge">LIMIT: BOUNDARY CONSTRAINT</div>
+          <div class="limit-badge">LIMIT: boundary_constraint</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Fixed layer width forces networks to pack rarely co-occurring signals at angles wider than 90°.</li>
-              <li>Three vectors at <span class="vnum">120°</span> in 2D create <span class="vnum">-0.5</span> bleed, clipped to <span class="vnum">0.0</span> by ReLU (<code>max(0, x)</code>).</li>
-              <li>When two signals fire together, overlap error jumps to <span class="vnum">0.3333</span> (60° reads <span class="vnum">1.50</span>).</li>
-              <li>Sparse Autoencoders (SAEs) recover <span class="vnum">1.0</span> active support yet leave leftover error (<span class="vnum">0.51%–2.16%</span>).</li>
-              <li>Routed Mixture-of-Experts neurons are sparse: zeroing <span class="vnum">92%</span> adds only <span class="vnum">2.9%</span> loss.</li>
-            </ul>
-            <div class="focus-callout"><strong>Sparsity Limit:</strong> Wide-angle packing works only while signals rarely overlap; sparse dictionaries always leave leftover error.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 Vectors at 120 Degrees in 2 Coordinates">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">3 SIGNALS IN 2 COORDINATES AT 120° (cos 120° = -0.5)</text>
-              <circle cx="170" cy="185" r="108" fill="#efe7d8" fill-opacity="0.45" stroke="#dccfba" stroke-width="1.5"/>
-              <line x1="45" y1="185" x2="295" y2="185" stroke="#dccfba" stroke-dasharray="4,3"/>
-              <line x1="170" y1="60" x2="170" y2="310" stroke="#dccfba" stroke-dasharray="4,3"/>
+          <ul class="bullets">
+            <li>Fixed layer width forces networks to pack rarely co-occurring concepts at angles wider than 90°.</li>
+            <li>Three directions at <span class="vnum">120°</span> in 2D create <span class="vnum">-0.5</span> bleed, which zero-negative cutoff clips to <span class="vnum">0.0</span> error.</li>
+            <li>Collision appears immediately when two signals fire together (<span class="vnum">0.3333</span> error; 60° reads <span class="vnum">1.50</span>).</li>
+            <li>Sparse feature dictionaries recover <span class="vnum">100%</span> active support yet leave leftover error (<span class="vnum">0.51%</span> to <span class="vnum">2.16%</span>).</li>
+            <li>Routed expert units are already sparse: zeroing the weakest <span class="vnum">92%</span> adds only <span class="vnum">2.9%</span> loss.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 05 three 120-degree directions in 2D and leftover error growth">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 05 · 3 DIRECTIONS IN 2D AT 120° &amp; COLLISION ERROR</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <line x1="170" y1="185" x2="170" y2="85" stroke="#9b4019" stroke-width="3.5"/>
-              <polygon points="164,92 176,92 170,79" fill="#9b4019"/>
-              <text x="170" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">d₁ (Active = 1)</text>
+              <!-- Left: 120-degree circle -->
+              <circle cx="155" cy="188" r="95" fill="none" stroke="#dccfba" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="155" cy="188" r="4" fill="#3a2e26"/>
+              <!-- Vector 1 (up, 90 deg) -->
+              <line x1="155" y1="188" x2="155" y2="98" stroke="#266541" stroke-width="3"/>
+              <polygon points="150,104 155,92 160,104" fill="#266541"/>
+              <text x="155" y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#266541">Concept A</text>
+              <!-- Vector 2 (bottom right, -30 deg) -->
+              <line x1="155" y1="188" x2="233" y2="233" stroke="#9b4019" stroke-width="3"/>
+              <polygon points="227,235 239,237 233,227" fill="#9b4019"/>
+              <text x="242" y="254" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#9b4019">Concept B</text>
+              <!-- Vector 3 (bottom left, 210 deg) -->
+              <line x1="155" y1="188" x2="77" y2="233" stroke="#3a2e26" stroke-width="3"/>
+              <polygon points="77,227 71,237 83,235" fill="#3a2e26"/>
+              <text x="72" y="254" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#3a2e26">Concept C</text>
+              <text x="155" y="308" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#5d5147">120° apart (cosine = -0.5)</text>
 
-              <line x1="170" y1="185" x2="256" y2="235" stroke="#266541" stroke-width="3"/>
-              <polygon points="248,238 256,227 263,239" fill="#266541"/>
-              <text x="275" y="252" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#266541">d₂</text>
+              <!-- Right: Comparison cards -->
+              <rect x="305" y="72" width="230" height="72" rx="5" fill="#e6f1ea" stroke="#266541"/>
+              <text x="320" y="96" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#266541">1 SIGNAL ACTIVE</text>
+              <text x="320" y="118" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#241c17">Readout error: 0.0000</text>
+              <text x="320" y="135" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Leftover error: 0.51%</text>
 
-              <line x1="170" y1="185" x2="84" y2="235" stroke="#3b556b" stroke-width="3"/>
-              <polygon points="92,238 84,227 77,239" fill="#3b556b"/>
-              <text x="58" y="252" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#3b556b">d₃</text>
+              <rect x="305" y="164" width="230" height="72" rx="5" fill="#f6e7df" stroke="#9b4019"/>
+              <text x="320" y="188" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#9b4019">2 SIGNALS ACTIVE (COLLISION)</text>
+              <text x="320" y="210" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#241c17">Mean error: 0.3333</text>
+              <text x="320" y="227" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Leftover error: 2.16% (4.2×)</text>
 
-              <text x="218" y="160" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#3a2e26">120°</text>
-
-              <rect x="320" y="52" width="202" height="96" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="334" y="74" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#266541">1 ACTIVE + ReLU CUTOFF</text>
-              <text x="334" y="96" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">Raw bleed: -0.50</text>
-              <text x="334" y="116" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">ReLU(-0.50) = 0.00</text>
-              <text x="334" y="136" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5d5147">Zero false positives</text>
-
-              <rect x="320" y="164" width="202" height="96" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.5"/>
-              <text x="334" y="186" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#9b4019">2 ACTIVE COLLISION</text>
-              <text x="334" y="208" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">Mean Error: 0.3333</text>
-              <text x="334" y="228" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">60° Readout: 1.50</text>
-              <text x="334" y="248" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5d5147">Overlap breaks readout</text>
-
-              <rect x="320" y="276" width="202" height="84" rx="6" fill="#efe7d8" stroke="#bfa98c"/>
-              <text x="334" y="298" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26">LAB 05 · SAE DICTIONARY</text>
-              <text x="334" y="320" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">Support Recovery: 1.0</text>
-              <text x="334" y="340" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#9b4019">Leftover Err: 0.51% / 2.16%</text>
+              <rect x="305" y="256" width="230" height="64" rx="5" fill="#f4ede1" stroke="#bfa98c"/>
+              <text x="320" y="280" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#3a2e26">ZERO-NEGATIVE CUTOFF</text>
+              <text x="320" y="302" font-family="'Source Sans 3', sans-serif" font-size="12.5" fill="#241c17">Clips -0.5 bleed → 0.0 on 1-active.</text>
             </svg>
-            <div class="visual-caption">Lab 05 Verified · 120° packing + ReLU explains mixed neurons and leftover dictionary error.</div>
           </div>
         </div>
-        <div class="slide-note-data">A 768-number layer tracks far more than 768 concepts by packing sparse directions at wide angles like 120 degrees. ReLU clips -0.5 bleed to 0.0 when one signal fires, but collisions appear immediately when two fire together.</div>
+        <div class="slide-note-data">A 768-number layer tracks more than 768 concepts by packing sparse directions at wide angles. Zero-negative cutoffs clip -0.5 bleed to 0.0 when one signal fires, but collisions raise error immediately.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">07 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 08: Module 6 -->
-      <section class="slide" data-slide="8" data-title="08 · M6: Transcoders & Feature Graphs">
+      <!-- SLIDE 08: MODULE 06 -->
+      <section class="slide" data-slide="8" data-title="08 · Module 6: Sparse Feature Maps & Graphs">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 06 · Transcoders &amp; Cross-Layer Feature Graphs</div>
-            <h2 class="slide-title">Tracing Multi-Step Chains: Transcoders &amp; Feature Graphs</h2>
+            <div class="kicker">Module 06 · Lab 06 Verified</div>
+            <h2 class="slide-title">Tracing Multi-Step Chains With Sparse Feature Maps</h2>
           </div>
-          <div class="limit-badge">LIMIT: WAITING OR MOVEMENT</div>
+          <div class="limit-badge">LIMIT: waiting_or_movement</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Single-layer SAEs inspect one layer; they cannot trace across nonlinear feed-forward blocks.</li>
-              <li>Transcoders replace MLP blocks with sparse input-to-output feature maps with linear edge weights.</li>
-              <li>Two-step graph traces <code>Dallas → Texas</code> (<span class="vnum">+1.10</span>) → <code>Austin</code> (<span class="vnum">2.52</span> vs <span class="vnum">2.508</span> drop).</li>
-              <li>Graph faithfulness stays high (<span class="vnum">0.9479</span>) when leftover reconstruction error is small.</li>
-              <li>When an unmodeled bypass grows, faithfulness drops to <span class="vnum">0.5322</span> (<span class="vnum">0.4888</span> causal drop share).</li>
-            </ul>
-            <div class="focus-callout"><strong>Scope Limit:</strong> Feature graphs freeze attention weights on one input and lose coverage when leftover error grows.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-step Dallas Texas Austin Feature Graph and Faithfulness">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">TWO-STEP TRANSCODER FEATURE GRAPH</text>
+          <ul class="bullets">
+            <li>Single-layer sparse dictionaries inspect one layer; they cannot trace across per-word calculation blocks.</li>
+            <li>Sparse input-to-output feature maps replace calculation blocks with readable feature edges.</li>
+            <li>Two-step graph traces <code>Dallas → Texas</code> (<span class="vnum">+1.10</span>) → <code>Austin</code> (<span class="vnum">2.52</span> predicted vs <span class="vnum">2.508</span> actual).</li>
+            <li>Graph faithfulness stays high (<span class="vnum">94.79%</span>) when unexplained leftover error stays small.</li>
+            <li>When an unmodeled residual bypass grows, faithfulness drops to <span class="vnum">53.22%</span> (<span class="vnum">48.88%</span> causal share).</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 06 Dallas to Texas to Austin feature graph and bypass drop">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 06 · TWO-STEP FEATURE GRAPH &amp; BYPASS FAITHFULNESS DROP</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <rect x="20" y="66" width="118" height="62" rx="8" fill="#efe7d8" stroke="#3a2e26" stroke-width="1.8"/>
-              <text x="79" y="93" text-anchor="middle" font-family="Source Serif 4, serif" font-size="18" font-weight="700" fill="#241c17">Dallas</text>
-              <text x="79" y="113" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Input Feature</text>
+              <!-- Top chain: Dallas -> Texas -> Austin -->
+              <rect x="30" y="72" width="124" height="58" rx="6" fill="#3a2e26"/>
+              <text x="92" y="106" text-anchor="middle" font-family="'Source Serif 4', serif" font-size="18" font-weight="700" fill="#fbf8f2">Dallas</text>
 
-              <line x1="138" y1="97" x2="206" y2="97" stroke="#9b4019" stroke-width="3"/>
-              <polygon points="200,91 200,103 210,97" fill="#9b4019"/>
-              <text x="172" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9b4019">+1.10</text>
+              <line x1="154" y1="101" x2="210" y2="101" stroke="#9b4019" stroke-width="2.6"/>
+              <polygon points="210,95 222,101 210,107" fill="#9b4019"/>
+              <text x="184" y="90" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#9b4019">+1.10</text>
 
-              <rect x="210" y="60" width="124" height="74" rx="8" fill="#f6e7df" stroke="#9b4019" stroke-width="2.2"/>
-              <text x="272" y="92" text-anchor="middle" font-family="Source Serif 4, serif" font-size="19" font-weight="700" fill="#9b4019">Texas</text>
-              <text x="272" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Middle Feature</text>
+              <rect x="222" y="72" width="124" height="58" rx="6" fill="#9b4019"/>
+              <text x="284" y="106" text-anchor="middle" font-family="'Source Serif 4', serif" font-size="18" font-weight="700" fill="#fbf8f2">Texas</text>
 
-              <line x1="334" y1="97" x2="402" y2="97" stroke="#266541" stroke-width="3"/>
-              <polygon points="396,91 396,103 406,97" fill="#266541"/>
-              <text x="368" y="85" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#266541">-2.52</text>
+              <line x1="346" y1="101" x2="402" y2="101" stroke="#266541" stroke-width="2.6"/>
+              <polygon points="402,95 414,101 402,107" fill="#266541"/>
+              <text x="376" y="90" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#266541">-2.52</text>
 
-              <rect x="406" y="66" width="114" height="62" rx="8" fill="#e6f1ea" stroke="#266541" stroke-width="1.8"/>
-              <text x="463" y="93" text-anchor="middle" font-family="Source Serif 4, serif" font-size="18" font-weight="700" fill="#266541">Austin</text>
-              <text x="463" y="113" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#266541">Output Score</text>
+              <rect x="414" y="72" width="124" height="58" rx="6" fill="#266541"/>
+              <text x="476" y="106" text-anchor="middle" font-family="'Source Serif 4', serif" font-size="18" font-weight="700" fill="#fbf8f2">Austin</text>
 
-              <path d="M79,128 Q272,188 463,128" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="6,4"/>
-              <text x="272" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#9b4019">Unmodeled Residual Bypass (Leftover Error)</text>
+              <!-- Bottom faithfulness comparison -->
+              <line x1="24" y1="164" x2="536" y2="164" stroke="#dccfba"/>
+              <text x="24" y="190" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">GRAPH FAITHFULNESS WHEN UNEXPLAINED LEFTOVER ERROR GROWS</text>
 
-              <line x1="20" y1="204" x2="520" y2="204" stroke="#dccfba" stroke-width="1.5"/>
-              <text x="20" y="230" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 06 · GRAPH FAITHFULNESS vs LEFTOVER ERROR</text>
+              <text x="24" y="234" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#266541">Low Leftover Error</text>
+              <rect x="176" y="218" width="284" height="24" fill="#266541" rx="3"/>
+              <text x="468" y="235" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#266541">94.79%</text>
 
-              <text x="20" y="268" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Small Error</text>
-              <rect x="165" y="250" width="312" height="28" rx="4" fill="#266541"/>
-              <text x="486" y="269" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#266541">0.948</text>
-              <text x="165" y="294" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Predicted drop 2.520 vs actual causal drop 2.508</text>
+              <text x="24" y="284" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#9b4019">High Bypass Error</text>
+              <rect x="176" y="268" width="160" height="24" fill="#9b4019" rx="3"/>
+              <text x="344" y="285" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">53.22%</text>
 
-              <text x="20" y="335" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Large Bypass</text>
-              <rect x="165" y="317" width="175" height="28" rx="4" fill="#9b4019"/>
-              <text x="350" y="336" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#9b4019">0.532</text>
-              <text x="165" y="361" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Causal removal coverage drops to 0.489</text>
+              <text x="280" y="336" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Always report leftover error share: high bypass misses nearly half the cause.</text>
             </svg>
-            <div class="visual-caption">Lab 06 Verified · Transcoders trace multi-step chains only when leftover bypass stays small.</div>
           </div>
         </div>
-        <div class="slide-note-data">Transcoders replace nonlinear feed-forward blocks with sparse linear feature-to-feature weights, tracing chains like Dallas to Texas to Austin. When leftover error is small, faithfulness hits 0.9479; when an unmodeled bypass grows, it drops to 0.5322.</div>
+        <div class="slide-note-data">Sparse feature maps replace per-word calculation blocks with readable feature edges. In Lab 06, Dallas to Texas to Austin hits 94.79% faithfulness when leftover error is small, but drops to 53.22% when bypass grows.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">08 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 09: Module 7 -->
-      <section class="slide" data-slide="9" data-title="09 · M7: Vector Steering, Erasure & Reliance Shaping">
+      <!-- SLIDE 09: MODULE 07 -->
+      <section class="slide" data-slide="9" data-title="09 · Module 7: Steering & Linear Erasure">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 07 · Vector Steering, Linear Erasure &amp; Reliance Shaping</div>
-            <h2 class="slide-title">Vector Steering, Erasure Leakage &amp; Reliance Shaping</h2>
+            <div class="kicker">Module 07 · Lab 07 Verified</div>
+            <h2 class="slide-title">Vector Steering, Linear Erasure Leakage &amp; Reliance Shaping</h2>
           </div>
-          <div class="limit-badge">LIMIT: INCENTIVE OR PROXY GAP</div>
+          <div class="limit-badge">LIMIT: incentive_or_proxy_gap</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Run-time vector steering adds a fixed direction to layer numbers without retraining weights.</li>
-              <li>Forcing a feature to <span class="vnum">10×</span> max causes <span class="vnum">2.85</span> drift—<span class="vnum">9.5×</span> worse than mild steering (<span class="vnum">0.30</span>).</li>
-              <li>Linear Concept Erasure (LEACE) drops linear probes to <span class="vnum">50.0%</span>, yet nonlinear readout stays <span class="vnum">100.0%</span>.</li>
-              <li>Mechanistic shaping adds an internal penalty (<code>L_task + λ L_mech</code>) during training.</li>
-              <li>Reliance shaping cuts output reliance (<span class="vnum">4.0 → 0.0</span>) while keeping expression (<span class="vnum">3.0</span>).</li>
-            </ul>
-            <div class="focus-callout"><strong>Control Limit:</strong> Heavy forcing breaks unrelated tasks; linear erasure leaves nonlinear encodings intact for later layers.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Off-Target Drift and LEACE Nonlinear Leakage">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">A. OFF-TARGET DRIFT · MILD STEERING vs 10× FORCING</text>
-              <text x="20" y="64" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Mild Steering</text>
-              <rect x="145" y="46" width="34" height="26" rx="4" fill="#266541"/>
-              <text x="188" y="64" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#266541">0.30 drift</text>
+          <ul class="bullets">
+            <li>Adding a fixed direction vector to a layer shifts outputs at run time without retraining weights.</li>
+            <li>Forcing a feature to <span class="vnum">10×</span> max causes <span class="vnum">2.85</span> off-target drift—<span class="vnum">9.5×</span> worse than mild steering (<span class="vnum">0.30</span>).</li>
+            <li>Linear correlation erasure drops linear readouts to <span class="vnum">50.0%</span> chance, yet nonlinear readouts stay <span class="vnum">100.0%</span>.</li>
+            <li>Mechanistic shaping adds an internal penalty (<code>task_loss + weight * internal_penalty</code>) during training.</li>
+            <li>Reliance shaping cuts output dependence (<span class="vnum">4.0 → 0.0</span>) while keeping concept expression (<span class="vnum">3.0</span>).</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 07 steering drift and linear erasure nonlinear leakage">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 07 · STEERING DRIFT (9.5×) &amp; NONLINEAR ERASURE LEAKAGE</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <text x="20" y="106" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">10× Forcing</text>
-              <rect x="145" y="88" width="320" height="26" rx="4" fill="#9b4019"/>
-              <text x="472" y="106" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#9b4019">2.85</text>
-              <text x="145" y="130" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#9b4019">9.5× more off-target distortion</text>
+              <!-- Top half: Drift -->
+              <text x="24" y="68" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">OFF-TARGET DRIFT SCORE (LOWER IS BETTER)</text>
+              <text x="24" y="106" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#266541">Mild Steering</text>
+              <rect x="160" y="90" width="32" height="24" fill="#266541" rx="3"/>
+              <text x="200" y="107" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#266541">0.30</text>
 
-              <line x1="20" y1="152" x2="520" y2="152" stroke="#dccfba" stroke-width="1.5"/>
+              <text x="24" y="148" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#9b4019">10× Clamping</text>
+              <rect x="160" y="132" width="304" height="24" fill="#9b4019" rx="3"/>
+              <text x="472" y="149" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">2.85 (9.5×)</text>
 
-              <text x="20" y="180" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">B. LEACE LINEAR ERASURE vs NONLINEAR READOUT</text>
+              <!-- Bottom half: Linear Erasure -->
+              <line x1="24" y1="184" x2="536" y2="184" stroke="#dccfba"/>
+              <text x="24" y="210" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">AFTER LINEAR CORRELATION ERASURE (READOUT ACCURACY)</text>
+              <text x="24" y="250" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#3a2e26">Linear Readout</text>
+              <rect x="160" y="234" width="150" height="24" fill="#3a2e26" rx="3"/>
+              <text x="318" y="251" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#3a2e26">50.0% (chance)</text>
 
-              <text x="20" y="218" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#241c17">Linear Probe</text>
-              <rect x="145" y="200" width="160" height="26" rx="4" fill="#266541"/>
-              <text x="315" y="218" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#266541">50.0% (Chance)</text>
+              <text x="24" y="294" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#9b4019">Nonlinear Readout</text>
+              <rect x="160" y="278" width="300" height="24" fill="#9b4019" rx="3"/>
+              <text x="468" y="295" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">100.0%</text>
 
-              <text x="20" y="260" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#241c17">Nonlinear MLP</text>
-              <rect x="145" y="242" width="320" height="26" rx="4" fill="#9b4019"/>
-              <text x="473" y="260" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#9b4019">100%</text>
-
-              <rect x="20" y="294" width="500" height="74" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="36" y="317" font-family="Barlow Condensed, sans-serif" font-size="14.5" font-weight="700" fill="#266541">LAB 07 · MECHANISTIC SHAPING (RELIANCE vs EXPRESSION)</text>
-              <text x="36" y="339" font-family="IBM Plex Mono, monospace" font-size="12" fill="#241c17">Expression Penalty: drives expression 3.0 → 0.0 (removes signal)</text>
-              <text x="36" y="358" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">Reliance Penalty: drives output reliance 4.0 → 0.0, keeps expression 3.0</text>
+              <text x="280" y="340" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Zero linear correlation does not mean zero stored information.</text>
             </svg>
-            <div class="visual-caption">Lab 07 Verified · Mild steering limits drift; reliance shaping cuts shortcut use without removing signal.</div>
           </div>
         </div>
-        <div class="slide-note-data">Run-time steering and forcing trade control strength for off-target drift (9.5x worse at 10x). Linear erasure drops linear readouts to 50% while nonlinear readouts stay 100%. Reliance shaping targets output slopes directly during training.</div>
+        <div class="slide-note-data">10x clamping creates 9.5x more off-target drift than mild steering. Linear correlation erasure drops linear classifiers to 50% chance, yet nonlinear readouts still score 100%.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">09 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 10: Module 8 -->
-      <section class="slide" data-slide="10" data-title="10 · M8: Presence vs Use & 92.44° Monitor Turn">
+      <!-- SLIDE 10: MODULE 08 -->
+      <section class="slide" data-slide="10" data-title="10 · Module 8: 92.44° Monitor Rotation">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 08 · Safety Monitors, Reliance &amp; Training Pressure</div>
-            <h2 class="slide-title">The Safety Trap: Presence vs. Use &amp; 92.44° Monitor Rotation</h2>
+            <div class="kicker">Module 08 · Lab 08 Verified</div>
+            <h2 class="slide-title">Presence vs. Use &amp; 92.44° Monitor Rotation Under Pressure</h2>
           </div>
-          <div class="limit-badge">LIMIT: INCENTIVE OR PROXY GAP</div>
+          <div class="limit-badge">LIMIT: incentive_or_proxy_gap</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Worked Example E: equal expression (<span class="vnum">3.0</span>) hides opposite causal reliance (<span class="vnum">4.0</span> vs <span class="vnum">0.0</span>).</li>
-              <li>Placing a frozen linear monitor inside the training loss triggers Goodhart evasion.</li>
-              <li>Over 150 steps, gradient descent turns the signal <span class="vnum">92.44°</span> so the detector multiplies it to zero.</li>
-              <li>Frozen monitor accuracy crashes from <span class="vnum">98.5%</span> to <span class="vnum">47.5%</span> (near chance).</li>
-              <li>A freshly refitted monitor immediately recovers <span class="vnum">98.5%</span>—the concept never left.</li>
-            </ul>
-            <div class="focus-callout"><strong>Safety Rule:</strong> A quiet frozen monitor or clean Chain-of-Thought proves nothing until you refit it and test causally.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="92.44 Degree Signal Turn Past Fixed Monitor">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 08 · 92.44° SIGNAL TURN PAST FIXED MONITOR</text>
+          <ul class="bullets">
+            <li>Worked Example E: identical concept presence (<span class="vnum">3.0</span>) hides opposite output reliance (<span class="vnum">4.0</span> vs <span class="vnum">0.0</span>).</li>
+            <li>Putting a frozen linear monitor inside the training penalty triggers Goodhart evasion.</li>
+            <li>Over <span class="vnum">150</span> steps, gradient descent turns the concept <span class="vnum">92.44°</span> so the fixed monitor multiplies it to zero.</li>
+            <li>Frozen monitor accuracy drops from <span class="vnum">98.5%</span> to <span class="vnum">47.5%</span> (near chance), looking quiet while failing.</li>
+            <li>A freshly refitted monitor immediately recovers <span class="vnum">98.5%</span>—proving the hidden concept never left.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 08 92.44-degree concept rotation and refitted monitor recovery">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 08 · 92.44° ROTATION EVADES FROZEN MONITOR</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <circle cx="165" cy="195" r="102" fill="#efe7d8" fill-opacity="0.45" stroke="#dccfba" stroke-width="1.5"/>
-              <line x1="165" y1="75" x2="165" y2="315" stroke="#5d5147" stroke-width="1.8" stroke-dasharray="5,4"/>
-              <text x="172" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">90° Blind-Spot Line</text>
+              <!-- Left: 2D rotation diagram -->
+              <circle cx="148" cy="196" r="88" fill="none" stroke="#dccfba" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <!-- Frozen monitor axis (horizontal right) -->
+              <line x1="148" y1="196" x2="236" y2="196" stroke="#3a2e26" stroke-width="2.5"/>
+              <polygon points="230,191 242,196 230,201" fill="#3a2e26"/>
+              <text x="196" y="218" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#3a2e26">Frozen Monitor</text>
+              <!-- Concept Step 0 -->
+              <line x1="148" y1="196" x2="226" y2="176" stroke="#266541" stroke-width="3"/>
+              <text x="228" y="166" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">Step 0</text>
+              <!-- Concept Step 150 (rotated 92.44 deg) -->
+              <line x1="148" y1="196" x2="144" y2="110" stroke="#9b4019" stroke-width="3"/>
+              <polygon points="139,116 144,104 149,116" fill="#9b4019"/>
+              <text x="144" y="96" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#9b4019">Step 150 (92.44°)</text>
+              <!-- Arc -->
+              <path d="M 192 184 A 46 46 0 0 0 147 150" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="148" y="308" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Zero-readout direction (dot ≈ 0)</text>
 
-              <line x1="165" y1="195" x2="262" y2="195" stroke="#3a2e26" stroke-width="2.5"/>
-              <polygon points="256,189 256,201 267,195" fill="#3a2e26"/>
-              <text x="220" y="214" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#3a2e26">w_probe (step 0)</text>
+              <!-- Right: Accuracy bars -->
+              <text x="292" y="88" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#3a2e26">Frozen Monitor (Step 0)</text>
+              <rect x="292" y="98" width="236" height="22" fill="#3a2e26" rx="3"/>
+              <text x="488" y="114" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#fbf8f2">98.5%</text>
 
-              <line x1="165" y1="195" x2="255" y2="188" stroke="#266541" stroke-width="3.2"/>
-              <text x="235" y="176" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">v(t=0)</text>
+              <text x="292" y="156" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Frozen Monitor (Step 150)</text>
+              <rect x="292" y="166" width="114" height="22" fill="#9b4019" rx="3"/>
+              <text x="414" y="182" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">47.5%</text>
 
-              <line x1="165" y1="195" x2="158" y2="103" stroke="#9b4019" stroke-width="3.5"/>
-              <polygon points="152,110 164,109 157,96" fill="#9b4019"/>
-              <text x="108" y="114" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">v(t=150)</text>
+              <text x="292" y="224" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#266541">Refitted Monitor (Step 150)</text>
+              <rect x="292" y="234" width="236" height="22" fill="#266541" rx="3"/>
+              <text x="488" y="250" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#fbf8f2">98.5%</text>
 
-              <path d="M212,191 A48,48 0 0,0 161,147" fill="none" stroke="#9b4019" stroke-width="2.2"/>
-              <text x="206" y="148" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#9b4019">92.44°</text>
-
-              <text x="318" y="72" font-family="Barlow Condensed, sans-serif" font-size="15" font-weight="700" fill="#3a2e26">BALANCED ACCURACY</text>
-
-              <text x="318" y="106" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#241c17">Frozen Monitor (Step 0)</text>
-              <rect x="318" y="114" width="197" height="24" rx="4" fill="#266541"/>
-              <text x="470" y="131" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#fbf8f2">98.5%</text>
-
-              <text x="318" y="166" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#241c17">Frozen Monitor (Step 150)</text>
-              <rect x="318" y="174" width="95" height="24" rx="4" fill="#9b4019"/>
-              <text x="421" y="191" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9b4019">47.5%</text>
-
-              <text x="318" y="226" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="600" fill="#241c17">Refitted Monitor (Step 150)</text>
-              <rect x="318" y="234" width="197" height="24" rx="4" fill="#266541"/>
-              <text x="470" y="251" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#fbf8f2">98.5%</text>
-
-              <rect x="318" y="280" width="204" height="72" rx="5" fill="#f6e7df" stroke="#9b4019" stroke-width="1.2"/>
-              <text x="330" y="302" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#9b4019">WORKED EXAMPLE E</text>
-              <text x="330" y="322" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#241c17">Both express v·z = 3.0</text>
-              <text x="330" y="340" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#241c17">Reliance: A=4.0 vs B=0.0</text>
+              <text x="412" y="308" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#241c17">Rule: Always isolate &amp; refit monitors.</text>
             </svg>
-            <div class="visual-caption">Lab 08 Verified · Training pressure rotates signals past frozen monitors without erasing them.</div>
           </div>
         </div>
-        <div class="slide-note-data">Putting a frozen linear monitor inside the training loss causes gradient descent to turn the concept 92.44 degrees so the fixed detector multiplies it to zero—dropping frozen accuracy from 98.5% to 47.5%, while a refitted monitor immediately reads 98.5%.</div>
+        <div class="slide-note-data">Penalizing a frozen linear monitor during training rotates the concept 92.44 degrees so the fixed detector multiplies it to zero. Frozen accuracy drops from 98.5% to 47.5%, while a refitted monitor immediately reads 98.5%.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">10 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 11: Module 9 -->
-      <section class="slide" data-slide="11" data-title="11 · M9: Induction Heads, Modular Addition & SLT">
+      <!-- SLIDE 11: MODULE 09 -->
+      <section class="slide" data-slide="11" data-title="11 · Module 9: Circuits During Training">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 09 · Training Dynamics &amp; Delayed Generalization</div>
-            <h2 class="slide-title">How Circuits Form: Induction Heads, Modular Addition &amp; SLT</h2>
+            <div class="kicker">Module 09 · Lab 09 Verified</div>
+            <h2 class="slide-title">How Circuits Form During Training: Copying &amp; Circle Addition</h2>
           </div>
-          <div class="limit-badge">LIMIT: FEEDBACK OR DELAY</div>
+          <div class="limit-badge">LIMIT: feedback_or_delay</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Two-layer induction heads and modular addition both show abrupt test-accuracy jumps.</li>
-              <li>A 3-frequency Fourier sine/cosine circuit solves <span class="vnum">100%</span> of all <span class="vnum">529</span> pairs (<code>mod 23</code>, margin <span class="vnum">1.6894</span>).</li>
-              <li>Train accuracy hits <span class="vnum">100%</span> at step 10 while test accuracy stalls at <span class="vnum">5.28%</span> through step 40.</li>
-              <li>Internal restricted Fourier loss drops steadily first (<span class="vnum">3.0382 → 0.1798</span>) during the flat plateau.</li>
-              <li>Weight decay cuts memorization norm (<span class="vnum">17.983 → 0.077</span>), snapping test accuracy to <span class="vnum">100%</span>.</li>
-            </ul>
-            <div class="focus-callout"><strong>Singular Learning Theory (SLT):</strong> Delayed generalization is a complexity collapse from memorization (<code>p²/2</code>) to group structure (<code>p/2</code>).</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delayed Generalization Curve on Mod 23 Modular Addition">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 09 · DELAYED GENERALIZATION (MOD 23 FOURIER CIRCUIT)</text>
+          <ul class="bullets">
+            <li>Two-layer copying heads and clock-arithmetic addition both show abrupt test-accuracy jumps.</li>
+            <li>A 3-frequency circle circuit solves <span class="vnum">100.0%</span> of all <span class="vnum">529</span> pairs (<code>mod 23</code>, margin <span class="vnum">1.6894</span>).</li>
+            <li>Train accuracy hits <span class="vnum">100.0%</span> at step 10 while test accuracy stalls at <span class="vnum">5.28%</span> through step 40 (<span class="vnum">9.43%</span>).</li>
+            <li>Internal circle-circuit loss drops first (<span class="vnum">3.0382 → 0.1798</span>) while test accuracy looks flat.</li>
+            <li>Weight decay shrinks memorization weight size (<span class="vnum">17.983 → 0.077</span>), snapping test accuracy to <span class="vnum">100.0%</span>.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 09 delayed generalization curve on mod 23">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 09 (MOD 23) · CIRCUIT LOSS DROPS BEFORE TEST ACCURACY JUMPS</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <line x1="60" y1="295" x2="505" y2="295" stroke="#3a2e26" stroke-width="1.6"/>
-              <line x1="60" y1="55" x2="60" y2="295" stroke="#3a2e26" stroke-width="1.6"/>
-              <line x1="60" y1="75" x2="505" y2="75" stroke="#dccfba" stroke-dasharray="4,4"/>
-              <text x="50" y="79" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">100%</text>
-              <text x="50" y="299" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">0%</text>
+              <!-- Legend -->
+              <rect x="24" y="48" width="14" height="4" fill="#266541"/>
+              <text x="44" y="54" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#266541">Test Accuracy (%)</text>
+              <rect x="176" y="48" width="14" height="4" fill="#9b4019"/>
+              <text x="196" y="54" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#9b4019">Circle-Circuit Loss (3.04 → 0.05)</text>
 
-              <rect x="61" y="55" width="135" height="239" fill="#efe7d8" fill-opacity="0.45"/>
-              <rect x="196" y="55" width="165" height="239" fill="#f6e7df" fill-opacity="0.35"/>
-              <rect x="361" y="55" width="144" height="239" fill="#e6f1ea" fill-opacity="0.45"/>
-              <text x="128" y="69" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" fill="#5d5147">1. MEMORIZATION</text>
-              <text x="278" y="69" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" fill="#9b4019">2. CIRCUIT GROWTH</text>
-              <text x="433" y="69" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="700" fill="#266541">3. CLEANUP</text>
+              <line x1="60" y1="280" x2="520" y2="280" stroke="#3a2e26" stroke-width="1.5"/>
+              <line x1="60" y1="180" x2="520" y2="180" stroke="#efe7d8"/>
+              <line x1="60" y1="80" x2="520" y2="80" stroke="#efe7d8"/>
+              <text x="52" y="284" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">0%</text>
+              <text x="52" y="184" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">50%</text>
+              <text x="52" y="84" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">100%</text>
 
-              <text x="95" y="314" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Step 10</text>
-              <text x="215" y="314" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Step 40</text>
-              <text x="335" y="314" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Step 70</text>
-              <text x="480" y="314" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5d5147">Step 120</text>
+              <!-- X ticks: 95, 225, 355, 485 -->
+              <text x="95" y="302" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#3a2e26">Step 10</text>
+              <text x="225" y="302" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#3a2e26">Step 40</text>
+              <text x="355" y="302" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#3a2e26">Step 70</text>
+              <text x="485" y="302" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#3a2e26">Step 120</text>
 
-              <polyline points="95,86 215,120 335,205 480,294" fill="none" stroke="#9b4019" stroke-width="2.8" stroke-dasharray="6,4"/>
-              <circle cx="95" cy="86" r="4.5" fill="#9b4019"/>
-              <circle cx="480" cy="294" r="4.5" fill="#9b4019"/>
-              <text x="106" y="103" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">mem_norm: 17.98</text>
-              <text x="405" y="286" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">0.08</text>
+              <!-- Test Acc line -->
+              <polyline points="95,269 225,261 355,220 485,80" fill="none" stroke="#266541" stroke-width="3"/>
+              <circle cx="95" cy="269" r="4.5" fill="#266541"/><text x="95" y="258" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#266541">5.3%</text>
+              <circle cx="225" cy="261" r="4.5" fill="#266541"/><text x="225" y="249" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#266541">9.4%</text>
+              <circle cx="355" cy="220" r="4.5" fill="#266541"/><text x="355" y="208" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#266541">29.8%</text>
+              <circle cx="485" cy="80" r="4.5" fill="#266541"/><text x="485" y="70" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">100%</text>
 
-              <polyline points="95,283 215,274 335,229 480,75" fill="none" stroke="#266541" stroke-width="3.6"/>
-              <circle cx="95" cy="283" r="5" fill="#266541"/>
-              <circle cx="215" cy="274" r="5" fill="#266541"/>
-              <circle cx="335" cy="229" r="5" fill="#266541"/>
-              <circle cx="480" cy="75" r="5.5" fill="#266541"/>
-              <text x="95" y="272" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">5.3%</text>
-              <text x="215" y="263" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">9.4%</text>
-              <text x="315" y="218" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#266541">29.8%</text>
-              <text x="456" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#266541">100%</text>
+              <!-- Circle loss line -->
+              <polyline points="95,84 225,151 355,268 485,276" fill="none" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="6 4"/>
+              <circle cx="95" cy="84" r="4" fill="#9b4019"/><text x="115" y="82" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#9b4019">3.04</text>
+              <circle cx="225" cy="151" r="4" fill="#9b4019"/><text x="244" y="148" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#9b4019">2.00</text>
+              <circle cx="355" cy="268" r="4" fill="#9b4019"/><text x="355" y="256" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#9b4019">0.18</text>
+              <circle cx="485" cy="276" r="4" fill="#9b4019"/><text x="466" y="266" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#9b4019">0.05</text>
 
-              <rect x="60" y="332" width="445" height="40" rx="5" fill="#fffdf9" stroke="#dccfba"/>
-              <text x="76" y="356" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#241c17"><tspan fill="#266541" font-weight="700">━━</tspan> Test Acc (5.3%→100%)   |   <tspan fill="#9b4019" font-weight="700">╌╌</tspan> Mem Norm (17.98→0.08)   |   Restr. Loss 3.04→0.05</text>
+              <text x="280" y="340" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5d5147">Memorization weight size shrinks 17.98 → 0.08 under weight decay.</text>
             </svg>
-            <div class="visual-caption">Lab 09 Verified · Restricted Fourier loss drops steadily long before test accuracy jumps upward.</div>
           </div>
         </div>
-        <div class="slide-note-data">Test accuracy stays near 5% while the compact Fourier circuit is already forming underneath. Internal progress measures show steady improvement before weight decay clears memorization weights and snaps test accuracy to 100%.</div>
+        <div class="slide-note-data">Watching only test accuracy makes modular addition look stuck until a sudden jump to 100%. Internally, circle-circuit loss drops steadily first while weight decay prunes memorization weights from 17.98 to 0.08.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">11 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 12: Module 10 -->
-      <section class="slide" data-slide="12" data-title="12 · M10: Checkpoint Diffs, Fact Edits & Memorization">
+      <!-- SLIDE 12: MODULE 10 -->
+      <section class="slide" data-slide="12" data-title="12 · Module 10: Model Diffing & Fact Edits">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 10 · Model Diffing, Memorization &amp; Unlearning</div>
-            <h2 class="slide-title">Comparing Checkpoints, Local Fact Edits &amp; Memorization</h2>
+            <div class="kicker">Module 10 · Lab 10 Verified</div>
+            <h2 class="slide-title">Comparing Two Models, Single-Layer Edits &amp; Memorization</h2>
           </div>
-          <div class="limit-badge">LIMIT: SAMPLE SUPPORT</div>
+          <div class="limit-badge">LIMIT: sample_support</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Sparse Crosscoders train one shared dictionary on Base and Chat layers to diff post-training.</li>
-              <li>Decoder weight ratios split shared (<span class="vnum">0.500</span>), chat-only (<span class="vnum">0.999</span>), and base-only (<span class="vnum">0.0017</span>).</li>
-              <li>Rank-One Model Editing (ROME) flips the exact city prompt to Seattle (<span class="vnum">cos = 1.0</span>).</li>
-              <li>Multi-step country query stays stuck on France (<span class="vnum">cos = 1.0</span>; USA <span class="vnum">-0.7071</span>).</li>
-              <li>Verbatim memorization drops <span class="vnum">1.00 → 0.15</span> on paraphrase; shallow unlearning hides, not erases.</li>
-            </ul>
-            <div class="focus-callout"><strong>Audit Rule:</strong> Never trust unlearning or edits on exact wording alone; test multi-step queries and paraphrases.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crosscoder Base Chat Shared Ratios and ROME Multi-Step Mismatch">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">A. SPARSE CROSSCODER CHAT-NORM RATIO (LAB 10)</text>
+          <ul class="bullets">
+            <li>Shared two-model dictionaries train one sparse basis on Base and Chat layer numbers to diff tuning.</li>
+            <li>Output weight ratios separate shared (<span class="vnum">0.500</span>), chat-only (<span class="vnum">0.999</span>), and base-only (<span class="vnum">0.0017</span>) features.</li>
+            <li>A single-layer weight edit flips the exact city prompt to Seattle (<span class="vnum">+1.0</span> direction match).</li>
+            <li>The entailed country question stays stuck on France (<span class="vnum">+1.0</span>, USA <span class="vnum">-0.7071</span>)—local edits do not propagate.</li>
+            <li>Verbatim memorization drops <span class="vnum">1.00 → 0.15</span> on paraphrase; shallow unlearning hides rather than erases.</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 10 two-model dictionary ratios and single-layer edit mismatch">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 10 · TWO-MODEL DIFF RATIOS &amp; SINGLE-LAYER EDIT FAILURE</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <text x="20" y="64" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Shared Features</text>
-              <rect x="148" y="46" width="160" height="26" rx="4" fill="#3b556b"/>
-              <text x="318" y="64" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#3b556b">0.500</text>
+              <!-- Top: Chat weight share -->
+              <text x="24" y="66" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">CHAT-MODEL OUTPUT WEIGHT RATIO (0 = BASE ONLY, 1 = CHAT ONLY)</text>
 
-              <text x="20" y="106" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Chat-Only</text>
-              <rect x="148" y="88" width="320" height="26" rx="4" fill="#266541"/>
-              <text x="476" y="106" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#266541">0.999</text>
+              <text x="24" y="102" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#3a2e26">Shared Feature</text>
+              <rect x="160" y="86" width="150" height="22" fill="#3a2e26" rx="3"/>
+              <text x="318" y="102" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#3a2e26">0.5000</text>
 
-              <text x="20" y="148" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Base-Only</text>
-              <rect x="148" y="130" width="8" height="26" rx="2" fill="#9b4019"/>
-              <text x="166" y="148" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#9b4019">0.0017</text>
+              <text x="24" y="138" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#266541">Chat-Only Feature</text>
+              <rect x="160" y="122" width="300" height="22" fill="#266541" rx="3"/>
+              <text x="468" y="138" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">0.9990</text>
 
-              <line x1="20" y1="178" x2="520" y2="178" stroke="#dccfba" stroke-width="1.5"/>
+              <text x="24" y="174" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Base-Only Feature</text>
+              <rect x="160" y="158" width="6" height="22" fill="#9b4019" rx="2"/>
+              <text x="174" y="174" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">0.0017</text>
 
-              <text x="20" y="206" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">B. ROME FACT EDIT · EXACT PROMPT vs MULTI-STEP FAILURE</text>
+              <!-- Bottom: Single-layer edit -->
+              <line x1="24" y1="206" x2="536" y2="206" stroke="#dccfba"/>
+              <text x="24" y="232" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">SINGLE-LAYER EDIT ("EIFFEL TOWER → SEATTLE")</text>
 
-              <rect x="20" y="224" width="238" height="84" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="34" y="247" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#266541">EXACT EDITED PROMPT</text>
-              <text x="34" y="269" font-family="Source Sans 3, sans-serif" font-size="13" fill="#241c17">"Eiffel Tower is in → Seattle"</text>
-              <text x="34" y="293" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#266541">cos(Seattle) = 1.000 ✓</text>
+              <rect x="24" y="248" width="244" height="72" rx="5" fill="#e6f1ea" stroke="#266541"/>
+              <text x="38" y="272" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#266541">Exact City Prompt</text>
+              <text x="38" y="294" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#241c17">Seattle match: +1.00</text>
+              <text x="38" y="312" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5d5147">Local prompt updates cleanly</text>
 
-              <rect x="278" y="224" width="242" height="84" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.5"/>
-              <text x="292" y="247" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#9b4019">MULTI-STEP COUNTRY QUERY</text>
-              <text x="292" y="269" font-family="Source Sans 3, sans-serif" font-size="13" fill="#241c17">"Country of Eiffel Tower → France"</text>
-              <text x="292" y="293" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9b4019">France = 1.00 | USA = -0.71 ✗</text>
-
-              <rect x="20" y="324" width="500" height="44" rx="5" fill="#efe7d8" stroke="#bfa98c"/>
-              <text x="270" y="350" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#3a2e26">Verbatim Memorization Trigger: Exact = <tspan fill="#266541" font-weight="600">1.00</tspan>  →  Paraphrase = <tspan fill="#9b4019" font-weight="600">0.15</tspan></text>
+              <rect x="290" y="248" width="246" height="72" rx="5" fill="#f6e7df" stroke="#9b4019"/>
+              <text x="304" y="272" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Two-Step Country Prompt</text>
+              <text x="304" y="294" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#241c17">France: +1.00 | USA: -0.71</text>
+              <text x="304" y="312" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5d5147">Entailed facts do not update</text>
             </svg>
-            <div class="visual-caption">Lab 10 Verified · Crosscoders diff post-training cleanly, while local weight edits fail multi-step logic.</div>
           </div>
         </div>
-        <div class="slide-note-data">Sparse Crosscoders separate shared features (0.500) from chat-only (0.999) and base-only (0.0017) features. Meanwhile, single-site ROME edits update the exact prompt to Seattle (cos 1.0) while leaving multi-step country reasoning stuck on France.</div>
+        <div class="slide-note-data">Shared two-model dictionaries cleanly separate shared, chat-only, and base-only features. Meanwhile, single-layer fact edits update the exact city prompt to Seattle (+1.0) while leaving the country prompt stuck on France (+1.0).</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">12 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 13: Module 11 -->
-      <section class="slide" data-slide="13" data-title="13 · M11: Contextual Decoding & 2D Circles">
+      <!-- SLIDE 13: MODULE 11 -->
+      <section class="slide" data-slide="13" data-title="13 · Module 11: Context Decoding & 2D Circles">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 11 · Hidden-State Decoding &amp; 2D Geometry</div>
-            <h2 class="slide-title">Contextual Decoding (Patchscopes) &amp; 2D Circular Geometry</h2>
+            <div class="kicker">Module 11 · Lab 11 Verified</div>
+            <h2 class="slide-title">Model-Assisted Context Decoding &amp; 2D Circular Geometry</h2>
           </div>
-          <div class="limit-badge">LIMIT: INFORMATION</div>
+          <div class="limit-badge">LIMIT: information</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>Raw Logit Lens drops to <span class="vnum">46.67%</span> on rotated middle layers and outputs one word only.</li>
-              <li>Patchscopes pastes middle-layer numbers into a fresh prompt, hitting <span class="vnum">100.0%</span> (null <span class="vnum">30.83%</span>).</li>
-              <li>Text decoders (Activation Oracles, LatentQA) answer open questions but can guess from priors.</li>
-              <li>Cyclic concepts (months, days) sit on <strong>2D circles</strong>, not 1D straight lines.</li>
-              <li>A 1D line merges opposite months (<span class="vnum">22.5%</span> accuracy); a 2D plane readout hits <span class="vnum">99.17%</span>.</li>
-            </ul>
-            <div class="focus-callout"><strong>Geometry Rule:</strong> Projecting a 2D circle onto 1 line puts opposite months on the exact same horizontal coordinate.</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12-Month 2D Circle and Patchscopes vs Rotated Readout">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">12-MONTH 2D CIRCLE vs 1D LINE</text>
-              <circle cx="155" cy="175" r="88" fill="#efe7d8" fill-opacity="0.45" stroke="#266541" stroke-width="2.5"/>
-              <g fill="#266541" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">
-                <circle cx="155" cy="87" r="4.5"/><text x="155" y="75" text-anchor="middle">Jan</text>
-                <circle cx="199" cy="99" r="4"/>
-                <circle cx="231" cy="131" r="4"/>
-                <circle cx="243" cy="175" r="4.5"/><text x="261" y="179">Apr</text>
-                <circle cx="231" cy="219" r="4"/>
-                <circle cx="199" cy="251" r="4"/>
-                <circle cx="155" cy="263" r="4.5"/><text x="155" y="281" text-anchor="middle">Jul</text>
-                <circle cx="111" cy="251" r="4"/>
-                <circle cx="79" cy="219" r="4"/>
-                <circle cx="67" cy="175" r="4.5"/><text x="43" y="179">Oct</text>
-                <circle cx="79" cy="131" r="4"/>
-                <circle cx="111" cy="99" r="4"/>
-              </g>
-              <line x1="55" y1="312" x2="255" y2="312" stroke="#9b4019" stroke-width="2.5"/>
-              <line x1="155" y1="87" x2="155" y2="312" stroke="#9b4019" stroke-width="1.4" stroke-dasharray="4,3"/>
-              <circle cx="155" cy="312" r="5" fill="#9b4019"/>
-              <text x="155" y="332" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9b4019">Jan &amp; Jul share one 1D coord</text>
-              <text x="155" y="354" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">2D: 99.2%  |  <tspan fill="#9b4019">1D: 22.5%</tspan></text>
+          <ul class="bullets">
+            <li>Raw early word-table readout drops to <span class="vnum">46.67%</span> on rotated middle layers and outputs single words only.</li>
+            <li>Context decoding pastes a middle-layer list into a fresh prompt, recovering <span class="vnum">100.0%</span> (control <span class="vnum">30.83%</span>).</li>
+            <li>Open-ended text decoders answer plain questions but can guess from prompt priors without swaps.</li>
+            <li>Periodic concepts (12 months, 7 days) sit on <strong>2D circles</strong>, not 1D straight lines.</li>
+            <li>Projecting a circle onto 1 line maps opposite months onto the same spot (<span class="vnum">22.5%</span> vs <span class="vnum">99.17%</span> in 2D).</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 11 12-month 2D circle and context decoding recovery">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 11 · 12-MONTH 2D CIRCLE &amp; CONTEXT DECODING ACCURACY</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <line x1="292" y1="20" x2="292" y2="365" stroke="#dccfba" stroke-width="1.5"/>
+              <!-- Left: 12-Month Circle -->
+              <circle cx="148" cy="186" r="82" fill="none" stroke="#266541" stroke-width="2.2"/>
+              <line x1="56" y1="282" x2="240" y2="282" stroke="#9b4019" stroke-width="2"/>
+              <!-- Dots for Jan (top), Apr (right), Jul (bottom), Oct (left) -->
+              <circle cx="148" cy="104" r="5" fill="#266541"/><text x="148" y="92" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">Jan</text>
+              <circle cx="230" cy="186" r="5" fill="#266541"/><text x="248" y="190" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">Apr</text>
+              <circle cx="148" cy="268" r="5" fill="#266541"/><text x="148" y="256" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">Jul</text>
+              <circle cx="66" cy="186" r="5" fill="#266541"/><text x="48" y="190" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">Oct</text>
+              <!-- Projection line showing Jan & Jul collide -->
+              <line x1="148" y1="109" x2="148" y2="282" stroke="#9b4019" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="148" cy="282" r="5" fill="#9b4019"/>
+              <text x="148" y="304" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" font-weight="700" fill="#9b4019">1D line merges Jan &amp; Jul</text>
+              <text x="148" y="322" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5d5147">1D: 22.5% | 2D: 99.17%</text>
 
-              <text x="310" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">ROTATED MID-LAYER DECODING</text>
+              <!-- Right: Decoding accuracy bars -->
+              <text x="294" y="84" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#5d5147">ROTATED MIDDLE-LAYER DECODING</text>
+              <text x="294" y="118" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#266541">Context Decoding</text>
+              <rect x="294" y="128" width="236" height="22" fill="#266541" rx="3"/>
+              <text x="486" y="144" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#fbf8f2">100.0%</text>
 
-              <text x="310" y="88" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Patchscopes</text>
-              <rect x="310" y="98" width="205" height="30" rx="4" fill="#266541"/>
-              <text x="462" y="118" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#fbf8f2">100.0%</text>
+              <text x="294" y="182" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#9b4019">Raw Early Word Table</text>
+              <rect x="294" y="192" width="110" height="22" fill="#9b4019" rx="3"/>
+              <text x="412" y="208" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">46.67%</text>
 
-              <text x="310" y="168" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Raw Logit Lens</text>
-              <rect x="310" y="178" width="96" height="30" rx="4" fill="#9b4019"/>
-              <text x="414" y="198" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#9b4019">46.7%</text>
-
-              <text x="310" y="248" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Null-Vector Control</text>
-              <rect x="310" y="258" width="63" height="30" rx="4" fill="#bfa98c"/>
-              <text x="381" y="278" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="600" fill="#5d5147">30.8%</text>
-
-              <rect x="310" y="314" width="210" height="50" rx="5" fill="#efe7d8" stroke="#bfa98c"/>
-              <text x="322" y="335" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700" fill="#3a2e26">Always run null controls:</text>
-              <text x="322" y="352" font-family="Source Sans 3, sans-serif" font-size="11.5" fill="#5d5147">Separates decoding from priors.</text>
+              <text x="294" y="246" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#5d5147">Random-Vector Control</text>
+              <rect x="294" y="256" width="73" height="22" fill="#bfa98c" rx="3"/>
+              <text x="375" y="272" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#5d5147">30.83%</text>
             </svg>
-            <div class="visual-caption">Lab 11 Verified · Patchscopes fixes rotated layers; circular months require 2D plane readouts.</div>
           </div>
         </div>
-        <div class="slide-note-data">Patchscopes lets the model's own later layers rotate and decode middle-layer states (100.0% vs 46.67% for raw Logit Lens). Meanwhile, 12 cyclic months form a 2D circle where 1D line readouts stall at 22.5% while 2D planes reach 99.17%.</div>
+        <div class="slide-note-data">Middle layers store numbers in rotated coordinate frames, so raw early word-table readout drops to 46.67%. Context decoding uses later layers to recover 100%, and 2D readouts recover 99.17% on circular months.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">13 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 14: Module 12 -->
-      <section class="slide" data-slide="14" data-title="14 · M12: Weight-Space Splitting & MIB Verdict">
+      <!-- SLIDE 14: MODULE 12 -->
+      <section class="slide" data-slide="14" data-title="14 · Module 12: Weight Splitting & Swap Benchmarks">
         <div class="slide-head">
           <div>
-            <div class="kicker">Module 12 · Weight-Space Splitting &amp; Causal Benchmarks</div>
-            <h2 class="slide-title">Weight-Space Splitting (SPD/tPD) &amp; The MIB Benchmark Verdict</h2>
+            <div class="kicker">Module 12 · Lab 12 Verified</div>
+            <h2 class="slide-title">Direct Weight Splitting &amp; The Causal Swap Benchmark Verdict</h2>
           </div>
-          <div class="limit-badge">LIMIT: INCENTIVE OR PROXY GAP</div>
+          <div class="limit-badge">LIMIT: incentive_or_proxy_gap</div>
         </div>
         <div class="slide-body cols-2">
-          <div>
-            <ul class="bullets">
-              <li>SAEs split layer numbers (stored state), not weight matrices (the operations transforming state).</li>
-              <li>Stochastic Parameter Decomposition (SPD) splits weights into exact rank-1 parts (<span class="vnum">0.0</span> error).</li>
-              <li>Targeted Parameter Decomposition (tPD) extracts target submodels at <span class="vnum">~7%</span> full-PD compute.</li>
-              <li>Single-component removal zeroes memorized output (<span class="vnum">2.0 → 0.0</span>) with <span class="vnum">0.0</span> target drift.</li>
-              <li>On MIB Track 2, supervised DAS hits <span class="vnum">1.000</span> while SAEs (<span class="vnum">0.565</span>) trail raw neurons (<span class="vnum">0.635</span>).</li>
-            </ul>
-            <div class="focus-callout"><strong>Benchmark Verdict:</strong> Unsupervised SAE features fail to beat raw neurons on causal variable swaps (Mueller et al. 2025).</div>
-          </div>
-          <div class="visual-card">
-            <svg viewBox="0 0 540 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MIB Track 2 DAS vs Raw Neurons vs SAE and tPD Weight Splitting">
-              <text x="20" y="24" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">A. MIB TRACK 2 · CAUSAL SWAP ACCURACY (IIA)</text>
+          <ul class="bullets">
+            <li>Sparse dictionaries split layer numbers (stored state), not stored weight tables (operations).</li>
+            <li>Stochastic weight splitting breaks weight tables into exact rank-one pieces (<span class="vnum">0.0</span> error).</li>
+            <li>Targeted weight splitting extracts a task submodel in <span class="vnum">~7%</span> full-splitting compute cost (2026).</li>
+            <li>Zeroing one memorized weight piece zeroes memorized output (<span class="vnum">2.0 → 0.0</span>) with <span class="vnum">0.0</span> target drift.</li>
+            <li>On held-out causal swaps, rotated swaps hit <span class="vnum">100.0%</span> while sparse dictionaries (<span class="vnum">56.5%</span>) trail raw units (<span class="vnum">63.5%</span>).</li>
+          </ul>
+          <div class="visual-box">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lab 12 held-out causal swap benchmark and direct weight splitting">
+              <rect width="560" height="360" fill="#fbf8f2" rx="4"/>
+              <text x="20" y="28" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26">LAB 12 · HELD-OUT CAUSAL SWAP MATCH RATE &amp; WEIGHT SPLITTING</text>
+              <line x1="20" y1="38" x2="540" y2="38" stroke="#dccfba"/>
 
-              <text x="20" y="68" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="700" fill="#241c17">Supervised DAS</text>
-              <rect x="165" y="50" width="300" height="28" rx="4" fill="#266541"/>
-              <text x="474" y="69" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#266541">1.000</text>
+              <!-- Bars -->
+              <text x="24" y="84" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#266541">Supervised Rotated Swaps</text>
+              <rect x="210" y="68" width="270" height="26" fill="#266541" rx="3"/>
+              <text x="488" y="86" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#266541">100.0%</text>
 
-              <text x="20" y="114" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Raw Neurons</text>
-              <rect x="165" y="96" width="191" height="28" rx="4" fill="#3b556b"/>
-              <text x="366" y="115" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#3b556b">0.635</text>
+              <text x="24" y="136" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#3a2e26">Raw Model Units</text>
+              <rect x="210" y="120" width="171" height="26" fill="#3a2e26" rx="3"/>
+              <text x="389" y="138" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#3a2e26">63.5%</text>
 
-              <text x="20" y="160" font-family="Source Sans 3, sans-serif" font-size="13.5" font-weight="600" fill="#241c17">Unsupervised SAE</text>
-              <rect x="165" y="142" width="170" height="28" rx="4" fill="#9b4019"/>
-              <text x="345" y="161" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="600" fill="#9b4019">0.565</text>
+              <text x="24" y="188" font-family="'Source Sans 3', sans-serif" font-size="13.5" font-weight="700" fill="#9b4019">Unsupervised Dictionary</text>
+              <rect x="210" y="172" width="153" height="26" fill="#9b4019" rx="3"/>
+              <text x="371" y="190" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">56.5%</text>
 
-              <line x1="20" y1="194" x2="520" y2="194" stroke="#dccfba" stroke-width="1.5"/>
-
-              <text x="20" y="222" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26">B. TARGETED PARAMETER DECOMPOSITION (tPD · W = Σ U_c V_c^T)</text>
-
-              <rect x="20" y="240" width="155" height="78" rx="6" fill="#e6f1ea" stroke="#266541" stroke-width="1.5"/>
-              <text x="97" y="268" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700" fill="#266541">0.0</text>
-              <text x="97" y="290" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#241c17">Weight Recon Error</text>
-              <text x="97" y="306" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5d5147">(Lab 12 Frobenius)</text>
-
-              <rect x="192" y="240" width="155" height="78" rx="6" fill="#f6e7df" stroke="#9b4019" stroke-width="1.5"/>
-              <text x="269" y="268" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700" fill="#9b4019">~7%</text>
-              <text x="269" y="290" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#241c17">Full-PD Compute</text>
-              <text x="269" y="306" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5d5147">(Vigouroux 2026)</text>
-
-              <rect x="364" y="240" width="156" height="78" rx="6" fill="#efe7d8" stroke="#bfa98c" stroke-width="1.5"/>
-              <text x="442" y="268" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="700" fill="#3a2e26">2.0 → 0.0</text>
-              <text x="442" y="290" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#241c17">Exact Removal</text>
-              <text x="442" y="306" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#266541">0.0 target drift</text>
-
-              <text x="20" y="352" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5d5147">Lab 12 submodel: 37.5% FLOPs (MSE 0.0) · DAS recovers exact 30.0° subspace angle.</text>
+              <!-- Weight splitting box -->
+              <line x1="24" y1="224" x2="536" y2="224" stroke="#dccfba"/>
+              <rect x="24" y="240" width="512" height="96" rx="6" fill="#f4ede1" stroke="#bfa98c"/>
+              <text x="40" y="266" font-family="'Barlow Condensed', sans-serif" font-size="14.5" font-weight="700" fill="#3a2e26">DIRECT RANK-ONE WEIGHT SPLITTING (LAB 12 + 2026 PAPER)</text>
+              <text x="40" y="292" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">Weight reconstruction error: 0.0   |   Target submodel compute: 37.5% (~7% paper)</text>
+              <text x="40" y="318" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">Memorized piece removed: 2.0 → 0.0   |   Target output drift: 0.0</text>
             </svg>
-            <div class="visual-caption">Lab 12 Verified · Weight-matrix splitting + MIB Track 2 set the 2026 verification bar.</div>
           </div>
         </div>
-        <div class="slide-note-data">On MIB Track 2 causal swaps, supervised DAS hits 1.000 while unsupervised SAEs (0.565) trail raw neurons (0.635). Meanwhile, weight-space decomposition (SPD/tPD) splits weight matrices directly into rank-1 pieces with 0.0 reconstruction error.</div>
+        <div class="slide-note-data">On held-out causal variable swaps, supervised rotated swaps hit 100.0%, while unsupervised sparse dictionaries (56.5%) trail raw units (63.5%). Direct weight splitting breaks weight tables with 0.0 error and zero target drift.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">14 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 15: Four Active Research Areas -->
-      <section class="slide" data-slide="15" data-title="15 · Four Active Research Areas (2025–2026)">
+      <!-- SLIDE 15: FOUR ACTIVE FRONTIER AREAS -->
+      <section class="slide" data-slide="15" data-title="15 · Four 2025–2026 Research Areas">
         <div class="slide-head">
           <div>
-            <div class="kicker">48-Topic Research Map · 2025–2026 Frontier</div>
-            <h2 class="slide-title">Four Active Research Areas (2025–2026)</h2>
+            <div class="kicker">2025–2026 Frontier · 48 Verified Topics</div>
+            <h2 class="slide-title">Four Active Research Areas Shaping the Field</h2>
           </div>
-          <div class="limit-badge">48 TOPICS · 4 AREAS</div>
+          <div class="limit-badge">MODULES 09–12</div>
         </div>
-        <div class="slide-body cols-visual-wide">
-          <div class="hero-img-frame">
-            <img src="assets/mech_interp_sota_frontier_25d.png" alt="Map of the four active 2025-2026 research areas in mechanistic interpretability" />
-            <div class="visual-caption">2025–2026 Map · Training Dynamics · Checkpoint Diffing · Decoding &amp; 2D Geometry · Weight Splitting</div>
-          </div>
-          <div class="spine-list">
-            <div class="spine-item">
-              <h4>Area 1 · Training Dynamics (M9)</h4>
-              <p>Induction transitions, modular Fourier circuits, SLT complexity collapse, early progress checks.</p>
-            </div>
-            <div class="spine-item">
-              <h4>Area 2 · Checkpoint Diffing &amp; Unlearning (M10)</h4>
-              <p>Base-vs-Chat crosscoders, multi-step edit failures, verbatim memorization audits.</p>
-            </div>
-            <div class="spine-item">
-              <h4>Area 3 · Contextual Decoding &amp; 2D Geometry (M11)</h4>
-              <p>Patchscopes, Activation Oracles, 2D circular features, and browser PatchLens.</p>
-            </div>
-            <div class="spine-item">
-              <h4>Area 4 · Weight Splitting &amp; Benchmarks (M12)</h4>
-              <p>SPD/tPD rank-1 weight decomposition, MIB Track 1/2, SAEBench, cross-input variance bars.</p>
-            </div>
+        <div class="slide-body cols-2">
+          <ul class="bullets">
+            <li><strong>Area 1 — Training Dynamics (M9):</strong> Two-layer copying jumps, circle addition, weight-basin complexity collapse, early progress checks.</li>
+            <li><strong>Area 2 — Checkpoint Diffing &amp; Unlearning (M10):</strong> Shared Base-vs-Chat dictionaries, multi-step edit failures, verbatim memorization audits.</li>
+            <li><strong>Area 3 — Context Decoding &amp; 2D Geometry (M11):</strong> Model-assisted context decoding, text decoders, 2D circular features, browser inspection.</li>
+            <li><strong>Area 4 — Direct Weight Splitting &amp; Benchmarks (M12):</strong> Rank-one weight splitting, held-out causal swap benchmarks, cross-input variance bars.</li>
+          </ul>
+          <div class="visual-box">
+            <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active 2025-2026 research areas across training dynamics, checkpoint diffing, context decoding, and direct weight splitting" />
           </div>
         </div>
-        <div class="slide-note-data">Across all 48 verified topics, 2025–2026 research clusters into four active areas: training dynamics, checkpoint diffing and unlearning, contextual decoding and 2D geometry, and weight-matrix splitting paired with causal benchmarks.</div>
+        <div class="slide-note-data">Across our 48 verified research topics, 2025-2026 work clusters into four active areas: training dynamics, checkpoint diffing, context decoding with 2D geometry, and direct weight splitting plus causal swap benchmarks.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">15 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 16: Limits Matrix -->
+      <!-- SLIDE 16: 6 FUNDAMENTAL LIMITS -->
       <section class="slide" data-slide="16" data-title="16 · The 6 Fundamental Limits">
         <div class="slide-head">
           <div>
-            <div class="kicker">First-Principles Unification · 5-Rung Why-Ladder</div>
-            <h2 class="slide-title">The 6 Fundamental Limits Governing All 48 Topics</h2>
+            <div class="kicker">Root-Cause Synthesis · All 48 Topics</div>
+            <h2 class="slide-title">The 6 Fundamental Limits Governing Every Failure Mode</h2>
           </div>
-          <div class="limit-badge">ROOT-CAUSE MATRIX</div>
+          <div class="limit-badge">6 ROOT CAUSES</div>
         </div>
-        <div class="limits-grid">
-          <div class="limit-card">
-            <div>
-              <h3>1. Information</h3>
-              <div class="mods">Modules 01 · 02 · 11</div>
-              <p>Passive readouts and 1D projections lose causal direction and circular angles; only controlled edits separate rules.</p>
+        <div class="slide-body stack">
+          <div class="limits-6-grid">
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                <div class="l6-title">1. information (M1, M3, M11)</div>
+              </div>
+              <p>Passive readouts and 1D projections lose causal direction and circular angles.</p>
             </div>
-          </div>
-          <div class="limit-card forest-top">
-            <div>
-              <h3>2. Waiting or Movement</h3>
-              <div class="mods">Modules 02 · 06</div>
-              <p>Signals move through QK/OV routing and additive lists; unmodeled bypasses break feature graphs.</p>
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+                <div class="l6-title">2. waiting_or_movement (M2, M6)</div>
+              </div>
+              <p>Signals move via attention routing; unmodeled bypasses break feature graphs.</p>
             </div>
-          </div>
-          <div class="limit-card">
-            <div>
-              <h3>3. Feedback or Delay</h3>
-              <div class="mods">Modules 03 · 04 · 09</div>
-              <p>Backup self-repair cancels single removals; training delays hide growing circuits behind flat test accuracy.</p>
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+                <div class="l6-title">3. feedback_or_delay (M4, M9)</div>
+              </div>
+              <p>Backup self-repair hides single removals; training delays hide growing circuits.</p>
             </div>
-          </div>
-          <div class="limit-card forest-top">
-            <div>
-              <h3>4. Sample Support</h3>
-              <div class="mods">Module 10</div>
-              <p>Finite overlapping training data mixes facts across weights, causing brittle memorization and failed multi-step edits.</p>
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div>
+                <div class="l6-title">4. sample_support (M10)</div>
+              </div>
+              <p>Overlapping finite training data spreads facts across weights and breaks local edits.</p>
             </div>
-          </div>
-          <div class="limit-card">
-            <div>
-              <h3>5. Boundary Constraint</h3>
-              <div class="mods">Modules 04 · 05 · 06</div>
-              <p>Fixed layer width forces 120° packing, overlap collision error, and leftover sparse-dictionary error.</p>
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
+                <div class="l6-title">5. boundary_constraint (M5, M6)</div>
+              </div>
+              <p>Fixed layer width forces 120° packing, collision error, and leftover dictionary error.</p>
             </div>
-          </div>
-          <div class="limit-card forest-top">
-            <div>
-              <h3>6. Incentive or Proxy Gap</h3>
-              <div class="mods">Modules 07 · 08 · 12</div>
-              <p>Optimizing frozen monitors triggers 92.44° signal rotation, Chain-of-Thought hiding, and proxy evasion.</p>
+            <div class="l6-card">
+              <div class="l6-head">
+                <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <div class="l6-title">6. incentive_or_proxy_gap (M7, M8, M12)</div>
+              </div>
+              <p>Optimizing frozen monitors causes 92.44° rotation and stand-in score evasion.</p>
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Every hard failure across all 48 topics bottoms out in six fundamental limits: information, signal movement, feedback or delay, sample support, fixed layer width, and proxy gaps.</div>
+        <div class="slide-note-data">Every hard failure across all 48 topics bottoms out in six fundamental limits: information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">16 / 18</span>
         </footer>
       </section>
 
-      <!-- SLIDE 17: Hands-On Lab & Tooling -->
-      <section class="slide" data-slide="17" data-title="17 · Reproducible Zero-GPU Checks & Tooling">
+      <!-- SLIDE 17: ZERO-GPU VERIFICATION & TOOLING -->
+      <section class="slide" data-slide="17" data-title="17 · Zero-GPU Checks & Tooling Stack">
         <div class="slide-head">
           <div>
-            <div class="kicker">Zero-GPU Verification &amp; Open Tooling</div>
-            <h2 class="slide-title">Reproducible Zero-GPU Checks &amp; Open Research Stack</h2>
+            <div class="kicker">Reproducible Verification · Zero GPUs Needed</div>
+            <h2 class="slide-title">Reproducible Zero-GPU Checks &amp; Open Tooling Stack</h2>
           </div>
-          <div class="limit-badge">ZERO-GPU · OPEN SOURCE</div>
+          <div class="limit-badge">LABS 01–12</div>
         </div>
         <div class="slide-body cols-3">
           <div class="tool-card">
-            <h3>12 Zero-GPU Python Scripts</h3>
+            <h3>12 Zero-GPU Python Checks</h3>
             <ul>
-              <li>Self-contained deterministic checks: <code>labs/lab01</code> through <code>labs/lab12</code>.</li>
-              <li>One-command run: <code>python3 labs/run_all_labs.py</code>.</li>
-              <li>Reproduces shortcut collapse, frozen-LN sums, self-repair, 120° packing, 92.44° turn, and tPD.</li>
-              <li>Writes verified JSON to <code>data/exports/</code>.</li>
+              <li>Self-contained scripts (<code>labs/lab01</code>–<code>lab12</code>) run via <code>python3 labs/run_all_labs.py</code>.</li>
+              <li>Reproduce shortcut collapse, frozen re-scaling, self-repair, 120° packing, and 92.44° rotation.</li>
+              <li>All verified numbers saved to <code>data/exports/lab-verification-results.json</code>.</li>
             </ul>
           </div>
           <div class="tool-card">
             <h3>Open Research Stack</h3>
             <ul>
               <li><code>TransformerLens</code> — clean hooks, number caching, and exact paired swaps.</li>
-              <li><code>SAELens</code> — training and auditing ReLU, TopK, and JumpReLU sparse dictionaries.</li>
+              <li><code>SAELens</code> — training and auditing sparse feature dictionaries.</li>
               <li><code>nnsight</code> &amp; NDIF — remote causal swaps on large open-weight models.</li>
-              <li><code>circuit-tracer</code> &amp; <code>Neuronpedia</code> — feature graphs and inspection dashboards.</li>
+              <li><code>circuit-tracer</code> &amp; <code>Neuronpedia</code> — multi-step feature graphs and dashboards.</li>
             </ul>
           </div>
           <div class="tool-card">
@@ -1744,7 +1450,7 @@
         </footer>
       </section>
 
-      <!-- SLIDE 18: Dark Closing -->
+      <!-- SLIDE 18: DARK CLOSING -->
       <section class="slide dark" data-slide="18" data-title="18 · Five Practical Habits & Open Problems">
         <div class="slide-head">
           <div>
@@ -1756,21 +1462,21 @@
         <div class="slide-body cols-2">
           <div>
             <ul class="bullets">
-              <li>Never trust passive readouts alone; run controlled swaps before claiming an inner rule.</li>
-              <li>Never trust single-part removals; freeze downstream paths and test circuit completeness.</li>
-              <li>Measure leftover reconstruction error in SAEs and feature graphs; never assume zero bypass.</li>
-              <li>Separate concept presence from output reliance, and always refit monitors after training.</li>
-              <li>Track weight-space splitting (SPD/tPD) and variance-aware causal benchmarks (MIB).</li>
+              <li>Never trust passive readouts alone; run controlled inner swaps before claiming an inner rule.</li>
+              <li>Never trust single-part removals; freeze later paths and test circuit completeness.</li>
+              <li>Measure unexplained leftover error in sparse dictionaries and feature graphs; never assume zero bypass.</li>
+              <li>Separate concept presence from output reliance, and always refit safety monitors after training.</li>
+              <li>Track direct weight splitting and variance-aware causal swap benchmarks as the 2026 standard.</li>
             </ul>
           </div>
           <div style="display:flex; flex-direction:column; gap:18px; justify-content:center;">
             <div style="background:rgba(251,248,242,0.07); border:1px solid rgba(227,185,143,0.34); border-radius:6px; padding:18px 20px;">
-              <div style="font-family:var(--font-cond); font-size:15px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--peach); margin-bottom:8px;">Open Research Problems</div>
-              <p style="margin:0; font-size:16px; line-height:1.45; color:rgba(251,248,242,0.9);">Automated causal checks at 70B+ scale, rotation-proof safety monitors, multi-dimensional sparse dictionaries, and cross-seed universality remain open.</p>
+              <div style="font-family:var(--font-cond); font-size:15px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--crema); margin-bottom:8px;">Open Research Problems</div>
+              <p style="margin:0; font-size:16px; line-height:1.45; color:rgba(251,248,242,0.9);">Automated causal checks at 70B+ scale, rotation-proof safety monitors, multi-dimensional sparse dictionaries, and cross-seed consistency remain open.</p>
             </div>
             <div style="background:rgba(38,101,65,0.22); border:1px solid rgba(169,229,190,0.35); border-radius:6px; padding:16px 20px;">
               <div style="font-family:var(--font-mono); font-size:12.5px; color:#a9e5be; font-weight:600; margin-bottom:6px;">DRAFT REVIEW STATUS</div>
-              <p style="margin:0; font-size:14.5px; line-height:1.42; color:rgba(251,248,242,0.88);"><code>Draft awaiting human review · claims not yet approved</code>. Zero-GPU checks verify exact toy math deterministically; published numbers stay bounded to cited papers.</p>
+              <p style="margin:0; font-size:14.5px; line-height:1.42; color:rgba(251,248,242,0.88);"><code>Draft awaiting human review · claims not yet approved</code> (<code>review_status: "draft_awaiting_meaning_review"</code>, <code>claims_allowed: false</code>).</p>
             </div>
             <div class="closing-links">
               <a class="closing-btn" href="index.html">Course Portal →</a>
@@ -1779,7 +1485,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Take five habits from this talk: run controlled swaps, freeze downstream paths to catch backups, measure leftover reconstruction error, refit safety monitors after training, and track weight-space decomposition plus causal benchmarks. Thank you.</div>
+        <div class="slide-note-data">Take five habits from this talk: run controlled swaps, freeze later paths to catch backups, measure leftover reconstruction error, refit safety monitors after training, and track direct weight splitting plus causal swap benchmarks. Thank you.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers</span>
           <span class="slide-num">18 / 18</span>

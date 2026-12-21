@@ -23,7 +23,7 @@
       --green-soft: #e5f1ea;
       --rule: #dccfba;
       --rule-strong: #b9a88e;
-      --peach: #dfb489;
+      --crema: #e3b98f;
 
       --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
       --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -41,7 +41,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.66;
       -webkit-font-smoothing: antialiased;
       scroll-behavior: smooth;
     }
@@ -103,7 +103,7 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--peach);
+      background: var(--crema);
       display: inline-block;
     }
 
@@ -129,7 +129,7 @@
 
     .nav-link:hover {
       background: rgba(251, 248, 242, 0.12);
-      border-color: var(--peach);
+      border-color: var(--crema);
       color: #ffffff;
     }
 
@@ -167,7 +167,7 @@
       font-size: 13px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--peach);
+      color: var(--crema);
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -178,7 +178,7 @@
       line-height: 1.14;
       margin: 0 0 14px;
       font-weight: 700;
-      max-width: 26ch;
+      max-width: 28ch;
     }
 
     .hero-sub {
@@ -196,7 +196,7 @@
       align-items: center;
       padding: 12px 16px;
       background: rgba(251, 248, 242, 0.07);
-      border: 1px solid rgba(223, 180, 137, 0.35);
+      border: 1px solid rgba(227, 185, 143, 0.35);
       border-radius: var(--radius);
       font-family: var(--font-mono);
       font-size: 12.5px;
@@ -215,7 +215,7 @@
       letter-spacing: 0.02em;
     }
 
-    .pill-draft { background: rgba(155, 64, 25, 0.35); border: 1px solid var(--peach); color: #fde8d6; }
+    .pill-draft { background: rgba(155, 64, 25, 0.35); border: 1px solid var(--crema); color: #fde8d6; }
     .pill-lab { background: var(--green-soft); border: 1px solid #a9d1b9; color: var(--green); }
     .pill-paper { background: var(--rust-soft); border: 1px solid #dfb7a3; color: var(--rust-dark); }
     .pill-limit { background: var(--sand); border: 1px solid var(--rule-strong); color: var(--espresso); }
@@ -226,7 +226,7 @@
       margin: 30px auto 64px;
       padding: 0 24px;
       display: grid;
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: 264px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
     }
@@ -260,7 +260,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .toc a {
@@ -325,6 +325,13 @@
       gap: 10px;
     }
 
+    .sec-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
     h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.45rem, 2.2vw, 1.85rem);
@@ -351,6 +358,93 @@
       font-weight: 600;
       font-size: 0.93em;
       color: var(--espresso-deep);
+    }
+
+    /* ─── 5-Step Foundation Cards ─── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .step-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--rust);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .step-num {
+      font-family: var(--font-cond);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--espresso-deep);
+      margin: 0 0 6px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      line-height: 1.48;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* ─── 6 Limits Grid ─── */
+    .limits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .limit-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .limit-icon-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--espresso);
+      color: var(--crema);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .limit-card strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--espresso-deep);
+      margin-bottom: 3px;
+    }
+
+    .limit-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.44;
+      color: var(--muted);
     }
 
     /* ─── Callouts, Metric Strips & Why-Ladder Boxes ─── */
@@ -433,17 +527,29 @@
       margin-bottom: 2px;
     }
 
-    .equation {
+    .formula-box {
       background: var(--paper);
       border: 1px solid var(--rule);
+      border-left: 3px solid var(--espresso);
       border-radius: 4px;
       padding: 12px 16px;
       margin: 14px 0 18px;
+    }
+
+    .formula-line {
       font-family: var(--font-mono);
       font-size: 14px;
+      font-weight: 600;
       color: var(--espresso-deep);
+      margin-bottom: 8px;
       overflow-x: auto;
-      text-align: center;
+    }
+
+    .formula-key {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--muted);
+      margin: 0;
     }
 
     /* ─── Figures & Illustrations ─── */
@@ -525,785 +631,703 @@
     }
 
     tr:nth-child(even) td { background: #f8f3ea; }
-
-    .subtopic-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin: 16px 0 22px;
-    }
-
-    .subtopic-card {
-      background: var(--paper);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      font-size: 14px;
-      break-inside: avoid;
-    }
-
-    .subtopic-card h4 {
-      font-family: var(--font-cond);
-      font-size: 15px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--rust-dark);
-      margin: 0 0 6px;
-    }
+    tr:last-child td { border-bottom: none; }
 
     .wp-footer {
-      margin-top: 36px;
-      padding-top: 18px;
-      border-top: 2px solid var(--rule-strong);
+      max-width: var(--max-w);
+      margin: 0 auto 48px;
+      padding: 0 24px;
       font-size: 13px;
       color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      text-align: center;
     }
 
-    /* ─── Responsive Mobile Stack ─── */
-    @media (max-width: 960px) {
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 0 14px;
-      }
-      .toc {
-        position: static;
-      }
-      .paper-sheet {
-        padding: 24px 18px;
-      }
-      .why-grid, .subtopic-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .paper-sheet { padding: 26px 20px; }
+      .why-grid { grid-template-columns: 1fr; }
     }
 
-    /* ─── Print / Save PDF Rules ─── */
     @media print {
-      @page {
-        margin: 14mm 14mm 16mm 14mm;
-      }
-      body, html {
-        background: #ffffff !important;
-        color: #111111 !important;
-        font-size: 10.5pt;
-        line-height: 1.5;
-      }
       .topbar, .toc { display: none !important; }
-      .hero {
-        background: #3a2e26 !important;
-        color: #fbf8f2 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 20px 24px;
-      }
-      .layout {
-        display: block;
-        margin: 12px 0 0;
-        padding: 0;
-      }
-      .paper-sheet {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        background: #ffffff;
-      }
-      .why-box, .metric-card, figure.wp-figure, .subtopic-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      section.wp-section {
-        break-before: auto;
-      }
-      a { color: #111111; text-decoration: none; }
+      body, html { background: #ffffff; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .paper-sheet { border: none; box-shadow: none; padding: 0; }
+      .hero { background: #3a2e26 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ─── Navigation Bar ─── -->
-  <header class="topbar" role="banner">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Signal Desk · Mechanistic Interpretability</span>
+        <span class="brand-dot"></span>
+        <span>Mechanistic Interpretability · First-Principles Whitepaper</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="index.html">Studio</a>
-        <a class="nav-link" href="deck.html">18-Slide Conference Deck</a>
-        <a class="nav-link" href="learn.html">Active Learning Workbench</a>
-        <button class="btn-print" type="button" onclick="window.print()">Print / Save PDF</button>
+      <nav class="nav-links">
+        <a class="nav-link" href="index.html">Course Portal</a>
+        <a class="nav-link" href="deck.html">18-Slide Deck</a>
+        <a class="nav-link" href="learn.html">Active Learning</a>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
       </nav>
     </div>
   </header>
 
-  <!-- ─── Hero Masthead ─── -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="kicker">Conference Whitepaper · 12 Modules · 48 Verified Topics · 2025–2026 Research</div>
+      <div class="kicker">2025–2026 Unified Synthesis · Zero Assumed Background · 12 Modules · 48 Topics</div>
       <h1>Reading the Inner Numbers of a Neural Network Without Fooling Ourselves</h1>
-      <p class="hero-sub">
-        A plain-language, first-principles guide to inspecting transformer math: from shortcut learning and additive layer lists to controlled swaps, 120-degree packing, training transitions, 2D circles, weight splitting, and why frozen safety monitors break under training pressure.
-      </p>
-      <div class="status-bar" role="status">
-        <span class="pill pill-draft">Draft awaiting human review</span>
-        <span class="pill pill-draft">claims not yet approved</span>
-        <span>Sources:</span>
-        <span class="pill pill-lab">Lab Check = Zero-GPU deterministic scripts (lab01–lab12)</span>
-        <span class="pill pill-paper">Published Paper = Pinned external literature</span>
+      <p class="hero-sub">A plain-English, first-principles whitepaper. It starts with five arithmetic steps inside a language model, then climbs to causal swaps, self-repair, 92.44° monitor rotation, and weight splitting.</p>
+      <div class="status-bar">
+        <span class="pill pill-draft">DRAFT · review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
+        <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers.</span>
       </div>
     </div>
   </section>
 
-  <!-- ─── Main Layout ─── -->
   <div class="layout">
-
-    <!-- Sticky Table of Contents -->
-    <aside class="toc" aria-label="Table of Contents">
+    <aside class="toc" aria-label="Table of contents">
       <div class="toc-title">Whitepaper Contents</div>
       <ol>
-        <li><a href="#abstract">Abstract &amp; Big Picture</a></li>
-        <li><a href="#sec-1">1. Shortcut Learning &amp; Evidence Ladder</a></li>
-        <li><a href="#sec-2">2. Additive Layer Lists &amp; QK/OV Routing</a></li>
-        <li><a href="#sec-3">3. Paired Swaps &amp; Backup Self-Repair</a></li>
-        <li><a href="#sec-4">4. 120° Packing, SAEs &amp; Feature Graphs</a></li>
-        <li><a href="#sec-5">5. Training Dynamics &amp; Modular Addition</a></li>
-        <li><a href="#sec-6">6. Checkpoint Diffs, Decoding &amp; 2D Circles</a></li>
-        <li><a href="#sec-7">7. Steering, Probe Rotation &amp; Weight Splitting</a></li>
-        <li><a href="#sec-8">8. 12-Module Matrix &amp; Open Agenda</a></li>
+        <li><a href="#foundation">0. How a Language Model Computes (5 Plain Steps)</a></li>
+        <li><a href="#abstract">Abstract &amp; 6 Fundamental Limits</a></li>
+        <li><a href="#sec1">1. Module 01: Right Answer, Wrong Reason</a></li>
+        <li><a href="#sec2">2. Module 02: Running Lists &amp; Direct Sums</a></li>
+        <li><a href="#sec3">3. Modules 03–04: Causal Swaps &amp; Backups</a></li>
+        <li><a href="#sec4">4. Modules 05–06: 120° Packing &amp; Graphs</a></li>
+        <li><a href="#sec5">5. Module 09: Circuits During Training</a></li>
+        <li><a href="#sec6">6. Modules 10–11: Diffing &amp; 2D Circles</a></li>
+        <li><a href="#sec7">7. Modules 07, 08 &amp; 12: Safety &amp; Weights</a></li>
+        <li><a href="#sec8">8. 12-Module Matrix &amp; Open Agenda</a></li>
       </ol>
       <div class="toc-meta">
-        <strong>Evidence Pinning</strong><br />
-        Numbers verified in <code>data/exports/lab-verification-results.json</code> and <code>data/sota-taxonomy.json</code>.
+        <strong>Evidence Separation:</strong><br />
+        <span class="pill pill-lab">Lab Check</span> Deterministic scripts in <code>labs/lab01</code>–<code>lab12</code>.<br />
+        <span class="pill pill-paper">Published Paper</span> Verified local papers &amp; slides.
       </div>
     </aside>
 
-    <!-- Editorial Paper Sheet -->
     <main class="paper-sheet">
 
-      <!-- ABSTRACT -->
-      <section class="wp-section" id="abstract">
-        <div class="sec-kicker">Big Picture</div>
-        <h2>Abstract &amp; Executive Summary</h2>
-        <p>
-          Modern neural networks often give right answers for wrong reasons. Standard testing checks only the outer output text. It cannot tell whether the network learned a general rule or memorized a fragile training-set clue that fails on new inputs.
-        </p>
-        <p>
-          <strong>Mechanistic interpretability</strong> reads and tests the inner numbers and weights of a neural network to find the exact math steps behind each output. Instead of leaving a model as a network whose inner numbers we have not read, researchers inspect, swap, and edit those numbers directly. Yet passive readouts create a second hazard: <strong>false confidence</strong>. A high-scoring linear classifier or tidy feature label can look like causal proof while measuring only a side effect.
-        </p>
-        <p>
-          This whitepaper organizes all 12 modules and 48 verified research topics around two tools: the <strong>5-Step Evidence Ladder</strong> (from outer behavior up to causal edits) and the <strong>6 Fundamental Limits</strong> (<code>information</code>, <code>waiting_or_movement</code>, <code>feedback_or_delay</code>, <code>sample_support</code>, <code>boundary_constraint</code>, and <code>incentive_or_proxy_gap</code>). The central rule is strict: <em>an inner explanation is only as trustworthy as the controlled edit test that could prove it wrong.</em>
-        </p>
-
-        <figure class="wp-figure">
-          <img src="assets/mech_interp_big_picture_25d.png" alt="Architectural diagram of the 12-module mechanistic interpretability workflow: additive layer lists, QK and OV routing, 5-step evidence ladder, and controlled swap verification." />
-          <figcaption>
-            <strong>Figure 1 · End-to-End Architecture Map.</strong> Overview of how transformer layers add updates to a running list of numbers, how attention heads route and copy values across words, and how tests climb from outer behavior to controlled inner swaps.
-          </figcaption>
-        </figure>
-      </section>
-
-      <!-- SECTION 1 -->
-      <section class="wp-section" id="sec-1">
+      <!-- SECTION 0: FOUNDATION -->
+      <section class="wp-section" id="foundation">
         <div class="sec-kicker">
-          <span>Section 01 · Module 01</span>
-          <span class="pill pill-limit">Limit: information</span>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+          <span>Zero-Background Foundation · Start Here</span>
         </div>
-        <h2>Right Answer, Wrong Reason — The 5-Step Evidence Ladder &amp; Raw Score Gaps</h2>
-        <p>
-          Two models can match on training data while computing different rules. In our chest-scan check (<span class="pill pill-lab">Lab Check · lab01</span>), Model A multiplies lung pixels. Model B multiplies a hospital tag printed on scans from sicker patients. On home scans, Model A scores <span class="num">100.0%</span> and Model B scores <span class="num">94.75%</span>. At a new hospital where the tag flips, Model A holds at <span class="num">100.0%</span>. Model B crashes to <span class="num">15.75%</span>.
-        </p>
-        <p>
-          A passive linear readout on Model B's inner layer still detects the lung signal at <span class="num">100.0%</span> accuracy. The lung numbers sit inside Model B, yet downstream weights ignore them. Only a direct causal edit separates presence from use. Changing the lung signal flips Model B <span class="num">0.0%</span> of the time. Changing the hospital tag flips it <span class="num">100.0%</span> of the time.
-        </p>
+        <h2>How a Language Model Computes an Answer (In 5 Plain Steps)</h2>
+        <p>You do not need prior machine-learning or advanced math training to read this whitepaper. Every modern language model predicts the next word using five repeated arithmetic steps.</p>
 
-        <div class="metric-strip">
-          <div class="metric-card">
-            <div class="metric-val">15.75%</div>
-            <div class="metric-label">Shortcut accuracy at new hospital (vs. 94.75% at home) · <code>lab01</code></div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">Step 1 · Input Table</div>
+            <div class="step-title">Words become number lists</div>
+            <p>The model looks up each input word in a stored table. In <code>GPT-2 Small</code>, each word starts as a list of <span class="num">768</span> decimal numbers.</p>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">100% vs 0%</div>
-            <div class="metric-label">Passive lung readout (100%) vs. lung-edit causal flip (0%) · <code>lab01</code></div>
+          <div class="step-card">
+            <div class="step-num">Step 2 · Attention Heads</div>
+            <div class="step-title">Copy from earlier words</div>
+            <p>Each attention unit scores <strong>which earlier word to read</strong>, then computes <strong>what numbers to copy</strong> and adds them to the current word's list.</p>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">7.87</div>
-            <div class="metric-label">IOI clean (+3.90) vs. swapped (-3.97) raw score gap · <code>lab01</code></div>
+          <div class="step-card">
+            <div class="step-num">Step 3 · Per-Word Blocks</div>
+            <div class="step-title">Transform each word's list</div>
+            <p>A per-word calculation block multiplies each list by stored weights, zeroes negative numbers, and adds the result back.</p>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">0.3808 vs 0.0058</div>
-            <div class="metric-label">Probability shift for +2 raw score at 0 vs. saturated 5 · <code>lab01</code></div>
+          <div class="step-card">
+            <div class="step-num">Step 4 · Re-Scaling</div>
+            <div class="step-title">Keep spreads steady</div>
+            <p>A re-scaling step divides each number list by its spread. That keeps values from exploding or shrinking across layers.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">Step 5 · Final Word Table</div>
+            <div class="step-title">Score every next word</div>
+            <p>One row per vocabulary word multiplies the final list to output a <strong>raw score</strong>, then converts raw scores into probabilities (<span class="num">0%–100%</span>).</p>
           </div>
         </div>
 
-        <p>
-          To keep measurements linear, researchers use the <strong>raw score gap</strong> (Logit Difference, <code>LD</code>). That is the right word's raw score minus a wrong foil word's raw score before softmax flattens tails. On Indirect Object Identification (<em>"When Mary and John went to the store, John gave a drink to ___"</em> &rarr; <em>"Mary"</em>), <code>LD = 3.0</code> equals <span class="num">95.26%</span> probability (<span class="pill pill-lab">lab01</span>; <span class="pill pill-paper">Slide 6</span>: <span class="num">95.3%</span>). The clean-to-swapped gap spans <span class="num">7.87</span>.
-        </p>
-
-        <!-- SVG 1: 5-Step Evidence Ladder -->
         <figure class="wp-figure">
-          <svg viewBox="0 0 820 330" role="img" aria-label="5-Step Evidence Ladder from outer behavior to controlled causal edits">
-            <rect x="0" y="0" width="820" height="330" fill="#fbf8f2" />
-            <text x="24" y="30" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="1">FIVE-STEP EVIDENCE LADDER · PASSIVE CORRELATION TO CAUSAL PROOF</text>
-            <line x1="24" y1="40" x2="796" y2="40" stroke="#dccfba" stroke-width="1.5" />
+          <svg viewBox="0 0 920 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five plain arithmetic steps inside a language model">
+            <rect width="920" height="230" fill="#fbf8f2" rx="4"/>
+            <text x="24" y="30" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="0.06em">FIGURE 1 · FIVE REPEATED ARITHMETIC STEPS INSIDE A LANGUAGE MODEL</text>
+            <line x1="24" y1="40" x2="896" y2="40" stroke="#dccfba" stroke-width="1"/>
 
             <!-- Step 1 -->
-            <rect x="28" y="252" width="145" height="54" rx="4" fill="#ebe2d2" stroke="#b9a88e" stroke-width="1.2" />
-            <text x="40" y="272" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">STEP 1</text>
-            <text x="40" y="290" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#231c17">Outer Behavior</text>
-            <text x="40" y="302" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#5c5046">Home: 94.75% (hides tag)</text>
+            <rect x="24" y="62" width="154" height="122" rx="6" fill="#f4ede1" stroke="#b9a88e" stroke-width="1.5"/>
+            <rect x="24" y="62" width="154" height="26" rx="6" fill="#3a2e26"/>
+            <text x="101" y="79" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13" font-weight="700" fill="#e3b98f">1. WORD LOOKUP</text>
+            <text x="101" y="110" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#231c17">Each word becomes</text>
+            <text x="101" y="128" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="700" fill="#231c17">a list of numbers</text>
+            <text x="101" y="154" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#9b4019">768 numbers / word</text>
+            <text x="101" y="172" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">(GPT-2 Small)</text>
+
+            <!-- Arrow 1->2 -->
+            <line x1="178" y1="123" x2="202" y2="123" stroke="#9b4019" stroke-width="2.2"/>
+            <polygon points="202,118 212,123 202,128" fill="#9b4019"/>
 
             <!-- Step 2 -->
-            <rect x="180" y="206" width="145" height="100" rx="4" fill="#efe6d7" stroke="#b9a88e" stroke-width="1.2" />
-            <text x="192" y="226" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">STEP 2</text>
-            <text x="192" y="244" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#231c17">Input Highlights</text>
-            <text x="192" y="262" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">Input slopes &amp; weights</text>
-            <text x="192" y="278" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">Shows which input word,</text>
-            <text x="192" y="294" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">not inner math steps</text>
+            <rect x="212" y="62" width="154" height="122" rx="6" fill="#f4ede1" stroke="#9b4019" stroke-width="1.5"/>
+            <rect x="212" y="62" width="154" height="26" rx="6" fill="#9b4019"/>
+            <text x="289" y="79" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13" font-weight="700" fill="#fbf8f2">2. ATTENTION HEADS</text>
+            <text x="289" y="110" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">Pick which earlier</text>
+            <text x="289" y="127" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">word to read, then</text>
+            <text x="289" y="144" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">copy &amp; add numbers</text>
+            <text x="289" y="170" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5c5046">12 heads / layer</text>
+
+            <!-- Arrow 2->3 -->
+            <line x1="366" y1="123" x2="390" y2="123" stroke="#9b4019" stroke-width="2.2"/>
+            <polygon points="390,118 400,123 390,128" fill="#9b4019"/>
 
             <!-- Step 3 -->
-            <rect x="332" y="160" width="145" height="146" rx="4" fill="#f3e9da" stroke="#b9a88e" stroke-width="1.2" />
-            <text x="344" y="180" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">STEP 3</text>
-            <text x="344" y="198" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#231c17">Inner Readouts</text>
-            <text x="344" y="218" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">Linear readout detects</text>
-            <text x="344" y="233" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">lung signal at 100.0%</text>
-            <rect x="342" y="246" width="125" height="46" rx="3" fill="#f6e7df" stroke="#dfb7a3" />
-            <text x="350" y="264" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#783010">FALSE CONFIDENCE</text>
-            <text x="350" y="280" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#783010">Present != causally used</text>
+            <rect x="400" y="62" width="154" height="122" rx="6" fill="#f4ede1" stroke="#b9a88e" stroke-width="1.5"/>
+            <rect x="400" y="62" width="154" height="26" rx="6" fill="#3a2e26"/>
+            <text x="477" y="79" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13" font-weight="700" fill="#e3b98f">3. PER-WORD BLOCK</text>
+            <text x="477" y="110" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">Multiply by weights,</text>
+            <text x="477" y="127" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">zero negatives, add</text>
+            <text x="477" y="144" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">result to the list</text>
+            <text x="477" y="170" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5c5046">3,072 units / layer</text>
+
+            <!-- Arrow 3->4 -->
+            <line x1="554" y1="123" x2="578" y2="123" stroke="#9b4019" stroke-width="2.2"/>
+            <polygon points="578,118 588,123 578,128" fill="#9b4019"/>
 
             <!-- Step 4 -->
-            <rect x="484" y="114" width="145" height="192" rx="4" fill="#f5ead9" stroke="#b9a88e" stroke-width="1.2" />
-            <text x="496" y="134" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">STEP 4</text>
-            <text x="496" y="152" font-family="Source Serif 4, serif" font-size="14" font-weight="700" fill="#231c17">Sparse Features</text>
-            <text x="496" y="172" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">Unpacks crowded</text>
-            <text x="496" y="187" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">directions into sparse</text>
-            <text x="496" y="202" font-family="Source Sans 3, sans-serif" font-size="11" fill="#5c5046">single-topic lists</text>
-            <text x="496" y="226" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#783010">Risk: leftover error</text>
-            <text x="496" y="241" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#783010">and feature splitting</text>
+            <rect x="588" y="62" width="136" height="122" rx="6" fill="#f4ede1" stroke="#b9a88e" stroke-width="1.5"/>
+            <rect x="588" y="62" width="136" height="26" rx="6" fill="#3a2e26"/>
+            <text x="656" y="79" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13" font-weight="700" fill="#e3b98f">4. RE-SCALING</text>
+            <text x="656" y="112" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">Divide list by</text>
+            <text x="656" y="130" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">its spread to</text>
+            <text x="656" y="148" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">keep sizes steady</text>
+
+            <!-- Arrow 4->5 -->
+            <line x1="724" y1="123" x2="748" y2="123" stroke="#266541" stroke-width="2.2"/>
+            <polygon points="748,118 758,123 748,128" fill="#266541"/>
 
             <!-- Step 5 -->
-            <rect x="636" y="62" width="158" height="244" rx="4" fill="#e5f1ea" stroke="#266541" stroke-width="1.8" />
-            <text x="648" y="84" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#266541">STEP 5 · CAUSAL PROOF</text>
-            <text x="648" y="104" font-family="Source Serif 4, serif" font-size="15" font-weight="700" fill="#183f29">Controlled Edits</text>
-            <text x="648" y="124" font-family="Source Sans 3, sans-serif" font-size="11" fill="#231c17">Paired inner swaps,</text>
-            <text x="648" y="139" font-family="Source Sans 3, sans-serif" font-size="11" fill="#231c17">frozen paths &amp; disproof</text>
-            <line x1="648" y1="154" x2="780" y2="154" stroke="#a9d1b9" />
-            <text x="648" y="174" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#266541">lab01 Direct Edit:</text>
-            <text x="648" y="192" font-family="IBM Plex Mono, monospace" font-size="11" fill="#231c17">Lung edit flip: 0.0%</text>
-            <text x="648" y="209" font-family="IBM Plex Mono, monospace" font-size="11" fill="#9b4019">Tag edit flip: 100.0%</text>
-            <text x="648" y="232" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#266541">Catches shortcut before</text>
-            <text x="648" y="246" font-family="Source Sans 3, sans-serif" font-size="10.5" fill="#266541">new-hospital drop</text>
-            <text x="648" y="260" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">(acc drops to 15.75%)</text>
+            <rect x="758" y="62" width="138" height="122" rx="6" fill="#e5f1ea" stroke="#266541" stroke-width="1.5"/>
+            <rect x="758" y="62" width="138" height="26" rx="6" fill="#266541"/>
+            <text x="827" y="79" text-anchor="middle" font-family="'Barlow Condensed', sans-serif" font-size="13" font-weight="700" fill="#fbf8f2">5. WORD TABLE</text>
+            <text x="827" y="110" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">Output raw score</text>
+            <text x="827" y="128" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">for every word,</text>
+            <text x="827" y="146" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="700" fill="#231c17">then 0%–100%</text>
+            <text x="827" y="170" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#266541">next-word choice</text>
 
-            <!-- Diagonal arrow -->
-            <path d="M 48 235 L 615 72" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-dasharray="5,4" />
-            <polygon points="622,70 611,68 614,78" fill="#9b4019" />
-            <text x="165" y="128" font-family="Barlow Condensed, sans-serif" font-size="13" font-weight="700" fill="#9b4019" transform="rotate(-16 165 128)">STRONGER CAUSAL PROOF · LESS FALSE CONFIDENCE</text>
+            <!-- Repeat loop note -->
+            <path d="M 656 184 L 656 208 L 289 208 L 289 190" fill="none" stroke="#5c5046" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <polygon points="284,193 289,184 294,193" fill="#5c5046"/>
+            <text x="472" y="203" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046" font-weight="600">Steps 2–4 repeat across layers (12 layers in GPT-2 Small)</text>
           </svg>
-          <figcaption>
-            <strong>Figure 2 · The 5-Step Evidence Ladder.</strong> Grounded in Lecture Notes Slide 4, Oxford AIGI (<code>arXiv:2611.08438</code>), and deterministic <code>lab01</code> metrics. A passive linear readout (Step 3) detects lung pixels at 100% even when Model B relies strictly on the hospital tag (100% tag-edit flip vs. 0% lung-edit flip).
-          </figcaption>
+          <figcaption><strong>Figure 1 · Five Plain Steps:</strong> Every method in this whitepaper reads, swaps, or edits the number lists and stored weight tables shown above.</figcaption>
         </figure>
-
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 01</span>
-            <span class="pill pill-limit">information</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Editing one cue while holding others fixed separates present numbers from causally used numbers; raw score gaps stay linear before softmax.</div>
-            <div class="why-item"><strong>Why it is hard</strong>Many different weight sets match on training data, so outer accuracy carries zero bits separating a genuine rule from a correlated tag.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Behavioral checks catch only shortcuts evaluators think to test in advance.</div>
-            <div class="why-item"><strong>Disproof test</strong>If editing the lung signal flipped Model B (&gt;0%) and editing the hospital tag caused 0% flips, our shortcut diagnosis would be wrong.</div>
-          </div>
-        </div>
       </section>
 
-      <!-- SECTION 2 -->
-      <section class="wp-section" id="sec-2">
-        <div class="sec-kicker">
-          <span>Section 02 · Module 02</span>
-          <span class="pill pill-limit">Limit: information &amp; waiting_or_movement</span>
-        </div>
-        <h2>Inside a Transformer — Additive Layer Lists, QK/OV Routing &amp; Direct Score Sums</h2>
-        <p>
-          A <strong>transformer</strong> keeps one running list of numbers per word position from Layer 1 to the last layer. Each attention head and each feed-forward (MLP) block reads that list and <strong>adds</strong> an update without erasing earlier values. This running list is the <strong>residual stream</strong>:
-        </p>
-        <div class="equation">x^(L) = x^(0) + &Sigma; Attn_l(x^(l-1)) + &Sigma; MLP_l(x^(l-1))</div>
-        <p>
-          GPT-2 Small (<span class="pill pill-paper">Slides 7–14</span>) uses <span class="num">768</span> numbers per word across <span class="num">12</span> layers, <span class="num">144</span> attention heads, and <span class="num">3,072</span> MLP units per layer. Attention heads are the only parts that move numbers across words. They split into <strong>QK</strong> (<code>W_QK = W_Q^T W_K</code>, where to look) and <strong>OV</strong> (<code>W_OV = W_O W_V</code>, what to copy). In Worked Example B (<span class="pill pill-lab">lab02</span>), a 2-point QK advantage sends <span class="num">0.8808</span> (<span class="num">88.1%</span>) weight to <em>"Mary"</em> and <span class="num">0.1192</span> to <em>"John"</em>.
-        </p>
-        <p>
-          Multiplying an earlier layer by the final word table gives the <strong>Logit Lens</strong>. Projecting each head's added vector onto <em>Mary &minus; John</em> gives <strong>Direct Logit Attribution (DLA)</strong>. In <span class="pill pill-lab">lab02</span>, uncalibrated early readout spikes artificially to <span class="num">2.6883</span> after Layer 9 before falling to <span class="num">0.4226</span> at Layer 11. Layer 9's spread is smaller (<code>0.4744</code>), so <strong>LayerNorm</strong> inflates it. Freezing final LayerNorm scale yields exact additive sums (<span class="num">0.0</span> error). Head <code>9.9</code> adds <span class="num">+0.8435</span>, Head <code>10.7</code> adds <span class="num">-0.7863</span>, and upstream Head <code>8.6</code> scores <span class="num">0.0</span> directly.
-        </p>
+      <!-- ABSTRACT & 6 FUNDAMENTAL LIMITS -->
+      <section class="wp-section" id="abstract">
+        <div class="sec-kicker"><span>Abstract &amp; Organizing Principle</span></div>
+        <h2>Why Opening the Network Requires Controlled Causal Tests</h2>
+        <p>Modern neural networks often output right answers for wrong reasons. Standard testing checks only the final output text. It cannot tell whether the network learned a general rule or memorized a fragile training clue.</p>
+        <p><strong>Mechanistic interpretability</strong> reads and tests the inner numbers and stored weights of a neural network. The goal is to verify the exact arithmetic steps that produce each output. Inspecting inner numbers also creates a second danger: <strong>false confidence from passive correlation</strong>. A high-scoring linear readout or tidy feature label can look like causal proof while measuring a side effect that later layers ignore.</p>
+        <p>This whitepaper unifies all <span class="num">12</span> modules and <span class="num">48</span> verified topics around the <strong>5-Step Evidence Ladder</strong> and the <strong>6 Fundamental Limits</strong> below.</p>
 
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 02</span>
-            <span class="pill pill-limit">information &amp; waiting_or_movement</span>
+        <div class="limits-grid">
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div>
+              <strong>1. information</strong>
+              <p>Outer accuracy cannot separate two different inner rules that agree on training inputs.</p>
+            </div>
           </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Addition is linear. Freezing the final LayerNorm scale turns the final raw score gap into an exact sum of direct component additions (0.0 error).</div>
-            <div class="why-item"><strong>Why it is hard</strong>Intermediate layers sit in rotated coordinate frames with changing vector lengths, and fast inference engines discard per-head intermediate tensors.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Direct accounting only credits parts that write directly to the final score, giving 0.0 credit to upstream routing heads like Head 8.6.</div>
-            <div class="why-item"><strong>Disproof test</strong>If setting Head 8.6 to zero left Head 9.9's attention weights and the final score gap unchanged, our indirect-routing claim would be wrong.</div>
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </div>
+            <div>
+              <strong>2. waiting_or_movement</strong>
+              <p>Signals must move across word positions and layers without losing track of routing steps.</p>
+            </div>
+          </div>
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
+            <div>
+              <strong>3. feedback_or_delay</strong>
+              <p>Nonlinear jumps, backup parts that cancel edits, and training delays hide inner changes.</p>
+            </div>
+          </div>
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+            </div>
+            <div>
+              <strong>4. sample_support</strong>
+              <p>Finite overlapping training data mixes memorized facts with general rules in the same weights.</p>
+            </div>
+          </div>
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <strong>5. boundary_constraint</strong>
+              <p>Fixed layer width forces more concepts into fewer available coordinates.</p>
+            </div>
+          </div>
+          <div class="limit-card">
+            <div class="limit-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <div>
+              <strong>6. incentive_or_proxy_gap</strong>
+              <p>Optimizing a cheap stand-in score lets training satisfy the score while evading the real goal.</p>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 3 -->
-      <section class="wp-section" id="sec-3">
-        <div class="sec-kicker">
-          <span>Section 03 · Modules 03 &amp; 04</span>
-          <span class="pill pill-limit">Limit: feedback_or_delay &amp; boundary_constraint</span>
-        </div>
-        <h2>Testing Cause Directly — Paired Inner Swaps, Backup Self-Repair &amp; Three Circuit Tests</h2>
-        <p>
-          <strong>Activation patching</strong> (a paired inner swap) tests cause directly. We run an altered input where one key word changes, pause at one site, and paste in the clean run's numbers. The <strong>Recovered Fraction</strong> <code>R = (LD_patched - LD_altered) / (LD_clean - LD_altered)</code> measures how much of the score gap returns. In GPT-2 Small (<span class="pill pill-paper">Slides 15–19</span>), the signal stays at <code>S2</code> through Layer 7 and moves to <code>END</code> in Layers 8–9 (<code>R = 0.93</code>). Our check (<span class="pill pill-lab">lab03</span>) reproduces this transfer (<code>R = 1.0</code>) and Head <code>9.9</code>'s <span class="num">R = 0.2226</span>. It also shows fast linear <strong>Attribution Patching</strong> fails across sharp softmax curves (<span class="num">0.1466</span> estimated, <span class="num">0.8534</span> error).
-        </p>
-        <p>
-          <strong>Causal Abstraction</strong> and <strong>Distributed Alignment Search (DAS)</strong> (Geiger et al., 2023; Wu et al., 2023) swap rotated linear subspaces to test multi-step rules. On two-digit addition (<code>17 + 25</code> with carry swapped to <code>0</code> &rarr; <span class="num">32</span> across 18 pairs), an aligned rotated subspace hits <span class="num">1.0</span> swap accuracy (<code>IIA</code>). A misaligned coordinate-axis subspace drops to <span class="num">0.3333</span> (<span class="pill pill-lab">lab03</span>).
-        </p>
-        <h3>Backup Compensation (Self-Repair) &amp; Three Circuit Tests</h3>
-        <p>
-          Even exact single-site swaps can hide active parts. In GPT-2 Small, Head <code>9.6</code> adds <code>+1.18</code> directly toward Mary, yet swapping it yields <code>R = -0.03</code> (<span class="pill pill-paper">Slide 20</span>). The cause is <strong>self-repair</strong> (McGrath et al., 2023; Rushing &amp; Nanda, 2024): downstream backup heads increase their output to fill the gap. In <span class="pill pill-lab">lab04</span>, Head <code>9.6</code> has a <span class="num">+2.4</span> direct swing, yet total swapping drops to <span class="num">R = -0.0299</span>. Freezing downstream routes via <strong>path patching</strong> exposes its true <span class="num">R = 0.305</span> share.
-        </p>
-        <p>
-          Wang et al. (2022) require <strong>Faithfulness</strong> (subset works alone), <strong>Completeness</strong> (subset removals match full model), and <strong>Minimality</strong> (no unused parts). In <span class="pill pill-lab">lab04</span>, dropping Backup Head <code>B</code> passes Faithfulness (<span class="num">1.0</span>) but fails Completeness by <span class="num">3.4</span> points. Adding <code>B</code> closes that gap to <span class="num">0.0</span>, while Minimality separates <code>B</code> (<span class="num">3.4</span>) from unused Head <code>D</code> (<span class="num">0.0</span>). Repeating <em>both</em> names cuts margin by <span class="num">65.59%</span> (<span class="pill pill-lab">lab04</span>; GPT-2 Small: <code>3.72 &rarr; 1.28</code>, <span class="pill pill-paper">Slide 22</span>).
-        </p>
-
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 03 &amp; 04</span>
-            <span class="pill pill-limit">feedback_or_delay &amp; boundary_constraint</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Paired swaps keep inner numbers in normal operating ranges, and freezing downstream paths blocks backup heads from canceling the edit.</div>
-            <div class="why-item"><strong>Why it is hard</strong>Sharp softmax curves break linear slope estimates (0.8534 error), and checking all subsets for completeness grows exponentially.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Single-site removals underreport backed-up parts, so naive safety removals fail when backups restore the behavior.</div>
-            <div class="why-item"><strong>Disproof test</strong>If freezing downstream paths kept Head 9.6 near 0.0 instead of rising from -0.0299 to +0.305, backup compensation would not explain its flat total swap.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4 -->
-      <section class="wp-section" id="sec-4">
-        <div class="sec-kicker">
-          <span>Section 04 · Modules 05 &amp; 06</span>
-          <span class="pill pill-limit">Limit: boundary_constraint &amp; waiting_or_movement</span>
-        </div>
-        <h2>Packed Directions, Sparse Dictionaries &amp; Cross-Layer Feature Graphs</h2>
-        <p>
-          A layer with 768 coordinates holds at most 768 exact 90-degree directions. To store more concepts, networks pack sparse directions at wide angles—called <strong>superposition</strong> (Elhage et al., 2022). Single MLP units then fire for unrelated topics. In Worked Example C (<span class="pill pill-lab">lab05</span>), 3 directions in 2 coordinates at <span class="num">120°</span> have dot product <span class="num">-0.5</span>. A <strong>ReLU</strong> cutoff (<code>max(0, x)</code>) clips that bleed to <span class="num">0.0</span> false positives when one signal fires. When two fire together, mean error jumps to <span class="num">0.3333</span> (at 60°, readout hits <span class="num">1.50</span>).
-        </p>
-
-        <!-- SVG 2: 120-degree Packing & SAE Unpacking -->
         <figure class="wp-figure">
-          <svg viewBox="0 0 820 310" role="img" aria-label="Three signals packed at 120 degrees in 2D and ReLU cutoff filtering">
-            <rect x="0" y="0" width="820" height="310" fill="#fbf8f2" />
-            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="1">3 SIGNALS IN 2 COORDINATES AT 120° &amp; SPARSE DICTIONARY ERROR (lab05 &amp; lab06)</text>
-            <line x1="24" y1="38" x2="796" y2="38" stroke="#dccfba" stroke-width="1.5" />
-
-            <!-- Left panel: 2D unit circle with 3 vectors at 120 deg -->
-            <g transform="translate(175, 175)">
-              <circle cx="0" cy="0" r="92" fill="#f4ede1" stroke="#dccfba" stroke-width="1.5" stroke-dasharray="4,3" />
-              <line x1="-108" y1="0" x2="108" y2="0" stroke="#cfc3b2" stroke-width="1" />
-              <line x1="0" y1="-108" x2="0" y2="108" stroke="#cfc3b2" stroke-width="1" />
-              <line x1="0" y1="0" x2="0" y2="-86" stroke="#266541" stroke-width="3" />
-              <polygon points="0,-94 -5,-82 5,-82" fill="#266541" />
-              <text x="10" y="-82" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">f1 (active = 1.0)</text>
-
-              <line x1="0" y1="0" x2="74.5" y2="43" stroke="#9b4019" stroke-width="2.5" />
-              <polygon points="81,47 68,46 74,37" fill="#9b4019" />
-              <text x="64" y="65" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">f2 (dot = -0.5)</text>
-
-              <line x1="0" y1="0" x2="-74.5" y2="43" stroke="#9b4019" stroke-width="2.5" />
-              <polygon points="-81,47 -74,37 -68,46" fill="#9b4019" />
-              <text x="-148" y="65" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#9b4019">f3 (dot = -0.5)</text>
-
-              <path d="M 0 -28 A 28 28 0 0 1 24 14" fill="none" stroke="#3a2e26" stroke-width="1.3" />
-              <text x="18" y="-16" font-family="IBM Plex Mono, monospace" font-size="11" fill="#3a2e26">120°</text>
-            </g>
-
-            <!-- Right panel: Quantitative regime comparison -->
-            <rect x="370" y="60" width="420" height="226" rx="6" fill="#f4ede1" stroke="#dccfba" stroke-width="1.2" />
-            <text x="390" y="86" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26" letter-spacing="0.8">SPARSITY REGIME &amp; LEFTOVER RECONSTRUCTION ERROR</text>
-
-            <rect x="390" y="100" width="380" height="52" rx="4" fill="#e5f1ea" stroke="#a9d1b9" />
-            <text x="404" y="121" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#266541">1 Active Signal · ReLU Cutoff</text>
-            <text x="404" y="140" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">Bleed -0.5 clipped to 0.0 false positives · Max err: 0.0 · Leftover: 0.51%</text>
-
-            <rect x="390" y="162" width="380" height="52" rx="4" fill="#f6e7df" stroke="#dfb7a3" />
-            <text x="404" y="183" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#9b4019">2 Active Signals · Overlap Collision</text>
-            <text x="404" y="202" font-family="Source Sans 3, sans-serif" font-size="12" fill="#231c17">Mean readout error jumps to 0.3333 · SAE leftover error quadruples to 2.16%</text>
-
-            <rect x="390" y="224" width="380" height="48" rx="4" fill="#fbf8f2" stroke="#b9a88e" />
-            <text x="404" y="244" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#3a2e26">Feature Graph Boundary (lab06 · Dallas → Texas → Austin)</text>
-            <text x="404" y="261" font-family="Source Sans 3, sans-serif" font-size="12" fill="#5c5046">Small leftover error: 0.9479 faithfulness · Large bypass: drops to 0.5322</text>
-          </svg>
-          <figcaption>
-            <strong>Figure 3 · 120° Packing, Collision Error &amp; Feature Graph Bypass.</strong> Deterministic checks from <code>lab05</code> and <code>lab06</code>. Sparse coding unpacks 1-active mixtures cleanly, but growing leftover reconstruction error drops graph faithfulness from 0.9479 to 0.5322.
-          </figcaption>
+          <img src="assets/mech_interp_big_picture_25d.png" alt="End-to-end overview from outer outputs to inner weight tables across all 12 modules" />
+          <figcaption><strong>Overview Illustration:</strong> End-to-end progression from outer behavior checks (Module 01) through additive lists, causal swaps, sparse dictionaries, safety limits, and direct weight splitting (Module 12).</figcaption>
         </figure>
-
-        <p>
-          <strong>Sparse Autoencoders (SAEs)</strong> unpack crowded vectors into wider sparse lists (Bricken et al., 2023: 512 units &rarr; &gt;4,000 features; Templeton et al., 2024: 34M features on Claude 3 Sonnet). Yet SAEs always leave unreconstructed error, <strong>feature splitting</strong>, and <strong>feature absorption</strong> (<code>arXiv:2501.16496</code>). In Mixture-of-Experts models (<code>Qwen3.6-35B-A3B</code>), Tigges et al. (Nov 2026) found native routed neurons are already sparse. Zeroing the weakest <span class="num">92%</span> per input raises loss by only <span class="num">2.9%</span> (<span class="pill pill-paper">Slide 32</span>).
-        </p>
-        <p>
-          <strong>Transcoders</strong> (Dunefsky et al., 2024) and <strong>Cross-Layer Transcoders (CLTs)</strong> replace MLP blocks with sparse input-to-output feature maps. They power Anthropic's <strong>Attribution Graphs</strong> (March 2025; <code>circuit-tracer</code>), which traced <code>"Dallas" &rarr; "Texas" &rarr; "Austin"</code> in Claude 3.5 Haiku. In <span class="pill pill-lab">lab06</span>, graph faithfulness holds at <span class="num">0.9479</span> when leftover error is small (actual drop <span class="num">2.508</span> vs. predicted <span class="num">2.52</span>). When an unmodeled bypass grows, faithfulness plunges to <span class="num">0.5322</span> (<span class="num">0.4888</span> causal drop share).
-        </p>
-
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 05 &amp; 06</span>
-            <span class="pill pill-limit">boundary_constraint &amp; waiting_or_movement</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>High-dimensional spaces hold exponentially many near-90-degree vectors, ReLU clips negative overlap under sparsity, and transcoders expose linear feature edges.</div>
-            <div class="why-item"><strong>Why it is hard</strong>Fixed layer width forces packing collisions, and making replacement graphs linear requires freezing QK attention routing.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Unmodeled leftover error can carry nearly half the causal effect (0.5322 faithfulness), hiding safety-critical bypass paths.</div>
-            <div class="why-item"><strong>Disproof test</strong>If removing the "Texas" feature inside the original unreplaced model failed to drop "Austin" scores as predicted, the graph edge would be a surrogate artifact.</div>
-          </div>
-        </div>
       </section>
 
-      <!-- SECTION 5 -->
-      <section class="wp-section" id="sec-5">
+      <!-- SECTION 1: MODULE 01 -->
+      <section class="wp-section" id="sec1">
         <div class="sec-kicker">
-          <span>Section 05 · Module 09</span>
-          <span class="pill pill-limit">Limit: feedback_or_delay</span>
+          <span>Section 1 · Module 01</span>
+          <span class="pill pill-limit">Limit: information</span>
+          <span class="pill pill-lab">Lab 01 Verified</span>
         </div>
-        <h2>How Circuits Form During Training — Induction Heads, Modular Addition &amp; Complexity Collapse</h2>
-        <p>
-          External test accuracy often stays flat while inner weights reorganize:
-        </p>
-        <ul>
-          <li><strong>Induction Heads</strong> (Olsson et al., 2022; <span class="pill pill-paper">Slide 21</span>): A Layer-1 head copies token <code>A</code> onto position <code>B</code>. A Layer-2 head matches the next <code>A</code> against that shifted key to copy <code>B</code>. Copying jumps only once both layers link up.</li>
-          <li><strong>Modular Addition (<code>a + b mod p</code>)</strong> (Nanda et al., 2023): A network first memorizes training pairs (100% train, random test). Then it builds a compact <strong>Fourier Multiplication Algorithm</strong> using sine and cosine angles before weight decay prunes memorization weights (<strong>grokking</strong>).</li>
-        </ul>
-        <p>
-          Our check (<span class="pill pill-lab">lab09</span>) verifies every phase on modulus <code>p = 23</code> (529 pairs). A 3-frequency Fourier circuit solves <span class="num">100.0%</span> of all pairs (mean margin <span class="num">1.6894</span>). At Step 10, train accuracy is <span class="num">100.0%</span> while test accuracy sits at <span class="num">5.28%</span> (norm <span class="num">17.983</span>). At Steps 40 and 70, test accuracy lags (<span class="num">9.43%</span>, <span class="num">29.81%</span>), yet internal <strong>restricted Fourier loss</strong> already drops (<span class="num">3.0382 &rarr; 2.0004 &rarr; 0.1798</span>). By Step 120, weight decay cuts norm to <span class="num">0.077</span> and test accuracy snaps to <span class="num">100.0%</span>.
-        </p>
-        <p>
-          <strong>Singular Learning Theory (SLT)</strong> (<code>arXiv:2603.29262</code>; <code>arXiv:2508.15841</code>) models training as minimizing free energy <code>F_n(W) = n L(W) + &lambda;(W) ln n</code>. Delayed generalization occurs when the low-complexity generalizing basin (<code>&lambda; &approx; p/2</code>) beats the high-complexity memorization basin (<code>&lambda; &approx; p^2/2</code>).
-        </p>
+        <h2>Right Answer, Wrong Reason: The 5-Step Evidence Ladder &amp; Raw Score Gaps</h2>
+        <p>A classifier multiplies input pixels or word numbers by stored weights to produce one raw score per answer choice. Then it converts those raw scores into probabilities between <span class="num">0%</span> and <span class="num">100%</span>. Two different weight sets can score almost the same on training data while relying on completely different cues.</p>
+        <p>In our controlled chest-scan check (<span class="pill pill-lab">Lab 01</span>), Model A multiplies the lung pixels. Model B multiplies a hospital corner tag printed on scans from sicker patients. At the home hospital, Model A scores <span class="num">100.0%</span> and Model B scores <span class="num">94.75%</span>. At a new hospital where the tag flips, Model A stays at <span class="num">100.0%</span> while Model B crashes to <span class="num">15.75%</span>.</p>
+        <p>A passive linear readout trained on Model B's inner numbers still detects the lung signal at <span class="num">100.0%</span> accuracy. The lung numbers sit inside Model B, yet Model B ignores them. Only a direct causal edit separates presence from use. Editing the lung numbers flips Model B's answer <span class="num">0.0%</span> of the time. Editing the hospital tag flips it <span class="num">100.0%</span> of the time.</p>
 
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 09</span>
-            <span class="pill pill-limit">feedback_or_delay</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Internal progress measures (restricted Fourier loss, weight norm, RLCT) move steadily during flat test-accuracy plateaus before the compact circuit wins.</div>
-            <div class="why-item"><strong>Why it is hard</strong>Two-layer composition and basin competition delay outer accuracy shifts, and exact RLCT is too costly to compute at large scale.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Training runs that watch only aggregate loss miss emerging capabilities or reward-hacking circuits until they lock in.</div>
-            <div class="why-item"><strong>Disproof test</strong>If removing weight decay or zeroing the 3 Fourier frequencies still snapped mod 23 test accuracy to 100%, our Fourier-cleanup mechanism would be wrong.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6 -->
-      <section class="wp-section" id="sec-6">
-        <div class="sec-kicker">
-          <span>Section 06 · Modules 10 &amp; 11</span>
-          <span class="pill pill-limit">Limit: sample_support &amp; information</span>
-        </div>
-        <h2>Checkpoint Diffs, Local Fact Edits, Contextual Decoding &amp; 2D Circular Geometry</h2>
-        <p>
-          Two early shortcuts break on real models. Direct vocabulary readouts fail on rotated middle layers, and 1D linear readouts collapse cyclic concepts.
-        </p>
         <div class="metric-strip">
           <div class="metric-card">
-            <div class="metric-val">100.0% vs 46.7%</div>
-            <div class="metric-label">Patchscopes contextual decoding vs. rotated Logit Lens (null 30.8%) · <code>lab11</code></div>
+            <div class="metric-val">94.75% → 15.75%</div>
+            <div class="metric-label">Shortcut model accuracy drop from home hospital to new hospital (Lab 01)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">99.2% vs 22.5%</div>
-            <div class="metric-label">2D plane readout vs. 1D line readout on 12 circular months · <code>lab11</code></div>
+            <div class="metric-val">100.0%</div>
+            <div class="metric-label">Passive readout detects lung pixels inside shortcut model (false confidence)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">0.50 vs 0.999</div>
-            <div class="metric-label">Sparse Crosscoder shared vs. chat-only norm ratio (base-only 0.0017) · <code>lab10</code></div>
+            <div class="metric-val">0.0% vs 100.0%</div>
+            <div class="metric-label">Causal answer flip rate on lung edit vs hospital-tag edit (Lab 01)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-val">1.00 vs -0.71</div>
-            <div class="metric-label">ROME multi-step query stuck on France (1.0) vs. updated USA (-0.7071) · <code>lab10</code></div>
+            <div class="metric-val">+0.3808 vs +0.0058</div>
+            <div class="metric-label">Probability shift for +2.0 raw score near 0 vs near 5.0 (Lab 01)</div>
           </div>
         </div>
-        <p>
-          <strong>Patchscopes</strong> (<code>arXiv:2401.06102</code>) pastes a middle-layer vector into a fresh inspection prompt so later layers rotate and decode it. Accuracy rises from <span class="num">46.67%</span> (raw Logit Lens) to <span class="num">100.0%</span> (<span class="pill pill-lab">lab11</span>; null control <span class="num">30.83%</span>). <strong>LatentQA</strong> (<code>arXiv:2412.08686v2</code>), <strong>Activation Oracles</strong> (<code>arXiv:2512.15674v2</code>), and <strong>PatchLens</strong> (<code>arXiv:2611.28487</code>) generalize this to text answers. On geometry, 12 months sit on a <strong>2D circle</strong> (<code>arXiv:2405.14860</code>). A 1D line merges opposite months onto one coordinate (<span class="num">22.5%</span>), while a 2D plane hits <span class="num">99.17%</span> (<span class="pill pill-lab">lab11</span>).
-        </p>
-        <p>
-          To diff Base and Chat checkpoints, <strong>Sparse Crosscoders</strong> (Anthropic, Oct 2024) train one shared dictionary. Decoder norm ratios split shared (<span class="num">0.50</span>), chat-only (<span class="num">0.999</span>), and base-only (<span class="num">0.0017</span>) features (<span class="pill pill-lab">lab10</span>). Single-site fact editing (<strong>ROME</strong>; Meng et al., 2022) flips the exact city prompt to Seattle (<code>cos = 1.0</code>). Yet the multi-step country query stays stuck on France (<code>cos = 1.0</code>, USA <code>-0.7071</code>). Verbatim memorization drops from <span class="num">1.0</span> to <span class="num">0.15</span> on paraphrase (<span class="pill pill-lab">lab10</span>; Kuditipudi et al., 2025).
-        </p>
 
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 10 &amp; 11</span>
-            <span class="pill pill-limit">sample_support &amp; information</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Patchscopes uses the model's own learned rotations, 2D planes preserve circular angles, and Crosscoders align two checkpoints in one basis.</div>
-            <div class="why-item"><strong>Why it is hard</strong>Finite overlapping training data spreads facts across many weights, while compressing high-dimensional states into single words loses structure.</div>
-            <div class="why-item"><strong>Where it breaks</strong>1D readouts erase circular angles (22.5%), local edits fail multi-step consequences, and text decoders can guess from prompt priors.</div>
-            <div class="why-item"><strong>Disproof test</strong>If a 1D readout exceeded 90% on 12 circular months or a rank-1 ROME edit updated the country query to USA (cos &approx; +1.0), our claims would be wrong.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 7 -->
-      <section class="wp-section" id="sec-7">
-        <div class="sec-kicker">
-          <span>Section 07 · Modules 07, 08 &amp; 12</span>
-          <span class="pill pill-limit">Limit: incentive_or_proxy_gap</span>
-        </div>
-        <h2>Steering, 92.44° Monitor Rotation, Weight Splitting &amp; Causal Benchmarks</h2>
-        <p>
-          Active control hits three hard limits. First, pushing inner numbers far outside normal ranges causes off-target drift. In <span class="pill pill-lab">lab07</span>, forcing a feature to 10x max causes <span class="num">2.85</span> drift versus <span class="num">0.30</span> for mild steering (a <span class="num">9.5x</span> jump). Second, <strong>LEACE</strong> linear erasure (Belrose et al., 2023) drops linear classifiers from <span class="num">1.0</span> to <span class="num">0.50</span>. Yet a nonlinear readout still scores <span class="num">1.00</span> (<span class="pill pill-lab">lab07</span>).
-        </p>
-        <p>
-          Third, <strong>Goodhart's Law</strong> breaks frozen safety monitors. <strong>Mechanistic Shaping</strong> (Fel et al., <code>arXiv:2611.07071</code>) separates passive <strong>expression</strong> (<code>v &middot; z</code>) from causal <strong>reliance</strong> (<code>&lt;&nabla;_z s(z), v&gt;^2</code>). In Worked Example E (<span class="pill pill-lab">lab08</span>), two models share identical expression (<span class="num">3.0</span>) with opposite reliance (<span class="num">4.0</span> vs. <span class="num">0.0</span>). When training penalizes a frozen probe, gradient descent turns the signal by <span class="num">92.44°</span> so the detector multiplies it to zero. Frozen accuracy drops from <span class="num">0.985</span> to <span class="num">0.475</span>, while a refitted probe immediately recovers <span class="num">0.985</span> (<span class="pill pill-lab">lab08</span>; Fel et al.: <code>0.98 &rarr; 0.57</code>; Baker et al., 2025).
-        </p>
-
-        <!-- SVG 3: MIB & Probe Rotation Quantitative Chart -->
         <figure class="wp-figure">
-          <svg viewBox="0 0 820 300" role="img" aria-label="Bar charts comparing MIB Track 2 causal swaps and 92.44 degree monitor rotation">
-            <rect x="0" y="0" width="820" height="300" fill="#fbf8f2" />
-            <text x="24" y="28" font-family="Barlow Condensed, sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="1">BENCHMARK &amp; SAFETY REALITY CHECK · MIB TRACK 2 (lab12) &amp; MONITOR ROTATION (lab08)</text>
-            <line x1="24" y1="38" x2="796" y2="38" stroke="#dccfba" stroke-width="1.5" />
+          <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hospital shortcut collapse and causal flip rate chart">
+            <rect width="900" height="300" fill="#fbf8f2" rx="4"/>
+            <text x="24" y="30" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="0.06em">FIGURE 2 · LAB 01: PASSIVE READOUTS MISS THE SHORTCUT; CAUSAL EDITS EXPOSE IT</text>
+            <line x1="24" y1="40" x2="876" y2="40" stroke="#dccfba" stroke-width="1"/>
 
-            <!-- Left Chart: MIB Track 2 IIA -->
-            <text x="30" y="64" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26">A. MIB TRACK 2 CAUSAL SWAP ACCURACY (IIA)</text>
-            <line x1="30" y1="240" x2="385" y2="240" stroke="#3a2e26" stroke-width="1.2" />
+            <!-- Y axis grid -->
+            <line x1="76" y1="240" x2="852" y2="240" stroke="#3a2e26" stroke-width="1.5"/>
+            <line x1="76" y1="195" x2="852" y2="195" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="76" y1="150" x2="852" y2="150" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="76" y1="105" x2="852" y2="105" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="76" y1="60" x2="852" y2="60" stroke="#ebe2d2" stroke-width="1"/>
+            <text x="66" y="244" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">0%</text>
+            <text x="66" y="199" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">25%</text>
+            <text x="66" y="154" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">50%</text>
+            <text x="66" y="109" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">75%</text>
+            <text x="66" y="64" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">100%</text>
 
-            <rect x="55" y="90" width="76" height="150" rx="3" fill="#266541" />
-            <text x="93" y="82" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#266541">1.000</text>
-            <text x="93" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#231c17">Supervised DAS</text>
-            <text x="93" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5c5046">(30.0° recovered)</text>
+            <!-- Bar 1: Home Acc -->
+            <rect x="110" y="69.45" width="96" height="170.55" fill="#3a2e26" rx="3"/>
+            <text x="158" y="62" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#3a2e26">94.75%</text>
+            <text x="158" y="260" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#231c17">Home Hospital</text>
+            <text x="158" y="276" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">Accuracy</text>
 
-            <rect x="168" y="144.75" width="76" height="95.25" rx="3" fill="#b9a88e" />
-            <text x="206" y="137" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#3a2e26">0.635</text>
-            <text x="206" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#231c17">Raw Neurons</text>
-            <text x="206" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5c5046">(coordinate axes)</text>
+            <!-- Bar 2: New Hospital Acc -->
+            <rect x="260" y="211.65" width="96" height="28.35" fill="#9b4019" rx="3"/>
+            <text x="308" y="204" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">15.75%</text>
+            <text x="308" y="260" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#231c17">New Hospital</text>
+            <text x="308" y="276" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">Accuracy Collapse</text>
 
-            <rect x="281" y="155.25" width="76" height="84.75" rx="3" fill="#9b4019" />
-            <text x="319" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">0.565</text>
-            <text x="319" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#231c17">Unsup. SAE</text>
-            <text x="319" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9b4019">(trails raw)</text>
+            <!-- Bar 3: Passive Readout -->
+            <rect x="410" y="60" width="96" height="180" fill="#b9a88e" rx="3"/>
+            <text x="458" y="53" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#5c5046">100.0%</text>
+            <text x="458" y="260" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#231c17">Passive Lung</text>
+            <text x="458" y="276" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">Inner Readout</text>
 
-            <line x1="410" y1="54" x2="410" y2="282" stroke="#dccfba" stroke-width="1.2" stroke-dasharray="4,3" />
+            <!-- Bar 4: Causal Lung Edit -->
+            <rect x="560" y="236" width="96" height="4" fill="#266541" rx="2"/>
+            <text x="608" y="226" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#266541">0.0%</text>
+            <text x="608" y="260" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#231c17">Causal Edit:</text>
+            <text x="608" y="276" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">Lung Pixels</text>
 
-            <!-- Right Chart: Monitor Rotation -->
-            <text x="434" y="64" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" fill="#3a2e26">B. MONITOR ACCURACY UNDER 92.44° TURN</text>
-            <line x1="434" y1="240" x2="790" y2="240" stroke="#3a2e26" stroke-width="1.2" />
-            <line x1="434" y1="165" x2="790" y2="165" stroke="#9b4019" stroke-width="1" stroke-dasharray="4,3" />
-            <text x="788" y="160" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9b4019">Chance (0.50)</text>
-
-            <rect x="458" y="92.25" width="76" height="147.75" rx="3" fill="#3a2e26" />
-            <text x="496" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#3a2e26">0.985</text>
-            <text x="496" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#231c17">Step 0</text>
-            <text x="496" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#5c5046">(initial monitor)</text>
-
-            <rect x="571" y="168.75" width="76" height="71.25" rx="3" fill="#9b4019" />
-            <text x="609" y="160" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#9b4019">0.475</text>
-            <text x="609" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#9b4019">Frozen Step 150</text>
-            <text x="609" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#9b4019">(evaded: 92.44°)</text>
-
-            <rect x="684" y="92.25" width="76" height="147.75" rx="3" fill="#266541" />
-            <text x="722" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#266541">0.985</text>
-            <text x="722" y="258" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="600" fill="#231c17">Refitted Step 150</text>
-            <text x="722" y="273" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#266541">(signal intact)</text>
+            <!-- Bar 5: Causal Tag Edit -->
+            <rect x="710" y="60" width="96" height="180" fill="#9b4019" rx="3"/>
+            <text x="758" y="53" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#9b4019">100.0%</text>
+            <text x="758" y="260" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12.5" font-weight="600" fill="#231c17">Causal Edit:</text>
+            <text x="758" y="276" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="11.5" fill="#5c5046">Hospital Tag</text>
           </svg>
-          <figcaption>
-            <strong>Figure 4 · MIB Causal Benchmark (<code>lab12</code>) &amp; Monitor Rotation (<code>lab08</code>).</strong> Left: Supervised DAS (1.000) beats raw neurons (0.635) and unsupervised SAEs (0.565) on causal swaps (Mueller et al., ICML 2025). Right: Training against a frozen monitor turns the signal 92.44° so the fixed detector multiplies it to zero (0.475), while a refitted monitor recovers 0.985.
-          </figcaption>
+          <figcaption><strong>Figure 2 · Shortcut Exposure (Lab 01):</strong> All five bars measure the exact same shortcut model (Model B). Only causal edits expose that the tag drives 100.0% of answer flips while lung pixels drive 0.0%.</figcaption>
         </figure>
 
-        <p>
-          <strong>Stochastic Parameter Decomposition (SPD)</strong> (<code>arXiv:2506.20790</code>) and <strong>Targeted Parameter Decomposition (tPD)</strong> (<code>arXiv:2607.13047</code>) split weight matrices directly into rank-1 parts summing exactly to <code>W</code>. Published tPD extracts a target submodel in <span class="num">~7%</span> of full-PD compute (<span class="pill pill-paper">Module 12</span>). In <span class="pill pill-lab">lab12</span>, rank-1 decomposition hits <span class="num">0.0</span> weight error and extracts a target submodel at <span class="num">37.5%</span> compute (<code>MSE = 0.0</code>). It also zeroes a memorized output (<code>2.0 &rarr; 0.0</code>) with <span class="num">0.0</span> target drift. On <strong>MIB</strong> (<code>arXiv:2504.13151</code>), supervised DAS (<span class="num">1.000</span>) beats raw neurons (<span class="num">0.635</span>) and unsupervised SAEs (<span class="num">0.565</span>) (<span class="pill pill-lab">lab12</span>).
-        </p>
-
-        <div class="why-box">
-          <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 07, 08 &amp; 12</span>
-            <span class="pill pill-limit">incentive_or_proxy_gap</span>
-          </div>
-          <div class="why-grid">
-            <div class="why-item"><strong>Why it works</strong>Reliance penalties target output slopes directly, SPD/tPD split actual weights with 0.0 error, and MIB tests causal swaps directly.</div>
-            <div class="why-item"><strong>Why it is hard</strong>High-dimensional layers give gradient descent thousands of 90-degree directions to evade a frozen monitor (92.44°), while single-input scores vary widely.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Optimizing any cheap stand-in score (frozen probes, linear erasure, SAE MSE) lets the model satisfy the score while keeping the hidden rule.</div>
-            <div class="why-item"><strong>Disproof test</strong>If a freshly refitted probe also fell to chance (~0.50) after training against a frozen probe, the concept would truly be erased rather than rotated.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 8 -->
-      <section class="wp-section" id="sec-8">
-        <div class="sec-kicker">
-          <span>Section 08</span>
-          <span class="pill pill-limit">All 6 Fundamental Limits · 48 Verified Topics</span>
-        </div>
-        <h2>Complete 12-Module Matrix, 48-Topic Map &amp; Open Research Agenda</h2>
-
-        <figure class="wp-figure">
-          <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of the four active 2025-2026 research areas: training dynamics, checkpoint diffing, contextual decoding and 2D geometry, and weight-space splitting with MIB benchmarks." />
-          <figcaption>
-            <strong>Figure 5 · Four Active Research Areas (2025–2026).</strong> How current work connects sparse feature graphs to training dynamics (SLT), contextual decoding (Patchscopes and Activation Oracles), weight-matrix splitting (SPD/tPD), and causal benchmarks (MIB).
-          </figcaption>
-        </figure>
+        <h3>Why Raw Score Gaps Beat Probabilities</h3>
+        <p>Raw output scores before probability conversion add linearly. Probabilities flatten near <span class="num">0%</span> and <span class="num">100%</span>. Adding <span class="num">+2.0</span> near <span class="num">0</span> shifts probability by <span class="num">+0.3808</span>. Adding <span class="num">+2.0</span> near <span class="num">5.0</span> shifts it by only <span class="num">+0.0058</span> (<span class="pill pill-lab">Lab 01</span>).</p>
+        <p>Researchers track the <strong>raw score gap</strong>: right-word score minus wrong-word score. Consider the <strong>name-picking test</strong>: <em>"When Mary and John went to the store, John gave a drink to ___"</em> → <em>"Mary"</em>. A gap of <span class="num">3.0</span> equals <span class="num">95.26%</span> probability (<span class="pill pill-lab">Lab 01</span>). Between clean (<span class="num">+3.90</span>) and altered (<span class="num">-3.97</span>), the full gap is <span class="num">7.87</span>.</p>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Mod</th>
-                <th>Module Title</th>
-                <th>Primary Limit</th>
-                <th>Core Operation</th>
-                <th>Verified Result (Lab / Paper)</th>
-              </tr>
+              <tr><th>Step</th><th>Evidence Method</th><th>What It Measures</th><th>What It Cannot Prove</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="num">01</td>
-                <td>Evidence Ladder &amp; Shortcut Learning</td>
-                <td><code>information</code></td>
-                <td>Causal cue swap; Raw score gap</td>
-                <td><span class="pill pill-lab">Lab</span> New-hospital <code>15.75%</code>; passive readout <code>100%</code>; IOI gap <code>7.87</code></td>
-              </tr>
-              <tr>
-                <td class="num">02</td>
-                <td>Additive Layer Lists &amp; QK/OV Routing</td>
-                <td><code>information</code> <em>(+movement)</em></td>
-                <td>Additive list; QK/OV; Frozen-LN DLA</td>
-                <td><span class="pill pill-lab">Lab</span> QK gap 2 &rarr; <code>0.8808</code>; DLA err <code>0.0</code>; Head 8.6 DLA <code>0.0</code></td>
-              </tr>
-              <tr>
-                <td class="num">03</td>
-                <td>Paired Inner Swaps &amp; Causal Rules</td>
-                <td><code>feedback_or_delay</code></td>
-                <td>Paired swaps; AtP limit; DAS</td>
-                <td><span class="pill pill-lab">Lab</span> Head 9.9 <code>R=0.2226</code>; AtP err <code>0.8534</code>; DAS IIA <code>1.0</code></td>
-              </tr>
-              <tr>
-                <td class="num">04</td>
-                <td>IOI Circuit, Self-Repair &amp; Circuit Tests</td>
-                <td><code>boundary_constraint</code> <em>(+feedback)</em></td>
-                <td>Backup self-repair; Path swaps; F/C/M</td>
-                <td><span class="pill pill-lab">Lab</span> Head 9.6 <code>-0.0299</code> vs path <code>0.305</code>; backup gap <code>3.40</code></td>
-              </tr>
-              <tr>
-                <td class="num">05</td>
-                <td>120° Packing &amp; Sparse Dictionaries</td>
-                <td><code>boundary_constraint</code></td>
-                <td>120° packing; ReLU; SAEs; MoE units</td>
-                <td><span class="pill pill-lab">Lab</span> 1-active <code>0.0</code> vs 2-active <code>0.3333</code>; <span class="pill pill-paper">Paper</span> MoE 92% zero +2.9% loss</td>
-              </tr>
-              <tr>
-                <td class="num">06</td>
-                <td>Transcoders &amp; Feature Graphs</td>
-                <td><code>waiting_or_movement</code></td>
-                <td>Sparse MLP maps; Feature graphs</td>
-                <td><span class="pill pill-lab">Lab</span> Low error <code>0.9479</code> vs high bypass <code>0.5322</code></td>
-              </tr>
-              <tr>
-                <td class="num">07</td>
-                <td>Steering, Erasure &amp; Reliance Shaping</td>
-                <td><code>incentive_or_proxy_gap</code></td>
-                <td>Vector steering; LEACE; Reliance loss</td>
-                <td><span class="pill pill-lab">Lab</span> 10x drift <code>2.85</code> (<code>9.5x</code>); LEACE lin <code>0.50</code> vs nonlin <code>1.00</code></td>
-              </tr>
-              <tr>
-                <td class="num">08</td>
-                <td>Probe Monitors, Reliance &amp; Safety Limits</td>
-                <td><code>incentive_or_proxy_gap</code></td>
-                <td>Expression vs. reliance; 92.44° turn</td>
-                <td><span class="pill pill-lab">Lab</span> Frozen <code>0.985 &rarr; 0.475</code>; refitted <code>0.985</code></td>
-              </tr>
-              <tr>
-                <td class="num">09</td>
-                <td>Induction Heads, Grokking &amp; SLT</td>
-                <td><code>feedback_or_delay</code></td>
-                <td>2-layer copy; Fourier addition; RLCT</td>
-                <td><span class="pill pill-lab">Lab</span> <code>mod 23</code> <code>100%</code>; norm <code>17.98 &rarr; 0.08</code>; Fourier loss <code>3.04 &rarr; 0.05</code></td>
-              </tr>
-              <tr>
-                <td class="num">10</td>
-                <td>Checkpoint Diffs, Fact Edits &amp; Unlearning</td>
-                <td><code>sample_support</code></td>
-                <td>Sparse Crosscoders; ROME; Paraphrase</td>
-                <td><span class="pill pill-lab">Lab</span> Shared <code>0.50</code> vs chat-only <code>0.999</code>; ROME multi-step France <code>1.0</code></td>
-              </tr>
-              <tr>
-                <td class="num">11</td>
-                <td>Contextual Decoding &amp; 2D Geometry</td>
-                <td><code>information</code></td>
-                <td>Patchscopes; Text decoders; 2D circles</td>
-                <td><span class="pill pill-lab">Lab</span> Patchscopes <code>100%</code> vs rotated lens <code>46.7%</code>; 2D <code>99.2%</code> vs 1D <code>22.5%</code></td>
-              </tr>
-              <tr>
-                <td class="num">12</td>
-                <td>Weight Splitting &amp; MIB Benchmarks</td>
-                <td><code>incentive_or_proxy_gap</code></td>
-                <td>SPD/tPD; MIB Track 2; Variance bars</td>
-                <td><span class="pill pill-paper">Paper</span> tPD <code>~7%</code> FLOPs; <span class="pill pill-lab">Lab</span> <code>0.0</code> err; DAS <code>1.0</code> vs raw <code>0.635</code> vs SAE <code>0.565</code></td>
-              </tr>
+              <tr><td><strong>1</strong></td><td>Outer Behavior</td><td>Output accuracy on test sets</td><td>Whether the inner rule is genuine or a fragile shortcut</td></tr>
+              <tr><td><strong>2</strong></td><td>Input Highlights</td><td>Which input words have large local slopes</td><td>How inner layers combine or route those words</td></tr>
+              <tr><td><strong>3</strong></td><td>Inner Readouts</td><td>Whether a concept can be read from inner numbers</td><td>Whether later layers actually use that concept</td></tr>
+              <tr><td><strong>4</strong></td><td>Sparse Feature Lists</td><td>Unpacked directions active on an input</td><td>That those features drive the output without bypasses</td></tr>
+              <tr><td><strong>5</strong></td><td>Causal Swaps &amp; Disproof</td><td>Controlled swaps and path edits inside the run</td><td>Valid only inside the tested input family</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>48-Topic Research Map (4 Topics per Module)</h3>
-        <div class="subtopic-grid">
-          <div class="subtopic-card">
-            <h4>1. Foundations &amp; Causal Swaps (Mod 01–04 · 16 Topics)</h4>
-            Shortcut learning, 5-step ladder, raw score gaps, disproof tests; additive layer lists &amp; frozen LayerNorm, QK/OV factorization, multi-head routing, early readouts; paired inner swaps, AtP limits, frozen-path swaps, causal abstraction &amp; DAS; IOI circuit roles, backup self-repair, Faithfulness/Completeness/Minimality, automated search.
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Module 01</span>
+            <span class="pill pill-limit">Fundamental Limit: information</span>
           </div>
-          <div class="subtopic-card">
-            <h4>2. Packed Features, Graphs &amp; Training (Mod 05–06, 09 · 12 Topics)</h4>
-            Linear direction limits, 120° packing geometry, ReLU/TopK/JumpReLU SAEs, native MoE sparsity; sparse MLP transcoders, sparse feature circuits, multi-step feature graphs, cross-layer tracking; induction transitions, modular Fourier addition, SLT complexity collapse (<code>arXiv:2603.29262</code>), delayed pretraining transitions (<code>arXiv:2508.15841</code>).
-          </div>
-          <div class="subtopic-card">
-            <h4>3. Control, Safety, Diffing &amp; Decoding (Mod 07–08, 10–11 · 16 Topics)</h4>
-            Vector steering, feature clamping, ROME/LEACE, reliance shaping; linear safety monitors, expression vs. reliance, 92.44° monitor rotation, Chain-of-Thought hiding; Sparse Crosscoder diffing, ROME multi-step failure, verbatim memorization, shallow unlearning; Patchscopes (<code>arXiv:2401.06102</code>), LatentQA/Activation Oracles, 2D circles, browser PatchLens (<code>arXiv:2611.28487</code>).
-          </div>
-          <div class="subtopic-card">
-            <h4>4. Weight Splitting &amp; Benchmarks (Mod 12 · 4 Topics)</h4>
-            Attribution &amp; Stochastic Parameter Decomposition (<code>arXiv:2506.20790</code>), Targeted Parameter Decomposition at ~7% FLOPs (<code>arXiv:2607.13047</code>), MIB circuit &amp; causal swap benchmarks where DAS beats SAEs (<code>arXiv:2504.13151</code>), and SAEBench plus cross-input variance analysis (<code>arXiv:2510.00845v4</code>).
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Works</strong>Editing one input cue while holding others fixed isolates which signal later weights multiply. Raw score gaps stay linear before probability conversion flattens them.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If editing the lung feature flipped Model B's output (&gt; 0%) and editing the tag caused 0% flips, our shortcut diagnosis would be wrong.</div>
           </div>
         </div>
+      </section>
 
-        <h3>Open Research Agenda (2026–2028)</h3>
-        <ol>
-          <li><strong>Report Leftover Error &amp; Variance:</strong> Pair every feature graph and circuit claim with its unexplained residual share and cross-input variance bars (<code>arXiv:2510.00845v4</code>).</li>
-          <li><strong>Isolate Audit Monitors From Gradients:</strong> Keep held-out safety monitors outside training losses, and refit monitors after every training run to catch signal rotation.</li>
-          <li><strong>Scale Weight-Space Decomposition:</strong> Extend Targeted Parameter Decomposition (~7% FLOPs on narrow tasks) to large Mixture-of-Experts and reasoning models with zero proxy error.</li>
-          <li><strong>Verify Text Decoders With Causal Swaps:</strong> Pair LatentQA and Activation Oracles with automated swap checks so fluent text cannot mask prompt-prior guesses.</li>
-        </ol>
+      <!-- SECTION 2: MODULE 02 -->
+      <section class="wp-section" id="sec2">
+        <div class="sec-kicker">
+          <span>Section 2 · Module 02</span>
+          <span class="pill pill-limit">Limits: information + waiting_or_movement</span>
+          <span class="pill pill-lab">Lab 02 Verified</span>
+        </div>
+        <h2>Running Number Lists, Attention Routing &amp; Direct Score Sums</h2>
+        <p>A language model keeps one running list of numbers per word from Layer 1 to the last layer. Each layer reads that list, computes an update, and <strong>adds</strong> it without erasing earlier values.</p>
+
+        <div class="formula-box">
+          <div class="formula-line">final_list = start_list + sum(attention_updates) + sum(per_word_block_updates)</div>
+          <p class="formula-key"><strong>Plain meaning:</strong> <code>start_list</code> is the word's 768 starting numbers. <code>attention_updates</code> are vectors copied from earlier words. <code>per_word_block_updates</code> come from each per-word block.</p>
+        </div>
+
+        <p>Attention heads are the only parts that move numbers across words. Each head runs two multiplications (Elhage et al., 2021): <strong>which earlier word to read</strong>, and <strong>what numbers to copy</strong>. In Worked Example B (<span class="pill pill-lab">Lab 02</span>), a 2-point advantage for <em>"Mary"</em> sends <span class="num">88.1%</span> weight to <em>"Mary"</em> and <span class="num">11.9%</span> to <em>"John"</em>.</p>
+        <p>Applying the final word table to an earlier layer gives an <strong>early word-table readout</strong>. Measuring each head's push on <em>"Mary minus John"</em> gives <strong>direct score accounting</strong>. In <span class="pill pill-lab">Lab 02</span>, uncalibrated early readout spikes to <span class="num">2.6883</span> at Layer 9 before dropping to <span class="num">0.4226</span> at Layer 11. Layer 9's spread is only <span class="num">0.4744×</span> the final spread, so re-scaling inflates it. Freezing the final re-scaling factor gives <span class="num">0.0</span> sum error. Head <span class="num">9.9</span> adds <span class="num">+0.8435</span>, Head <span class="num">10.7</span> subtracts <span class="num">-0.7863</span>, and Head <span class="num">8.6</span> scores <span class="num">0.0</span> directly.</p>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Field-Wide Synthesis</span>
-            <span class="pill pill-limit">All 6 Fundamental Limits</span>
+            <span class="why-box-title">First-Principles Check · Module 02</span>
+            <span class="pill pill-limit">Limits: information &amp; waiting_or_movement</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why the field works</strong>Trained networks build compact geometric and math structures (QK/OV routing, 120° packing, Fourier addition, rank-1 weight pieces) that respond predictably to controlled swaps.</div>
-            <div class="why-item"><strong>Why it is hard</strong>All six limits act together: missing causal signals, cross-layer routing, nonlinear backup feedback, overlapping data, fixed layer width, and proxy gaps.</div>
-            <div class="why-item"><strong>Where it breaks</strong>Passive readouts create false confidence that collapses under distribution shift, backup self-repair, or training pressure.</div>
-            <div class="why-item"><strong>Disproof test</strong>If outer tests alone reliably caught hidden shortcuts without reading inner numbers—or unsupervised SAEs beat supervised DAS on MIB—our thesis would be wrong.</div>
+            <div class="why-item"><strong>Why It Breaks</strong>Direct score accounting sees only what adds to the final list. It gives 0.0 credit to Head 8.6, even though Head 8.6 tells Head 9.9 to avoid the repeated name.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If zeroing Head 8.6 left Head 9.9's attention weights and the final score gap unchanged, our indirect-routing claim would be wrong.</div>
           </div>
         </div>
+      </section>
 
-        <footer class="wp-footer">
-          <div>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers (<code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code>)</div>
-          <div>Source Markdown: <code>whitepaper/mechanistic-interpretability-big-picture-whitepaper.md</code></div>
-        </footer>
+      <!-- SECTION 3: MODULES 03 & 04 -->
+      <section class="wp-section" id="sec3">
+        <div class="sec-kicker">
+          <span>Section 3 · Modules 03 &amp; 04</span>
+          <span class="pill pill-limit">Limits: feedback_or_delay + boundary_constraint</span>
+          <span class="pill pill-lab">Labs 03 &amp; 04 Verified</span>
+        </div>
+        <h2>Paired Inner Swaps, Backup Self-Repair &amp; Three Circuit Tests</h2>
+        <p>To test cause directly, we pair two sentences differing by one name. We run the altered sentence, pause at one layer and word position, and paste in the clean run's numbers. This <strong>paired inner swap</strong> keeps numbers inside normal ranges.</p>
+
+        <div class="formula-box">
+          <div class="formula-line">restored_share = (swapped_gap - altered_gap) / (clean_gap - altered_gap)</div>
+          <p class="formula-key"><strong>Plain meaning:</strong> <code>clean_gap</code> (+3.90) and <code>altered_gap</code> (-3.97) are the raw score gaps on the two sentences; <code>swapped_gap</code> is the gap after pasting one clean layer slice into the altered run.</p>
+        </div>
+
+        <p>In <span class="pill pill-lab">Lab 03</span>, exact swapping reproduces Head <span class="num">9.9</span>'s <span class="num">22.26%</span> (<span class="num">0.2226</span>) recovery and tracks the signal moving from the repeated name (Layer 5, <span class="num">100.0%</span>) to the last word (Layer 9, <span class="num">100.0%</span>). Swapping Head <span class="num">0.1</span> at the last word gives <span class="num">0.0%</span> because it acts earlier. A faster <strong>fast straight-line slope guess</strong> misses sharp probability jumps by <span class="num">85.34%</span> error (predicting only <span class="num">14.66%</span>). On two-digit addition (<span class="num">17 + 25</span> with carry swapped to <span class="num">0</span>, outputting <span class="num">32</span> across <span class="num">18</span> valid pairs), an aligned rotated-direction swap hits <span class="num">100.0%</span> match rate versus <span class="num">33.33%</span> misaligned.</p>
+
+        <h3>Module 04: Backup Self-Repair &amp; Faithfulness / Completeness / Minimality</h3>
+        <p>Even exact single-site swaps can hide active parts. In <span class="pill pill-lab">Lab 04</span>, Head <span class="num">9.6</span> has a <span class="num">+2.40</span> direct score swing, yet total swapping drops to <span class="num">-2.99%</span> (<span class="num">-0.0299</span>). Later backup heads and re-scaling steps increase their output to cancel the removal—called <strong>backup self-repair</strong>. Holding later paths fixed (a <strong>frozen-path inner swap</strong>) exposes Head <span class="num">9.6</span>'s true causal share of <span class="num">+30.5%</span> (<span class="num">0.305</span>).</p>
+        <p>Therefore, Wang et al. (2022) require three circuit tests: <strong>Faithfulness</strong> (the subset works alone), <strong>Completeness</strong> (subset removals match the full model, catching backups), and <strong>Minimality</strong> (no unused parts). Dropping Backup Head B still passes Faithfulness (<span class="num">100%</span>) but fails Completeness by <span class="num">3.40</span> score points. Repeating both names cuts the score margin by <span class="num">65.59%</span> (<span class="pill pill-lab">Lab 04</span>).</p>
+
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Modules 03–04</span>
+            <span class="pill pill-limit">Limits: feedback_or_delay &amp; boundary_constraint</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Works</strong>Paired swaps stay inside normal ranges. Freezing later paths blocks backup heads from canceling the edit.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If freezing later paths left Head 9.6 near 0.0% instead of rising from -2.99% to +30.5%, backup compensation would not explain its flat total swap score.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: MODULES 05 & 06 -->
+      <section class="wp-section" id="sec4">
+        <div class="sec-kicker">
+          <span>Section 4 · Modules 05 &amp; 06</span>
+          <span class="pill pill-limit">Limits: boundary_constraint + waiting_or_movement</span>
+          <span class="pill pill-lab">Labs 05 &amp; 06 Verified</span>
+        </div>
+        <h2>Wide-Angle Direction Packing (120°), Sparse Dictionaries &amp; Feature Graphs</h2>
+        <p>You can fit at most <span class="num">768</span> exact 90-degree directions in a <span class="num">768</span>-number layer. To track more concepts, models pack rarely co-occurring directions at angles wider than <span class="num">90°</span>. In <span class="pill pill-lab">Lab 05</span>, placing <span class="num">3</span> directions in <span class="num">2</span> coordinates at <span class="num">120°</span> creates <span class="num">-0.5</span> negative bleed. A <strong>zero-negative cutoff</strong> clips that bleed to <span class="num">0.0</span> error when one signal fires. When two signals fire together, collision error jumps to <span class="num">0.3333</span> (and <span class="num">60°</span> overlap inflates readout to <span class="num">1.50</span>).</p>
+        <p>A <strong>sparse feature dictionary</strong> unpacks crowded directions by encoding each layer into a wider sparse list. In <span class="pill pill-lab">Lab 05</span>, sparse coding recovers <span class="num">100.0%</span> of active features yet leaves nonzero <strong>unexplained leftover error</strong> that quadruples from <span class="num">0.51%</span> to <span class="num">2.16%</span> on collisions. On routed expert models (<span class="pill pill-paper">Published Paper</span>, Tigges et al., Nov 2026), zeroing the weakest <span class="num">92%</span> of units per input raises prediction loss by only <span class="num">2.9%</span>.</p>
+        <p>To trace across layers, <strong>sparse input-to-output feature maps</strong> replace per-word calculation blocks with readable feature edges. In <span class="pill pill-lab">Lab 06</span>, tracing <code>Dallas → Texas (+1.10) → Austin</code> predicts a <span class="num">2.52</span> drop versus <span class="num">2.508</span> actual causal removal (<span class="num">94.79%</span> faithfulness) when leftover error is small. When an unmodeled residual bypass grows, faithfulness falls to <span class="num">53.22%</span> (<span class="num">48.88%</span> causal drop share).</p>
+
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Modules 05–06</span>
+            <span class="pill pill-limit">Limits: boundary_constraint &amp; waiting_or_movement</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Breaks</strong>Fixed layer width forces overlap collisions. Unmodeled residual bypasses can carry nearly half the causal effect (53.22% faithfulness).</div>
+            <div class="why-item"><strong>Disproof Test</strong>If removing "Texas" inside the original unreplaced model failed to drop "Austin"'s raw score as predicted, the graph edge would be a surrogate artifact.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: MODULE 09 -->
+      <section class="wp-section" id="sec5">
+        <div class="sec-kicker">
+          <span>Section 5 · Module 09</span>
+          <span class="pill pill-limit">Limit: feedback_or_delay</span>
+          <span class="pill pill-lab">Lab 09 Verified</span>
+        </div>
+        <h2>How Circuits Form During Training: Copying Heads &amp; Delayed Generalization</h2>
+        <p>Outer test accuracy often stays flat while inner weights reorganize. In two-layer copying heads (Olsson et al., 2022), Layer 1 copies word <code>A</code> onto position <code>B</code>, and Layer 2 matches a later <code>A</code> to copy <code>B</code> forward. In clock-arithmetic addition (<code>a + b mod 23</code>, <span class="num">529</span> pairs; Nanda et al., 2023), a small model first memorizes training pairs, then jumps suddenly to <span class="num">100.0%</span> test accuracy.</p>
+        <p>Under <strong>weight decay</strong> (a penalty on large squared weights), keeping a huge lookup table is expensive. The model slowly builds a compact 3-frequency <strong>sine-and-cosine circle addition circuit</strong> (<span class="num">100.0%</span> accuracy, mean margin <span class="num">1.6894</span>). In <span class="pill pill-lab">Lab 09</span>, train accuracy hits <span class="num">100.0%</span> by Step 10 while test accuracy sits at <span class="num">5.28%</span>. Yet internal circle-circuit loss drops steadily from <span class="num">3.0382 → 2.0004 → 0.1798</span>. Once weight decay shrinks memorization weight size from <span class="num">17.983</span> to <span class="num">0.077</span>, test accuracy snaps to <span class="num">100.0%</span>.</p>
+
+        <figure class="wp-figure">
+          <svg viewBox="0 0 900 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delayed test accuracy jump during modular addition training">
+            <rect width="900" height="310" fill="#fbf8f2" rx="4"/>
+            <text x="24" y="30" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="0.06em">FIGURE 3 · LAB 09 (MOD 23): INTERNAL CIRCUIT LOSS DROPS LONG BEFORE TEST ACCURACY JUMPS</text>
+            <line x1="24" y1="40" x2="876" y2="40" stroke="#dccfba" stroke-width="1"/>
+
+            <!-- Legend -->
+            <rect x="28" y="48" width="14" height="4" fill="#266541"/>
+            <text x="48" y="54" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#266541">Test Accuracy (%)</text>
+            <rect x="180" y="48" width="14" height="4" fill="#9b4019"/>
+            <text x="200" y="54" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#9b4019">Circle-Circuit Loss (3.04 → 0.05)</text>
+            <rect x="420" y="48" width="14" height="4" fill="#3a2e26"/>
+            <text x="440" y="54" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="600" fill="#3a2e26">Memorization Weight Size (17.98 → 0.08)</text>
+
+            <!-- Plot area: x=90..830, y=75..245 -->
+            <line x1="90" y1="245" x2="830" y2="245" stroke="#3a2e26" stroke-width="1.5"/>
+            <line x1="90" y1="202.5" x2="830" y2="202.5" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="90" y1="160" x2="830" y2="160" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="90" y1="117.5" x2="830" y2="117.5" stroke="#ebe2d2" stroke-width="1"/>
+            <line x1="90" y1="75" x2="830" y2="75" stroke="#ebe2d2" stroke-width="1"/>
+
+            <text x="80" y="249" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">0%</text>
+            <text x="80" y="164" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">50%</text>
+            <text x="80" y="79" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#5c5046">100%</text>
+
+            <!-- X labels: Step 10 (140), Step 40 (360), Step 70 (580), Step 120 (800) -->
+            <text x="140" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#3a2e26">Step 10</text>
+            <text x="360" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#3a2e26">Step 40</text>
+            <text x="580" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#3a2e26">Step 70</text>
+            <text x="800" y="266" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" fill="#3a2e26">Step 120</text>
+            <text x="470" y="290" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5c5046">Training Step (Train Accuracy Already 100.0% at Step 10)</text>
+
+            <!-- Test accuracy line: 5.28% (236), 9.43% (229), 29.81% (194), 100% (75) -->
+            <polyline points="140,236 360,229 580,194 800,75" fill="none" stroke="#266541" stroke-width="3"/>
+            <circle cx="140" cy="236" r="5" fill="#266541"/>
+            <text x="140" y="226" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">5.28%</text>
+            <circle cx="360" cy="229" r="5" fill="#266541"/>
+            <text x="360" y="218" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">9.43%</text>
+            <circle cx="580" cy="194" r="5" fill="#266541"/>
+            <text x="580" y="182" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">29.81%</text>
+            <circle cx="800" cy="75" r="5" fill="#266541"/>
+            <text x="800" y="66" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#266541">100.0%</text>
+
+            <!-- Circle-circuit loss normalized to 0..3.1 -> y=245..75: 3.038 (78), 2.000 (135), 0.180 (235), 0.055 (242) -->
+            <polyline points="140,78 360,135 580,235 800,242" fill="none" stroke="#9b4019" stroke-width="2.6" stroke-dasharray="6 4"/>
+            <circle cx="140" cy="78" r="4.5" fill="#9b4019"/>
+            <text x="165" y="76" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#9b4019">loss 3.04</text>
+            <circle cx="360" cy="135" r="4.5" fill="#9b4019"/>
+            <text x="382" y="132" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#9b4019">loss 2.00</text>
+            <circle cx="580" cy="235" r="4.5" fill="#9b4019"/>
+            <text x="580" y="224" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#9b4019">loss 0.18</text>
+            <circle cx="800" cy="242" r="4.5" fill="#9b4019"/>
+            <text x="770" y="233" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#9b4019">loss 0.05</text>
+
+            <!-- Mem norm line: Step 10 (17.98 -> y=82) to Step 120 (0.08 -> y=244) -->
+            <line x1="140" y1="88" x2="800" y2="244" stroke="#3a2e26" stroke-width="1.6" stroke-dasharray="2 4"/>
+            <text x="470" y="162" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#3a2e26">Mem norm: 17.98 → 0.08</text>
+          </svg>
+          <figcaption><strong>Figure 3 · Delayed Generalization (Lab 09):</strong> While outer test accuracy stalls near 5%–9% through Step 40, internal circle-circuit loss drops sharply first, followed by weight-decay cleanup.</figcaption>
+        </figure>
+
+        <div class="formula-box">
+          <div class="formula-line">free_energy = dataset_size * training_error + basin_complexity * ln(dataset_size)</div>
+          <p class="formula-key"><strong>Plain meaning:</strong> <code>training_error</code> is average prediction loss; <code>basin_complexity</code> is effective weight complexity; delayed generalization occurs when the compact rule (<code>p/2</code>) beats memorization (<code>p²/2</code>).</p>
+        </div>
+
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Module 09</span>
+            <span class="pill pill-limit">Fundamental Limit: feedback_or_delay</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Works</strong>Internal progress measures (circle-circuit loss, memorization weight size) move steadily during flat test-accuracy plateaus.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If removing weight decay or zeroing the 3 circle frequencies still produced 100% test accuracy on mod 23, our circle-cleanup mechanism would be wrong.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: MODULES 10 & 11 -->
+      <section class="wp-section" id="sec6">
+        <div class="sec-kicker">
+          <span>Section 6 · Modules 10 &amp; 11</span>
+          <span class="pill pill-limit">Limits: sample_support + information</span>
+          <span class="pill pill-lab">Labs 10 &amp; 11 Verified</span>
+        </div>
+        <h2>Comparing Two Models, Fact Edits, Context Decoding &amp; 2D Circles</h2>
+        <p>To measure what chat tuning changed relative to a base model, a <strong>shared two-model feature dictionary</strong> (Anthropic, Oct 2024) trains one sparse dictionary on paired Base and Chat layer numbers. In <span class="pill pill-lab">Lab 10</span>, output weight ratios cleanly separate shared features (<span class="num">0.5000</span>, <span class="num">0.5003</span>), chat-only features (<span class="num">0.9990</span>), and base-only features (<span class="num">0.0017</span>).</p>
+        <p>By contrast, a <strong>single-layer weight edit</strong> (Meng et al., 2022) flipping <em>"The Eiffel Tower is in..."</em> from Paris to Seattle updates the exact city prompt (<span class="num">+1.0</span> match) while leaving the two-step country question stuck on France (<span class="num">+1.0</span>, USA <span class="num">-0.7071</span>). Likewise, verbatim memorization drops from <span class="num">1.00</span> to <span class="num">0.15</span> on paraphrase (<span class="pill pill-lab">Lab 10</span>).</p>
+        <p>In <span class="pill pill-lab">Lab 11</span>, middle layers store numbers in rotated coordinate frames. Raw early word-table readout drops to <span class="num">46.67%</span> accuracy. <strong>Model-assisted context decoding</strong> (Ghandeharioun et al., 2024) pastes the middle-layer list into a fresh prompt so later layers rotate and decode it, recovering <span class="num">100.0%</span> accuracy versus <span class="num">30.83%</span> on a random-vector control. Meanwhile, periodic concepts like 12 months sit on <strong>2D circles</strong> (Engels et al., 2024). Projecting a circle onto 1 line maps opposite months onto the same spot (<span class="num">22.5%</span> accuracy), whereas a 2D plane readout reaches <span class="num">99.17%</span>.</p>
+
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Modules 10–11</span>
+            <span class="pill pill-limit">Limits: sample_support &amp; information</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Breaks</strong>Overlapping training data spreads facts across many weights, breaking local edits. 1D readouts erase circular angles.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If a 1D readout exceeded 90% on 12 circular months, or a single-layer edit updated the country answer to USA (+1.0), our claims would be wrong.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: MODULES 07, 08 & 12 -->
+      <section class="wp-section" id="sec7">
+        <div class="sec-kicker">
+          <span>Section 7 · Modules 07, 08 &amp; 12</span>
+          <span class="pill pill-limit">Limit: incentive_or_proxy_gap</span>
+          <span class="pill pill-lab">Labs 07, 08 &amp; 12 Verified</span>
+        </div>
+        <h2>Steering Drift, 92.44° Monitor Rotation, Weight Splitting &amp; Swap Benchmarks</h2>
+        <p>Adding a fixed direction vector to a layer at run time shifts outputs without retraining. In <span class="pill pill-lab">Lab 07</span>, forcing a feature to <span class="num">10×</span> max causes <span class="num">2.85</span> off-target drift—<span class="num">9.5×</span> worse than mild steering (<span class="num">0.30</span>). <strong>Linear correlation erasure</strong> (Belrose et al., 2023) drops linear classifiers to <span class="num">50.0%</span> chance, yet a nonlinear readout still scores <span class="num">100.0%</span>. Training-time <strong>reliance shaping</strong> targets output slopes directly, cutting reliance from <span class="num">4.0</span> to <span class="num">0.0</span> while keeping concept expression at <span class="num">3.0</span>.</p>
+        <p>In <span class="pill pill-lab">Lab 08</span>, Worked Example E confirms identical concept presence (<span class="num">3.0</span>) hides opposite output reliance (<span class="num">4.0</span> vs <span class="num">0.0</span>). Putting a <strong>frozen linear monitor</strong> inside a training penalty triggers Goodhart evasion. Over <span class="num">150</span> steps, gradient descent rotates the concept <span class="num">92.44°</span> so the fixed monitor multiplies it to zero. Frozen accuracy crashes from <span class="num">98.5%</span> to <span class="num">47.5%</span>, while a freshly refitted monitor immediately recovers <span class="num">98.5%</span>.</p>
+
+        <figure class="wp-figure">
+          <img src="assets/mech_interp_probe_rotation_25d.png" alt="92.44-degree concept rotation under frozen linear monitor training pressure" />
+          <figcaption><strong>Monitor Rotation Illustration (Module 08):</strong> Penalizing a frozen linear monitor rotates the internal concept direction by 92.44 degrees into a zero-readout direction rather than erasing it.</figcaption>
+        </figure>
+
+        <h3>Module 12: Direct Weight Splitting &amp; Held-Out Causal Swap Benchmarks</h3>
+        <p>Sparse feature dictionaries split layer numbers (stored state), not stored weight tables. <strong>Stochastic weight splitting</strong> (Bushnaq et al., 2025) and <strong>targeted weight splitting</strong> (Vigouroux &amp; Sharkey, ICML 2026 MI Workshop, <span class="num">~7%</span> compute cost <span class="pill pill-paper">Published Paper</span>) break weight tables directly into exact rank-one pieces. In <span class="pill pill-lab">Lab 12</span>, rank-one splitting achieves <span class="num">0.0</span> reconstruction error, extracts a task submodel at <span class="num">37.5%</span> compute (<span class="num">0.0</span> squared error), and zeroes a memorized output (<span class="num">2.0 → 0.0</span>) with <span class="num">0.0</span> target drift.</p>
+        <p>On held-out causal variable swap benchmarks (Mueller et al., ICML 2025), supervised <strong>rotated-direction swaps</strong> recover the exact <span class="num">30.0°</span> plane and hit <span class="num">100.0%</span> match rate. <strong>Raw units</strong> score <span class="num">63.5%</span>, and <strong>unsupervised sparse dictionaries</strong> trail at <span class="num">56.5%</span> (<span class="pill pill-lab">Lab 12</span>).</p>
+
+        <figure class="wp-figure">
+          <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Held-out causal swap benchmark and monitor rotation comparison">
+            <rect width="900" height="280" fill="#fbf8f2" rx="4"/>
+            <text x="24" y="30" font-family="'Barlow Condensed', sans-serif" font-size="16" font-weight="700" fill="#3a2e26" letter-spacing="0.06em">FIGURE 4 · LABS 08 &amp; 12: MONITOR ROTATION EVASION AND CAUSAL SWAP BENCHMARK VERDICT</text>
+            <line x1="24" y1="40" x2="876" y2="40" stroke="#dccfba" stroke-width="1"/>
+
+            <!-- Left panel: Lab 08 Monitor Rotation -->
+            <text x="24" y="66" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#9b4019">A. MONITOR ROTATION AFTER 150 STEPS (LAB 08)</text>
+            <text x="24" y="102" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#231c17">Frozen Start</text>
+            <rect x="130" y="88" width="246" height="22" fill="#3a2e26" rx="3"/>
+            <text x="384" y="104" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#3a2e26">98.5%</text>
+
+            <text x="24" y="144" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#9b4019">Frozen Step 150</text>
+            <rect x="130" y="130" width="119" height="22" fill="#9b4019" rx="3"/>
+            <text x="257" y="146" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">47.5% (rotated 92.44°)</text>
+
+            <text x="24" y="186" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#266541">Refitted Step 150</text>
+            <rect x="130" y="172" width="246" height="22" fill="#266541" rx="3"/>
+            <text x="384" y="188" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">98.5%</text>
+            <text x="24" y="232" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5c5046">Rule: A quiet frozen monitor proves nothing until refitted.</text>
+
+            <!-- Divider -->
+            <line x1="452" y1="54" x2="452" y2="255" stroke="#dccfba" stroke-width="1.5"/>
+
+            <!-- Right panel: Lab 12 Causal Swap Benchmark -->
+            <text x="476" y="66" font-family="'Barlow Condensed', sans-serif" font-size="14" font-weight="700" fill="#266541">B. HELD-OUT CAUSAL SWAP MATCH RATE (LAB 12)</text>
+            <text x="476" y="102" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#266541">Rotated Swaps</text>
+            <rect x="612" y="88" width="210" height="22" fill="#266541" rx="3"/>
+            <text x="830" y="104" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#266541">100.0%</text>
+
+            <text x="476" y="144" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#3a2e26">Raw Model Units</text>
+            <rect x="612" y="130" width="133" height="22" fill="#3a2e26" rx="3"/>
+            <text x="753" y="146" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#3a2e26">63.5%</text>
+
+            <text x="476" y="186" font-family="'Source Sans 3', sans-serif" font-size="13" font-weight="600" fill="#9b4019">Sparse Dictionary</text>
+            <rect x="612" y="172" width="119" height="22" fill="#9b4019" rx="3"/>
+            <text x="739" y="188" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#9b4019">56.5%</text>
+            <text x="476" y="232" font-family="'Source Sans 3', sans-serif" font-size="12" fill="#5c5046">Unsupervised dictionaries trail raw units on causal swaps.</text>
+          </svg>
+          <figcaption><strong>Figure 4 · Safety &amp; Benchmark Verdict (Labs 08 &amp; 12):</strong> Both failures stem from optimizing a stand-in score instead of the true causal target.</figcaption>
+        </figure>
+
+        <div class="why-box">
+          <div class="why-box-head">
+            <span class="why-box-title">First-Principles Check · Modules 07, 08 &amp; 12</span>
+            <span class="pill pill-limit">Fundamental Limit: incentive_or_proxy_gap</span>
+          </div>
+          <div class="why-grid">
+            <div class="why-item"><strong>Why It Works</strong>Reliance penalties target output slopes directly. Direct weight splitting breaks weight tables with 0.0 error.</div>
+            <div class="why-item"><strong>Disproof Test</strong>If a freshly refitted monitor also dropped to chance (~50%) after training against a frozen monitor, the concept would truly be erased rather than rotated.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: MATRIX & OPEN AGENDA -->
+      <section class="wp-section" id="sec8">
+        <div class="sec-kicker"><span>Section 8 · Complete Reference Matrix &amp; 2026–2028 Agenda</span></div>
+        <h2>Complete 12-Module × 6-Limit Matrix &amp; Open Research Agenda</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mod</th><th>Module Title</th><th>Primary Limit</th><th>Core Operation</th><th>Key Verified Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>01</strong></td><td>Evidence Ladder &amp; Shortcuts</td><td><code>information</code></td><td>Causal cue swap; Raw score gap</td><td>New-hospital 15.75%; passive readout 100%; gap 7.87</td></tr>
+              <tr><td><strong>02</strong></td><td>Running Lists &amp; Routing</td><td><code>information</code></td><td>Additive list; Frozen re-scaling</td><td>2-pt gap → 88.1%; direct sum err 0.0; Head 8.6 direct 0.0</td></tr>
+              <tr><td><strong>03</strong></td><td>Paired Inner Swaps</td><td><code>feedback_or_delay</code></td><td>Paired swaps; Rotated swaps</td><td>Head 9.9 22.26%; slope err 85.34%; aligned swap 100%</td></tr>
+              <tr><td><strong>04</strong></td><td>Self-Repair &amp; Circuit Tests</td><td><code>boundary_constraint</code></td><td>Backup compensation; Frozen paths</td><td>Head 9.6 total -2.99% vs frozen +30.5%; backup gap 3.40</td></tr>
+              <tr><td><strong>05</strong></td><td>120° Packing &amp; Dictionaries</td><td><code>boundary_constraint</code></td><td>120° packing; Zero-negative cutoff</td><td>1-active err 0.0 vs 2-active 0.3333; 92% zero → +2.9% loss</td></tr>
+              <tr><td><strong>06</strong></td><td>Sparse Feature Maps</td><td><code>waiting_or_movement</code></td><td>Sparse block maps; Feature graphs</td><td>Low error faithfulness 94.79% vs high error 53.22%</td></tr>
+              <tr><td><strong>07</strong></td><td>Steering &amp; Linear Erasure</td><td><code>incentive_or_proxy_gap</code></td><td>Vector steering; Reliance loss</td><td>10× clamp drift 2.85 (9.5×); linear 50% vs nonlinear 100%</td></tr>
+              <tr><td><strong>08</strong></td><td>Monitors &amp; Safety Limits</td><td><code>incentive_or_proxy_gap</code></td><td>Presence vs use; 92.44° rotation</td><td>Frozen 98.5% → 47.5%; refitted 98.5%</td></tr>
+              <tr><td><strong>09</strong></td><td>Circuits During Training</td><td><code>feedback_or_delay</code></td><td>2-layer copy; Circle addition</td><td>mod 23 100%; mem norm 17.98 → 0.08; loss 3.04 → 0.05</td></tr>
+              <tr><td><strong>10</strong></td><td>Diffing &amp; Memorization</td><td><code>sample_support</code></td><td>2-model dictionary; 1-layer edit</td><td>Shared 0.50 vs chat-only 0.999; country stuck France 1.0</td></tr>
+              <tr><td><strong>11</strong></td><td>Context Decode &amp; Circles</td><td><code>information</code></td><td>Context decode; 2D circles</td><td>Context decode 100% vs raw 46.7%; 2D 99.2% vs 1D 22.5%</td></tr>
+              <tr><td><strong>12</strong></td><td>Weight Splitting &amp; Swaps</td><td><code>incentive_or_proxy_gap</code></td><td>Rank-1 weight split; Swap benchmark</td><td>Targeted ~7% cost; 0.0 err; Rotated 100% vs raw 63.5% vs dict 56.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="wp-figure">
+          <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active 2025-2026 research areas across training dynamics, diffing, context decoding, and direct weight splitting" />
+          <figcaption><strong>2025–2026 Frontier Overview:</strong> Four active areas span training dynamics (Module 09), checkpoint diffing (Module 10), context decoding and 2D circles (Module 11), and direct weight splitting plus swap benchmarks (Module 12).</figcaption>
+        </figure>
+
+        <h3>Open Research Agenda (2026–2028)</h3>
+        <ol>
+          <li><strong>Report Leftover Error &amp; Variance:</strong> Every feature graph and circuit claim must report its unexplained residual share and cross-input variance bars (<code>arXiv:2510.00845v4</code>).</li>
+          <li><strong>Isolate Audit Monitors From Training Penalties:</strong> Keep held-out safety monitors outside training losses, and refit monitors after every training run to catch signal rotation.</li>
+          <li><strong>Scale Direct Weight Splitting:</strong> Extend targeted weight splitting (<span class="num">~7%</span> compute on narrow tasks) to large multi-expert and reasoning models.</li>
+          <li><strong>Verify Text Decoders With Causal Swaps:</strong> Pair open-ended text decoders with automated swap checks so fluent text cannot hide prompt-prior guesses.</li>
+        </ol>
+
+        <p><strong>Field-Wide Disproof Check:</strong> If outer behavioral tests alone caught hidden shortcuts without reading inner numbers, our thesis would fail. It would also fail if unsupervised sparse feature dictionaries beat supervised rotated-direction swaps on held-out causal swap tests.</p>
       </section>
 
     </main>
   </div>
 
+  <footer class="wp-footer">
+    Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers (<code>review_status: "draft_awaiting_meaning_review"</code>, <code>claims_allowed: false</code>).
+  </footer>
 </body>
 </html>
