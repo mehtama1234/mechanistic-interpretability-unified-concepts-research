@@ -1,6 +1,6 @@
 # Worked Problem Sets & Hands-On Code Lab Guide: Mechanistic Interpretability
 
-> **Scope & Provenance:** This companion guide pairs all **12 canonical themes** of the unified 48-subtopic SOTA taxonomy (`data/sota-taxonomy.json`) with:
+> **Scope & Provenance:** This companion guide pairs all **12 canonical themes** of the unified 48-subtopic taxonomy (`data/sota-taxonomy.json`) with:
 > 1. **12 Quantitative Worked Problems** (1 per theme, with step-by-step derivations and exact Python-verified answers), and
 > 2. **4 Idiomatic Hands-On Python Lab Blueprints** covering the core modern MI tooling stack: `TransformerLens`, `SAELens`, `nnsight` (NDIF), and Anthropic's `circuit-tracer`.
 
@@ -203,7 +203,7 @@
 
 ## Part II: Hands-On Python Code Lab Blueprints (4 Core MI Libraries)
 
-The four concise, idiomatic blueprints below map directly onto the course's practical engineering stack. Each snippet is written for immediate adaptation in a PyTorch/GPU notebook (or remote NDIF session for `nnsight`).
+The four concise, idiomatic blueprints below map directly onto the course's practical engineering stack. Each snippet is written for immediate adaptation in a PyTorch/GPU script or interactive Python session (or remote NDIF session for `nnsight`).
 
 ### Blueprint 1: `TransformerLens` — Direct Logit Attribution & Activation Patching (IOI)
 ```python
@@ -249,7 +249,7 @@ prompt = "The Golden Gate Bridge is located in"
 _, cache = model.run_with_cache(prompt, names_filter=[sae.cfg.hook_name])
 h = cache[sae.cfg.hook_name]                     # [1, seq, d_model]
 
-# Encode -> measure L0 sparsity & reconstruction MSE ("dark matter")
+# Encode -> measure L0 sparsity & reconstruction MSE (unmodeled leftover signal)
 feature_acts = sae.encode(h)                     # [1, seq, d_sae]
 h_hat = sae.decode(feature_acts)
 l0 = (feature_acts[:, -1, :] > 0).float().sum().item()

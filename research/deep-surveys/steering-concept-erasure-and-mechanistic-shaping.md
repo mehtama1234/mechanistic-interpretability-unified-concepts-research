@@ -56,7 +56,7 @@ When the goal is removing an unwanted concept (such as gender bias in occupation
 
 ## 4. Training-Time Control: Mechanistic Shaping (Reliance vs. Expression)
 
-Slide 33 of `Mechanistic_Interpretability_Lecture_Notes.txt` introduces **mechanistic shaping** (Fel et al., 2026), which turns interpretability from a passive microscope into a direct training signal:
+Slide 33 of `Mechanistic_Interpretability_Lecture_Notes.txt` introduces **mechanistic shaping** (Fel et al., 2026), which turns interpretability from a passive inspection tool into a direct training signal:
 
 $$L = L_{\mathrm{task}} + \lambda L_{\mathrm{mech}}$$
 

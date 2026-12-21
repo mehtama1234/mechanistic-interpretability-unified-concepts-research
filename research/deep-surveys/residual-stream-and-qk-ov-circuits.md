@@ -7,12 +7,12 @@
 
 ---
 
-## 1. The Shared-Notebook View of the Residual Stream
+## 1. The Additive Residual Stream
 
-GPT-2 Small is a stack of **12 layers**, each containing an **attention block** and an **MLP block** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 7–8; Elhage et al., 2021; Vaswani et al., 2017). Rather than viewing each layer as overwriting the previous representation, mechanistic interpretability models the transformer as a **shared notebook** passed down a row of desks:
-- Each desk reads everything written in the notebook so far.
-- It computes an update and **adds** a note of its own.
-- Nothing is overwritten directly; the final page is the literal sum of the initial entry and every block's write.
+GPT-2 Small is a stack of **12 layers**, each containing an **attention block** and an **MLP block** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 7–8; Elhage et al., 2021; Vaswani et al., 2017). Rather than overwriting the previous representation, each layer updates a **running list of numbers** (the residual stream) by adding its output vector directly to the current sum:
+- Each block reads the current vector of numbers accumulated so far.
+- It computes an update vector and **adds** that vector element-by-element into the running sum.
+- Nothing is overwritten directly; the final vector is the literal sum of the initial embedding and every block's output.
 
 In GPT-2 Small, at every token position there is one **residual-stream vector** of **768 numbers** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8). The embedding writes the initial token vector plus a learned position vector $x^{(0)}$. Each block reads the stream, computes an output, and adds it back:
 $$x^{(L)} = x^{(0)} + \sum_{\ell=0}^{L-1} \text{Attn}_\ell + \sum_{\ell=0}^{L-1} \text{MLP}_\ell$$
@@ -89,7 +89,7 @@ Inspecting **Head 9.9's attention pattern** from `END` across the 160 clean prom
 
 ## 5. Why Observational Decomposition Alone Stops Short of Causality
 
-Both DLA and attention patterns carry built-in epistemic limits (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 12–14):
+Both DLA and attention patterns carry built-in evidence limits (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 12–14):
 1. **DLA is blind to indirect paths:** By definition, DLA only credits the direct residual-stream write from a component to the unembedding. Earlier heads that matter by steering *where* later heads attend (such as S-inhibition heads or duplicate-token heads) receive zero DLA credit.
 2. **Attention patterns are correlational:** Where a head looks does not prove the model relies on what it writes there — another redundant or compensating pathway could carry or cancel the decision (as later revealed for Head 9.6).
 

@@ -11,7 +11,7 @@
 
 ## 1. Core Problem: The Information Bottleneck of Fixed Unembedding Readouts
 
-To inspect what a transformer "knows" at intermediate layer $\ell$, early interpretability relied on the **Logit Lens** (nostalgebraist, 2020; `Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 11; `04-slides.txt`, Pages 6–11): apply the final unembedding matrix $W_U$ directly to an intermediate residual vector $h^{(\ell)}$ to read off next-token probabilities. The **Tuned Lens** (Belrose et al., 2023; Slide 11) improved this by learning a per-layer affine translator $A_\ell h^{(\ell)} + b_\ell$ before multiplying by $W_U$. Related lenses (Backward Lens, Future Lens, Diffusion Lens; `04-slides.txt`, Page 12) extended this projection paradigm across gradients, future tokens, and diffusion steps.
+To inspect what a transformer "knows" at intermediate layer $\ell$, early interpretability relied on the **Logit Lens** (nostalgebraist, 2020; `Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 11; `04-slides.txt`, Pages 6–11): apply the final unembedding matrix $W_U$ directly to an intermediate residual vector $h^{(\ell)}$ to read off next-token probabilities. The **Tuned Lens** (Belrose et al., 2023; Slide 11) improved this by learning a per-layer affine translator $A_\ell h^{(\ell)} + b_\ell$ before multiplying by $W_U$. Related lenses (Backward Lens, Future Lens, Diffusion Lens; `04-slides.txt`, Page 12) extended this projection method across gradients, future tokens, and diffusion steps.
 
 Yet fixed linear unembedding lenses hit an **information** limit (`patchscopes-latentqa-activation-oracles-2026.md`, Section 1):
 1. **Single-token output bottleneck:** Multiplying by $W_U$ forces every rich internal representation through a single next-token probability distribution. It cannot naturally verbalize multi-token entity descriptions, latent reasoning steps, or hidden personas.
@@ -26,7 +26,7 @@ Yet fixed linear unembedding lenses hit an **information** limit (`patchscopes-l
 - Patch $h$ (optionally after a mapping $f$) into a **target inspection prompt**—for example, a few-shot description template ending in a placeholder token `x:`—at target layer $\ell^*$ of the same or a more capable target model.
 - Allow the target model to generate a multi-token natural-language explanation of the entity or concept stored in $h$.
 
-Because the target model's full nonlinear layers interpret $h$ in context, Patchscopes unifies Logit Lens and Tuned Lens as degenerate special cases while unlocking multi-token entity resolution, multi-hop intermediate state decoding, and cross-layer error diagnosis (`patchscopes-latentqa-activation-oracles-2026.md`, Section 2).
+Because the target model's full nonlinear layers interpret $h$ in context, Patchscopes unifies Logit Lens and Tuned Lens as degenerate special cases while enabling multi-token entity resolution, multi-hop intermediate state decoding, and cross-layer error diagnosis (`patchscopes-latentqa-activation-oracles-2026.md`, Section 2).
 
 ---
 
