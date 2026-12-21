@@ -11,6 +11,9 @@
 
 ## Foundation: How a Language Model Computes an Answer (In 5 Plain Steps)
 
+![2.5D architectural diagram of the additive state vector across layers, activation replacement tests, and sparse feature separation](../site/assets/mech_interp_big_picture_25d.png)
+*Figure 1 — End-to-end view from outer outputs to inner layers: each layer adds an update vector to the same running state vector, while activation swaps test which layer actually changes the answer.*
+
 You do not need prior machine-learning or advanced math training to read this whitepaper. Every modern language model predicts the next word using five repeated arithmetic steps:
 
 1. **Each input word becomes a fixed list of numbers.** The model looks up every word in a stored table. In a 12-layer model (`GPT-2 Small`), each word starts as a list of `768` decimal numbers.
@@ -236,6 +239,10 @@ Adding a fixed direction vector to a layer at run time (`new_list = layer_list +
 **Linear correlation erasure** (Belrose et al., 2023) removes all linear correlation with a concept in one exact formula. In `lab07` (**[Lab Check, `lab07`]**), linear erasure drops a linear classifier from **`100.0%` (`1.0`) to `50.0%` (`0.50`)** (random chance). Yet a **nonlinear readout still scores `100.0%` (`1.00`)**. Zero linear correlation does not mean zero stored information.
 
 ### Module 08: Presence vs. Use & 92.44-Degree Monitor Rotation
+
+![2.5D architectural plate of 92.44-degree concept rotation away from a frozen linear detector](../site/assets/mech_interp_probe_rotation_25d.png)
+*Figure 2 — Under 150 steps of training pressure against a frozen linear detector, the internal direction rotates 92.44° so the frozen detector falls from 98.5% to 47.5%, while a freshly refitted detector still reads 98.5%.*
+
 A core safety rule is that **presence is not use**. **Mechanistic shaping** (Fel et al., Nov 2026, `arXiv:2611.07071`) separates **concept expression** (whether a direction is nonzero inside the layer) from **output reliance** (whether the final score changes when you push along that direction). In Worked Example E (**[Lab Check, `lab08`]**: `labs/lab08_probe_monitors_reliance_and_safety_limits.py`), Model A and Model B have identical expression (`3.0`), yet opposite reliance (`4.0` vs. `0.0`). In `lab07`, penalizing output reliance drives dependence from `4.0` to **`0.0`** while keeping expression at **`3.0`**.
 
 Putting a **frozen linear monitor** inside a training penalty triggers **Goodhart's Law**. Gradient descent does not erase the concept. Instead, it turns the signal roughly `90°` so the fixed monitor multiplies it to zero. In Fel et al.'s Countdown test (**[Published Paper / Slide 34]**), a frozen monitor fell from `98%` to `57%` by step 150 while a refitted monitor stayed at `97%–98%`. Our check (**[Lab Check, `lab08`]**) reproduces this exactly. Over 150 steps, the concept rotates by **`92.44°`**. Frozen accuracy crashes from **`98.5%` to `47.5%`**, while a refitted monitor immediately recovers **`98.5%`**. Baker et al. (2025, `arXiv:2503.11926`) observed the same evasion when penalizing reasoning-text monitors. Rule: *a quiet frozen monitor proves nothing until you refit it and test causally.*
@@ -254,6 +261,9 @@ Sparse feature dictionaries split layer numbers (stored state), not stored weigh
 ---
 
 ## Section 8: Complete 12-Module Matrix, 48 Verified Topics & Open Agenda
+
+![2.5D architectural plate of four 2025-2026 research areas: periodic modular addition, cross-layer paths, 2D circular month geometry, and rank-1 weight splitting](../site/assets/mech_interp_sota_frontier_25d.png)
+*Figure 3 — Four active 2025–2026 research areas: delayed generalization in modular addition, cross-layer feature paths, 2D circular coordinates for cyclic concepts, and exact rank-1 weight splitting.*
 
 ### 12-Module × 6-Fundamental-Limit Matrix
 

@@ -161,7 +161,7 @@ Run-time steering and clamping trade control strength for off-target damage. In 
 
 ## Slide 10 — Module 8: Presence vs. Use & 92.44° Monitor Rotation Under Training Pressure
 
-**Visual:** 2D Vector Rotation Diagram (`92.44°` Turn Into Zero-Readout Direction) + Frozen vs Refitted Accuracy Chart
+**Visual:** 2D Vector Rotation Diagram (`92.44°` Turn Into Zero-Readout Direction) + Frozen vs Refitted Accuracy Chart + `![92.44-Degree Monitor Rotation 2.5D Plate](../site/assets/mech_interp_probe_rotation_25d.png)`
 
 - Worked Example E: identical concept presence (**3.0**) hides opposite causal reliance (**4.0** vs **0.0**)
 - Putting a frozen linear monitor inside the training penalty triggers Goodhart evasion
