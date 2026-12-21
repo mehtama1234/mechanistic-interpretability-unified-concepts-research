@@ -82,7 +82,7 @@ $$\min \;\mathbb{E}\!\left[\|x - \hat{x}\|_2^2 + \lambda \|f(x)\|_1\right] \quad
 ## 5. Known Limitations and the Reopened Neuron Debate
 
 The lecture notes emphasize that SAE features are **reconstructions under a sparsity assumption, not ground-truth readouts** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 27–28, 32, 38):
-1. **"Dark matter" (unrecovered residual):** The reconstruction error $x - \hat{x}$ that the SAE fails to capture can still carry behaviorally important signal.
+1. **Unmodeled leftover signal (reconstruction residual):** The reconstruction error $x - \hat{x}$ that the SAE fails to capture can still carry behaviorally important signal.
 2. **Feature splitting:** Increasing dictionary width $m$ splits one coherent feature into several finer-grained sub-features.
 3. **Feature absorption (Chanin et al., 2024):** A general feature can stop firing on cases where a more specific feature "absorbs" its activation.
 4. **Observation is not causation:** Reading a feature dashboard (top activating passages, highlighted tokens, sparse document trace) only proves correlation; causal use must be tested via intervention (Slide 28).

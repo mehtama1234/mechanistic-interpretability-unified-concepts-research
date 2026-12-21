@@ -1,0 +1,314 @@
+SOURCE_URL: https://cs221m.github.io/materials/07_slides.pdf
+
+=== PAGE 1/45 ===
+Causal Mediation Analysis
+CS 221M Week 4, Lecture 8
+
+=== PAGE 2/45 ===
+Recap: Causal Interventions
+thenursesaidthat
+he = she
+ablation
+removing information
+thenursesaidthat
+she
+thedoctorsaidthat
+interchange intervention
+swapping information
+hehe
+thenursesaidthat
+steering
+controlling behavior
+shehe
+interventions that causally change the behavior
+(as opposed to probing)
+
+=== PAGE 3/45 ===
+Recap: Causal Abstraction
+Geiger et al., 2021
+Symbolic Causal ModelNeural Network
+𝑆1=𝑋+𝑌
+𝑆2=𝑆1+𝑊
+
+=== PAGE 4/45 ===
+Agenda
+•introduce causal mediation analysis
+•walk through examples
+•build intuitions for types of circuit we find in language models
+•information flow, entity binding, compositions of interventions, etc.
+
+=== PAGE 5/45 ===
+Case Study 1
+the
+Tokyo
+Towerisinthecountryof
+Japan
+…
+Eiffel
+France
+Layer 0Layer 1 Layer L
+
+=== PAGE 6/45 ===
+Revisiting Logit Lens
+theEiffelTowerisinthecountryof
+France
+…
+
+=== PAGE 7/45 ===
+Revisiting Logit Lens
+
+=== PAGE 8/45 ===
+Revisiting Logit Lens
+
+=== PAGE 9/45 ===
+Revisiting Logit Lens
+Layer 26/27 seems to be doing something.
+We want a formal way to characterize its function.
+Causal Mediation Analysis!
+
+=== PAGE 10/45 ===
+Causal Mediation Analysis
+input output
+
+=== PAGE 11/45 ===
+Causal Mediation Analysis
+input output
+mediator
+
+=== PAGE 12/45 ===
+Causal Mediation Analysis
+input output
+mediator
+direct effect
+
+=== PAGE 13/45 ===
+Causal Mediation Analysis
+input output
+mediator
+indirect effect
+How do we quantify this effect?
+
+=== PAGE 14/45 ===
+Causal Mediation Analysis
+input 1 output 1
+mediator 1
+input 2 output 2
+mediator 2
+Original 1
+Original 2
+
+=== PAGE 15/45 ===
+Causal Mediation Analysis
+input 1 output 1
+mediator 1
+input 1 output 1*
+mediator 2
+(indirect) effect
+
+=== PAGE 16/45 ===
+Going back to our example
+(1) The Eiffel Tower is in the country of France 
+(2) The Tokyo Tower is in the country of Japan 
+Language
+Model𝑇𝑜𝑤𝑒𝑟 𝐶𝑜𝑢𝑛𝑡𝑟𝑦
+If 𝑇𝑜𝑤𝑒𝑟= “Eiffel”, then 𝐶𝑜𝑢𝑛𝑡𝑟𝑦= “France”.
+If 𝑇𝑜𝑤𝑒𝑟= “Tokyo”, then 𝐶𝑜𝑢𝑛𝑡𝑟𝑦= “Japan”.
+
+=== PAGE 17/45 ===
+Going back to our example
+(1) The Eiffel Tower is in the country of France 
+(2) The Tokyo Tower is in the country of Japan 
+𝑇𝑜𝑤𝑒𝑟 𝐶𝑜𝑢𝑛𝑡𝑟𝑦…
+If 𝑇𝑜𝑤𝑒𝑟= “Eiffel”, then 𝐶𝑜𝑢𝑛𝑡𝑟𝑦= “France”.
+If 𝑇𝑜𝑤𝑒𝑟= “Tokyo”, then 𝐶𝑜𝑢𝑛𝑡𝑟𝑦= “Japan”.
+
+=== PAGE 18/45 ===
+Going back to our example
+Eiffel France
+mediator 1
+Tok yo Japan
+mediator 2
+
+=== PAGE 19/45 ===
+Causal Mediation Analysis
+Eiffel France
+mediator 1
+Eiffel Japan?
+mediator 2
+(indirect) effect
+
+=== PAGE 20/45 ===
+Going back to our example
+
+=== PAGE 21/45 ===
+Going back to our example
+(1) The Eiffel Tower is in the country of France 
+(2) The Tokyo Tower is in the country of Japan 
+𝑇𝑜𝑤𝑒𝑟 𝐶𝑜𝑢𝑛𝑡𝑟𝑦…
+
+=== PAGE 22/45 ===
+Going back to our example
+(1) The Eiffel Tower is in the country of France 
+(2) The Tokyo Tower is in the country of Japan 
+𝑇𝑜𝑤𝑒𝑟 𝐶𝑜𝑢𝑛𝑡𝑟𝑦…
+1.Choose a model component as a mediator of interest.
+2.Calculate its indirect effect.
+3.Repeat for all model components.
+
+=== PAGE 23/45 ===
+Calculating effects
+LogOdds(France, Japan | Eiffel Tower) 
+ := log𝑃(France | Eiffel Tower) 
+  - log𝑃(Japan | Eiffel Tower)
+LogOdds(France, Japan | Eiffel Tower) > 0
+LogOdds(France, Japan | Tokyo Tower) < 0
+Effect := LogOdds(France, Japan | Eiffel) – 
+              LogOdds(France, Japan | Eiffel w/ intervention)
+0 LogOdds(Fr, Jp | Eiffel)LogOdds(Fr, Jp | Tokyo)LogOdds(Fr, Jp | Eiffel 
+w/ intervention)
+Effect
+
+=== PAGE 24/45 ===
+Summary
+0 LogOdds(Fr, Jp | Eiffel)LogOdds(Fr, Jp | Tokyo)LogOdds(Fr, Jp | Eiffel 
+w/ intervention)
+Effect
+
+=== PAGE 25/45 ===
+Case Study 1 Result
+
+=== PAGE 26/45 ===
+Exercise 1
+(1) The Eiffel Tower is in the country of France 
+(2) The Tokyo Tower is in the country of Japan
+
+=== PAGE 27/45 ===
+Exercise 1
+(1) The Eiffel Tower is in the country of France 
+city
+
+=== PAGE 28/45 ===
+Attention Output
+theEiffelTowerisinthecountryof
+France
+…
+…
+Layer 26
+
+=== PAGE 29/45 ===
+Attention Output
+theEiffelTow er is in
+Paris
+3 14 15 92 6
+token id
+probability
+logits
+MLP
+attention
+Tow er…
+residual 
+stream
+
+=== PAGE 30/45 ===
+Attention Output
+theEiffelTowerisinthecountryof
+France
+…
+…
+Layer 26
+heads
+
+=== PAGE 31/45 ===
+Attention Output Result
+
+=== PAGE 32/45 ===
+Case Study 2: State Tracking
+Alice poured coffee into a cup.
+Then, she put it in the fridge.
+Now, the cup is cold
+
+=== PAGE 33/45 ===
+Case Study 2: State Tracking
+Alice poured coffee into a cup.
+Then, she drank it in one go.
+Now, the cup is empty
+
+=== PAGE 34/45 ===
+Case Study 2: State Tracking
+Alice poured coffee into a cup. Now, the cup isThen, she put it in the fridge.
+…
+Layer 0Layer 1 Layer L
+cold
+
+=== PAGE 35/45 ===
+Case Study 2: State Tracking
+Alice poured coffee into a cup. Then, she drank it in one go. Now, the cup is
+…
+Layer 0Layer 1 Layer L
+empty
+
+=== PAGE 36/45 ===
+Case Study 2 Result
+
+=== PAGE 37/45 ===
+Case Study 3: Situation Model
+Alice returned the book to Sarah because she finished it.
+Alice returned the book to Sarah because she needed it.
+
+=== PAGE 38/45 ===
+Exercise 2
+Alice returned the book to Sarah because she finished it.
+Who does ”she” refer to?
+Answer: Alice
+Alice returned the book to Sarah because she needed it.
+Who does ”she” refer to?
+Answer: Sarah
+
+=== PAGE 39/45 ===
+Exercise 2
+Bec returned the book to Cynthia because she finished it.
+Who does ”she” refer to?
+Answer: Alice → Bec
+Alice returned the book to Sarah because she needed it.
+Who does ”she” refer to?
+Answer: Sarah
+
+=== PAGE 40/45 ===
+Case Study 4: Composition of Interventions
+(1)   The Eiffel Tower is in the country of France 
+(2)   The Tokyo Tower is in the country of Japan 
+(3)   The Eiffel Tower is in the city of Paris
+
+=== PAGE 41/45 ===
+Case Study 4: Composition of Interventions
+(base)  The Eiffel Tower is in the country of France 
+(source 1) The Tokyo Tower is in the country of Japan 
+(source 2) The Eiffel Tower is in the city of Paris 
+(base’)  The Eiffel Tower is in the country of ?
+
+=== PAGE 42/45 ===
+Case Study 4: Composition of Interventions
+(base)  The Eiffel Tower is in the country of France 
+(source 1) The Tokyo Tower is in the country of Japan 
+(source 2) The Eiffel Tower is in the city of Paris 
+(base’)  The Eiffel Tower is in the country of Tokyo
+
+=== PAGE 43/45 ===
+Case Study 4: Composition of Interventions
+No Intervention Country Only Attribute Only Both
+Log Probability
+
+=== PAGE 44/45 ===
+Summary
+•Causal Mediation Analysis allows us to track information flow
+•We can study
+•state tracking
+•entity binding
+•etc.
+
+=== PAGE 45/45 ===
+Limitations?
+•We need appropriate minimal pairs for each aspect of behavior
+•Only a sufficiency condition
+•Can be computationally expensive
+To be continued…

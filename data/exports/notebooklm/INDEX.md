@@ -1,6 +1,6 @@
 # mechanistic-interpretability-unified-concepts-research — NotebookLM Source & First-Principles Companion Index
 
-Generated: `2026-12-15` | Drive subfolder: `Signal-Desk-NotebookLM/mechanistic-interpretability-unified-concepts-research/`
+Generated: `2026-12-21` | Drive subfolder: `Signal-Desk-NotebookLM/mechanistic-interpretability-unified-concepts-research/`
 
 | Slug | Fundamental Limit | NotebookLM Source | Custom Host Prompt | Clean 3-Min Writeup |
 | --- | --- | --- | --- | --- |

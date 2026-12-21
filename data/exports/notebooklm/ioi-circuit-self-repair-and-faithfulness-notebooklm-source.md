@@ -4,7 +4,7 @@
 
 > **Evidence Status:** Grounded strictly in verified local course materials:
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 20–24)
-> - `raw-material/auto-ingested/05-slides.txt` (Stanford CS 221M Lecture 5: Causal Paradigm & Benchmarks)
+> - `raw-material/auto-ingested/05-slides.txt` (Stanford CS 221M Lecture 5: Causal Methods & Benchmarks)
 > - `raw-material/auto-ingested/08-slides.txt` (Stanford CS 221M Lecture 8: Causal Mediation Analysis)
 > - `raw-material/auto-ingested/09-slides.txt` (Stanford CS 221M Lecture 9: IOI Pointer Mechanism)
 

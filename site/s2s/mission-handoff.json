@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-mechanistic-interpretability-unified-concepts-research-s2s",
+    "source_repo": "mechanistic-interpretability-unified-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "edd30a09a4d834930e0fe960555a1c427454e90d281d0ce5ce2b98873a814f3c",
+    "target_product": "citedesk",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for mechanistic-interpretability-unified-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "b788eadd052ca51660d6af793626a979585a63978b043ab0a2a5e398724a3ded"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImluY2VudGl2ZV9vcl9wcm94eV9nYXAiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLW1lY2hhbmlzdGljLWludGVycHJldGFiaWxpdHktdW5pZmllZC1jb25jZXB0cy1yZXNlYXJjaC1zMnMiLCJvYmplY3RpdmUiOiJGb3VyIGludGVybG9ja2luZyBwcm9kdWN0cyBidWlsdCBvbiBvbmUgc2hhcmVkIGV2aWRlbmNlLXBpbm5lZCBrZXJuZWwgZm9yIG1lY2hhbmlzdGljLWludGVycHJldGFiaWxpdHktdW5pZmllZC1jb25jZXB0cy1yZXNlYXJjaC4iLCJwYXlsb2FkX3NoYTI1NiI6ImI3ODhlYWRkMDUyY2E1MTY2MGQ2YWY3OTM2MjZhOTc5NTg1YTYzOTc4YjA0M2FiMGEyYTVlMzk4NzI0YTNkZWQiLCJzY2hlbWFfdmVyc2lvbiI6Im1pc3Npb24tc3BlYy1oYW5kb2ZmLnYxIiwic291cmNlX3BhdGgiOiJzaWduYWwtZGVzay5qc29uIiwic291cmNlX3JlcG8iOiJtZWNoYW5pc3RpYy1pbnRlcnByZXRhYmlsaXR5LXVuaWZpZWQtY29uY2VwdHMtcmVzZWFyY2giLCJzb3VyY2Vfc2hhMjU2IjoiZWRkMzBhMDlhNGQ4MzQ5MzBlMGZlOTYwNTU1YTFjNDI3NDU0ZTkwZDI4MWQwY2U1Y2UyYjk4ODczYTgxNGYzYyIsInRhcmdldF9wcm9kdWN0IjoiY2l0ZWRlc2sifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

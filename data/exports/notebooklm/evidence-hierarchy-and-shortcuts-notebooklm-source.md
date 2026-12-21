@@ -5,7 +5,7 @@
 > **Evidence Status:** Grounded strictly in verified local course materials:
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 1–6, 14)
 > - `raw-material/auto-ingested/04-slides.txt` (Stanford CS 221M Lecture 4: Probes)
-> - `raw-material/auto-ingested/05-slides.txt` (Stanford CS 221M Lecture 5: Atticus Geiger — The Emerging Causal Paradigm)
+> - `raw-material/auto-ingested/05-slides.txt` (Stanford CS 221M Lecture 5: Atticus Geiger — Causal Intervention Methods)
 > - `raw-material/auto-ingested/06-slides.txt` (Stanford CS 221M Lecture 5/6: Surgical Interventions)
 > - `raw-material/auto-ingested/08-slides.txt` (Stanford CS 221M Lecture 8: Causal Mediation Analysis)
 
@@ -42,7 +42,7 @@ The lecture notes adopt the narrow technical bar (`Mechanistic_Interpretability_
 
 Because interpretability tools provide evidence of very different causal strength, `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 4, citing Barez et al., 2026; Sundararajan, Taly, & Yan, 2017) organizes methods along a five-rung ladder from correlational at the bottom to causal at the top:
 
-| Rung | Method Class | Question Answered | Epistemic Limit |
+| Rung | Method Class | Question Answered | Evidence Limit |
 | :--- | :--- | :--- | :--- |
 | **1 (Bottom)** | **Behavior** | What does the model output on given inputs? | Cannot separate genuine computation from in-distribution shortcuts. |
 | **2** | **Input attribution** | Which input tokens mattered (e.g., input gradients)? | Highlights surface sensitivity without identifying internal variables or operations. |

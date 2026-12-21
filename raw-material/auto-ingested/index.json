@@ -1,5 +1,13 @@
 [
   {
+    "key": "01_slides",
+    "url": "https://cs221m.github.io/materials/01_slides.pdf",
+    "file": "raw-material/auto-ingested/01-slides.txt",
+    "sha256": "55b372e8154ccd311fde39ec417d5f5db32b150ddf6bb3e95eec8e43813f6b82",
+    "pages": 145,
+    "chars": 43017
+  },
+  {
     "key": "02_slides",
     "url": "https://cs221m.github.io/materials/02_slides.pdf",
     "file": "raw-material/auto-ingested/02-slides.txt",
@@ -38,6 +46,14 @@
     "sha256": "ed92483ee158b89c78765eaab8a113b0778416af681329df57afe890e2ed22ec",
     "pages": 36,
     "chars": 8247
+  },
+  {
+    "key": "07_slides",
+    "url": "https://cs221m.github.io/materials/07_slides.pdf",
+    "file": "raw-material/auto-ingested/07-slides.txt",
+    "sha256": "cbb270660d475c45aea07f078bb1c168e1bda52abe7d56e1c1c79990bc29798a",
+    "pages": 45,
+    "chars": 6622
   },
   {
     "key": "08_slides",

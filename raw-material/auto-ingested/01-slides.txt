@@ -1,0 +1,3096 @@
+SOURCE_URL: https://cs221m.github.io/materials/01_slides.pdf
+
+=== PAGE 1/145 ===
+Interpretability: Explaining the Black Box
+Ekdeep Singh Lubana & Atticus Geiger
+Input
+Output
+Behavior Algorithms Mechanisms
+
+=== PAGE 2/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 3/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 4/145 ===
+What Counts as an Explanation?
+
+=== PAGE 5/145 ===
+Input
+Output
+What Counts as an Explanation?
+
+=== PAGE 6/145 ===
+f(c1,c2,…,cd)[x]
+Input
+Output
+What Counts as an Explanation?
+∀x∼Pb
+≈
+
+=== PAGE 7/145 ===
+f(c1,c2,…,cd)[x]
+Is GPT-5 an explanation 
+for the brain? 
+Too Underspecified!
+Input
+Output
+≈
+∀x∼Pb
+What Counts as an Explanation?
+
+=== PAGE 8/145 ===
+f(c1,c2,…,cd)[x]
+Is GPT-5 an explanation 
+for the brain? 
+Too Underspecified!
+- Rosenblatt, 1959
+Input
+Output
+≈
+∀x∼Pb
+What Counts as an Explanation?
+
+=== PAGE 9/145 ===
+f(c1,c2,…,cd)[x]
+Is GPT-5 an explanation 
+for the brain? 
+Too Underspecified!
+- Rosenblatt, 1959
+ - PDP, Rumelhart & McClelland (1986)
+Input
+Output
+≈
+∀x∼Pb
+What Counts as an Explanation?
+
+=== PAGE 10/145 ===
+Rarely is there a Golden Explanation of a Phenomenon!
+
+=== PAGE 11/145 ===
+Rarely is there a Golden Explanation of a Phenomenon!
+
+=== PAGE 12/145 ===
+Rarely is there a Golden Explanation of a Phenomenon!
+Behavior
+Input
+Output
+
+=== PAGE 13/145 ===
+Rarely is there a Golden Explanation of a Phenomenon!
+Behavior
+Algorithms
+Input
+Output
+
+=== PAGE 14/145 ===
+Rarely is there a Golden Explanation of a Phenomenon!
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+
+=== PAGE 15/145 ===
+Mirrors the State of Literature on Understanding LLMs
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+
+=== PAGE 16/145 ===
+Mirrors the State of Literature on Understanding LLMs
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+Observational Scaling Laws and the 
+Predictability of Language Model 
+Performance, Ruan et al. (2024)
+
+=== PAGE 17/145 ===
+Mirrors the State of Literature on Understanding LLMs
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+Data-Distribution 
+Properties Drive ICL, 
+Chan et al. (2022)
+
+=== PAGE 18/145 ===
+Mirrors the State of Literature on Understanding LLMs
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+Data-Distribution 
+Properties Drive ICL, 
+Chan et al. (2022)
+Inductions Heads and ICL,  
+Olsson et al. (2022)
+
+=== PAGE 19/145 ===
+Inductions Heads and ICL,  
+Olsson et al. (2022)
+Mirrors the State of Literature on Understanding LLMs
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+Data-Distribution 
+Properties Drive ICL, 
+Chan et al. (2022)
+
+=== PAGE 20/145 ===
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+These Should All be Deemed as Interpretations!
+Data-Distribution 
+Properties Drive ICL, 
+Chan et al. (2022)
+Inductions Heads and ICL,  
+Olsson et al. (2022)
+
+=== PAGE 21/145 ===
+Scaling Laws for Neural 
+Language Models, 
+Kaplan et al. (2020)
+Behavior
+Algorithms
+Mechanisms
+Input
+Output
+Finer explanations
+Coarser Predictions and Control
+These Should All be Deemed as Interpretations!
+Data-Distribution 
+Properties Drive ICL, 
+Chan et al. (2022)
+Inductions Heads and ICL,  
+Olsson et al. (2022)
+
+=== PAGE 22/145 ===
+Interpretability is best understood from 
+the lens of questions, not methods!
+
+=== PAGE 23/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 24/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 25/145 ===
+Emergent Abilities
+LLMs Show All Sorts of Interesting Behaviors
+Wei et al., 
+2023
+
+=== PAGE 26/145 ===
+In-Context LearningEmergent Abilities
+LLMs Show All Sorts of Interesting Behaviors
+Wei et al., 
+2023
+Brown et 
+al., 2020
+
+=== PAGE 27/145 ===
+Jailbreaks
+In-Context LearningEmergent Abilities
+LLMs Show All Sorts of Interesting Behaviors
+Wei et al., 
+2023
+Brown et 
+al., 2020
+Jiang et 
+al., 2024
+
+=== PAGE 28/145 ===
+Jailbreaks
+In-Context LearningEmergent Abilities
+LLMs Show All Sorts of Interesting Behaviors
+Test-Time Scaling
+Wei et al., 
+2023
+Brown et 
+al., 2020
+Jiang et 
+al., 2024
+Wei et al., 
+2022
+
+=== PAGE 29/145 ===
+NP → Adj Np1
+S → NP VP
+NP → Np2
+NP → NP Conj. NPp3
+VP → Adv V
+p′ 1
+VP → VP Conj. VP
+p′ 2
+VP → VP NPp′ 3
+S
+NP VP
+VP NP
+Adj V Adj N
+Tallmanslowlywalkedtosmalllibrary
+tall
+walk
+eat
+jump
+Man
+Woman
+Lawyer
+Doctor
+Table
+Chair
+Sofa
+Kitchen
+wooden
+vintage
+antique
+foldable
+(a) (b) (c)
+NAdj
+Tallsofaslowlywalkedtosmalllibrary
+Incompatible type!
+Jailbreaks
+In-Context LearningEmergent Abilities
+Test-Time Scaling
+These Behaviors are Amenable to Predictive Modeling!
+Mechanistically 
+analyzing the effects 
+of fine-tuning, Jain 
+et al., ICLR 2024
+“A percolation 
+model of 
+emergence”, Lubana 
+et al., ICLR 2025
+“Competition 
+Dynamics drive ICL”, 
+Park*, Lubana* et al., 
+ICLR 2025
+Towards an 
+understanding of 
+stepwise inference in 
+transformers, Khona 
+et al., ICML 2024
+
+=== PAGE 30/145 ===
+NP → Adj Np1
+S → NP VP
+NP → Np2
+NP → NP Conj. NPp3
+VP → Adv V
+p′ 1
+VP → VP Conj. VP
+p′ 2
+VP → VP NPp′ 3
+S
+NP VP
+VP NP
+Adj V Adj N
+Tallmanslowlywalkedtosmalllibrary
+tall
+walk
+eat
+jump
+Man
+Woman
+Lawyer
+Doctor
+Table
+Chair
+Sofa
+Kitchen
+wooden
+vintage
+antique
+foldable
+(a) (b) (c)
+NAdj
+Tallsofaslowlywalkedtosmalllibrary
+Incompatible type!
+Jailbreaks
+In-Context Learning
+Emergent Abilities
+Test-Time Scaling
+Mechanistically 
+analyzing the effects 
+of fine-tuning, Jain 
+et al., ICLR 2024
+“A percolation 
+model of 
+emergence”, Lubana 
+et al., ICLR 2025
+“Competition 
+Dynamics drive ICL”, 
+Park*, Lubana* et al., 
+ICLR 2025
+Towards an 
+understanding of 
+stepwise inference in 
+transformers, Khona 
+et al., ICML 2024
+These Behaviors are Amenable to Predictive Modeling!
+
+=== PAGE 31/145 ===
+Modeling Behavior via Model Systems
+Target System
+
+=== PAGE 32/145 ===
+Target System
+Model System
+Modeling Behavior via Model Systems
+
+=== PAGE 33/145 ===
+Target System
+Model System Understand
+Modeling Behavior via Model Systems
+
+=== PAGE 34/145 ===
+Target System
+Model System
+Predictions
+Understand
+Modeling Behavior via Model Systems
+
+=== PAGE 35/145 ===
+Modeling ICL via Learning of a Finite Mixture of Tasks
+
+=== PAGE 36/145 ===
+Modeling ICL via Learning of a Finite Mixture of Tasks
+
+=== PAGE 37/145 ===
+What are Optimal Behaviors?
+f(w1)
+Mixture of 
+Tasks
+Next-token prediction  
+over samples from task(s)
+SETTINGS FIGURE
+˜
+x1 ?x2x3x4
+Balls & Urns
+w
+˜Dirichlet(1)
+?
+Linear Regression Classification
+w
+˜𝒩(0,Im)
+(𝚡,)? ?
+˜𝒩(0,Im m)
+{0,1}l ˜
+w
+(a) (b)
+…
+f(w1)
+f(w2)
+f(wD)
+What are optimal strategies  
+for each distribution?
+
+=== PAGE 38/145 ===
+What are Optimal Behaviors?
+f(w1)
+Mixture of 
+Tasks
+Next-token prediction  
+over samples from task(s)
+SETTINGS FIGURE
+˜
+x1 ?x2x3x4
+Balls & Urns
+w
+˜Dirichlet(1)
+?
+Linear Regression Classification
+w
+˜𝒩(0,Im)
+(𝚡,)? ?
+˜𝒩(0,Im m)
+{0,1}l ˜
+w
+(a) (b)
+…
+f(w1)
+f(w2)
+f(wD)
+What are optimal strategies  
+for each distribution?
+SETTINGS FIGURE
+Memorizing
+…
+f(w1)
+f(w2)
+f(wD)
+?xi-1
+Generalizing
+∑
+∫
+w∼
+Balls & Urns Linear Regression Classification
+Compute  
+count
+∑
+?
+M
+G
+…
+…
+Posterior predictive 
+over  tau
+Posterior predictive 
+over  tau
+f(w1)
+Ridge  
+regression
+?
+∑
+…
+M
+G
+…
+∑
+…
+M
+G
+?
+……
+∑
+Noisy  
+retrieval
+Noisy 
+copy
+…
+(a) (b)
+
+=== PAGE 39/145 ===
+What are Optimal Behaviors?
+f(w1)
+Mixture of 
+Tasks
+Next-token prediction  
+over samples from task(s)
+SETTINGS FIGURE
+˜
+x1 ?x2x3x4
+Balls & Urns
+w
+˜Dirichlet(1)
+?
+Linear Regression Classification
+w
+˜𝒩(0,Im)
+(𝚡,)? ?
+˜𝒩(0,Im m)
+{0,1}l ˜
+w
+(a) (b)
+…
+f(w1)
+f(w2)
+f(wD)
+What are optimal strategies  
+for each distribution?
+SETTINGS FIGURE
+Memorizing
+…
+f(w1)
+f(w2)
+f(wD)
+?xi-1
+Generalizing
+∑
+∫
+w∼
+Balls & Urns Linear Regression Classification
+Compute  
+count
+∑
+?
+M
+G
+…
+…
+Posterior predictive 
+over  tau
+Posterior predictive 
+over  tau
+f(w1)
+Ridge  
+regression
+?
+∑
+…
+M
+G
+…
+∑
+…
+M
+G
+?
+……
+∑
+Noisy  
+retrieval
+Noisy 
+copy
+…
+(a) (b)
+
+=== PAGE 40/145 ===
+What are Optimal Behaviors?
+f(w1)
+Mixture of 
+Tasks
+Next-token prediction  
+over samples from task(s)
+SETTINGS FIGURE
+˜
+x1 ?x2x3x4
+Balls & Urns
+w
+˜Dirichlet(1)
+?
+Linear Regression Classification
+w
+˜𝒩(0,Im)
+(𝚡,)? ?
+˜𝒩(0,Im m)
+{0,1}l ˜
+w
+(a) (b)
+…
+f(w1)
+f(w2)
+f(wD)
+What are optimal strategies  
+for each distribution?
+SETTINGS FIGURE
+Memorizing
+…
+f(w1)
+f(w2)
+f(wD)
+?xi-1
+Generalizing
+∑
+∫
+w∼
+Balls & Urns Linear Regression Classification
+Compute  
+count
+∑
+?
+M
+G
+…
+…
+Posterior predictive 
+over  tau
+Posterior predictive 
+over  tau
+f(w1)
+Ridge  
+regression
+?
+∑
+…
+M
+G
+…
+∑
+…
+M
+G
+?
+……
+∑
+Noisy  
+retrieval
+Noisy 
+copy
+…
+(a) (b)
+SETTINGS FIGURE
+Memorizing
+…
+f(w1)
+f(w2)
+f(wD)
+?xi-1
+Generalizing
+∑
+∫
+w∼
+Balls & Urns Linear Regression Classification
+Compute  
+count
+∑
+?
+M
+G
+…
+…
+Posterior predictive 
+over  tau
+Posterior predictive 
+over  tau
+f(w1)
+Ridge  
+regression
+?
+∑
+…
+M
+G
+…
+∑
+…
+M
+G
+?
+……
+∑
+Noisy  
+retrieval
+Noisy 
+copy
+…
+(a) (b)
+
+=== PAGE 41/145 ===
+Memorizing and Generalizing Predictors Unify ICL Phenomenology
+5K
+10K
+20K
+35K
+50K
+65K
+85K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.1
+0.2
+Cross-entropy
+0.0 0.2
+Cross-entropy
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+(c) Classiﬁcation
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+ 3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+0.2K
+3K
+10K
+15K
+25K
+40K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.02
+0.04
+0.06
+KL
+0.00 0.05
+KL
+(a) Balls & Urns (b) Linear Regression
+G
+ M
+Relative Dist.
+0 1
+Absolute Dist.
+G
+M
+KL
+KL
+
+=== PAGE 42/145 ===
+Memorizing and Generalizing Predictors Unify ICL Phenomenology
+5K
+10K
+20K
+35K
+50K
+65K
+85K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.1
+0.2
+Cross-entropy
+0.0 0.2
+Cross-entropy
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+(c) Classiﬁcation
+3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+ 3K
+10K
+20K
+30K
+45K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.5
+1.0
+1.5
+MSE
+0.0 0.5
+MSE
+0.2K
+3K
+10K
+15K
+25K
+40K
+60K
+80K
+Training Steps N
+           
+Task Diversity D
+22
+24
+26
+28
+210
+212
+0.02
+0.04
+0.06
+KL
+0.00 0.05
+KL
+(a) Balls & Urns (b) Linear Regression
+G
+ M
+Relative Dist.
+0 1
+Absolute Dist.
+G
+M
+KL
+KL
+
+=== PAGE 43/145 ===
+Model is Behaving Optimally—Let’s Analyze it Rationally
+Models are transitioning between optimal strategies for train 
+and true distributions
+
+=== PAGE 44/145 ===
+Model is Behaving Optimally—Let’s Analyze it Rationally
+Explaining learning 
+behavior as optimal 
+adaptation to data, under 
+computational constraints
+Models are transitioning between optimal strategies for train 
+and true distributions
+
+=== PAGE 45/145 ===
+Rationally Analyzing ICL
+
+=== PAGE 46/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+
+=== PAGE 47/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+hpred(si|s1:i−1,S𝚃train )=p(M|S𝚃train )M(si|s1:i−1)+p(G|S𝚃train )G(si|s1:i−1)
+
+=== PAGE 48/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+•Computational Constraints: Rate of evidence accumulation in a neural network, 
+and its preference for simpler solutions
+hpred(si|s1:i−1,S𝚃train )=p(M|S𝚃train )M(si|s1:i−1)+p(G|S𝚃train )G(si|s1:i−1)
+
+=== PAGE 49/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+•Computational Constraints: Rate of evidence accumulation in a neural network, 
+and its preference for simpler solutions
+logP(S|f)=NeffLf(S)=γN1−αLf(S)(Scaling laws)
+hpred(si|s1:i−1,S𝚃train )=p(M|S𝚃train )M(si|s1:i−1)+p(G|S𝚃train )G(si|s1:i−1)
+
+=== PAGE 50/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+•Computational Constraints: Rate of evidence accumulation in a neural network, 
+and its preference for simpler solutions
+logP(S|f)=NeffLf(S)=γN1−αLf(S)(Scaling laws)
+P(f)∝2−K(f)β (Simplicity Bias)
+hpred(si|s1:i−1,S𝚃train )=p(M|S𝚃train )M(si|s1:i−1)+p(G|S𝚃train )G(si|s1:i−1)
+
+=== PAGE 51/145 ===
+Rationally Analyzing ICL
+•Optimal Behavior: Bayesian Inference tells us the optimal way to weight 
+hypotheses in an inductive problem is via the posterior predictive
+•Computational Constraints: Rate of evidence accumulation in a neural network, 
+and its preference for simpler solutions
+logP(S|f)=NeffLf(S)=γN1−αLf(S)(Scaling laws)
+P(f)∝2−K(f)β (Simplicity Bias)
+hpred(si|s1:i−1,S𝚃train )=p(M|S𝚃train )M(si|s1:i−1)+p(G|S𝚃train )G(si|s1:i−1)
+
+=== PAGE 52/145 ===
+η(N,D):=logP(M|S) P(G|S)
+Rationally Analyzing ICL
+
+=== PAGE 53/145 ===
+η(N,D):=logP(M|S) P(G|S)=logP(M) P(G)+logP(S|M) P(S|G)
+Rationally Analyzing ICL
+
+=== PAGE 54/145 ===
+η(N,D):=logP(M|S) P(G|S)=logP(M) P(G)+logP(S|M) P(S|G)
+=γN1−αΔL(D)−ΔK(D)β
+Difference in 
+Predictor Complexity
+Difference in 
+Predictor Loss
+Rationally Analyzing ICL
+
+=== PAGE 55/145 ===
+Rational Analysis Yields a Predictive Model of ICL
+hpred(si|s1:i−1,S𝚃train )=σ(η(N,D))M(si|s1:i−1)+(1−σ(η(N,D)))G(si|s1:i−1)
+
+=== PAGE 56/145 ===
+Rational Analysis Yields a Predictive Model of ICL
+#
+/
+.
+
+,4
++
+!4
+)  -$*
+
+*0)*-3
+//
+/
+/,
+/
+/#4
+/#/
+3* 	"
+%('.&
+) *"))
+%'*- &
+*")-- 
+ * 
+*- 1-
+2-" )-" *
+4'44
+4'4
+4'#4
+4'#
+4'/4
+4'/
+
+!1
+,1
++1
+
+)
+
+'*"(
+
+(-'(*0
+,,
+,
+,)
+,
+,!1
+,!,
+0(	 
+#&%+$
+'( ''
+#%(*$
+( '**
+(
+.*
+/* '* (
+1%1
+1%,
+1%
+1%)
+1%
+!%1
+2&-
+,
+"2
+"
+-
+2
+*2
+2
+"22
+(  +#)
+
+).()+1
+--
+-
+-*
+-
+-"2
+-"-
+1) 	!
+$'&,%
+( )!((
+$&)+ %
+)!(++ 
+ ) 
+)+ /+
+0+! (+! )
+2&22
+2&2
+2&"2
+2&"
+2&-2
+2&-
+2&,2
+(a) Balls & Urns (b) Linear Regression (c) Classiﬁcation
+MAIN: FITTED MAPS FIGURE
+G
+ M
+0 1
+hpred(si|s1:i−1,S𝚃train )=σ(η(N,D))M(si|s1:i−1)+(1−σ(η(N,D)))G(si|s1:i−1)
+
+=== PAGE 57/145 ===
+Rational Analysis Yields a Predictive Model of ICL
+#
+/
+.
+
+,4
++
+!4
+)  -$*
+
+*0)*-3
+//
+/
+/,
+/
+/#4
+/#/
+3* 	"
+%('.&
+) *"))
+%'*- &
+*")-- 
+ * 
+*- 1-
+2-" )-" *
+4'44
+4'4
+4'#4
+4'#
+4'/4
+4'/
+
+!1
+,1
++1
+
+)
+
+'*"(
+
+(-'(*0
+,,
+,
+,)
+,
+,!1
+,!,
+0(	 
+#&%+$
+'( ''
+#%(*$
+( '**
+(
+.*
+/* '* (
+1%1
+1%,
+1%
+1%)
+1%
+!%1
+2&-
+,
+"2
+"
+-
+2
+*2
+2
+"22
+(  +#)
+
+).()+1
+--
+-
+-*
+-
+-"2
+-"-
+1) 	!
+$'&,%
+( )!((
+$&)+ %
+)!(++ 
+ ) 
+)+ /+
+0+! (+! )
+2&22
+2&2
+2&"2
+2&"
+2&-2
+2&-
+2&,2
+(a) Balls & Urns (b) Linear Regression (c) Classiﬁcation
+MAIN: FITTED MAPS FIGURE
+G
+ M
+0 1
+hpred(si|s1:i−1,S𝚃train )=σ(η(N,D))M(si|s1:i−1)+(1−σ(η(N,D)))G(si|s1:i−1)
+
+=== PAGE 58/145 ===
+Summary: Modeling of Behavior
+Input
+Output
+η(N,D):=γN1−αΔL(D)−ΔK(D)β
+
+=== PAGE 59/145 ===
+Summary: Modeling of Behavior
+Input
+Output
+η(N,D):=γN1−αΔL(D)−ΔK(D)β
+•Without touching weights or 
+representations, we made a predictive 
+account of Transformer training on a 
+spectrum of complex tasks!
+
+=== PAGE 60/145 ===
+Summary: Modeling of Behavior
+Input
+Output
+η(N,D):=γN1−αΔL(D)−ΔK(D)β
+•Without touching weights or 
+representations, we made a predictive 
+account of Transformer training on a 
+spectrum of complex tasks! 
+•Main principals: Rely on known ansatz 
+(scaling laws and simplicity bias) and 
+resource rationality
+
+=== PAGE 61/145 ===
+Outline
+What Counts as an Explanation
+Representations: The Variables Guiding Behavior
+Behavior: A Model Systems Approach
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 62/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 63/145 ===
+No Computation without Representation 
+— Jerry Fodor
+
+=== PAGE 64/145 ===
+Case Study in ICL
+
+=== PAGE 65/145 ===
+Case Study in ICL
+
+=== PAGE 66/145 ===
+In-Context Learning of Representations!
+
+=== PAGE 67/145 ===
+Feature Geometry: A Reflection of Behavior
+
+=== PAGE 68/145 ===
+T. Fel, B. Wang, …, E.S. Lubana, T. Konle, G. Alvarez, M. Wattenberg
+“Into the Rabbit Hull”, ICLR (2026)
+Feature Geometry: A Reflection of Behavior
+
+=== PAGE 69/145 ===
+T. Fel, B. Wang, …, E.S. Lubana, T. Konle, G. Alvarez, M. Wattenberg
+“Into the Rabbit Hull”, ICLR (2026)
+Feature Geometry: A Reflection of Behavior
+R. Zhao, M. Okawa, R. Yu, T. Ullman, E.S. Lubana*, H. Tanaka 
+“Emergence of Hierarchical Organization of Emotions ” arXiv (2026)
+
+=== PAGE 70/145 ===
+T. Fel, B. Wang, …, E.S. Lubana, T. Konle, G. Alvarez, M. Wattenberg
+“Into the Rabbit Hull”, ICLR (2026)
+Feature Geometry: A Reflection of Behavior
+SAE Activation (Normalized)
+Monday Day
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+TuesdayWednesdayThursday Friday Saturday Sunday
+Morning
+Noon
+Evening
+Night
+Temperature
+SAE Activation (Normalized)
+Temperature
+PC1
+PC1
+PC2
+PC2
+PC3
+100
+80
+60
+40
+20
+0
+-20
+1
+0.8
+0.6
+0.4
+0.2
+0
+1
+0.8
+0.6
+0.4
+0.2
+0
+-20 0 10080604020
+(b)
+(c)
+PC1
+PC2PC3
+SAE Activation (Normalized)
+1
+0.8
+0.6
+0.4
+0.2
+0
+50 100 3503002502001500
+Hue
+(a)
+PC3
+HSV Color 
+Wheel
+Day
+D. Wurgaft, S. Feucht, U. Bhalla, T. Haklay, …, A. Geiger, E.S. Lubana
+“Steering Geometrically Interpolates Model Beliefs”, In Prep (2026)
+Grid Gaussian Von-Mises
+DomainBelief Manifold
+Grid Gaussian Von-Mises
+DomainBelief Manifold
+Gaussian Von Mises
+R. Zhao, M. Okawa, R. Yu, T. Ullman, E.S. Lubana*, H. Tanaka 
+“Emergence of Hierarchical Organization of Emotions ” arXiv (2026)
+
+=== PAGE 71/145 ===
+T. Fel, B. Wang, …, E.S. Lubana, T. Konle, G. Alvarez, M. Wattenberg
+“Into the Rabbit Hull”, ICLR (2026)
+Feature Geometry: A Reflection of Behavior
+SAE Activation (Normalized)
+Monday Day
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+TuesdayWednesdayThursday Friday Saturday Sunday
+Morning
+Noon
+Evening
+Night
+Temperature
+SAE Activation (Normalized)
+Temperature
+PC1
+PC1
+PC2
+PC2
+PC3
+100
+80
+60
+40
+20
+0
+-20
+1
+0.8
+0.6
+0.4
+0.2
+0
+1
+0.8
+0.6
+0.4
+0.2
+0
+-20 0 10080604020
+(b)
+(c)
+PC1
+PC2PC3
+SAE Activation (Normalized)
+1
+0.8
+0.6
+0.4
+0.2
+0
+50 100 3503002502001500
+Hue
+(a)
+PC3
+HSV Color 
+Wheel
+Day
+D. Wurgaft, S. Feucht, U. Bhalla, T. Haklay, …, A. Geiger, E.S. Lubana
+“Steering Geometrically Interpolates Model Beliefs”, In Prep (2026)
+Grid Gaussian Von-Mises
+DomainBelief Manifold
+Grid Gaussian Von-Mises
+DomainBelief Manifold
+Gaussian Von Mises
+R. Zhao, M. Okawa, R. Yu, T. Ullman, E.S. Lubana*, H. Tanaka 
+“Emergence of Hierarchical Organization of Emotions ” arXiv (2026)
+Pearce et al., Goodfire (2025)
+Modell et al., arXiv (2025)
+Gurnee et al., Anthropic (2025)
+
+=== PAGE 72/145 ===
+Feature Geometry: A Reflection of Behavior
+
+=== PAGE 73/145 ===
+Behavior
+Representation
+y=∑i P(z|X)P(y|z)
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Geometry Guides Behavior!
+
+=== PAGE 74/145 ===
+Ψ(z1)
+Ψ(z7) Ψ(z6)
+Ψ(z2) Ψ(z3)
+Ψ(z4)
+Ψ(z5)
+Zk
+…
+P(z1|x)∝exp(⟨Φ(x),Ψ(z1)⟩)
+x
+P(z|x)
+Behavior
+Representation
+y=∑i P(z|X)P(y|z)
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Geometry Guides Behavior!
+
+=== PAGE 75/145 ===
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday
+Fitted manifold
+steering_along_circle
+θ (angle along manifold)
+π0 2π
+(c)(a)
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday(1)
+(2)
+(b)
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday
+Interpolation (Tuesday          Friday)
+0 1
+Base Steered P(token) P(token)
+(2)
+(1)
+Days of the week Days of the week
+P(token)
+Linear Steering Assumes 
+Context-Independence 
+Interpolation Yields 
+Incoherent Beliefs
+Differential Steering  
+Preserves Coherence
+P(token)
+Ψ(z1)
+Ψ(z7) Ψ(z6)
+Ψ(z2) Ψ(z3)
+Ψ(z4)
+Ψ(z5)
+Zk
+…
+P(z1|x)∝exp(⟨Φ(x),Ψ(z1)⟩)
+x
+P(z|x)
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday
+Fitted manifold
+steering_along_circle
+θ (angle along manifold)
+π0 2π
+(c)(a)
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday(1)
+(2)
+(b)
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday Sunday
+Interpolation (Tuesday          Friday)
+0 1
+Base Steered P(token) P(token)
+(2)
+(1)
+Days of the week Days of the week
+P(token)
+Linear Steering Assumes 
+Context-Independence 
+Interpolation Yields 
+Incoherent Beliefs
+Differential Steering  
+Preserves Coherence
+P(token)
+Behavior
+Representation
+y=∑i P(z|X)P(y|z)
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Geometry Guides Behavior!
+
+=== PAGE 76/145 ===
+Case Study in………
+
+=== PAGE 77/145 ===
+Case Study in… ICL!
+
+=== PAGE 78/145 ===
+Case Study in… ICL!
+
+=== PAGE 79/145 ===
+p(c|x)= p(c)p(x|c) p(c)p(x|c)+p(c′ )p(x|c′ )
+Many-Shot Jailbreaks as Belief Update
+(Posterior belief in 
+a concept)
+
+=== PAGE 80/145 ===
+p(c|x)= p(c)p(x|c) p(c)p(x|c)+p(c′ )p(x|c′ )
+Many-Shot Jailbreaks as Belief Update
+
+=== PAGE 81/145 ===
+p(c|x)= p(c)p(x|c) p(c)p(x|c)+p(c′ )p(x|c′ )
+logp(x|c) p(x|c′ )∝N1−α
+Assuming power-
+law scaling
+Many-Shot Jailbreaks as Belief Update
+
+=== PAGE 82/145 ===
+p(c|x)= p(c)p(x|c) p(c)p(x|c)+p(c′ )p(x|c′ )
+logp(x|c) p(x|c′ )∝N1−α
+Assuming power-
+law scaling
+Assuming linear 
+geometry 
+logp(ci|v+m⋅di) p(c′ 
+i|v+m⋅di)=logp(ci|v) p(c′ i|v)+a⋅m
+Many-Shot Jailbreaks as Belief Update
+
+=== PAGE 83/145 ===
+logp(c|x) p(c′ |x)=a⋅m+b+γN1−α Steering linearly modulates log-prior odds! Context offers evidence (likelihood) for a concept!
+Verifying a Belief Update Model of Many-Shot Jailbreaking
+
+=== PAGE 84/145 ===
+logp(c|x) p(c′ |x)=a⋅m+b+γN1−α Steering linearly modulates log-prior odds! Context offers evidence (likelihood) for a concept!HEATMAPS - LLAMA
+Llama-3.1-8BBayesian Model
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+Verifying a Belief Update Model of Many-Shot Jailbreaking
+
+=== PAGE 85/145 ===
+HEATMAPS - LLAMA
+Llama-3.1-8BBayesian Model
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+&"&"&)
+*#
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+
+#+ &+
+,(%(%('(%%(
+	)"&#
+'!,
+(!,
+!,
+,!
+,!%
+,!
+,!(
+,!,
+,!(
+,!
+,!%
+,!
+!,
+(!,
+'!,
+	"###
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+*##
+,(%(%('(%%(
+	)"&#
+!
+,!
+,!$
+,!
+,!'
+,!
+,!
+,!'
+,!
+,!$
+,!
+!
+)#"#&"#
+,
+logp(c|x) p(c′ |x)=a⋅m+b+γN1−α Steering linearly modulates log-prior odds! Context offers evidence (likelihood) for a concept!
+Verifying a Belief Update Model of Many-Shot Jailbreaking
+
+=== PAGE 86/145 ===
+Taking to an Extreme: Features as Rewards
+
+=== PAGE 87/145 ===
+Taking to an Extreme: Features as Rewards
+Reward 
+Probe
+“What war were the Romans ﬁghting in 66 CE?”
+Model
+LLM judgeVerifier
+“The Roman-Persian War”
+Hallucination!
+Features as Rewards!
+Ground Truth
+P(𝚃𝚛𝚞𝚎|x)
+Open-Ended Tasks
+!
+Model Features
+x1 x2 x3
+
+=== PAGE 88/145 ===
+Taking to an Extreme: Features as Rewards
+
+=== PAGE 89/145 ===
+Case Study in………
+
+=== PAGE 90/145 ===
+Case Study in… Feature Discovery!
+
+=== PAGE 91/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+y=∑i P(z|X)P(y|z)
+
+=== PAGE 92/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+
+=== PAGE 93/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Linear Representation Hypothesis
+v≈Dz
+∥z∥0<KElhage et al., Anthropic (2023)
+
+=== PAGE 94/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Linear Representation Hypothesis
+v≈Dz
+∥z∥0<KElhage et al., Anthropic (2023)
+
+=== PAGE 95/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Lindsey et al., Anthropic (2025)
+Linear Representation Hypothesis
+v≈Dz
+∥z∥0<KElhage et al., Anthropic (2023)
+
+=== PAGE 96/145 ===
+Feature Discovery via SAEs
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+Lindsey et al., Anthropic (2025)
+Linear Representation Hypothesis
+v≈Dz
+∥z∥0<KElhage et al., Anthropic (2023)
+Feature geometry 
+can be rather 
+intricate, as we saw!
+
+=== PAGE 97/145 ===
+Geometry Mismatch Yields Weird Phenomenology in SAEs
+
+=== PAGE 98/145 ===
+Geometry Mismatch Yields Weird Phenomenology in SAEs
+∥z∥0<K
+.
+..
+
+=== PAGE 99/145 ===
+Geometry Mismatch Yields Weird Phenomenology in SAEs
+∥z∥0<K
+.
+..
+Tx(M)
+
+=== PAGE 100/145 ===
+No Free Lunch in Feature Discovery 
+Different Geometric Assumptions Yield Different Tools and Affordances
+
+=== PAGE 101/145 ===
+No Free Lunch in Feature Discovery 
+Different Geometric Assumptions Yield Different Tools and Affordances
+SpaDESAEs
+S. Hindupur*, E.S. Lubana*, T. Fel*, D. Ba
+NeurIPS (2025)
+
+=== PAGE 102/145 ===
+No Free Lunch in Feature Discovery 
+Different Geometric Assumptions Yield Different Tools and Affordances
+SpaDESAEs Mixture of Factor Analyzers
+S. Hindupur*, E.S. Lubana*, T. Fel*, D. Ba
+NeurIPS (2025)
+O. Shafran*, S. Ronen*, O. Fahn, S. Ravfogel, A. Geiger, M. Genva
+arXiv (2026)
+
+=== PAGE 103/145 ===
+No Free Lunch in Feature Discovery 
+Different Geometric Assumptions Yield Different Tools and Affordances
+SpaDESAEs
+S. Hindupur*, E.S. Lubana*, T. Fel*, D. Ba
+NeurIPS (2025)
+V. Costa*, E.S. Lubana*, T. Fel*, B. Tolooshams, D. Ba
+NeurIPS (2025)
+Mixture of Factor Analyzers
+O. Shafran*, S. Ronen*, O. Fahn, S. Ravfogel, A. Geiger, M. Genva
+arXiv (2026)
+
+=== PAGE 104/145 ===
+No Free Lunch in Feature Discovery 
+Different Geometric Assumptions Yield Different Tools and Affordances
+SAEs Temporal Feature Analysis
+SpaDESAEs
+S. Hindupur*, E.S. Lubana*, T. Fel*, D. Ba
+NeurIPS (2025)
+V. Costa*, E.S. Lubana*, T. Fel*, B. Tolooshams, D. Ba
+NeurIPS (2025)
+E.S. Lubana*, C. Rager*, S. Hindupur*, … M. Weber, A. Mueller 
+“Priors in Time: Missing Inductive Biases in Language Model 
+Interpretability” ICLR (2026)
+
+=== PAGE 105/145 ===
+Summary: Representations is Where Computation’s At!
+
+=== PAGE 106/145 ===
+Summary: Representations is Where Computation’s At!
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+
+=== PAGE 107/145 ===
+Summary: Representations is Where Computation’s At!
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+y=∑i P(z|X)P(y|z)
+ •Representations underlie 
+computation, and hence are 
+structured by it
+
+=== PAGE 108/145 ===
+Summary: Representations is Where Computation’s At!
+Behavior
+Representation
+Independence 
+Prior
+Correlations
+There stood a dark-haired boy, his Gryffindor scarf blazing red and gold against the night, 
+round glasses framing the scar that marked him forever, wand in hand — this was Harry Potter.
+!
+!
+!  "  
+ MismatchLM Activations
+SAE Latents
+y=∑i P(z|X)P(y|z)
+ •Representations underlie 
+computation, and hence are 
+structured by it 
+•Controlling behavior via 
+representations requires 
+respecting this structure
+
+=== PAGE 109/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 110/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 111/145 ===
+Computational Explanation
+We explain certain kinds of dynamical 
+systems with algorithms they implement: 
+•A laptop sorting numbers 
+•Humans hearing and producing speech 
+•A language model generating text
+
+=== PAGE 112/145 ===
+Causal Mediation Analysis
+Robins and Greenland (1992); Pearl (2001)
+
+=== PAGE 113/145 ===
+Causal Mediation via Activation Patching
+Visuals from Vig et al. (2020)
+
+=== PAGE 114/145 ===
+Causal Tracing (Mediation with Ablations)
+Visuals from Meng et al. (2022)
+Residual Stream Indirect Eﬀects 
+(10 layers patched)
+MLP Indirect Eﬀects 
+(10 layers patched)
+Attention Heads Indirect Eﬀects 
+(10 layers patched)
+Intervention: Add Gaussian noise to the Input Embeddings
+
+=== PAGE 115/145 ===
+Pointers to the Literature
+•Papers explicitly using the framework of mediation: 
+Vig et al. 2020, Finalyson et al. 2021, Stolfo et al. 2023, Meng et al. 2022, 2023, 
+Prakash et al. 2024, Nikankin et al. 2025 
+•Papers using neuron clamping or concept erasure methods: 
+Li et al. 2016, Ravfogel et al. 2020, 2022, Elazar et al. 2021, Belrose et al. 2023, Geva 
+et al. 2023   
+•Circuits papers:  
+Cammarata et al. 2020, Elhage et al. 2021, Olsson et al. 2022,  Wang et al. 2023, 
+Conmy et al. 2023, Hanna et al. 2023, Nanda et al. 2023 
+•A position piece and survey of the field through the lens of mediation: 
+Mueller et al. 2024
+
+=== PAGE 116/145 ===
+Mathematizing Implementation with Causal Abstraction 
+When does a neural network 
+implement an algorithm? 
+•Neural networks as causal models  
+•Algorithms as causal models 
+•Implementation as causal abstraction
+Geiger et al. (2025a; 2025b)
+
+=== PAGE 117/145 ===
+Input
+Output
+Behavior Algorithms MechanismsMacro-Mechanisms Micro-Mechanisms
+
+=== PAGE 118/145 ===
+X10X1 + Y10Y1
+O
+=
+A Transformer Adding Two-Digit Numbers
+
+=== PAGE 119/145 ===
+A Transformer Adding Two-Digit Numbers
+17 + 25
+42
+=
+
+=== PAGE 120/145 ===
+X10 X1 Y10 Y1
+C= [X1 + Y1 > 10]
+O110 = X10 + Y10 + C O1 = X1 + Y1%10
+A Causal Model Adding Two-Digit Numbers
+
+=== PAGE 121/145 ===
+1 7 2 5
+1
+4 2
+A Causal Model Adding Two-Digit Numbers
+
+=== PAGE 122/145 ===
+X10 X1 Y10 Y1
+C= [X1 + Y1>10]
+O110 = X10 + Y10 + C O1 = X1 + Y1%10
+Aligning the High-Level and Low-Level Models
+X10X1 + Y10Y1
+O
+=
+
+=== PAGE 123/145 ===
+0
+23
+1 7 2 5
+0
+7 7
+3 0 4 7
+32 77
+30 + 47 =
+Interchange Interventions
+1 
+17 + 25 =
+Geiger et al. (2020)
+
+=== PAGE 124/145 ===
+X10X1 + Y10Y1
+O
+=
+Featurizing a Hidden Vector
+F-1
+F
+
+=== PAGE 125/145 ===
+F-1
+F
+32 77
+30 + 47 =17 + 25 =
+F-1
+F
+Distributed Interchange Intervention
+
+=== PAGE 126/145 ===
+F-1
+F
+77
+30 + 47 =17 + 25 =
+F-1
+F
+Distributed Alignment Search (DAS)
+0
+3 2
+1 7 2 5 3 0 4 7
+0
+7 7
+98
+Randomly initialize 
+orthogonal features
+Freeze 
+weights
+Freeze 
+weights
+Use causal model 
+under intervention 
+as supervision
+Localizing Causal Variables to Linear Subspaces with SGD (Geiger et al. 2024)
+Train features so the 
+intervened LM output matches
+
+=== PAGE 127/145 ===
+F-1
+F
+77
+30 + 47 =17 + 25 =
+F-1
+F
+Desiderata Based Masking (DBM)
+0
+3 2
+1 7 2 5 3 0 4 7
+0
+7 7
+98
+A fixed set of 
+frozen features
+Freeze 
+weights
+Freeze 
+weights
+Supervised Selection of Frozen Features (Davies et al. 2023)
+Use causal model 
+under intervention 
+as supervision
+Train masks so the     
+intervened LM output matches
+
+=== PAGE 128/145 ===
+Pointers to the Literature
+•Mechanistic interpretability papers explicitly using the framework of abstraction: 
+Geiger et al. 2020, Wu et al. 2023, Geiger et al. 2024, Arora et al. 2024, Huang et al. 
+2024, Kallini et al. 2024, Csordas et al. 2024, Feng et al. 2024, Mueller et al. 2025, 
+Prakash et al. 2025, Gur Arieh et al. 2025, Rodriguez et al. 2025, Boguraev et al. 
+2025, Huang et al. 2025, Minder et al. 2025, Grant et al. 2025, Sutter et al. 2025 
+•Theory of causal abstraction: 
+Rubenstein et al. 2017, Beckers et al. 2018, Geiger et al. 2025a, Geiger et al. 2025b 
+•Desiderata-based masking: 
+Davies et al. 2023
+
+=== PAGE 129/145 ===
+Disentangling Knowledge in LMs
+The RAVEL Benchmark
+
+=== PAGE 130/145 ===
+Causal Variable Localization Track (Mueller et al. 2025)
+A Mechanistic Interpretability Benchmark
+•DAS is consistently the best method for 
+localizing causal variables 
+•The standard dimensions of hidden 
+vectors can be improved upon 
+•SAE features are not better than 
+standard dimensions of hidden vectors
+
+=== PAGE 131/145 ===
+Onion Representations
+Non-Linear Features are Possible (Csordas et al. 2024)
+
+=== PAGE 132/145 ===
+Lookback Mechanisms
+Identifying Mechanistic Motifs in LMs
+
+=== PAGE 133/145 ===
+Designing Counterfactuals
+
+=== PAGE 134/145 ===
+Mixing Mechanisms
+Visuals from Gur Arieh et al. 2025
+
+=== PAGE 135/145 ===
+Mixing Mechanisms
+
+=== PAGE 136/145 ===
+Key Takeaways
+•Causal mediation and abstraction theoretically ground mechanistic interpretability 
+•Supervised mechanistic interpretability is powerful and eﬀective 
+•Benchmarking and evaluations are important 
+•Designing counterfactuals is essential for uncovering complex algorithms
+
+=== PAGE 137/145 ===
+Outline
+What Counts as an Explanation
+Behavior: A Model Systems Approach
+Representations: The Variables Guiding Behavior
+Algorithms: Binding Together the Variables
+Takeaways and Conclusions
+
+=== PAGE 138/145 ===
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 139/145 ===
+Explananda
+Behavior
+Algorithms
+Representations
+Input
+Output
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 140/145 ===
+Explananda
+Behavior
+Algorithms
+Representations
+Input
+Output
+Finer explanations
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 141/145 ===
+Explananda
+Behavior
+Algorithms
+Representations
+Input
+Output
+Evidence Models
+Finer explanations
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 142/145 ===
+Explananda
+Behavior
+Algorithms
+Representations
+Input
+Output
+Evidence Models
+Bayesian Models
+Causal Abstraction
+y=∑i P(h|𝚌𝚝𝚡)h(x)
+P(h|𝚌𝚝𝚡t−1)P(xt|𝚌𝚝𝚡t−1,h)
+P(h|𝚌𝚝𝚡t−1,xt)∝
+y=∑i P(A|𝚌𝚝𝚡)A(x)
+Feature Geometry
+v=∑i αi(𝚌𝚝𝚡+x)Mi(𝚌𝚝𝚡+x)
+Finer explanations
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 143/145 ===
+Explananda
+Behavior
+Algorithms
+Representations
+Input
+Output
+Evidence Models
+Bayesian Models
+y=∑i P(h|𝚌𝚝𝚡)h(x)
+P(h|𝚌𝚝𝚡t−1)P(xt|𝚌𝚝𝚡t−1,h)
+P(h|𝚌𝚝𝚡t−1,xt)∝
+y=∑i P(A|𝚌𝚝𝚡)A(x)
+Feature Geometry
+v=∑i αi(𝚌𝚝𝚡+x)Mi(𝚌𝚝𝚡+x)
+Causal Abstraction
+Finer explanations
+Predictions & Control
+Interpretability is a Moving Target:  
+The More we can Interpret, the More we Seek to!
+
+=== PAGE 144/145 ===
+Thank you!
+
+=== PAGE 145/145 ===
+Collaborators
+Martin Wattenberg
+ Tomer Ullman
+ Noah Goodman
+ Demba Ba
+Talia Konkle
+Hidenori Tanaka
+Usha Bhalla
+ Sheridan Feucht
+ Tal Haklay
+Eric Bigelow
+Sumedh Hindupur
+Thomas Fel
+Tom McGrath
+ Aaditya Prasad
+ Connor Watts
+Daniel Wurgaft
+Core Francisco Park
