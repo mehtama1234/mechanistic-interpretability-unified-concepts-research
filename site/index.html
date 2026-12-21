@@ -68,6 +68,8 @@ code {
   background: var(--sand);
   padding: 1px 5px;
   border-radius: 3px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .wrap {
@@ -106,14 +108,17 @@ code {
 
 .gov-seal {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border: 1px solid var(--peach);
   border-radius: 999px;
   background: rgba(155, 64, 25, 0.28);
   color: #fde9d8;
   font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .gov-dot {
@@ -122,6 +127,7 @@ code {
   border-radius: 50%;
   background: #e87a4a;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .masthead-main {
@@ -235,15 +241,15 @@ code {
   border-color: var(--ink);
 }
 
-/* ─── Epistemic Banner ─── */
-.epistemic-banner {
+/* ─── Review Notice Banner ─── */
+.review-banner {
   background: var(--rust-soft);
   border-bottom: 1.5px solid var(--rust);
   padding: 12px 0;
   font-size: 14px;
 }
 
-.epistemic-inner {
+.review-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -251,7 +257,7 @@ code {
   gap: 8px 18px;
 }
 
-.epistemic-inner strong {
+.review-inner strong {
   color: var(--rust-dark);
   font-family: var(--font-cond);
   text-transform: uppercase;
@@ -786,8 +792,101 @@ footer {
 
 footer a { color: var(--peach); }
 
-@media (max-width: 960px) {
+/* ─── Start Here: 5 Plain Steps ─── */
+.start-here {
+  background: var(--sand);
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding: 32px 0;
+}
+
+.start-here-head {
+  margin-bottom: 18px;
+}
+
+.start-here-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.start-here-sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--espresso);
+  max-width: 72ch;
+}
+
+.start-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.start-step-card {
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-top: 3.5px solid var(--sage);
+  border-radius: var(--radius);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.start-step-num {
+  font-family: var(--font-cond);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.start-step-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ink);
+}
+
+.start-step-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--espresso);
+}
+
+.table-wrap {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pillar-card, .sota-card, .prov-card, .kpi-card, .metric-pill {
+  min-width: 0;
+}
+
+@media (max-width: 1080px) {
+  .start-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 920px) {
+  .wrap { padding: 0 16px; }
   .hero-grid, .pillars-grid, .sota-grid, .prov-grid { grid-template-columns: 1fr; }
+  .nav-links { gap: 8px 12px; }
+  .nav-links a { margin-left: 0 !important; }
+  .search-input { flex: 1 1 100%; min-width: 0; width: 100%; }
+  .masthead { position: static; }
+}
+
+@media (max-width: 600px) {
+  .start-steps-grid { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .gov-seal { border-radius: 6px; font-size: 12px; }
 }
   </style>
 </head>
@@ -796,7 +895,7 @@ footer a { color: var(--peach); }
     <div class="masthead-top">
       <div class="wrap masthead-top-inner">
         <span class="gov-seal"><span class="gov-dot" aria-hidden="true"></span>review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
-        <span>Signal-Desk OS · 4 Curricula · 50 Pinned Papers · 32 SOTA Subtopics · 8 Zero-GPU Labs</span>
+        <span>Signal-Desk OS · 4 Curricula · 50 Pinned Papers · 32 Research Subtopics · 8 CPU-Only Labs</span>
       </div>
     </div>
     <div class="wrap masthead-main">
@@ -805,17 +904,18 @@ footer a { color: var(--peach); }
         <span class="brand-title">Mechanistic Interpretability — Unified Course</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#start-here">Start Here</a>
         <a href="#roadmap">10-Week Roadmap</a>
         <a href="#pillars">8 Pillars &amp; Labs</a>
-        <a href="#sota-map">32-Subtopic SOTA Map</a>
+        <a href="#sota-map">32-Subtopic Research Map</a>
         <a href="#provenance">Provenance</a>
         <a class="btn btn-primary" href="whitepaper.html">Conference Whitepaper</a> <a class="nav-link" style="margin-left:12px;" href="deck.html">18-Slide Conference Deck</a> <a class="nav-link" style="margin-left:12px;" href="learn.html">Active Learning Workbench &rarr;</a>
       </nav>
     </div>
   </header>
 
-  <div class="epistemic-banner" role="note" aria-label="Evidence and review notice">
-    <div class="wrap epistemic-inner">
+  <div class="review-banner" role="note" aria-label="Evidence and review notice">
+    <div class="wrap review-inner">
       <div>
         <strong>Evidence &amp; Review Notice:</strong> Every survey, plain-language brief, topic map, and Python test is linked to checked local files with SHA-256 hashes. All drafts stay at <code>review_status: "draft_awaiting_meaning_review"</code> (<code>claims_allowed: false</code>) until a human reviews them.
       </div>
@@ -842,7 +942,7 @@ footer a { color: var(--peach); }
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="learn.html">Open Active Learning Workbench &rarr;</a>
-            <a class="btn btn-outline" href="#sota-map">Explore 32-Subtopic SOTA Map &darr;</a>
+            <a class="btn btn-outline" href="#sota-map">Explore 32-Subtopic Research Map &darr;</a>
           </div>
         </div>
         <aside class="kpi-panel" aria-label="Repository verification summary">
@@ -854,11 +954,11 @@ footer a { color: var(--peach); }
             </div>
             <div class="kpi-card">
               <span class="kpi-num">8 / 8</span>
-              <span class="kpi-lbl">Zero-GPU labs verified</span>
+              <span class="kpi-lbl">CPU-only labs verified</span>
             </div>
             <div class="kpi-card">
               <span class="kpi-num">32</span>
-              <span class="kpi-lbl">SOTA subtopics mapped</span>
+              <span class="kpi-lbl">Research subtopics mapped</span>
             </div>
             <div class="kpi-card">
               <span class="kpi-num">50</span>
@@ -866,7 +966,7 @@ footer a { color: var(--peach); }
             </div>
             <div class="kpi-card">
               <span class="kpi-num">8 Briefs</span>
-              <span class="kpi-lbl">5-Rung Why-Ladder + MML</span>
+              <span class="kpi-lbl">5-Rung Why-Ladder + Plain-Language</span>
             </div>
             <div class="kpi-card">
               <span class="kpi-num">24 Files</span>
@@ -877,6 +977,45 @@ footer a { color: var(--peach); }
       </div>
     </section>
 
+    <section class="start-here" id="start-here" aria-labelledby="start-here-heading">
+      <div class="wrap">
+        <div class="start-here-head">
+          <p class="eyebrow">Beginner Primer · No Prior Math or Machine-Learning Background Needed</p>
+          <h2 class="start-here-title" id="start-here-heading">Start Here: How a Language Model Works (In 5 Plain Steps)</h2>
+          <p class="start-here-sub">
+            Before reading the 12-week course and 48 topics below, here are the five concrete steps a language model runs every time it predicts the next word.
+          </p>
+        </div>
+        <div class="start-steps-grid">
+          <article class="start-step-card">
+            <span class="start-step-num">Step 1</span>
+            <h3 class="start-step-title">Words Become Number Lists</h3>
+            <p class="start-step-body">Each word in your prompt is turned into a fixed-length list of numbers. Every later layer reads from that same running list and adds small numerical updates to it.</p>
+          </article>
+          <article class="start-step-card">
+            <span class="start-step-num">Step 2</span>
+            <h3 class="start-step-title">Attention Reads &amp; Copies</h3>
+            <p class="start-step-body">Each attention unit splits into two separate parts: one decides which earlier words to look at, and the other decides what information to copy into the current word's number list.</p>
+          </article>
+          <article class="start-step-card">
+            <span class="start-step-num">Step 3</span>
+            <h3 class="start-step-title">Per-Word Math Blocks</h3>
+            <p class="start-step-body">Next, a per-word calculation block inspects each word's updated number list on its own, checks stored patterns and facts, and adds another update back to the list.</p>
+          </article>
+          <article class="start-step-card">
+            <span class="start-step-num">Step 4</span>
+            <h3 class="start-step-title">Re-Scaling Keeps Balance</h3>
+            <p class="start-step-body">Before each block and right before the final guess, a re-scaling step adjusts the overall size of the number list so values stay in a steady range instead of blowing up.</p>
+          </article>
+          <article class="start-step-card">
+            <span class="start-step-num">Step 5</span>
+            <h3 class="start-step-title">Next-Word Output Scores</h3>
+            <p class="start-step-body">At the end, the model scores every word in its vocabulary against the final number list to get raw output scores, then converts those scores into percentages that sum to 100%.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="roadmap">
       <div class="wrap">
         <div class="section-head">
@@ -884,7 +1023,7 @@ footer a { color: var(--peach); }
             <p class="eyebrow">Curriculum Spine</p>
             <h2 class="section-title">Unified 10-Week Lecture &amp; Lab Roadmap</h2>
             <p class="section-sub">
-              Grounded in <code>analysis/syllabus/unified-course-lecture-structure.md</code>. Tracks one concrete benchmark (IOI in GPT-2 Small) from observational clues to causal patching, then scales to superposition, SAEs, transcoders, steering, mechanistic shaping, and probe Goodharting.
+              Grounded in <code>analysis/syllabus/unified-course-lecture-structure.md</code>. Tracks one concrete name-picking test in GPT-2 Small from observational clues to causal swap tests, then scales to packing more concepts than coordinates, sparse feature finders, sparse block translators, output steering, training-time shaping, and detector metric gaming.
             </p>
           </div>
         </div>
@@ -896,86 +1035,86 @@ footer a { color: var(--peach); }
                 <th>Module Title</th>
                 <th>Primary Slides (Pages)</th>
                 <th>Pillar Mapping</th>
-                <th>Zero-GPU Verification Lab</th>
+                <th>CPU-Only Verification Lab</th>
                 <th>Fundamental Limit</th>
               </tr>
             </thead>
             <tbody>
           <tr>
             <td><strong>Week 1</strong></td>
-            <td>Shortcuts, Evidence Hierarchy & The IOI Benchmark</td>
+            <td>Shortcuts, Evidence Hierarchy &amp; the Name-Picking Test</td>
             <td class="mono-sm">Slides 1–6 (pp. 1–6)</td>
-            <td><a href="#pillar-evidence-hierarchy-and-shortcuts"><code>evidence-hierarchy-and-shortcuts</code></a></td>
+            <td><a href="#pillar-evidence-hierarchy-and-shortcuts">Pillar 01 · Evidence Hierarchy &amp; Shortcuts</a></td>
             <td class="mono-sm">lab01_evidence_hierarchy_and_shortcuts.py</td>
             <td><span class="limit-badge limit-information">information</span></td>
           </tr>
           <tr>
             <td><strong>Week 2</strong></td>
-            <td>Residual Stream Geometry, QK/OV Circuits & Observational Lenses</td>
+            <td>Running Number List Geometry, Attention Read/Copy Circuits &amp; Early Readouts</td>
             <td class="mono-sm">Slides 7–14 (pp. 7–15)</td>
-            <td><a href="#pillar-residual-stream-and-qk-ov-circuits"><code>residual-stream-and-qk-ov-circuits</code></a></td>
+            <td><a href="#pillar-residual-stream-and-qk-ov-circuits">Pillar 02 · Running Number List &amp; Attention Read/Copy</a></td>
             <td class="mono-sm">lab02_residual_stream_and_qk_ov_circuits.py</td>
             <td><span class="limit-badge limit-information">information</span></td>
           </tr>
           <tr>
             <td><strong>Week 3</strong></td>
-            <td>Activation Patching, Attribution Patching & Causal Abstraction</td>
+            <td>Activation Swapping, Fast Straight-Line Attribution &amp; Causal Matching</td>
             <td class="mono-sm">Slides 15–19 (pp. 15–20)</td>
-            <td><a href="#pillar-activation-patching-and-causal-abstraction"><code>activation-patching-and-causal-abstraction</code></a></td>
+            <td><a href="#pillar-activation-patching-and-causal-abstraction">Pillar 03 · Activation Swapping &amp; Causal Matching</a></td>
             <td class="mono-sm">lab03_activation_patching_and_causal_abstraction.py</td>
             <td><span class="limit-badge limit-feedback_or_delay">feedback_or_delay</span></td>
           </tr>
           <tr>
             <td><strong>Week 4</strong></td>
-            <td>IOI Circuit, Head 9.6 Self-Repair (Hydra), Induction & Faithfulness</td>
+            <td>Name-Picking Circuit, Head 9.6 Backup Self-Repair, Pattern Copying &amp; Completeness</td>
             <td class="mono-sm">Slides 20–24 (pp. 20–26)</td>
-            <td><a href="#pillar-ioi-circuit-self-repair-and-faithfulness"><code>ioi-circuit-self-repair-and-faithfulness</code></a></td>
+            <td><a href="#pillar-ioi-circuit-self-repair-and-faithfulness">Pillar 04 · Name-Picking Circuit &amp; Self-Repair</a></td>
             <td class="mono-sm">lab04_ioi_circuit_self_repair_and_faithfulness.py</td>
             <td><span class="limit-badge limit-boundary_constraint">boundary_constraint</span></td>
           </tr>
           <tr>
             <td><strong>Week 5</strong></td>
-            <td>Linear Representation Hypothesis, Superposition & Sparse Autoencoders</td>
+            <td>Linear Directions, Packing More Concepts Than Coordinates &amp; Sparse Feature Finders</td>
             <td class="mono-sm">Slides 25–28 (pp. 26–33)</td>
-            <td><a href="#pillar-linear-representation-superposition-and-saes"><code>linear-representation-superposition-and-saes</code></a></td>
+            <td><a href="#pillar-linear-representation-superposition-and-saes">Pillar 05 · Concept Packing &amp; Sparse Feature Finders</a></td>
             <td class="mono-sm">lab05_linear_representation_superposition_and_saes.py</td>
             <td><span class="limit-badge limit-boundary_constraint">boundary_constraint</span></td>
           </tr>
           <tr>
             <td><strong>Week 6</strong></td>
-            <td>Transcoders, Crosscoders, Model Diffing & Attribution Graphs</td>
+            <td>Sparse Block Translators, Cross-Model Translators, Model Diffing &amp; Feature Graphs</td>
             <td class="mono-sm">Slide 27 (pp. 31–32) + Frontier</td>
-            <td><a href="#pillar-transcoders-crosscoders-and-attribution-graphs"><code>transcoders-crosscoders-and-attribution-graphs</code></a></td>
+            <td><a href="#pillar-transcoders-crosscoders-and-attribution-graphs">Pillar 06 · Sparse Block Translators &amp; Feature Graphs</a></td>
             <td class="mono-sm">lab06_transcoders_crosscoders_and_attribution_graphs.py</td>
             <td><span class="limit-badge limit-waiting_or_movement">waiting_or_movement</span></td>
           </tr>
           <tr>
             <td><strong>Week 7</strong></td>
-            <td>Activation Steering, Directional Ablation, Clamping & Concept Erasure (LEACE/ROME)</td>
+            <td>Activation Steering, Directional Removal, Clamping &amp; Linear Concept Erasure / Weight Editing</td>
             <td class="mono-sm">Slides 29–30 (pp. 33–35)</td>
-            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping"><code>steering-concept-erasure-and-mechanistic-shaping</code></a></td>
+            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping">Pillar 07 · Steering, Erasure &amp; Training-Time Shaping</a></td>
             <td class="mono-sm">lab07_steering_concept_erasure_and_mechanistic_shaping.py</td>
             <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
           </tr>
           <tr>
             <td><strong>Week 8</strong></td>
-            <td>Units of Analysis Revisited (MoE Neurons) & Mechanistic Shaping</td>
+            <td>Units of Analysis Revisited (Routed-Expert Units) &amp; Training-Time Shaping</td>
             <td class="mono-sm">Slides 31–34 (pp. 35–40)</td>
-            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping"><code>steering-concept-erasure-and-mechanistic-shaping</code></a></td>
+            <td><a href="#pillar-steering-concept-erasure-and-mechanistic-shaping">Pillar 07 · Steering, Erasure &amp; Training-Time Shaping</a></td>
             <td class="mono-sm">lab07 + Reliance-vs-Expression Verification</td>
             <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
           </tr>
           <tr>
             <td><strong>Week 9</strong></td>
-            <td>Probe Monitors Under Optimization Pressure, Goodharting & Safety Limits</td>
+            <td>Detector Monitors Under Training Pressure, Metric Gaming &amp; Safety Limits</td>
             <td class="mono-sm">Slides 34–36 (pp. 39–42)</td>
-            <td><a href="#pillar-probe-monitors-reliance-and-safety-limits"><code>probe-monitors-reliance-and-safety-limits</code></a></td>
+            <td><a href="#pillar-probe-monitors-reliance-and-safety-limits">Pillar 08 · Detector Monitors &amp; Safety Limits</a></td>
             <td class="mono-sm">lab08_probe_monitors_reliance_and_safety_limits.py</td>
             <td><span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span></td>
           </tr>
           <tr>
             <td><strong>Week 10</strong></td>
-            <td>Learning Dynamics, Grokking, Six Research Orientations & Synthesis</td>
+            <td>Learning Dynamics, Delayed Generalization, Six Research Orientations &amp; Synthesis</td>
             <td class="mono-sm">Slides 37–39 (pp. 42–43) + AIGI</td>
             <td><span>Cross-Pillar Capstone</span></td>
             <td class="mono-sm">Full 8-Lab Suite + Paper Replication</td>
@@ -992,12 +1131,12 @@ footer a { color: var(--peach); }
         <div class="section-head">
           <div>
             <p class="eyebrow">First-Principles Core</p>
-            <h2 class="section-title">8 Thematic Pillars &amp; Verified Zero-GPU Lab Metrics</h2>
+            <h2 class="section-title">8 Thematic Pillars &amp; Verified CPU-Only Lab Metrics</h2>
             <p class="section-sub">
-              Every pillar bottoms out in one of the 6 fundamental limits and pairs a validated 3-layer MML brief with a deterministic CPU-only simulation in <code>labs/</code> (metrics loaded verbatim from <code>data/exports/lab-verification-results.json</code>).
+              Every pillar bottoms out in one of the 6 fundamental limits and pairs a validated 3-layer plain-language brief with a deterministic CPU-only simulation in <code>labs/</code> (metrics loaded verbatim from <code>data/exports/lab-verification-results.json</code>).
             </p>
           </div>
-          <a class="btn btn-outline" href="learn.html">Launch Full MML Workbench &rarr;</a>
+          <a class="btn btn-outline" href="learn.html">Launch Full Plain-Language Workbench &rarr;</a>
         </div>
         <div class="pillars-grid">
       <article class="pillar-card" id="pillar-evidence-hierarchy-and-shortcuts">
@@ -1005,19 +1144,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 01</span>
           <span class="limit-badge limit-information">information</span>
         </div>
-        <h3 class="pillar-title">Evidence Hierarchy & Shortcut Learning</h3>
-        <p class="pillar-why">Why can two models reach identical test accuracy while using completely different internal rules, and what separates correlational observation from causal mechanism?</p>
+        <h3 class="pillar-title">Evidence Hierarchy &amp; Shortcut Learning</h3>
+        <p class="pillar-why">Why can two models reach identical test accuracy while using completely different internal rules, and what separates surface correlation from a real causal mechanism?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab01_evidence_hierarchy_and_shortcuts.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">In-Dist Acc (Shortcut)</span><strong class="metric-val">0.9475</strong></div><div class="metric-pill"><span class="metric-label">New Hospital Acc</span><strong class="metric-val">0.1575</strong></div><div class="metric-pill"><span class="metric-label">Lung Edit Flip</span><strong class="metric-val">0.00</strong></div><div class="metric-pill"><span class="metric-label">Tag Edit Flip</span><strong class="metric-val">1.00</strong></div></div>
-          <p class="lab-takeaway">In-distribution accuracy (0.96 vs 1.00) and a 100%-accurate passive probe on the shortcut model both fail to expose shortcut reliance; only causal intervention (0.00 flip on lung edit vs 1.00 on tag edit) and unsaturated logit differences separate genuine computation from spurious cues.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Same-Source Acc (Shortcut)</span><strong class="metric-val">0.9475</strong></div><div class="metric-pill"><span class="metric-label">New Hospital Acc</span><strong class="metric-val">0.1575</strong></div><div class="metric-pill"><span class="metric-label">Lung Edit Flip</span><strong class="metric-val">0.00</strong></div><div class="metric-pill"><span class="metric-label">Tag Edit Flip</span><strong class="metric-val">1.00</strong></div></div>
+          <p class="lab-takeaway">Same-source accuracy (0.96 vs 1.00) and a 100%-accurate passive detector on the shortcut model both fail to expose shortcut reliance; only causal editing (0.00 flip on lung edit vs 1.00 on tag edit) and unsaturated raw output score differences separate genuine computation from surface cues.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="evidence-hierarchy-and-shortcuts">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="evidence-hierarchy-and-shortcuts">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-residual-stream-and-qk-ov-circuits">
@@ -1025,19 +1164,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 02</span>
           <span class="limit-badge limit-information">information</span>
         </div>
-        <h3 class="pillar-title">Residual Stream & QK/OV Attention Circuits</h3>
-        <p class="pillar-why">How does a transformer move information across token positions through a shared additive workspace, and why can attention heads be factored into independent 'where to look' and 'what to copy' circuits?</p>
+        <h3 class="pillar-title">Running Number List &amp; Attention Read/Copy Circuits</h3>
+        <p class="pillar-why">How does a language model move information across word positions through a shared additive number list, and why can attention heads be split into separate 'where to look' and 'what to copy' circuits?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab02_residual_stream_and_qk_ov_circuits.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">QK Weight (Mary)</span><strong class="metric-val">88.1%</strong></div><div class="metric-pill"><span class="metric-label">Logit Lens L9 Peak</span><strong class="metric-val">2.69</strong></div><div class="metric-pill"><span class="metric-label">DLA Head 9.9</span><strong class="metric-val">+0.8435</strong></div><div class="metric-pill"><span class="metric-label">DLA Conservation Err</span><strong class="metric-val">0.0</strong></div></div>
-          <p class="lab-takeaway">A 2-point QK score gap sends 88.1% attention weight to Mary; freezing final LayerNorm scale recovers exact additive DLA conservation (error 0.0), while uncalibrated Logit Lens inflates the Layer 9 peak due to smaller intermediate vector norm and DLA gives zero credit to indirect S-inhibition.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Where-to-Look Weight (Mary)</span><strong class="metric-val">88.1%</strong></div><div class="metric-pill"><span class="metric-label">Early Score Readout L9 Peak</span><strong class="metric-val">2.69</strong></div><div class="metric-pill"><span class="metric-label">Direct Score Credit Head 9.9</span><strong class="metric-val">+0.8435</strong></div><div class="metric-pill"><span class="metric-label">Direct Credit Sum Error</span><strong class="metric-val">0.0</strong></div></div>
+          <p class="lab-takeaway">A 2-point where-to-look score gap sends 88.1% attention weight to Mary; freezing the final re-scaling step recovers exact additive direct score credit (error 0.0), while an uncalibrated early score readout inflates the Layer 9 peak due to smaller intermediate list length and direct credit gives zero credit to indirect repeated-name suppression.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="residual-stream-and-qk-ov-circuits">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="residual-stream-and-qk-ov-circuits">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-activation-patching-and-causal-abstraction">
@@ -1045,19 +1184,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 03</span>
           <span class="limit-badge limit-feedback_or_delay">feedback_or_delay</span>
         </div>
-        <h3 class="pillar-title">Activation Patching & Causal Abstraction</h3>
-        <p class="pillar-why">How do counterfactual interchange interventions isolate which internal activations causally carry task-relevant variables instead of merely correlating with them?</p>
+        <h3 class="pillar-title">Activation Swapping &amp; Causal Matching</h3>
+        <p class="pillar-why">How do paired-input swap tests isolate which internal numbers actually carry task variables instead of merely correlating with them?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab03_activation_patching_and_causal_abstraction.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Head 9.9 Patch R</span><strong class="metric-val">0.2226</strong></div><div class="metric-pill"><span class="metric-label">AtP Softmax Err</span><strong class="metric-val">0.8534</strong></div><div class="metric-pill"><span class="metric-label">Aligned Subspace IIA</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Misaligned IIA</span><strong class="metric-val">0.3333</strong></div></div>
-          <p class="lab-takeaway">Exact activation patching reproduces Head 9.9's R=0.2226 and isolates S2->END transfer, while first-order attribution patching severely underestimates effects across sharp softmax (error 0.8534), and causal abstraction cleanly separates aligned (IIA=1.0) from misaligned subspaces.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Head 9.9 Swap Recovery</span><strong class="metric-val">0.2226</strong></div><div class="metric-pill"><span class="metric-label">Fast-Guess Curve Error</span><strong class="metric-val">0.8534</strong></div><div class="metric-pill"><span class="metric-label">Aligned Direction Match</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Misaligned Match</span><strong class="metric-val">0.3333</strong></div></div>
+          <p class="lab-takeaway">Exact activation swapping reproduces Head 9.9's 0.2226 recovery and isolates repeated-name to final-word transfer, while a fast straight-line guess severely underestimates effects across a sharp score-to-percentage curve (error 0.8534), and causal matching cleanly separates aligned (1.0) from misaligned coordinate directions.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="activation-patching-and-causal-abstraction">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="activation-patching-and-causal-abstraction">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-ioi-circuit-self-repair-and-faithfulness">
@@ -1065,19 +1204,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 04</span>
           <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
         </div>
-        <h3 class="pillar-title">IOI Circuit, Self-Repair & Faithfulness Criteria</h3>
-        <p class="pillar-why">Why does knocking out a strongly contributing head like GPT-2 Small's 9.6 barely move the output, and what strict criteria prove a discovered circuit is faithful, complete, and minimal?</p>
+        <h3 class="pillar-title">Name-Picking Circuit, Self-Repair &amp; Faithfulness Criteria</h3>
+        <p class="pillar-why">Why does knocking out a strongly contributing head like GPT-2 Small's 9.6 barely move the output, and what strict checks prove a discovered circuit is faithful, complete, and minimal?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab04_ioi_circuit_self_repair_and_faithfulness.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">9.6 Direct Swing</span><strong class="metric-val">+2.40</strong></div><div class="metric-pill"><span class="metric-label">9.6 Total Patch R</span><strong class="metric-val">-0.0299</strong></div><div class="metric-pill"><span class="metric-label">9.6 Path Patch R</span><strong class="metric-val">+0.305</strong></div><div class="metric-pill"><span class="metric-label">Shift Margin Drop</span><strong class="metric-val">65.6%</strong></div></div>
-          <p class="lab-takeaway">Downstream self-repair cancels Head 9.6's +2.40 direct logit swing down to R=-0.03 until path patching freezes the offset (R=+0.305); omitting backup head B still passes Faithfulness (1.0) while failing Completeness (gap 3.40 logits), and removing the repetition cue cuts margin by 65.6%.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">9.6 Direct Swing</span><strong class="metric-val">+2.40</strong></div><div class="metric-pill"><span class="metric-label">9.6 Total Swap Recovery</span><strong class="metric-val">-0.0299</strong></div><div class="metric-pill"><span class="metric-label">9.6 Path Swap Recovery</span><strong class="metric-val">+0.305</strong></div><div class="metric-pill"><span class="metric-label">Shift Margin Drop</span><strong class="metric-val">65.6%</strong></div></div>
+          <p class="lab-takeaway">Downstream backup self-repair cancels Head 9.6's +2.40 direct raw output score swing down to -0.03 until path swapping freezes the offset (+0.305); omitting backup head B still passes Faithfulness (1.0) while failing Completeness (gap 3.40 raw score points), and removing the repetition cue cuts margin by 65.6%.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="ioi-circuit-self-repair-and-faithfulness">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="ioi-circuit-self-repair-and-faithfulness">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-linear-representation-superposition-and-saes">
@@ -1085,19 +1224,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 05</span>
           <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
         </div>
-        <h3 class="pillar-title">Linear Representation, Superposition & SAEs</h3>
-        <p class="pillar-why">Why are individual MLP neurons polysemantic, how does sparsity allow models to pack more features than dimensions, and what limits sparse autoencoders from recovering ground-truth features?</p>
+        <h3 class="pillar-title">Linear Directions, Concept Packing &amp; Sparse Feature Finders</h3>
+        <p class="pillar-why">Why do single per-word calculation-block units respond to multiple unrelated concepts, how does rarity let models pack more concepts than coordinates, and what stops sparse feature finders from recovering every true feature?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab05_linear_representation_superposition_and_saes.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">120° Cross-Talk</span><strong class="metric-val">-0.5</strong></div><div class="metric-pill"><span class="metric-label">ReLU False Positive</span><strong class="metric-val">0.0</strong></div><div class="metric-pill"><span class="metric-label">2-Active Collision Err</span><strong class="metric-val">0.3333</strong></div><div class="metric-pill"><span class="metric-label">2-Sparse Dark Matter</span><strong class="metric-val">0.0216</strong></div></div>
-          <p class="lab-takeaway">Three 120-degree features in 2D achieve zero false-positive readout error under ReLU when 1-sparse (cross-talk -0.5 -> 0.0), but suffer immediate collision distortion when 2-sparse; L1 sparse coding unpacks 1-sparse signals cleanly while leaving measurable residual error ('dark matter').</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">120° Cross-Talk</span><strong class="metric-val">-0.5</strong></div><div class="metric-pill"><span class="metric-label">Zero-Floor False Positive</span><strong class="metric-val">0.0</strong></div><div class="metric-pill"><span class="metric-label">2-Active Collision Err</span><strong class="metric-val">0.3333</strong></div><div class="metric-pill"><span class="metric-label">2-Active Leftover Signal</span><strong class="metric-val">0.0216</strong></div></div>
+          <p class="lab-takeaway">Three 120-degree directions in 2D achieve zero false-positive readout error under a zero-floor filter when only 1 concept is active (cross-talk -0.5 to 0.0), but suffer immediate collision distortion when 2 are active at once; sparsity-penalty coding unpacks single active signals cleanly while leaving measurable unmodeled leftover signal.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="linear-representation-superposition-and-saes">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="linear-representation-superposition-and-saes">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-transcoders-crosscoders-and-attribution-graphs">
@@ -1105,19 +1244,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 06</span>
           <span class="limit-badge limit-waiting_or_movement">waiting_or_movement</span>
         </div>
-        <h3 class="pillar-title">Transcoders, Crosscoders & Attribution Graphs</h3>
-        <p class="pillar-why">Why do single-layer SAEs fail to trace multi-step computation across nonlinear MLPs, and how do transcoders and attribution graphs expose end-to-end feature circuits?</p>
+        <h3 class="pillar-title">Sparse Block Translators, Cross-Model Translators &amp; Feature Graphs</h3>
+        <p class="pillar-why">Why do single-layer sparse feature finders fail to trace multi-step computation across nonlinear per-word calculation blocks, and how do sparse block translators and feature graphs expose end-to-end circuits?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab06_transcoders_crosscoders_and_attribution_graphs.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Dallas→Texas Edge</span><strong class="metric-val">1.10</strong></div><div class="metric-pill"><span class="metric-label">Low-DM Faithfulness</span><strong class="metric-val">0.9479</strong></div><div class="metric-pill"><span class="metric-label">High-DM Faithfulness</span><strong class="metric-val">0.5322</strong></div><div class="metric-pill"><span class="metric-label">High-DM Causal Drop</span><strong class="metric-val">0.4888</strong></div></div>
-          <p class="lab-takeaway">Replacing MLP blocks with sparse transcoders exposes direct linear feature-to-feature attribution edges (Dallas -> Texas -> Austin) that match causal ablation when dark-matter error is small (faithfulness 0.9479), but lose causal coverage as unmodeled residual bypass grows (faithfulness drops to 0.5322).</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Dallas→Texas Edge</span><strong class="metric-val">1.10</strong></div><div class="metric-pill"><span class="metric-label">Low-Leftover Match</span><strong class="metric-val">0.9479</strong></div><div class="metric-pill"><span class="metric-label">High-Leftover Match</span><strong class="metric-val">0.5322</strong></div><div class="metric-pill"><span class="metric-label">High-Leftover Causal Drop</span><strong class="metric-val">0.4888</strong></div></div>
+          <p class="lab-takeaway">Replacing per-word calculation blocks with sparse block translators exposes direct linear feature-to-feature links (Dallas &rarr; Texas &rarr; Austin) that match causal removal tests when unmodeled leftover signal is small (match 0.9479), but lose causal coverage as unmodeled bypass grows (match drops to 0.5322).</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="transcoders-crosscoders-and-attribution-graphs">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="transcoders-crosscoders-and-attribution-graphs">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-steering-concept-erasure-and-mechanistic-shaping">
@@ -1125,19 +1264,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 07</span>
           <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
         </div>
-        <h3 class="pillar-title">Steering, Concept Erasure & Mechanistic Shaping</h3>
-        <p class="pillar-why">How can we move from reading internal representations to controlling or training them directly, and why do inference-time steering and training-time shaping trade off target control against off-target side effects?</p>
+        <h3 class="pillar-title">Steering, Concept Erasure &amp; Training-Time Shaping</h3>
+        <p class="pillar-why">How can we move from reading internal number patterns to controlling or training them directly, and why do run-time steering and training-time shaping trade off target control against off-target side effects?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">10x Clamp Drift</span><strong class="metric-val">2.85</strong></div><div class="metric-pill"><span class="metric-label">Post-LEACE Lin Acc</span><strong class="metric-val">0.50</strong></div><div class="metric-pill"><span class="metric-label">Post-LEACE Nonlin Acc</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Reliance Shaping</span><strong class="metric-val">0.0 (exp 3.0)</strong></div></div>
-          <p class="lab-takeaway">Strong 10x clamping causes 9.5x more collateral drift than mild steering; linear concept erasure drops linear probe accuracy to chance (0.50) while a nonlinear readout still achieves 1.00; reliance shaping eliminates output dependence (4.0 -> 0.0) while preserving concept expression (3.0).</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">10x Clamp Drift</span><strong class="metric-val">2.85</strong></div><div class="metric-pill"><span class="metric-label">Post-Erasure Linear Acc</span><strong class="metric-val">0.50</strong></div><div class="metric-pill"><span class="metric-label">Post-Erasure Curved Acc</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Reliance Shaping</span><strong class="metric-val">0.0 (exp 3.0)</strong></div></div>
+          <p class="lab-takeaway">Strong 10x clamping causes 9.5x more collateral drift than mild steering; linear concept erasure drops a straight-line detector to chance (0.50) while a curved readout still achieves 1.00; reliance shaping removes output dependence (4.0 &rarr; 0.0) while preserving concept expression (3.0).</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="steering-concept-erasure-and-mechanistic-shaping">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="steering-concept-erasure-and-mechanistic-shaping">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-probe-monitors-reliance-and-safety-limits">
@@ -1145,19 +1284,19 @@ footer a { color: var(--peach); }
           <span class="pillar-num">Pillar 08</span>
           <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
         </div>
-        <h3 class="pillar-title">Probe Monitors, Reliance vs. Expression & Safety Limits</h3>
-        <p class="pillar-why">Why does a quiet internal probe or clean chain-of-thought fail to guarantee a concept or misbehavior is gone when a model is trained under optimization pressure?</p>
+        <h3 class="pillar-title">Detector Monitors, Reliance vs. Expression &amp; Safety Limits</h3>
+        <p class="pillar-why">Why does a quiet internal detector or clean written reasoning fail to guarantee a concept or misbehavior is gone when a model is trained under pressure to fool the monitor?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified Zero-GPU Lab</span>
+            <span class="lab-tag">Verified CPU-Only Lab</span>
             <code>labs/lab08_probe_monitors_reliance_and_safety_limits.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Ex E Reliance (A vs B)</span><strong class="metric-val">4.0 vs 0.0</strong></div><div class="metric-pill"><span class="metric-label">Frozen Probe Step 150</span><strong class="metric-val">0.475</strong></div><div class="metric-pill"><span class="metric-label">Refitted Probe Step 150</span><strong class="metric-val">0.985</strong></div><div class="metric-pill"><span class="metric-label">Concept Rotation</span><strong class="metric-val">92.44°</strong></div></div>
-          <p class="lab-takeaway">Worked Example E confirms expression (3.0) cannot distinguish reliance (4.0 vs 0.0). Under 150 steps of optimization pressure against a frozen probe, concept rotation (92.4 deg) collapses frozen balanced accuracy from 0.985 to 0.475 (near chance), while a freshly refitted probe immediately recovers 0.985.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Ex E Reliance (A vs B)</span><strong class="metric-val">4.0 vs 0.0</strong></div><div class="metric-pill"><span class="metric-label">Frozen Detector Step 150</span><strong class="metric-val">0.475</strong></div><div class="metric-pill"><span class="metric-label">Refitted Detector Step 150</span><strong class="metric-val">0.985</strong></div><div class="metric-pill"><span class="metric-label">Concept Rotation</span><strong class="metric-val">92.44°</strong></div></div>
+          <p class="lab-takeaway">Worked Example E confirms expression (3.0) cannot distinguish reliance (4.0 vs 0.0). Under 150 steps of training pressure against a frozen detector, concept rotation (92.4 deg) collapses frozen balanced accuracy from 0.985 to 0.475 (near chance), while a freshly refitted detector immediately recovers 0.985.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="probe-monitors-reliance-and-safety-limits">View 4 SOTA Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="probe-monitors-reliance-and-safety-limits">View 4 Research Subtopics &darr;</button>
         </div>
       </article>
         </div>
@@ -1169,7 +1308,7 @@ footer a { color: var(--peach); }
         <div class="section-head">
           <div>
             <p class="eyebrow">Interactive Research Map</p>
-            <h2 class="section-title">32-Subtopic SOTA Taxonomy Map</h2>
+            <h2 class="section-title">32-Subtopic Research Taxonomy Map</h2>
             <p class="section-sub">
               Filter by thematic pillar, fundamental limit, or instant keyword search (press <code>/</code>) across all 32 subtopics: <em>Research Problem &rarr; Solution Approaches &rarr; Open Gap</em>.
             </p>
@@ -1178,13 +1317,13 @@ footer a { color: var(--peach); }
 
         <div class="sota-controls">
           <div class="search-row">
-            <input type="search" id="sota-search" class="search-input" placeholder="Search 32 subtopics (e.g., Hydra, LEACE, Goodhart, DAS, transcoder, 9.6, MoE)..." aria-label="Search 48 SOTA subtopics" />
+            <input type="search" id="sota-search" class="search-input" placeholder="Search 32 subtopics (e.g., self-repair, concept erasure, metric gaming, head 9.6, steering)..." aria-label="Search 32 research subtopics" />
             <button type="button" id="sota-reset" class="btn btn-ghost-sm">Reset Filters</button>
             <span class="sota-count" id="sota-count">Showing 32 of 32 subtopics</span>
           </div>
           <div class="filter-group" id="topic-filters" role="group" aria-label="Filter by thematic pillar">
             <span class="filter-lbl">Pillar:</span>
-            <button type="button" class="filter-pill is-active" data-topic="all">All 8 Pillars (32)</button><button type="button" class="filter-pill" data-topic="evidence-hierarchy-and-shortcuts">01 · Evidence Hierarchy</button><button type="button" class="filter-pill" data-topic="residual-stream-and-qk-ov-circuits">02 · Residual Stream</button><button type="button" class="filter-pill" data-topic="activation-patching-and-causal-abstraction">03 · Activation Patching</button><button type="button" class="filter-pill" data-topic="ioi-circuit-self-repair-and-faithfulness">04 · IOI Circuit, Self-Repair</button><button type="button" class="filter-pill" data-topic="linear-representation-superposition-and-saes">05 · Linear Representation, Superposition</button><button type="button" class="filter-pill" data-topic="transcoders-crosscoders-and-attribution-graphs">06 · Transcoders, Crosscoders</button><button type="button" class="filter-pill" data-topic="steering-concept-erasure-and-mechanistic-shaping">07 · Steering, Concept Erasure</button><button type="button" class="filter-pill" data-topic="probe-monitors-reliance-and-safety-limits">08 · Probe Monitors, Reliance vs. Expression</button>
+            <button type="button" class="filter-pill is-active" data-topic="all">All 8 Pillars (32)</button><button type="button" class="filter-pill" data-topic="evidence-hierarchy-and-shortcuts">01 · Evidence Hierarchy</button><button type="button" class="filter-pill" data-topic="residual-stream-and-qk-ov-circuits">02 · Running Number List</button><button type="button" class="filter-pill" data-topic="activation-patching-and-causal-abstraction">03 · Activation Swapping</button><button type="button" class="filter-pill" data-topic="ioi-circuit-self-repair-and-faithfulness">04 · Name-Picking &amp; Self-Repair</button><button type="button" class="filter-pill" data-topic="linear-representation-superposition-and-saes">05 · Concept Packing &amp; Feature Finders</button><button type="button" class="filter-pill" data-topic="transcoders-crosscoders-and-attribution-graphs">06 · Sparse Block Translators</button><button type="button" class="filter-pill" data-topic="steering-concept-erasure-and-mechanistic-shaping">07 · Steering &amp; Concept Erasure</button><button type="button" class="filter-pill" data-topic="probe-monitors-reliance-and-safety-limits">08 · Detector Monitors &amp; Safety Limits</button>
           </div>
           <div class="filter-group" id="limit-filters" role="group" aria-label="Filter by fundamental limit">
             <span class="filter-lbl">Limit:</span>
@@ -1225,14 +1364,14 @@ footer a { color: var(--peach); }
             <h3>Frontier Anchors (2024–2026)</h3>
             <ul>
               <li><strong>Oxford AIGI</strong> (<code>arXiv:2611.08438</code>) — 6 research orientations &amp; safety risk taxonomy</li>
-              <li><strong>Anthropic Circuit Tracing &amp; Biology</strong> (2025) — Cross-layer transcoders &amp; attribution graphs</li>
-              <li><strong>Anthropic Sparse Crosscoders</strong> (2024) &amp; <strong>Sharkey et al.</strong> (<code>arXiv:2501.16496</code>)</li>
+              <li><strong>Anthropic Circuit Tracing &amp; Biology</strong> (2025) — Cross-layer sparse block translators &amp; feature graphs</li>
+              <li><strong>Anthropic Cross-Model Sparse Translators</strong> (2024) &amp; <strong>Sharkey et al.</strong> (<code>arXiv:2501.16496</code>)</li>
             </ul>
           </div>
           <div class="prov-card">
             <h3>Study &amp; Audio Kit</h3>
             <ul>
-              <li><strong>Active Learning Workbench:</strong> <a href="learn.html"><code>site/learn.html</code></a> (8 MML packets + transfer puzzles)</li>
+              <li><strong>Active Learning Workbench:</strong> <a href="learn.html"><code>site/learn.html</code></a> (8 plain-language packets + transfer puzzles)</li>
               <li><strong>NotebookLM Podcast Kit:</strong> 24 files (8 clean writeups, 8 NotebookLM sources, 8 podcast prompts) in <code>data/exports/notebooklm/</code></li>
               <li><strong>3-Lens Survey:</strong> <code>analysis/survey/themes-and-3-lens-survey.md</code></li>
             </ul>
@@ -1252,16 +1391,16 @@ footer a { color: var(--peach); }
         <a href="deck.html" style="background: #9b4019; color: #fbf8f2; padding: 9px 14px; text-decoration: none; font-weight: 600; font-size: 14px;">Open 18-Slide Keynote Deck →</a>
       </div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px;">
+      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_big_picture_25d.png" alt="Diagram of the additive state vector across layers, activation replacement tests, and sparse feature separation" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 1 · Inside a Language Model:</strong> Each layer adds a small update vector to the same running state vector, while activation swaps test which layer actually changes the output.</figcaption>
+        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 1 · Inside a Language Model:</strong> Each layer adds a small update vector to the same running number list, while activation swaps test which layer actually changes the output.</figcaption>
       </figure>
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px;">
+      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_probe_rotation_25d.png" alt="Diagram of a 92.44-degree concept direction rotation against a frozen linear detector" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 2 · Concept Rotation (92.44°):</strong> Training against a frozen linear detector rotates the internal direction by 92.44°, dropping frozen accuracy from 98.5% to 47.5% while a newly trained detector still reads 98.5%.</figcaption>
+        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 2 · Concept Rotation (92.44°):</strong> Training against a frozen straight-line detector rotates the internal direction by 92.44°, dropping frozen accuracy from 98.5% to 47.5% while a newly trained detector still reads 98.5%.</figcaption>
       </figure>
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px;">
+      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of four 2025-2026 research areas: modular addition waves, cross-layer paths, 2D circular month geometry, and rank-1 weight decomposition" style="width: 100%; height: auto; display: block;" />
         <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 3 · Four 2025–2026 Frontiers:</strong> Periodic waves in delayed generalization, cross-layer feature paths, 2D circular month coordinates, and exact rank-1 weight decomposition.</figcaption>
       </figure>
