@@ -423,6 +423,18 @@
     body.overview-mode .bullets li { font-size: 13px; }
     body.overview-mode .visual-box { display: none; }
 
+    @media (max-width: 920px) {
+      html, body { overflow-x: hidden; max-width: 100%; }
+      .deck-bar { height: auto; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+      .deck-bar-left, .deck-bar-center, .deck-bar-right { flex-wrap: wrap; gap: 6px; max-width: 100%; }
+      .slide-select { max-width: 150px; }
+      .progress-track { display: none; }
+      .stage { padding: 112px 10px 24px; min-height: auto; }
+      .deck-viewport, .slide { width: 100% !important; max-width: 100% !important; min-height: auto !important; aspect-ratio: auto !important; padding: 18px 14px !important; }
+      .two-col, .grid-2, .grid-3, .grid-4, .kpi-row, .hero-grid { grid-template-columns: 1fr !important; }
+      table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+    }
+
     @media print {
       .deck-bar, .progress-track, .speaker-notes-panel { display: none !important; }
       body, html { background: #fff; }
