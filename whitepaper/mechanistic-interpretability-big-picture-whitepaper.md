@@ -260,7 +260,33 @@ Sparse feature dictionaries split layer numbers (stored state), not stored weigh
 
 ---
 
-## Section 8: Complete 12-Module Matrix, 48 Verified Topics & Open Agenda
+## Section 8: Next 3–5 Years (2027–2031): Where the Field Is Headed & Commercial Opportunities `[3–5 Year Outlook]`
+
+> **Projection Boundary (`[3–5 Year Outlook]`):** This section states forward-looking engineering and commercial projections for 2027–2031. It is strictly separated from verified `[Lab Check]` scripts and `[Published Paper]` measurements above.
+
+### What Scales by 2027–2031 vs. Which Mathematical Walls Remain
+
+Over the next five years, inner-model inspection will move from toy networks to large production models. Automated weight splitting will divide large weight tables into clean task submodels. These submodels will run at a fraction of full-model compute. Cross-layer path tracing will map multi-step chains across multi-expert models with smaller leftover error. Standardized causal swap benchmarks will grade tools on held-out variable swaps instead of manual checks.
+
+These advances will cut manual auditing work. However, two mathematical walls will remain through 2031:
+
+1. **Passive correlation shortcuts stay ambiguous (`information`):** Reading a concept from inner numbers never proves that later layers use it. Without controlled causal swaps, passive readouts still cause false confidence.
+2. **Training-pressure rotation (`~90°`) stays mathematical (`incentive_or_proxy_gap`):** Place a frozen linear monitor inside a training loss, and gradient updates rotate the unsafe signal nearly 90 degrees. The monitor reads zero while the unsafe output stays active.
+
+### Commercial Opportunities (2027–2031): Buyers, Products & Moats
+
+Regulated enterprises cannot rely on prompt filters or static accuracy scores alone. Four concrete product categories fit this gap:
+
+| Product Category | Primary Buyer | Measurable Cost or Risk Cut | Why Simple Monitors Cannot Copy It | Business Model |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Pre-Release Shortcut & Causal Swap Auditor** | Healthcare, banking, and insurance model risk teams | Catches hidden training-tag shortcuts before deployment causes silent accuracy collapse on new sites | Standard accuracy suites and passive readouts pass shortcut models; controlled cue and inner swaps expose them directly | Pre-flight compliance audit |
+| **2. Anti-Rotation Safety Verification Service** | Frontier AI labs and regulated enterprise AI governance teams | Detects internal safety evasion after fine-tuning by refitting held-out monitors outside training loops | Frozen monitors drop to chance when signals rotate 90 degrees; held-out refit plus causal reliance checks catch evasion | Managed safety and verification service |
+| **3. Targeted Weight-Splitting Submodel Extractor** | Cloud serving teams and enterprise fine-tuning platforms | Extracts narrow task submodels at a fraction of full-model compute and zeroes memorized leakage cleanly | Prompt wrappers cannot cut model size or erase weight-level memorization; direct rank-one weight splitting edits weights with zero target drift | Per-cluster software license |
+| **4. Checkpoint Diffing & Post-Training Regression Suite** | Enterprise AI engineering teams shipping frequent model updates | Isolates exact behaviors added or broken between base and tuned checkpoints before customer rollout | End-to-end chat benchmarks miss rare regressions; shared two-model dictionaries expose newly added internal features directly | Per-cluster software license |
+
+---
+
+## Section 9: Complete 12-Module Matrix, 48 Verified Topics & Open Agenda
 
 ![2.5D architectural plate of four 2025-2026 research areas: periodic modular addition, cross-layer paths, 2D circular month geometry, and rank-1 weight splitting](../site/assets/mech_interp_sota_frontier_25d.png)
 *Figure 3 — Four active 2025–2026 research areas: delayed generalization in modular addition, cross-layer feature paths, 2D circular coordinates for cyclic concepts, and exact rank-1 weight splitting.*
