@@ -1,7 +1,7 @@
 {
   "handoff": {
     "schema_version": "mission-spec-handoff.v1",
-    "mission_id": "mission-mechanistic-interpretability-unified-concepts-research-s2s",
+    "mission_id": "mission-mechanistic-interpretability-unified-concepts-research-guide",
     "source_repo": "mechanistic-interpretability-unified-concepts-research",
     "source_path": "signal-desk.json",
     "source_sha256": "edd30a09a4d834930e0fe960555a1c427454e90d281d0ce5ce2b98873a814f3c",
