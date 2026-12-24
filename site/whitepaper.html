@@ -714,7 +714,7 @@
 
         <figure class="wp-figure">
           <!-- fig:wp-steps --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 1 · FIVE REPEATED ARITHMETIC STEPS INSIDE A LANGUAGE MODEL</p><ol class="ms-steps" aria-label="Five plain arithmetic steps inside a language model"><li><b>1. WORD LOOKUP</b><span>Each word becomes a list of numbers</span><em>768 numbers / word (GPT-2 Small)</em></li><li><b>2. ATTENTION HEADS</b><span>Pick which earlier word to read, then copy &amp; add numbers</span><em>12 heads / layer</em></li><li><b>3. PER-WORD BLOCK</b><span>Multiply by weights, zero negatives, add result to the list</span><em>3,072 units / layer</em></li><li><b>4. RE-SCALING</b><span>Divide list by its spread to keep sizes steady</span></li><li><b>5. WORD TABLE</b><span>Output raw score for every word, then 0%–100% next-word choice</span></li></ol><p class="ms-chartbox__n">Steps 2–4 repeat across layers (12 layers in GPT-2 Small)</p></div><!-- /fig:wp-steps -->
-          <figcaption><strong>Figure 1 · Five Plain Steps:</strong> Every method in this whitepaper reads, swaps, or edits the number lists and stored weight tables shown above. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+          <figcaption><strong>Figure 1 · Five Plain Steps:</strong> Every method in this whitepaper reads, swaps, or edits the number lists and stored weight tables shown above. The sizes are GPT-2 Small's. Source: the GPT-2 release (OpenAI, 2019). <span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption>
         </figure>
       </section>
 
