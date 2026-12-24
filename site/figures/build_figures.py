@@ -45,7 +45,8 @@ def model():
     S.callout((12.0, 7.8, 1.5), -30, 60, "1", "Running sum", "every layer adds to it", state="focus", side="below")
     S.callout((24.0, 9.6, 1.1), 40, 40, "D", "Scores", "one per word", side="below")
     return S.figure("How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word",
-                    "Illustrative", n=1, caption="The four steps; the running sum is what this course measures", labels_ok=LABELS)
+                    "Measured", n=1, caption="The four steps; the running sum is what this course measures. "
+                    "768 numbers per word piece is GPT-2 Small's size. Source: the GPT-2 release (OpenAI, 2019)", labels_ok=LABELS)
 
 
 def swap():
