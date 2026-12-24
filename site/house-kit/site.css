@@ -1,0 +1,62 @@
+/* site.css: this project's thin layer on top of the house kit. Link it LAST.
+   It self-hosts the two faces the kit names for labels and figures (Inter Tight, JetBrains Mono, both SIL OFL 1.1,
+   licences in fonts/), and holds layout only: every colour and size is a kit token. */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-tight-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono-normal.woff2") format("woff2")}
+:root{--font-ui:"Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif}
+
+/* links are ink with an underline, never blue */
+a{color:inherit}
+
+/* the app bar: brand in italic serif, nav that scrolls inside itself on a phone, never the page */
+.hk-appbar__brand{display:inline-flex;align-items:baseline;gap:var(--s1);min-height:var(--hit);font:italic 400 var(--t-h3)/1 var(--font-display);white-space:nowrap}
+.hk-appbar__brand small{font:500 var(--t-label)/1 var(--font-mono);letter-spacing:var(--track-kicker);text-transform:uppercase;font-style:normal;color:var(--on-bar-mute)}
+.ms-nav{display:flex;align-items:center;gap:var(--s0);overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.ms-nav::-webkit-scrollbar{display:none}
+.ms-nav a{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 var(--s15);font:500 var(--t-body)/1 var(--font-ui);color:var(--on-bar-mute);white-space:nowrap;border-bottom:2px solid transparent}
+.ms-nav a:hover,.ms-nav a[aria-current]{color:var(--on-bar);border-bottom-color:var(--on-bar)}
+@media (max-width:760px){.hk-appbar{flex-wrap:wrap;padding-top:var(--s0);padding-bottom:var(--s0)}.ms-nav{flex-basis:100%;order:3}}
+
+/* the opening: headline, lede and the signature drawing side by side at desk, stacked on a phone */
+.ms-open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--s5);align-items:center;max-width:1320px;margin:0 auto;padding:var(--s5) var(--s4) var(--s4)}
+.ms-open__text{min-width:0}
+.ms-open .hk-kicker{margin-bottom:var(--s2)}
+.ms-open h1{font-size:var(--t-board);line-height:1.08;margin-bottom:var(--s2)}
+.ms-open h1 em{font-style:italic}
+.ms-open .hk-lede{font-size:var(--t-lede);line-height:1.5;color:var(--mute)}
+.ms-open .hk-drawn{min-width:0}
+@media (max-width:980px){.ms-open{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding:var(--s4) var(--gutter) var(--s3)}}
+
+/* the review notice drawn as a gap: hatched, dashed edge, the page's own words */
+.ms-gap{max-width:1320px;margin:0 auto var(--s3);padding:0 var(--s4)}
+.ms-gap .hk-zone{display:block;min-height:0;padding:var(--s2) var(--s3);text-align:left;font:400 var(--t-body)/1.55 var(--font-ui);color:var(--ink)}
+@media (max-width:980px){.ms-gap{padding:0 var(--gutter)}}
+
+/* a figure that sits in reading text */
+.ms-fig{margin:var(--s4) 0}
+
+/* every legacy chart in the pages: a calm sheet, never wider than its column */
+.ms-sheet svg:not(.dk){max-width:100%;height:auto}
+.hk-chart{display:block;width:100%;height:auto}
+.hk-chart text{font:500 var(--t-body) var(--font-mono);fill:var(--ink)}
+.hk-chart .ax{stroke:var(--ink);stroke-width:1.25}
+.hk-chart .gr{stroke:var(--line);stroke-width:1}
+.hk-chart .bar{fill:var(--face-right);stroke:var(--ink);stroke-width:1.25}
+.hk-chart .bar-h{fill:url(#dk-hatch) var(--hatch-ground);stroke:var(--ink);stroke-width:1.25}
+.hk-chart .bar-f{fill:url(#dk-focus) var(--rust-wash);stroke:var(--rust);stroke-width:1.5}
+.hk-chart .v-f{fill:var(--rust)}
+.hk-chart .sub{fill:var(--mute)}
+
+/* small fixes the long, existing labels need */
+.hk-where__k,.hk-where__now{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.hk-appbar__brand{white-space:normal;font-size:var(--t-body);line-height:1.2;max-width:100%}}
+.ms-ledger{grid-template-columns:minmax(0,1fr)!important;max-width:1320px}
+.ms-chart{max-width:420px;margin:0 auto}
+
+/* every control in the existing pages reaches 44px; small mono runs stay at 14px or more */
+html body .btn,html body .filter-pill,html body button,html body .toc a,html body .ctrl-btn,html body select{min-height:var(--hit)}
+html body .btn,html body .filter-pill,html body .toc a{display:inline-flex;align-items:center}
+html body .toc a{display:flex}
+html body code,html body kbd,html body .num,html body .vnum{font-size:max(var(--t-label),.875em)}
+@media (max-width:760px){.hk-appbar{position:static}}
+.ms-gap .hk-zone>span{display:block;padding:var(--s15) var(--s2)}

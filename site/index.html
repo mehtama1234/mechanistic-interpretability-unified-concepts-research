@@ -3,33 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
+  <link rel="stylesheet" href="house-kit/components.css" />
+  <link rel="stylesheet" href="house-kit/premium.css" />
+  <link rel="stylesheet" href="house-kit/drawkit/drawkit.css" />
+  <link rel="stylesheet" href="house-kit/site.css" />
+  <script src="house-kit/premium.js"></script>
+  <script src="house-kit/components.js" defer></script>
+
   <title>Signal Desk Studio — Mechanistic Interpretability Unified Course</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --paper: #f4ede1;
-  --surface: #fbf8f2;
-  --sand: #e9dfd0;
-  --ink: #211a16;
-  --espresso: #3a2e26;
-  --on-espresso: #fbf8f2;
-  --rust: #9b4019;
-  --rust-dark: #7a3112;
-  --rust-soft: #f5e5dc;
-  --sage: #3f5e4f;
-  --sage-soft: #e6efea;
-  --rule: #cfc3b2;
-  --rule-strong: #9a8a76;
-  --muted: #5d5248;
-  --peach: #dfb489;
-
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-cond: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
   --radius: 6px;
   --radius-sm: 4px;
   --wrap: 1320px;
@@ -40,8 +25,8 @@
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
@@ -55,8 +40,8 @@ body {
   min-height: 100vh;
 }
 
-a { color: var(--rust); text-underline-offset: 3px; }
-a:hover { color: var(--rust-dark); }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
 
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -81,7 +66,7 @@ code {
 
 /* ─── Masthead ─── */
 .masthead {
-  background: var(--surface);
+  background: var(--card);
   border-bottom: 2px solid var(--ink);
   position: sticky;
   top: 0;
@@ -90,9 +75,9 @@ code {
 
 .masthead-top {
   background: var(--espresso);
-  color: var(--on-espresso);
-  font-family: var(--font-cond);
-  font-size: 13px;
+  color: var(--on-dark);
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   padding: 6px 0;
@@ -112,10 +97,10 @@ code {
   align-items: center;
   gap: 8px;
   padding: 3px 10px;
-  border: 1px solid var(--peach);
+  border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(155, 64, 25, 0.28);
-  color: #fde9d8;
+  background: rgba(227, 185, 143, 0.28);
+  color: var(--sand);
   font-weight: 600;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -125,7 +110,7 @@ code {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #e87a4a;
+  background: var(--line-strong);
   display: inline-block;
   flex-shrink: 0;
 }
@@ -148,16 +133,16 @@ code {
 }
 
 .brand-kicker {
-  font-family: var(--font-cond);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--ink);
 }
 
 .brand-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-read);
   font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 700;
   line-height: 1.15;
@@ -172,15 +157,15 @@ code {
 
 .nav-links a {
   text-decoration: none;
-  font-family: var(--font-cond);
-  font-size: 15px;
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--espresso);
+  color: var(--ink);
 }
 
-.nav-links a:hover { color: var(--rust); }
+.nav-links a:hover { color: var(--ink); }
 
 .btn {
   display: inline-flex;
@@ -196,45 +181,45 @@ code {
 }
 
 .btn-primary {
-  background: var(--rust);
-  color: #fff;
-  border-color: var(--rust);
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
 }
 .btn-primary:hover {
-  background: var(--rust-dark);
-  border-color: var(--rust-dark);
-  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
 }
 
 .btn-outline {
-  background: var(--surface);
+  background: var(--card);
   color: var(--ink);
   border-color: var(--ink);
 }
 .btn-outline:hover {
   background: var(--espresso);
-  color: var(--on-espresso);
+  color: var(--on-dark);
 }
 
 .btn-primary-sm {
   background: var(--espresso);
-  color: var(--on-espresso);
-  border-color: var(--espresso);
+  color: var(--on-dark);
+  border-color: var(--ink);
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: var(--t-label);
 }
 .btn-primary-sm:hover {
-  background: var(--rust);
-  border-color: var(--rust);
-  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--card);
 }
 
 .btn-ghost-sm {
   background: transparent;
-  color: var(--espresso);
-  border-color: var(--rule-strong);
+  color: var(--ink);
+  border-color: var(--line-strong);
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: var(--t-label);
 }
 .btn-ghost-sm:hover {
   background: var(--sand);
@@ -243,10 +228,10 @@ code {
 
 /* ─── Review Notice Banner ─── */
 .review-banner {
-  background: var(--rust-soft);
-  border-bottom: 1.5px solid var(--rust);
+  background: var(--sand);
+  border-bottom: 1.5px solid var(--ink);
   padding: 12px 0;
-  font-size: 14px;
+  font-size: var(--t-label);
 }
 
 .review-inner {
@@ -258,16 +243,16 @@ code {
 }
 
 .review-inner strong {
-  color: var(--rust-dark);
-  font-family: var(--font-cond);
+  color: var(--ink);
+  font-family: var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 /* ─── Hero ─── */
 .hero {
-  background: var(--surface);
-  border-bottom: 1.5px solid var(--rule-strong);
+  background: var(--card);
+  border-bottom: 1.5px solid var(--line-strong);
   padding: 42px 0 36px;
 }
 
@@ -279,17 +264,17 @@ code {
 }
 
 .eyebrow {
-  font-family: var(--font-cond);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--ink);
   margin: 0 0 8px;
 }
 
 h1 {
-  font-family: var(--font-serif);
+  font-family: var(--font-read);
   font-size: clamp(30px, 3.8vw, 44px);
   line-height: 1.12;
   margin: 0 0 14px;
@@ -297,8 +282,8 @@ h1 {
 }
 
 .hero-lead {
-  font-size: 17px;
-  color: var(--espresso);
+  font-size: var(--t-read);
+  color: var(--ink);
   max-width: 66ch;
   margin: 0 0 20px;
 }
@@ -317,16 +302,16 @@ h1 {
   padding: 5px 11px;
   border-radius: 999px;
   background: var(--paper);
-  border: 1px solid var(--rule-strong);
-  font-size: 13px;
+  border: 1px solid var(--line-strong);
+  font-size: var(--t-label);
   font-weight: 600;
-  color: var(--espresso);
+  color: var(--ink);
 }
 
 .curr-pill-frontier {
-  background: var(--sage-soft);
-  border-color: var(--sage);
-  color: #223b2f;
+  background: var(--sand);
+  border-color: var(--mute);
+  color: var(--mute);
 }
 
 .hero-actions {
@@ -337,18 +322,18 @@ h1 {
 
 .kpi-panel {
   background: var(--paper);
-  border: 1.5px solid var(--rule-strong);
-  border-top: 4px solid var(--espresso);
+  border: 1.5px solid var(--line-strong);
+  border-top: 4px solid var(--ink);
   border-radius: var(--radius);
   padding: 18px 20px;
 }
 
 .kpi-panel h2 {
-  font-family: var(--font-cond);
-  font-size: 14px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--mute);
   margin: 0 0 12px;
 }
 
@@ -359,30 +344,30 @@ h1 {
 }
 
 .kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
 }
 
 .kpi-num {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 24px;
+  font-family: var(--font-read);
+  font-size: var(--t-h3);
   font-weight: 700;
   line-height: 1.1;
   color: var(--ink);
 }
 
 .kpi-lbl {
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--t-label);
+  color: var(--mute);
 }
 
 /* ─── Sections ─── */
 .section {
   padding: 44px 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
 }
 
 .section-head {
@@ -395,59 +380,59 @@ h1 {
 }
 
 .section-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-read);
   font-size: clamp(24px, 2.6vw, 32px);
   line-height: 1.18;
   margin: 0;
 }
 
 .section-sub {
-  color: var(--muted);
+  color: var(--mute);
   max-width: 68ch;
   margin: 6px 0 0;
-  font-size: 15px;
+  font-size: var(--t-body);
 }
 
 /* ─── Limit Badges ─── */
 .limit-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--t-label);
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--line-strong);
   background: var(--sand);
-  color: var(--espresso);
+  color: var(--ink);
   white-space: nowrap;
 }
-.limit-information { background: #e8eff3; border-color: #6b8b9e; color: #1e3a4c; }
-.limit-feedback_or_delay { background: #f4eadc; border-color: #b5834b; color: #5c3a14; }
-.limit-boundary_constraint { background: #f4e2db; border-color: #b35a38; color: #69260d; }
-.limit-waiting_or_movement { background: #e6efea; border-color: #4f7965; color: #203d2f; }
-.limit-incentive_or_proxy_gap { background: #f2e1e6; border-color: #9e4b64; color: #5b1b30; }
-.limit-all { background: var(--espresso); border-color: var(--espresso); color: var(--on-espresso); }
+.limit-information { background: var(--paper); border-color: var(--quiet); color: var(--ink); }
+.limit-feedback_or_delay { background: var(--sand); border-color: var(--ink); color: var(--ink); }
+.limit-boundary_constraint { background: var(--sand); border-color: var(--ink); color: var(--ink); }
+.limit-waiting_or_movement { background: var(--sand); border-color: var(--mute); color: var(--mute); }
+.limit-incentive_or_proxy_gap { background: var(--sand); border-color: var(--ink); color: var(--ink); }
+.limit-all { background: var(--espresso); border-color: var(--ink); color: var(--on-dark); }
 
 /* ─── Table ─── */
 .table-wrap {
   overflow-x: auto;
-  background: var(--surface);
-  border: 1.5px solid var(--rule-strong);
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--t-label);
 }
 
 thead th {
   background: var(--espresso);
-  color: var(--on-espresso);
+  color: var(--on-dark);
   text-align: left;
-  font-family: var(--font-cond);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   padding: 11px 14px;
@@ -456,17 +441,17 @@ thead th {
 
 tbody td {
   padding: 11px 14px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--line);
   vertical-align: top;
 }
 
 tbody tr:nth-child(even) { background: rgba(233, 223, 208, 0.25); }
-tbody tr:hover { background: var(--rust-soft); }
+tbody tr:hover { background: var(--sand); }
 
 .mono-sm {
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
 }
 
 /* ─── 8 Pillars Grid ─── */
@@ -477,9 +462,9 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .pillar-card {
-  background: var(--surface);
-  border: 1.5px solid var(--rule-strong);
-  border-top: 4px solid var(--rust);
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
+  border-top: 4px solid var(--ink);
   border-radius: var(--radius);
   padding: 20px 22px;
   display: flex;
@@ -495,30 +480,30 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .pillar-num {
-  font-family: var(--font-cond);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--ink);
 }
 
 .pillar-title {
-  font-family: var(--font-serif);
-  font-size: 21px;
+  font-family: var(--font-read);
+  font-size: var(--t-lede);
   line-height: 1.22;
   margin: 0;
 }
 
 .pillar-why {
   margin: 0;
-  font-size: 14.5px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
 }
 
 .lab-box {
   background: var(--paper);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   margin-top: auto;
@@ -534,12 +519,12 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .lab-tag {
-  font-family: var(--font-cond);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: var(--mute);
 }
 
 .metric-grid {
@@ -550,28 +535,28 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .metric-pill {
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 4px;
   padding: 6px 9px;
 }
 
 .metric-label {
   display: block;
-  font-size: 11px;
-  color: var(--muted);
+  font-size: var(--t-label);
+  color: var(--mute);
 }
 
 .metric-val {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--t-label);
   color: var(--ink);
 }
 
 .lab-takeaway {
   margin: 0;
-  font-size: 13px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
   line-height: 1.45;
 }
 
@@ -584,8 +569,8 @@ tbody tr:hover { background: var(--rust-soft); }
 
 /* ─── Interactive 32-Subtopic SOTA Map ─── */
 .sota-controls {
-  background: var(--surface);
-  border: 1.5px solid var(--rule-strong);
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius);
   padding: 18px 20px;
   margin-bottom: 20px;
@@ -604,21 +589,21 @@ tbody tr:hover { background: var(--rust-soft); }
 .search-input {
   flex: 1 1 280px;
   padding: 10px 14px;
-  border: 1.5px solid var(--rule-strong);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--paper);
-  font-size: 15px;
+  font-size: var(--t-body);
 }
 
 .search-input:focus {
-  border-color: var(--rust);
+  border-color: var(--ink);
   outline: none;
 }
 
 .sota-count {
   font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
+  font-size: var(--t-label);
+  color: var(--mute);
   white-space: nowrap;
 }
 
@@ -630,30 +615,30 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .filter-lbl {
-  font-family: var(--font-cond);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--mute);
   margin-right: 4px;
 }
 
 .filter-pill {
   padding: 5px 11px;
   border-radius: 999px;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--line-strong);
   background: var(--paper);
-  color: var(--espresso);
-  font-size: 12.5px;
+  color: var(--ink);
+  font-size: var(--t-label);
   font-weight: 600;
 }
 
 .filter-pill:hover { border-color: var(--ink); }
 .filter-pill.is-active {
   background: var(--espresso);
-  border-color: var(--espresso);
-  color: var(--on-espresso);
+  border-color: var(--ink);
+  color: var(--on-dark);
 }
 
 .sota-grid {
@@ -663,8 +648,8 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .sota-card {
-  background: var(--surface);
-  border: 1.5px solid var(--rule);
+  background: var(--card);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius);
   padding: 18px 20px;
   display: flex;
@@ -681,51 +666,51 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .sota-topic-tag {
-  font-family: var(--font-cond);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--ink);
 }
 
 .sota-card h3 {
-  font-family: var(--font-serif);
-  font-size: 19px;
+  font-family: var(--font-read);
+  font-size: var(--t-read);
   line-height: 1.25;
   margin: 0;
 }
 
 .sota-block-label {
-  font-family: var(--font-cond);
-  font-size: 11.5px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--mute);
   margin: 0 0 3px;
 }
 
 .sota-text {
   margin: 0;
-  font-size: 14px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
 }
 
 .sota-approaches {
   margin: 0;
   padding-left: 18px;
-  font-size: 13.5px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
 }
 .sota-approaches li { margin-bottom: 4px; }
 
 .sota-gap {
-  background: var(--rust-soft);
-  border-left: 3.5px solid var(--rust);
+  background: var(--sand);
+  border-left: 3.5px solid var(--ink);
   border-radius: 4px;
   padding: 9px 12px;
-  font-size: 13.5px;
+  font-size: var(--t-label);
   color: var(--ink);
   margin-top: auto;
 }
@@ -739,12 +724,12 @@ tbody tr:hover { background: var(--rust-soft); }
 
 .empty-state {
   grid-column: 1 / -1;
-  background: var(--surface);
-  border: 1.5px dashed var(--rule-strong);
+  background: var(--card);
+  border: 1.5px dashed var(--line-strong);
   border-radius: var(--radius);
   padding: 32px;
   text-align: center;
-  color: var(--muted);
+  color: var(--mute);
 }
 
 /* ─── Provenance & Footer ─── */
@@ -755,31 +740,31 @@ tbody tr:hover { background: var(--rust-soft); }
 }
 
 .prov-card {
-  background: var(--surface);
-  border: 1.5px solid var(--rule);
+  background: var(--card);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius);
   padding: 16px 18px;
 }
 
 .prov-card h3 {
-  font-family: var(--font-serif);
-  font-size: 18px;
+  font-family: var(--font-read);
+  font-size: var(--t-read);
   margin: 0 0 8px;
 }
 
 .prov-card ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 13.5px;
-  color: var(--espresso);
+  font-size: var(--t-label);
+  color: var(--ink);
 }
 .prov-card li { margin-bottom: 5px; }
 
 footer {
   background: var(--espresso);
-  color: var(--on-espresso);
+  color: var(--on-dark);
   padding: 28px 0;
-  font-size: 13.5px;
+  font-size: var(--t-label);
 }
 
 .footer-inner {
@@ -790,12 +775,13 @@ footer {
   gap: 12px 24px;
 }
 
-footer a { color: var(--peach); }
+footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: var(--hit); }
+footer code { background: transparent; color: var(--on-dark); border-color: var(--bar-line); }
 
 /* ─── Start Here: 5 Plain Steps ─── */
 .start-here {
   background: var(--sand);
-  border-bottom: 1.5px solid var(--rule-strong);
+  border-bottom: 1.5px solid var(--line-strong);
   padding: 32px 0;
 }
 
@@ -804,7 +790,7 @@ footer a { color: var(--peach); }
 }
 
 .start-here-title {
-  font-family: var(--font-serif);
+  font-family: var(--font-read);
   font-size: clamp(22px, 2.3vw, 28px);
   line-height: 1.2;
   margin: 0 0 6px;
@@ -813,8 +799,8 @@ footer a { color: var(--peach); }
 
 .start-here-sub {
   margin: 0;
-  font-size: 15px;
-  color: var(--espresso);
+  font-size: var(--t-body);
+  color: var(--ink);
   max-width: 72ch;
 }
 
@@ -825,9 +811,9 @@ footer a { color: var(--peach); }
 }
 
 .start-step-card {
-  background: var(--surface);
-  border: 1.5px solid var(--rule-strong);
-  border-top: 3.5px solid var(--sage);
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
+  border-top: 3.5px solid var(--mute);
   border-radius: var(--radius);
   padding: 14px 15px;
   display: flex;
@@ -837,17 +823,17 @@ footer a { color: var(--peach); }
 }
 
 .start-step-num {
-  font-family: var(--font-cond);
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--t-label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--ink);
 }
 
 .start-step-title {
-  font-family: var(--font-serif);
-  font-size: 16px;
+  font-family: var(--font-read);
+  font-size: var(--t-body);
   line-height: 1.25;
   margin: 0;
   color: var(--ink);
@@ -855,9 +841,9 @@ footer a { color: var(--peach); }
 
 .start-step-body {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--t-label);
   line-height: 1.48;
-  color: var(--espresso);
+  color: var(--ink);
 }
 
 .table-wrap {
@@ -886,50 +872,37 @@ footer a { color: var(--peach); }
   .start-steps-grid { grid-template-columns: 1fr; }
   .metric-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: 1fr; }
-  .gov-seal { border-radius: 6px; font-size: 12px; }
+  .gov-seal { border-radius: 6px; font-size: var(--t-label); }
 }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-top">
-      <div class="wrap masthead-top-inner">
-        <span class="gov-seal"><span class="gov-dot" aria-hidden="true"></span>review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
-        <span>Signal-Desk OS · 4 Curricula · 50 Pinned Papers · 32 Research Subtopics · 8 CPU-Only Labs</span>
-      </div>
-    </div>
-    <div class="wrap masthead-main">
-      <a class="brand" href="#top">
-        <span class="brand-kicker">Signal Desk Studio · Plain-Language &amp; First-Principles</span>
-        <span class="brand-title">Mechanistic Interpretability — Unified Course</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#start-here">Start Here</a>
-        <a href="#roadmap">10-Week Roadmap</a>
-        <a href="#pillars">8 Pillars &amp; Labs</a>
-        <a href="#sota-map">32-Subtopic Research Map</a>
-        <a href="#provenance">Provenance</a>
-        <a class="btn btn-primary" href="whitepaper.html">Conference Whitepaper</a> <a class="nav-link" style="margin-left:12px;" href="deck.html">18-Slide Conference Deck</a> <a class="nav-link" style="margin-left:12px;" href="learn.html">Active Learning Workbench &rarr;</a>
-      </nav>
-    </div>
+  <!-- dk-defs --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><!-- /dk-defs -->
+  <header class="hk-appbar">
+    <a class="hk-appbar__brand" href="#top">Mechanistic Interpretability — Unified Course</a>
+    <nav class="ms-nav" aria-label="Primary navigation">
+      <a href="#start-here">Start Here</a>
+      <a href="#roadmap">10-Week Roadmap</a>
+      <a href="#pillars">8 Pillars &amp; Labs</a>
+      <a href="#sota-map">32-Subtopic Research Map</a>
+      <a href="#provenance">Provenance</a>
+      <a href="whitepaper.html">Conference Whitepaper</a>
+      <a href="deck.html">18-Slide Conference Deck</a>
+      <a href="learn.html">Active Learning Workbench &rarr;</a>
+    </nav>
   </header>
-
-  <div class="review-banner" role="note" aria-label="Evidence and review notice">
-    <div class="wrap review-inner">
-      <div>
-        <strong>Evidence &amp; Review Notice:</strong> Every survey, plain-language brief, topic map, and Python test is linked to checked local files with SHA-256 hashes. All drafts stay at <code>review_status: "draft_awaiting_meaning_review"</code> (<code>claims_allowed: false</code>) until a human reviews them.
-      </div>
-      <div><code>inspection_scope: complete_source_read</code></div>
-    </div>
+  <div class="hk-where" aria-label="Review state">
+    <span class="hk-where__k">review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
+    <span class="hk-where__now">Signal-Desk OS · 4 Curricula · 50 Pinned Papers · 32 Research Subtopics · 8 CPU-Only Labs</span>
   </div>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Multi-University Course &amp; Research Guide</p>
-          <h1>How Neural Networks Actually Compute Answers Inside</h1>
-          <p class="hero-lead">
+      <div class="ms-open">
+        <div class="ms-open__text">
+          <p class="hk-kicker"><span>Signal Desk Studio · Plain-Language &amp; First-Principles</span><span>Multi-University Course &amp; Research Guide</span></p>
+          <h1>How Neural Networks <em>Actually Compute Answers Inside</em></h1>
+          <p class="hk-lede">
             A 12-week course that combines four university syllabi with 2025–2026 research on how language models store and move information. Every claim is checked by 12 plain-language briefs, 12 runnable Python tests, and a 48-topic map of what works and what breaks.
           </p>
           <div class="curricula-pills" aria-label="Integrated curricula and frontier sources">
@@ -945,6 +918,12 @@ footer a { color: var(--peach); }
             <a class="btn btn-outline" href="#sota-map">Explore 32-Subtopic Research Map &darr;</a>
           </div>
         </div>
+        <!-- fig:model --><figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.139"><svg class="dk" viewBox="-141.10 -106.00 439.82 386.10" preserveAspectRatio="xMidYMid meet" role="img" aria-label="How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word"><title>How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word</title><polygon class="ft e" points="0.0,-7.8 292.7,161.2 157.6,239.2 -135.1,70.2"/><polygon class="fl e" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><polygon class="fr e" points="292.7,169.0 157.6,247.0 157.6,239.2 292.7,161.2"/><polygon class="side-h" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><path class="gl" d="M22.5 5.2L-112.6 83.2M45.0 18.2L-90.1 96.2M67.5 31.2L-67.5 109.2M90.1 44.2L-45.0 122.2M112.6 57.2L-22.5 135.2M135.1 70.2L0.0 148.2M157.6 83.2L22.5 161.2M180.1 96.2L45.0 174.2M202.6 109.2L67.5 187.2M225.2 122.2L90.1 200.2M247.7 135.2L112.6 213.2M270.2 148.2L135.1 226.2M-22.5 5.2L270.2 174.2M-45.0 18.2L247.7 187.2M-67.5 31.2L225.2 200.2M-90.1 44.2L202.6 213.2M-112.6 57.2L180.1 226.2"/><g data-sp="word pieces"><polygon class="ft e" points="-22.5,1.3 -5.6,11.1 -22.5,20.8 -39.4,11.1"/><polygon class="fl e" points="-39.4,30.6 -22.5,40.3 -22.5,20.8 -39.4,11.1"/><polygon class="fr e" points="-5.6,30.6 -22.5,40.3 -22.5,20.8 -5.6,11.1"/></g><g data-sp="word pieces"><polygon class="ft e" points="-43.9,13.6 -27.0,23.4 -43.9,33.2 -60.8,23.4"/><polygon class="fl e" points="-60.8,42.9 -43.9,52.7 -43.9,33.2 -60.8,23.4"/><polygon class="fr e" points="-27.0,42.9 -43.9,52.7 -43.9,33.2 -27.0,23.4"/></g><g data-sp="word pieces"><polygon class="ft e" points="-65.3,26.0 -48.4,35.8 -65.3,45.5 -82.2,35.8"/><polygon class="fl e" points="-82.2,55.2 -65.3,65.0 -65.3,45.5 -82.2,35.8"/><polygon class="fr e" points="-48.4,55.2 -65.3,65.0 -65.3,45.5 -48.4,35.8"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,15.6 72.1,31.2 42.8,48.1 15.8,32.5"/><polygon class="fl e" points="15.8,53.3 42.8,68.9 42.8,48.1 15.8,32.5"/><polygon class="fr e" points="72.1,52.0 42.8,68.9 42.8,48.1 72.1,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,-7.8 72.1,7.8 42.8,24.7 15.8,9.1"/><polygon class="fl e" points="15.8,29.9 42.8,45.5 42.8,24.7 15.8,9.1"/><polygon class="fr e" points="72.1,28.6 42.8,45.5 42.8,24.7 72.1,7.8"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,39.0 112.6,54.6 83.3,71.5 56.3,55.9"/><polygon class="fl e" points="56.3,76.7 83.3,92.3 83.3,71.5 56.3,55.9"/><polygon class="fr e" points="112.6,75.4 83.3,92.3 83.3,71.5 112.6,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,15.6 112.6,31.2 83.3,48.1 56.3,32.5"/><polygon class="fl e" points="56.3,53.3 83.3,68.9 83.3,48.1 56.3,32.5"/><polygon class="fr e" points="112.6,52.0 83.3,68.9 83.3,48.1 112.6,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,62.4 153.1,78.0 123.8,94.9 96.8,79.3"/><polygon class="fl e" points="96.8,100.1 123.8,115.7 123.8,94.9 96.8,79.3"/><polygon class="fr e" points="153.1,98.8 123.8,115.7 123.8,94.9 153.1,78.0"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,39.0 153.1,54.6 123.8,71.5 96.8,55.9"/><polygon class="fl e" points="96.8,76.7 123.8,92.3 123.8,71.5 96.8,55.9"/><polygon class="fr e" points="153.1,75.4 123.8,92.3 123.8,71.5 153.1,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,85.8 193.6,101.4 164.4,118.3 137.4,102.7"/><polygon class="fl e" points="137.4,123.5 164.4,139.1 164.4,118.3 137.4,102.7"/><polygon class="fr e" points="193.6,122.2 164.4,139.1 164.4,118.3 193.6,101.4"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,62.4 193.6,78.0 164.4,94.9 137.4,79.3"/><polygon class="fl e" points="137.4,100.1 164.4,115.7 164.4,94.9 137.4,79.3"/><polygon class="fr e" points="193.6,98.8 164.4,115.7 164.4,94.9 193.6,78.0"/></g><g data-sp="layers"><path class="ln" d="M29.3 53.3L6.8 66.3"/></g><g data-sp="layers"><path class="ln" d="M69.8 76.7L47.3 89.7"/></g><g data-sp="layers"><path class="ln" d="M110.3 100.1L87.8 113.1"/></g><g data-sp="layers"><path class="ln" d="M150.9 123.5L128.3 136.5"/></g><g data-sp="running sum"><g class="focus"><polygon class="ft e" points="-31.5,40.3 164.4,153.4 144.1,165.1 -51.8,52.0"/><polygon class="fl e" points="-51.8,63.7 144.1,176.8 144.1,165.1 -51.8,52.0"/><polygon class="fr e" points="164.4,165.1 144.1,176.8 144.1,165.1 164.4,153.4"/></g></g><g data-sp="scores for every word"><polygon class="ft e" points="200.4,148.2 240.9,171.6 173.4,210.6 132.8,187.2"/><polygon class="fl e" points="132.8,193.7 173.4,217.1 173.4,210.6 132.8,187.2"/><polygon class="fr e" points="240.9,178.1 173.4,217.1 173.4,210.6 240.9,171.6"/></g><g data-sp="scores for every word"><polygon class="ft e" points="201.5,146.2 211.7,152.1 203.8,156.6 193.6,150.8"/><polygon class="fl e" points="193.6,158.6 203.8,164.4 203.8,156.6 193.6,150.8"/><polygon class="fr e" points="211.7,159.9 203.8,164.4 203.8,156.6 211.7,152.1"/></g><g data-sp="scores for every word"><polygon class="ft e" points="206.0,155.3 216.2,161.2 208.3,165.7 198.1,159.9"/><polygon class="fl e" points="198.1,174.2 208.3,180.0 208.3,165.7 198.1,159.9"/><polygon class="fr e" points="216.2,175.5 208.3,180.0 208.3,165.7 216.2,161.2"/></g><g data-sp="scores for every word"><polygon class="ft e" points="179.0,160.5 189.1,166.4 181.3,170.9 171.1,165.1"/><polygon class="fl e" points="171.1,171.6 181.3,177.4 181.3,170.9 171.1,165.1"/><polygon class="fr e" points="189.1,172.9 181.3,177.4 181.3,170.9 189.1,166.4"/></g><g data-sp="scores for every word"><polygon class="ft e" points="183.5,151.4 193.6,157.3 185.8,161.8 175.6,156.0"/><polygon class="fl e" points="175.6,187.2 185.8,193.0 185.8,161.8 175.6,156.0"/><polygon class="fr e" points="193.6,188.5 185.8,193.0 185.8,161.8 193.6,157.3"/></g><g data-sp="scores for every word"><polygon class="ft e" points="156.5,169.6 166.6,175.5 158.7,180.0 148.6,174.2"/><polygon class="fl e" points="148.6,184.6 158.7,190.4 158.7,180.0 148.6,174.2"/><polygon class="fr e" points="166.6,185.9 158.7,190.4 158.7,180.0 166.6,175.5"/></g><path class="co-l" d="M-22.5 11.1L-82.5 -28.9"/><circle class="co-d" cx="-22.5" cy="11.1" r="2.6"/><path class="co-l" d="M58.5 0.0L98.5 -70.0"/><circle class="co-d" cx="58.5" cy="0.0" r="2.6"/><path class="co-l" d="M141.9 48.1L201.9 8.1"/><circle class="co-d" cx="141.9" cy="48.1" r="2.6"/><path class="co-l co-f" d="M47.3 109.2L17.3 169.2"/><circle class="co-d co-f" cx="47.3" cy="109.2" r="2.6"/><path class="co-l" d="M162.1 204.1L202.1 244.1"/><circle class="co-d" cx="162.1" cy="204.1" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:13.32%;--y:19.96%"><span class="hk-co__k" aria-hidden="true">A</span><b>Word pieces</b><span class="hk-co__v">768 numbers each</span></span><span class="hk-co" data-side="above" style="--x:54.49%;--y:9.32%"><span class="hk-co__k" aria-hidden="true">B</span><b>Attention</b><span class="hk-co__v">looks across words</span></span><span class="hk-co" data-side="above" style="--x:77.98%;--y:29.55%"><span class="hk-co__k" aria-hidden="true">C</span><b>Feed-forward</b><span class="hk-co__v">one word at a time</span></span><span class="hk-co" data-side="below" data-state="focus" style="--x:36.01%;--y:71.28%"><span class="hk-co__k" aria-hidden="true">1</span><b>Running sum</b><span class="hk-co__v">every layer adds to it</span></span><span class="hk-co" data-side="below" style="--x:78.04%;--y:90.68%"><span class="hk-co__k" aria-hidden="true">D</span><b>Scores</b><span class="hk-co__v">one per word</span></span></div></div><ul class="hk-sr"><li>A: Word pieces, 768 numbers each</li><li>B: Attention, looks across words</li><li>C: Feed-forward, one word at a time</li><li>1: Running sum, every layer adds to it</li><li>D: Scores, one per word</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">The four steps; the running sum is what this course measures</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure><!-- /fig:model -->
+      </div>
+      <div class="ms-gap" role="note" aria-label="Evidence and review notice">
+        <div class="hk-zone"><span><strong>Evidence &amp; Review Notice:</strong> Every survey, plain-language brief, topic map, and Python test is linked to checked local files with SHA-256 hashes. All drafts stay at <code>review_status: "draft_awaiting_meaning_review"</code> (<code>claims_allowed: false</code>) until a human reviews them. <code>inspection_scope: complete_source_read</code></span></div>
+      </div>
+      <div class="wrap hero-grid ms-ledger">
         <aside class="kpi-panel" aria-label="Repository verification summary">
           <h2>Verified Repository Ledger</h2>
           <div class="kpi-grid">
@@ -1381,28 +1360,28 @@ footer a { color: var(--peach); }
     </section>
   
   <section id="illustrations-25d" style="max-width: 1180px; margin: 36px auto; padding: 0 20px;">
-    <div style="border-top: 2px solid #211a16; padding-top: 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
+    <div style="border-top: 2px solid var(--ink); padding-top: 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
       <div>
-        <div style="font-family: monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9b4019;">Coffee · Cream · Espresso · 2.5D Architectural Plates</div>
-        <h2 style="margin: 4px 0 0; font-size: 28px; color: #211a16;">Visual Big Picture &amp; Conference Deliverables</h2>
+        <div style="font-family: monospace; font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);">Coffee · Cream · Espresso · 2.5D Architectural Plates</div>
+        <h2 style="margin: 4px 0 0; font-size: var(--t-h2); color: var(--ink);">Visual Big Picture &amp; Conference Deliverables</h2>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="whitepaper.html" style="background: #3a2e26; color: #fbf8f2; padding: 9px 14px; text-decoration: none; font-weight: 600; font-size: 14px;">Read Conference Whitepaper →</a>
-        <a href="deck.html" style="background: #9b4019; color: #fbf8f2; padding: 9px 14px; text-decoration: none; font-weight: 600; font-size: 14px;">Open 18-Slide Keynote Deck →</a>
+        <a class="btn btn-primary" href="whitepaper.html" style=" text-decoration: none; font-weight: 600; font-size: var(--t-label);">Read Conference Whitepaper →</a>
+        <a class="btn btn-primary" href="deck.html" style=" text-decoration: none; font-weight: 600; font-size: var(--t-label);">Open 18-Slide Keynote Deck →</a>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px;">
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
+      <figure style="margin: 0; background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_big_picture_25d.png" alt="Diagram of the additive state vector across layers, activation replacement tests, and sparse feature separation" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 1 · Inside a Language Model:</strong> Each layer adds a small update vector to the same running number list, while activation swaps test which layer actually changes the output.</figcaption>
+        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 1 · Inside a Language Model:</strong> Each layer adds a small update vector to the same running number list, while activation swaps test which layer actually changes the output. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
+      <figure style="margin: 0; background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_probe_rotation_25d.png" alt="Diagram of a 92.44-degree concept direction rotation against a frozen linear detector" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 2 · Concept Rotation (92.44°):</strong> Training against a frozen straight-line detector rotates the internal direction by 92.44°, dropping frozen accuracy from 98.5% to 47.5% while a newly trained detector still reads 98.5%.</figcaption>
+        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 2 · Concept Rotation (92.44°):</strong> Training against a frozen straight-line detector rotates the internal direction by 92.44°, dropping frozen accuracy from 98.5% to 47.5% while a newly trained detector still reads 98.5%. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
-      <figure style="margin: 0; background: #fbf8f2; border: 1px solid #dccfba; padding: 12px; min-width: 0;">
+      <figure style="margin: 0; background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0;">
         <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of four 2025-2026 research areas: modular addition waves, cross-layer paths, 2D circular month geometry, and rank-1 weight decomposition" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: 13px; color: #5e5045;"><strong>Figure 3 · Four 2025–2026 Frontiers:</strong> Periodic waves in delayed generalization, cross-layer feature paths, 2D circular month coordinates, and exact rank-1 weight decomposition.</figcaption>
+        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 3 · Four 2025–2026 Frontiers:</strong> Periodic waves in delayed generalization, cross-layer feature paths, 2D circular month coordinates, and exact rank-1 weight decomposition. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
     </div>
   </section>
