@@ -97,7 +97,99 @@ def shortcut_chart():
             f'<span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure>')
 
 
-FIGS = {"index.html": {"model": model}, "whitepaper.html": {"swap": swap}, "deck.html": {"shortcut": shortcut_chart}}
+def _lab(prefix):
+    labs = json.loads((ROOT / "data/exports/lab-verification-results.json").read_text())["labs"]
+    return next(l for l in labs if l["lab_id"].startswith(prefix))["metrics"]
+
+
+def hbars(rows, title):
+    """A horizontal bar chart in the house ink, as HTML rows: real text that wraps and stays 14px or more on a phone.
+    rows: (label, fraction 0..1, value text, cls). Bar lengths are to scale: the bar is the fraction of its track."""
+    out = []
+    for name, v, txt, cls in rows:
+        bar = (f'<i class="{cls}" style="--w:{v * 100:.2f}%"></i>' if v > 0 else '<i class="zero"></i>')
+        out.append(f'<li><span class="ms-bars__n">{escape(name)}</span><span class="ms-bars__v">{escape(txt)}</span>'
+                   f'<span class="ms-bars__t" aria-hidden="true">{bar}</span></li>')
+    return f'<ul class="ms-bars" aria-label="{escape(title, quote=True)}">{"".join(out)}</ul>'
+
+
+def _box(title, inner, notes=()):
+    n = "".join(f'<p class="ms-chartbox__n">{x}</p>' for x in notes)
+    return f'<div class="ms-chartbox"><p class="ms-chartbox__t">{title}</p>{inner}{n}</div>'
+
+
+def wp_steps():
+    """Whitepaper figure 1: the five steps, as words (the drawing's text, unchanged), so it reflows on a phone."""
+    steps = [("1. WORD LOOKUP", "Each word becomes a list of numbers", "768 numbers / word (GPT-2 Small)"),
+             ("2. ATTENTION HEADS", "Pick which earlier word to read, then copy &amp; add numbers", "12 heads / layer"),
+             ("3. PER-WORD BLOCK", "Multiply by weights, zero negatives, add result to the list", "3,072 units / layer"),
+             ("4. RE-SCALING", "Divide list by its spread to keep sizes steady", ""),
+             ("5. WORD TABLE", "Output raw score for every word, then 0%–100% next-word choice", "")]
+    li = "".join(f'<li><b>{a}</b><span>{b}</span>' + (f'<em>{c}</em>' if c else '') + '</li>' for a, b, c in steps)
+    return _box("FIGURE 1 · FIVE REPEATED ARITHMETIC STEPS INSIDE A LANGUAGE MODEL",
+                f'<ol class="ms-steps" aria-label="Five plain arithmetic steps inside a language model">{li}</ol>',
+                ["Steps 2–4 repeat across layers (12 layers in GPT-2 Small)"])
+
+
+def wp_lab01():
+    m = _lab("lab01")
+    rows = [("Home Hospital Accuracy", m["shortcut_in_dist_acc"], "94.75%", "bar"),
+            ("New Hospital Accuracy Collapse", m["shortcut_new_hospital_acc"], "15.75%", "bar-h"),
+            ("Passive Lung Inner Readout", m["shortcut_probe_lung_decodability"], "100.0%", "bar"),
+            ("Causal Edit: Lung Pixels", m["shortcut_causal_flip_rate_on_lung_edit"], "0.0%", "bar"),
+            ("Causal Edit: Hospital Tag", m["shortcut_causal_flip_rate_on_tag_edit"], "100.0%", "bar")]
+    assert [round(r[1] * 100, 2) for r in rows] == [94.75, 15.75, 100.0, 0.0, 100.0]
+    return _box("FIGURE 2 · LAB 01: PASSIVE READOUTS MISS THE SHORTCUT; CAUSAL EDITS EXPOSE IT",
+                hbars(rows, "Hospital shortcut collapse and causal flip rate chart"))
+
+
+def wp_lab09():
+    m = _lab("lab09")
+    rows = [(f"Step {s}", m[f"step{s}_test_acc"], f"{m[f'step{s}_test_acc'] * 100:.2f}%".replace("100.00%", "100.0%") + f" · loss {m[f'step{s}_restricted_fourier_loss']:.2f}", "bar")
+            for s in (10, 40, 70, 120)]
+    return _box("FIGURE 3 · LAB 09 (MOD 23): INTERNAL CIRCUIT LOSS DROPS LONG BEFORE TEST ACCURACY JUMPS",
+                hbars(rows, "Delayed test accuracy jump during modular addition training"),
+                ["Test Accuracy (%) · Circle-Circuit Loss (3.04 → 0.05) · Memorization Weight Size (17.98 → 0.08)",
+                 "Training Step (Train Accuracy Already 100.0% at Step 10)",
+                 f"Mem norm: {m['step10_mem_weight_norm']:.2f} → {m['step120_mem_weight_norm']:.2f}"])
+
+
+def wp_lab0812():
+    a, b = _lab("lab08"), _lab("lab12")
+    ra = [("Frozen Start", a["frozen_probe_bal_acc_step0"], "98.5%", "bar"),
+          ("Frozen Step 150", a["frozen_probe_bal_acc_step150"], f"47.5% (rotated {a['concept_rotation_degrees']}°)", "bar-h"),
+          ("Refitted Step 150", a["refitted_probe_bal_acc_step150"], "98.5%", "bar")]
+    rb = [("Rotated Swaps", b["mib_track2_supervised_das_iia"], "100.0%", "bar"),
+          ("Raw Model Units", b["mib_track2_raw_neurons_iia"], "63.5%", "bar"),
+          ("Sparse Dictionary", b["mib_track2_unsupervised_sae_iia"], "56.5%", "bar")]
+    return _box("FIGURE 4 · LABS 08 &amp; 12: MONITOR ROTATION EVASION AND CAUSAL SWAP BENCHMARK VERDICT",
+                '<div class="ms-pair"><div><p class="ms-chartbox__h">A. MONITOR ROTATION AFTER 150 STEPS (LAB 08)</p>'
+                + hbars(ra, "Monitor rotation after 150 steps, Lab 08")
+                + '<p class="ms-chartbox__n">Rule: A quiet frozen monitor proves nothing until refitted.</p></div>'
+                '<div><p class="ms-chartbox__h">B. HELD-OUT CAUSAL SWAP MATCH RATE (LAB 12)</p>'
+                + hbars(rb, "Held-out causal swap match rate, Lab 12")
+                + '<p class="ms-chartbox__n">Unsupervised dictionaries trail raw units on causal swaps.</p></div></div>')
+
+
+def wp_outlook():
+    cols = [("2026 · TODAY", ["Toy-scale causal swap checks", "Single-layer sparse dictionaries", "Early targeted weight splitting"], "Manual research audits"),
+            ("2028 · NEAR TERM", ["Automated rank-1 weight splits", "Cross-layer multi-expert paths", "Standard causal swap grades"], "Repeatable pre-release tests"),
+            ("2031 · MATURE", ["Production weight-level audits", "Held-out refitted safety gates", "Clean task submodel extraction"], "Regulated enterprise sign-off")]
+    opp = [("1. Shortcut Swap Audit", "Buyer: Health &amp; bank risk teams", "Catches hidden tag shortcuts", "Pre-flight compliance audit"),
+           ("2. Anti-Rotation Safety", "Buyer: Frontier &amp; enterprise AI", "Refits held-out monitors post-tune", "Managed safety service"),
+           ("3. Submodel Extractor", "Buyer: Cloud serving platforms", "Splits weights &amp; zeroes leaks", "Per-cluster software license"),
+           ("4. Checkpoint Diff Suite", "Buyer: Enterprise model teams", "Flags post-tuning regressions", "Per-cluster software license")]
+    h = "".join(f'<div class="ms-hz"><b>{t}</b><ul>' + "".join(f"<li>{x}</li>" for x in xs) + f'</ul><em>{e}</em></div>' for t, xs, e in cols)
+    o = "".join(f'<div class="ms-opp"><b>{a}</b><span>{b}</span><span>{c}</span><em>{d}</em></div>' for a, b, c, d in opp)
+    return _box("FIGURE 5 · [3-5 YEAR OUTLOOK] 2026 → 2028 → 2031 HORIZON &amp; COMMERCIAL OPPORTUNITY MAP",
+                f'<div class="ms-horizon" role="img" aria-label="2026 to 2028 to 2031 Horizon and Commercial Opportunity Map for Mechanistic Interpretability">'
+                f'<div class="ms-hzrow">{h}</div>'
+                '<div class="ms-walls"><b>MATHEMATICAL WALLS THAT REMAIN THROUGH 2031</b><span>Passive correlation shortcuts stay ambiguous · '
+                'Training-pressure rotation (~90°) evades any frozen linear monitor</span></div>'
+                f'<div class="ms-opps">{o}</div></div>')
+
+
+FIGS = {"index.html": {"model": model}, "whitepaper.html": {"swap": swap, "wp-steps": wp_steps, "wp-lab01": wp_lab01, "wp-lab09": wp_lab09, "wp-lab0812": wp_lab0812, "wp-outlook": wp_outlook}, "deck.html": {"shortcut": shortcut_chart}}
 
 
 def main():

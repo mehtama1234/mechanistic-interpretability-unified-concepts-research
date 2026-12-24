@@ -1,6 +1,6 @@
 # House kit (vendored)
 
-The Sense to Silicon house style, copied from the `house-kit/` folder of the signal-desk-ui repository (version in `VERSION`, MIT licence in `LICENSE`).
+The house style, copied from the `house-kit/` folder of the signal-desk-ui repository (version in `VERSION`, MIT licence in `LICENSE`).
 
 - `fonts.css`, `tokens.css`, `components.css`, `components.js`, `premium.css`, `premium.js`, `drawkit/`: the kit, unchanged.
 - `fonts/`: Source Serif 4, Inter Tight and JetBrains Mono, self-hosted under the SIL Open Font License (licences beside them).
