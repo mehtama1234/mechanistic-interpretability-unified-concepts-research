@@ -21,7 +21,7 @@ No prior background in machine learning is needed to follow how a modern languag
 2. **Attention heads move numbers between word positions.** Each head splits into a **QK circuit** (scoring where to look) and an **OV circuit** (deciding what numbers to copy and add into the current word's list).
 3. **Per-word calculation blocks (MLPs) transform each list.** Each block expands `768` numbers to `3,072` hidden units, applies a nonlinearity, and adds the result back into the running list.
 4. **Rescaling keeps number spreads steady.** Layer normalization subtracts the mean and divides by the spread so values do not explode or vanish across layers.
-5. **A final word table turns the last list into next-word scores.** Multiplying the final list by the unembedding table produces one raw score (logit) per vocabulary word, converted to probabilities via softmax.
+5. **A final word table turns the last list into next-word scores.** Multiplying the final list by the unembedding table produces one raw score per vocabulary word, converted to probabilities via softmax.
 
 Because every layer **adds** its update to the same running sum (the residual stream), the final vector is the literal sum of all block outputs—yet each block's output depends nonlinearly on earlier blocks (`research/deep-surveys/residual-stream-and-qk-ov-circuits.md`).
 
@@ -38,16 +38,16 @@ To prevent mistaking correlation for mechanism, the local curriculum enforces a 
 - **Rung 4 (Features):** Identifies directions or sparse dictionary units, still observational.
 - **Rung 5 (Causal Mechanism):** Swaps or edits internal activations to verify which computation drives the output.
 
-On the **Indirect Object Identification (IOI)** task (*"When Mary and John went to the store, John gave a book to"* $\rightarrow$ `Mary`), GPT-2 Small scores `160/160` clean and `160/160` counterfactual prompts correctly, with mean logit difference `+3.90` clean vs. `-3.97` counterfactual (`7.86`-logit reference gap; **[Published Paper]**). Measuring logit difference rather than raw probability avoids saturation: a `+2.0` logit shift moves probability by `0.3808` near `0` but only `0.0058` near `5` (**[Lab Check]**, `lab01`).
+On the **Indirect Object Identification (IOI)** task (*"When Mary and John went to the store, John gave a book to"* $\rightarrow$ `Mary`), GPT-2 Small scores `160/160` clean and `160/160` counterfactual prompts correctly, with mean score difference `+3.90` clean vs. `-3.97` counterfactual (`7.86`-point reference gap; **[Published Paper]**). Measuring raw score difference rather than probability avoids saturation: a `+2.0` score shift moves probability by `0.3808` near `0` but only `0.0058` near `5` (**[Lab Check]**, `lab01`).
 
 ---
 
-## 3. Reading the Stream: Logit Lens, Direct Attribution, and Attention
+## 3. Reading the Stream: Layer Word Readout, Direct Attribution, and Attention
 
 Observational tools locate candidate components before causal testing (`research/deep-surveys/residual-stream-and-qk-ov-circuits.md`):
 - **Softmax sharpness:** A QK score gap of `2.0` (`4.0` vs. `2.0`) puts `88.08%` of attention weight on `Mary` and `11.92%` on `John` (**[Lab Check]**, `lab02`).
-- **Logit Lens:** Applying the final word table after each layer shows the IOI signal stays near `0.0` through layer 8, peaks at `16.8` after layer 9 attention (**[Published Paper]**; `2.6883` vs. `0.4226` final in `lab02` **[Lab Check]**), and settles to `3.90`. Because layer normalization rescales each layer's spread independently (`0.4744` std ratio in `lab02`), Logit Lens safely shows *where* the answer emerges, not its calibrated strength.
-- **Direct Logit Attribution (DLA):** Freezing the final normalization scale decomposes the logit difference additively across heads (`0.0` sum error in `lab02` **[Lab Check]**): Head `9.9` (`+3.06`), Head `9.6` (`+1.18`), Head `10.0` (`+0.69`), opposed by negative name movers `10.7` (`-2.15`) and `11.10` (`-0.87`) (**[Published Paper]**). Head `9.9` places `83.1%` of its attention on `Mary` (**[Published Paper]**).
+- **Layer Word Readout:** Applying the final word table after each layer shows the IOI signal stays near `0.0` through layer 8, peaks at `16.8` after layer 9 attention (**[Published Paper]**; `2.6883` vs. `0.4226` final in `lab02` **[Lab Check]**), and settles to `3.90`. Because layer normalization rescales each layer's spread independently (`0.4744` std ratio in `lab02`), this readout safely shows *where* the answer emerges, not its calibrated strength.
+- **Direct Score Attribution (DLA):** Freezing the final normalization scale decomposes the score difference additively across heads (`0.0` sum error in `lab02` **[Lab Check]**): Head `9.9` (`+3.06`), Head `9.6` (`+1.18`), Head `10.0` (`+0.69`), opposed by negative name movers `10.7` (`-2.15`) and `11.10` (`-0.87`) (**[Published Paper]**). Head `9.9` places `83.1%` of its attention on `Mary` (**[Published Paper]**).
 
 Yet **causal evidence at this stage is still zero**: DLA credits only direct writes to the final word table, giving `0.0` credit to earlier heads (`8.6`, `0.1`) that steer where later heads look.
 
@@ -61,7 +61,7 @@ Yet **causal evidence at this stage is still zero**: DLA credits only direct wri
 - **Two patching traps:** (1) Attribution patching's linear approximation (`0.1466`) can miss softmax nonlinearity (`0.8534` error in `lab03` **[Lab Check]**); (2) patching at the wrong position (`0.1` at `END`) gives `0.0` even when `0.1` is active at `S2`.
 - **Causal abstraction:** Swapping the internal carry variable on `17 + 25` yields `32` (`lab03` **[Lab Check]**), and aligned subspaces achieve `1.0` Interchange Intervention Accuracy (IIA) vs. `0.3333` for misaligned axes (`lab03`).
 
-Single-site patching also exposes **backup and self-repair** (`research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md`): Head `9.6` has `+1.18` DLA (`2.4` logit swing in `lab04` **[Lab Check]**) yet recovers `-0.03` (`-0.0299` in `lab04`) when patched alone, rising to `0.305` only when downstream self-repair is frozen via path patching (`lab04`). Testing the IOI algorithm ("suppress the repeated name") under distribution shift—repeating *both* names—drops accuracy from `100%` to `86%` and cuts the logit margin by `65.6%` (`3.72` $\rightarrow$ `1.28` **[Published Paper]**; `0.6559` drop in `lab04` **[Lab Check]**). Complete circuits must pass **faithfulness**, **completeness** (`0.0` gap when backup heads are included vs. `3.4` when omitted in `lab04`), and **minimality** (`0.0` effect for dead heads in `lab04`).
+Single-site patching also exposes **backup and self-repair** (`research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md`): Head `9.6` has `+1.18` DLA (`2.4` score swing in `lab04` **[Lab Check]**) yet recovers `-0.03` (`-0.0299` in `lab04`) when patched alone, rising to `0.305` only when downstream self-repair is frozen via path patching (`lab04`). Testing the IOI algorithm ("suppress the repeated name") under distribution shift—repeating *both* names—drops accuracy from `100%` to `86%` and cuts the score margin by `65.6%` (`3.72` $\rightarrow$ `1.28` **[Published Paper]**; `0.6559` drop in `lab04` **[Lab Check]**). Complete circuits must pass **faithfulness**, **completeness** (`0.0` gap when backup heads are included vs. `3.4` when omitted in `lab04`), and **minimality** (`0.0` effect for dead heads in `lab04`).
 
 ---
 

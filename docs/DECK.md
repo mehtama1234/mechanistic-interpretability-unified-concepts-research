@@ -28,15 +28,15 @@ claims_allowed: false
 - Lung edits flip `0%` of shortcut predictions while tag edits flip `100%`, even though a probe decodes lung state at `1.0` (**[Lab Check]**, `lab01`).
 - **5-Rung Evidence Ladder:** Behavior $\rightarrow$ Input Attribution $\rightarrow$ Probing $\rightarrow$ Features $\rightarrow$ Causal Mechanism.
 
-**Speaker Notes:** Probing proves information is decodable, never that the model uses it. On IOI (`+3.90` clean vs. `-3.97` counterfactual logit gap, `7.86` total **[Published Paper]**), logit difference avoids softmax probability saturation (`0.3808` shift at `0` vs. `0.0058` at `5` **[Lab Check]**, `lab01`).
+**Speaker Notes:** Probing proves information is decodable, never that the model uses it. On IOI (`+3.90` clean vs. `-3.97` counterfactual score gap, `7.86` total **[Published Paper]**), raw score difference avoids softmax probability saturation (`0.3808` shift at `0` vs. `0.0058` at `5` **[Lab Check]**, `lab01`).
 
 ---
 
 ## 3. Observational Lenses Locate Candidates With Zero Causal Proof
 
 - Softmax sharpens small QK gaps: a `2.0` score gap puts `88.08%` weight on `Mary` (**[Lab Check]**, `lab02`).
-- **Logit Lens** peaks at `16.8` after layer 9 (**[Published Paper]**; `2.6883` vs. `0.4226` final in `lab02` **[Lab Check]**), showing *where* the answer emerges (`0.4744` std ratio).
-- **Direct Logit Attribution (DLA)** credits `9.9` (`+3.06`) and `9.6` (`+1.18`) while giving `0.0` to indirect heads like `8.6` (**[Published Paper]**; `0.0` sum error in `lab02`).
+- **Layer Word Readout** peaks at `16.8` after layer 9 (**[Published Paper]**; `2.6883` vs. `0.4226` final in `lab02` **[Lab Check]**), showing *where* the answer emerges (`0.4744` std ratio).
+- **Direct Score Attribution (DLA)** credits `9.9` (`+3.06`) and `9.6` (`+1.18`) while giving `0.0` to indirect heads like `8.6` (**[Published Paper]**; `0.0` sum error in `lab02`).
 
 **Speaker Notes:** Head `9.9` puts `83.1%` attention on `Mary` (**[Published Paper]**), yet causal evidence remains zero until we intervene.
 
@@ -55,7 +55,7 @@ claims_allowed: false
 
 ## 5. Backup Heads and Self-Repair Mask Real Components
 
-- Head `9.6` writes `+1.18` DLA (`2.4` logit swing in `lab04` **[Lab Check]**) yet recovers `-0.03` (`-0.0299` in `lab04`) when patched alone; freezing downstream self-repair via path patching recovers `0.305` (`lab04`).
+- Head `9.6` writes `+1.18` DLA (`2.4` score swing in `lab04` **[Lab Check]**) yet recovers `-0.03` (`-0.0299` in `lab04`) when patched alone; freezing downstream self-repair via path patching recovers `0.305` (`lab04`).
 - Repeating *both* names breaks the IOI repetition cue: accuracy drops `100%` $\rightarrow$ `86%` and margin drops `65.6%` (`3.72` $\rightarrow$ `1.28` **[Published Paper]**; `0.6559` in `lab04`).
 - **Circuit criteria:** Faithfulness, Completeness (`0.0` gap vs. `3.4` missing backups in `lab04`), and Minimality.
 
@@ -76,7 +76,7 @@ claims_allowed: false
 ## 7. Transcoders and Curved Geometry Reveal Multi-Step and Circular Structure
 
 - **Transcoders** imitate an MLP block's input-to-output map to build **attribution graphs** (e.g., `"Dallas"` $\rightarrow$ `"Texas"` $\rightarrow$ `"Austin"` **[Published Paper]**), but high unmodeled signal drops faithfulness `0.9479` $\rightarrow$ `0.5322` (`lab06` **[Lab Check]**).
-- **Contextual decoders** (Patchscopes, LatentQA, Activation Oracles, PatchLens) decode multi-word states (`1.0` vs. `0.4667` Logit Lens in `lab11`), requiring null-vector controls (`0.3083` in `lab11`).
+- **Contextual decoders** (Patchscopes, LatentQA, Activation Oracles, PatchLens) decode multi-word states (`1.0` vs. `0.4667` word-table lens in `lab11`), requiring null-vector controls (`0.3083` in `lab11`).
 - **2D Circles:** Months and days form circles where 1D linear probes score `0.225` vs. `0.9917` for 2D subspace probes (`lab11` **[Lab Check]**).
 
 **Speaker Notes:** Assuming every concept is a 1D ray or single-word readout misses both multi-step pathways and circular manifolds.
