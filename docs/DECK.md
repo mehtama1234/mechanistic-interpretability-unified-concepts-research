@@ -7,13 +7,13 @@ claims_allowed: false
 # Every Inner Explanation Must Survive a Controlled Edit That Could Prove It Wrong
 
 > **Status & Provenance:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-> Grounded strictly in `research/deep-surveys/*.md` (12 surveys) and `data/exports/lab-verification-results.json` (12 deterministic scripts, `labs/lab01`–`lab12`). **[Lab Check]** = local deterministic script; **[Published Paper]** = inspected primary source.
+> Grounded strictly in verified local course surveys and deterministic simulation checks (`claims_allowed: false`, awaiting human Meaning Review).
 
 **Why** do models with near-perfect test scores fail on new distributions, and why do passive probes, sparse dictionaries, and single-site knockouts all mislead us unless tested by controlled causal edits?
 
 ---
 
-## Slide 1 — Five Arithmetic Operations Build Every Next-Word Prediction
+## 1. Five Arithmetic Operations Build Every Next-Word Prediction
 
 - Every prediction repeats five operations: word-table lookup (`768` numbers in GPT-2 Small), attention movement (**QK** where to look, **OV** what to copy), per-word MLP blocks (`768` $\rightarrow$ `3,072` $\rightarrow$ `768`), rescaling (LayerNorm), and final vocabulary scoring (`50,257` words **[Published Paper]**).
 - Every block **adds** its update to the running residual sum—so the final list is a literal sum, even though each block depends nonlinearly on earlier blocks.
@@ -22,7 +22,7 @@ claims_allowed: false
 
 ---
 
-## Slide 2 — High Test Accuracy Conceals Shortcuts Until Interventions Test Use
+## 2. High Test Accuracy Conceals Shortcuts Until Interventions Test Use
 
 - In-distribution, a hospital-tag shortcut achieves `94.75%` vs. `100%` genuine accuracy, then collapses to `15.75%` at a new hospital (**[Lab Check]**, `lab01`).
 - Lung edits flip `0%` of shortcut predictions while tag edits flip `100%`, even though a probe decodes lung state at `1.0` (**[Lab Check]**, `lab01`).
@@ -32,7 +32,7 @@ claims_allowed: false
 
 ---
 
-## Slide 3 — Observational Lenses Locate Candidates With Zero Causal Proof
+## 3. Observational Lenses Locate Candidates With Zero Causal Proof
 
 - Softmax sharpens small QK gaps: a `2.0` score gap puts `88.08%` weight on `Mary` (**[Lab Check]**, `lab02`).
 - **Logit Lens** peaks at `16.8` after layer 9 (**[Published Paper]**; `2.6883` vs. `0.4226` final in `lab02` **[Lab Check]**), showing *where* the answer emerges (`0.4744` std ratio).
@@ -42,7 +42,7 @@ claims_allowed: false
 
 ---
 
-## Slide 4 — Activation Patching Maps Information Movement Across Layers
+## 4. Activation Patching Maps Information Movement Across Layers
 
 - **180-experiment residual map:** Signal sits at `S2` through layer 7 (`~0.9–1.0`), then moves to `END` by layer 9 (`0.93` **[Published Paper]**; `1.0` in `lab03`).
 - **Head patching at `END`:** S-inhibition (`8.6` `+0.29`) and name movers (`9.9` `+0.22`; `0.2226` in `lab03`) drive the output, opposed by negative name movers (`10.7` `-0.49`).
@@ -53,7 +53,7 @@ claims_allowed: false
 
 ---
 
-## Slide 5 — Backup Heads and Self-Repair Mask Real Components
+## 5. Backup Heads and Self-Repair Mask Real Components
 
 - Head `9.6` writes `+1.18` DLA (`2.4` logit swing in `lab04` **[Lab Check]**) yet recovers `-0.03` (`-0.0299` in `lab04`) when patched alone; freezing downstream self-repair via path patching recovers `0.305` (`lab04`).
 - Repeating *both* names breaks the IOI repetition cue: accuracy drops `100%` $\rightarrow$ `86%` and margin drops `65.6%` (`3.72` $\rightarrow$ `1.28` **[Published Paper]**; `0.6559` in `lab04`).
@@ -63,7 +63,7 @@ claims_allowed: false
 
 ---
 
-## Slide 6 — Superposition Packs More Features Than Dimensions
+## 6. Superposition Packs More Features Than Dimensions
 
 - Narrow width (`768` numbers) forces **superposition**: three features $120^\circ$ apart in 2D (`-0.5` overlap) give `0.0` false positive after ReLU for 1 active feature, but `0.3333` mean error when 2 fire (`lab05` **[Lab Check]**).
 - **Sparse Autoencoders (SAEs)** expand into sparse overcomplete codes (`1.0` support recovery, `0.0051`–`0.0216` leftover signal in `lab05`), yet face feature splitting, absorption, and unmodeled residual error.
@@ -73,7 +73,7 @@ claims_allowed: false
 
 ---
 
-## Slide 7 — Transcoders and Curved Geometry Reveal Multi-Step and Circular Structure
+## 7. Transcoders and Curved Geometry Reveal Multi-Step and Circular Structure
 
 - **Transcoders** imitate an MLP block's input-to-output map to build **attribution graphs** (e.g., `"Dallas"` $\rightarrow$ `"Texas"` $\rightarrow$ `"Austin"` **[Published Paper]**), but high unmodeled signal drops faithfulness `0.9479` $\rightarrow$ `0.5322` (`lab06` **[Lab Check]**).
 - **Contextual decoders** (Patchscopes, LatentQA, Activation Oracles, PatchLens) decode multi-word states (`1.0` vs. `0.4667` Logit Lens in `lab11`), requiring null-vector controls (`0.3083` in `lab11`).
@@ -83,7 +83,7 @@ claims_allowed: false
 
 ---
 
-## Slide 8 — Shaping Reliance Beats Erasing Expression Under Goodhart's Law
+## 8. Shaping Reliance Beats Erasing Expression Under Goodhart's Law
 
 - Mild steering causes `0.3` collateral drift vs. `2.85` for `10x` clamping (`lab07` **[Lab Check]**).
 - Linear erasure (INLP / LEACE) drops linear probe accuracy `1.0` $\rightarrow$ `0.5`, while nonlinear probes still hit `1.0` (`lab07`).
@@ -94,7 +94,7 @@ claims_allowed: false
 
 ---
 
-## Slide 9 — Continuous Circuit Formation, Model Diffing, and Weight Splitting
+## 9. Continuous Circuit Formation, Model Diffing, and Weight Splitting
 
 - **Grokking (`lab09`, `p = 23`):** Test accuracy lags (`0.0528` at step 10) while the Fourier circuit forms (`3.0382` $\rightarrow$ `0.1798` restricted loss) and memorization norm decays (`17.983` $\rightarrow$ `0.077`), snapping to `1.0` at step 120 (**[Lab Check]**).
 - **Model Diffing & Edits (`lab10`):** Crosscoders separate shared (`0.50`) vs. chat-only (`0.999`) features; ROME flips exact prompts (`1.0`) while leaving multi-hop queries unchanged (`-0.7071` updated); memorization drops `1.0` $\rightarrow$ `0.15` under paraphrase (**[Lab Check]**).
