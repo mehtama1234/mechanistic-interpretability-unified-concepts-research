@@ -23,7 +23,7 @@ GPT-2 Small is a stack of **12 layers**, each containing an **attention block** 
 
 In GPT-2 Small, at every word position there is one **residual-stream vector** of **768 numbers** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8). The embedding writes the initial word vector plus a learned position vector $x^{(0)}$. Each block reads the stream, computes an output, and adds it back:
 $$x^{(L)} = x^{(0)} + \sum_{\ell=0}^{L-1} \text{Attn}_\ell + \sum_{\ell=0}^{L-1} \text{MLP}_\ell$$
-After layer 11, a final layer normalization ($\text{LN}_f$) rescales the vector and the unembedding matrix $W_U$ maps it to **50,257** vocabulary logits.
+After layer 11, a final layer normalization ($\text{LN}_f$) rescales the vector and the unembedding matrix $W_U$ maps it to **50,257** vocabulary answer scores.
 
 ### Two Essential Cautions
 1. **Additive is not linear:** Although the final vector $x^{(L)}$ is a literal sum of block outputs, each block's output depends *nonlinearly* on everything written by earlier layers. The sum decomposes the final vector, not the upstream causal chain that produced each term (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8, Page 9).
@@ -78,7 +78,7 @@ Each term $\tilde{u}^\top c$ is component $c$'s **Direct Logit Attribution (DLA)
 
 Measured over the **160 clean IOI prompts** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 12, Page 14):
 
-| Head | Mean DLA (logits) | Role (Wang et al., 2023) |
+| Head | Mean DLA (raw answer scores) | Role (Wang et al., 2023) |
 | :--- | :---: | :--- |
 | **9.9** | **`+3.06`** | Name mover |
 | **10.7** | **`-2.15`** | Negative name mover |

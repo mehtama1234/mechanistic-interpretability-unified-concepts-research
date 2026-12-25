@@ -11,7 +11,7 @@ claims_allowed: false
 > - `raw-material/auto-ingested/08-slides.txt` (Stanford CS 221M Lecture 8: Causal Mediation Analysis)
 > - `raw-material/auto-ingested/09-slides.txt` (Stanford CS 221M Lecture 9: IOI Pointer Mechanism)
 
-**Why** can knocking out a head that writes `+1.18` logits directly toward the right answer produce almost zero change in the final output—and what does that tell us about faithfulness, completeness, and minimality?
+**Why** can knocking out a head that writes `+1.18` score units directly toward the right answer produce almost zero change in the final output—and what does that tell us about faithfulness, completeness, and minimality?
 
 ---
 
@@ -19,10 +19,10 @@ claims_allowed: false
 
 When Direct Logit Attribution (Slide 12) and single-head activation patching (Slide 18) are compared side by side, one head breaks the expected agreement (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 20):
 
-- **Direct Logit Attribution (DLA) of Head 9.6:** **`+1.18`** logits toward the right name — the **third largest** direct writer in the entire model. On clean prompts it writes about `+1.2` logits; on mirrored counterfactuals about `-1.2` logits.
+- **Direct Score Attribution (DLA) of Head 9.6:** **`+1.18`** raw answer scores toward the right name — the **third largest** direct writer in the entire model. On clean prompts it writes about `+1.2` raw answer scores; on mirrored counterfactuals about `-1.2` raw answer scores.
 - **Single-head patching of Head 9.6 at `END`:** Recovered fraction **`R = -0.03`** (95% bootstrap CI `[-0.04, -0.02]`).
 
-Patching Head 9.6 changes its direct write to the residual stream by roughly **`2.4` logits**, yet the final output barely moves. Something downstream cancels the change.
+Patching Head 9.6 changes its direct write to the residual stream by roughly **`2.4` score units**, yet the final output barely moves. Something downstream cancels the change.
 
 ### Two Mechanisms Behind Direct $\neq$ Total Effect (Worked Example D)
 `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 20, Pages 21–22) identifies two distinct causal structures that make a single-component knockout look like zero:
@@ -42,7 +42,7 @@ Combining residual-stream patching (Slide 17), head-level patching (Slide 18), a
 | :--- | :--- | :--- | :--- |
 | **1. Detect repetition** | `S2` (early layers) | **Repeated-word** (e.g., `0.1`) & **Induction** heads | Attend from `S2` back to `S1`, marking that `John` has appeared twice. Invisible to patching at `END`. |
 | **2. Move inhibition signal** | `S2` $\rightarrow$ `END` (Layers 7–8) | **S-inhibition heads** (`8.6` `+0.29`, `8.10` `+0.26`, `7.9` `+0.19`, `7.3` `+0.11`) | Carry *"S is repeated"* (and positional pointer info; `09-slides.txt`, Pages 8–12) from `S2` to `END`, reducing name movers' attention to `John`. |
-| **3. Copy unrepeated name** | `END` (Layers 9–10) | **Name movers** (`9.9` `+0.22`, `10.0` `+0.11`, and `9.6` with Slide 20 caveat) | Attend to `Mary` (e.g., Head `9.9` puts `83.1%` attention on `IO`) and copy her into the output logits. |
+| **3. Copy unrepeated name** | `END` (Layers 9–10) | **Name movers** (`9.9` `+0.22`, `10.0` `+0.11`, and `9.6` with Slide 20 caveat) | Attend to `Mary` (e.g., Head `9.9` puts `83.1%` attention on `IO`) and copy her into the output raw answer scores. |
 | **4. Calibrate / oppose** | `END` (Layers 10–11) | **Negative name movers** (`10.7` `-0.49`, `11.10` `-0.23`) | Write *against* the attended name, dampening overconfidence. |
 | **5. Backup reserve** | `END` (Layers 9–11) | **Backup name movers** (`9.7`, `10.6`, `10.10`, `11.2`; each moves $R$ by `< 0.08` alone) | Activate and take over when the primary name movers are knocked out. |
 

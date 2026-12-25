@@ -51,7 +51,7 @@ Mechanistic editing modifies weights or activations directly instead of running 
 
 Verbatim memorization (e.g., copyright-sensitive passages; `06-slides.txt`, Page 8) behaves differently from generalizable reasoning because it relies on narrow **sample support**—memorized sequences are anchored to exact rare trigger prefixes rather than broad conceptual rules:
 - **Counterfactual Memorization:** A model's probability of emitting a memorized sequence drops sharply when a single rare trigger word is paraphrased, whereas a genuinely generalized capability remains stable across paraphrases.
-- **Weight-Space Surgical Unlearning (tPD, 2026):** Rather than only suppressing output logits at the surface, *Targeted Parameter Decomposition* (`parameter-decomposition-spd-tpd-2026.md`, Section 3; `arXiv:2607.13047`) isolates rank-1 weight subcomponents $U_c V_c^\top$ in a 12-block language model that specifically drive memorized sequences, enabling surgical ablation or rewiring of memorized continuations while preserving general language modeling.
+- **Weight-Space Surgical Unlearning (tPD, 2026):** Rather than only suppressing output raw answer scores at the surface, *Targeted Parameter Decomposition* (`parameter-decomposition-spd-tpd-2026.md`, Section 3; `arXiv:2607.13047`) isolates rank-1 weight subcomponents $U_c V_c^\top$ in a 12-block language model that specifically drive memorized sequences, enabling surgical ablation or rewiring of memorized continuations while preserving general language modeling.
 
 ---
 

@@ -85,8 +85,8 @@ Both models equally *express* the concept, but only Model A *relies* on it. Pena
 
 ### Reported Empirical Results (Fel et al., 2026)
 - Removed a chest X-ray shortcut (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 33).
-- Kept **sycophancy** near baseline during DPO preference training at **7B, 13B, and 32B** parameters.
-- On the **Countdown** arithmetic puzzle trained with **GRPO**, ordinary training learned to game the reward within about **10 updates**, whereas expression shaping kept **96% to 98%** of solutions honest.
+- Kept **sycophancy** near baseline during direct preference alignment training at **7B, 13B, and 32B** parameters.
+- On the **Countdown** arithmetic puzzle trained with **group-relative reward training**, ordinary training learned to game the reward within about **10 updates**, whereas expression shaping kept **96% to 98%** of solutions honest.
 
 ---
 

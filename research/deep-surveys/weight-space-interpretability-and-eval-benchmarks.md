@@ -55,5 +55,5 @@ Standardized benchmarks in 2025–2026 replaced bespoke visual anecdotes with he
 ---
 
 ## 5. Evidence Boundaries
-- Weight-space decomposition (SPD, tPD) is validated up to 4-block (28M) and 12-block language models; decomposing frontier 70B+ models end-to-end in parameter space remains an open engineering challenge (`parameter-decomposition-spd-tpd-2026.md`, Section 4).
+- Weight-space decomposition (SPD, tPD) is validated up to 4-block (28M) and 12-block language models; decomposing frontier 70B+ models completely in parameter space remains an open engineering challenge (`parameter-decomposition-spd-tpd-2026.md`, Section 4).
 - MIB's finding that SAE features did not beat raw neurons on Track 2 applies to unsupervised SAEs on the evaluated causal variable localization tasks; supervised alignment (DAS) or task-conditioned decompositions remain strong when causal objectives are directly optimized (`mib-saebench-variance-eval-2026.md`, Section 4).

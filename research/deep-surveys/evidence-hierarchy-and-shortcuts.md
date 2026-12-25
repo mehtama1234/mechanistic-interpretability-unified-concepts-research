@@ -57,7 +57,7 @@ Because interpretability tools provide evidence of very different causal strengt
 
 As Slide 4 notes, the ladder is a practical discipline rather than a rigid linear ordering: some attribution methods are themselves interventions, and even a clean causal intervention only proves what happens under that intervention. Its operational value is forcing a single check on every claim: *which rung does this evidence actually stand on?*
 
-In `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 14), this discipline is applied directly to observational language-model analyses (Logit Lens, Direct Logit Attribution, and Head 9.9's attention pattern): even when a head looks at the right name 83.1% of the time and writes +3.06 logits toward it, **causal evidence is still zero** until an intervention changes that internal activation and tests the predicted shift.
+In `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 14), this discipline is applied directly to observational language-model analyses (Logit Lens, Direct Logit Attribution, and Head 9.9's attention pattern): even when a head looks at the right name 83.1% of the time and writes +3.06 raw answer scores toward it, **causal evidence is still zero** until an intervention changes that internal activation and tests the predicted shift.
 
 ---
 
@@ -89,7 +89,7 @@ meaning a 3-logit gap already places 95.3% of the two-name probability on Mary.
 
 Logit difference is preferred over probability for two structural reasons:
 1. **No saturation:** Probabilities flatten out near 0 and 1, hiding large internal shifts.
-2. **Linearity in the final residual vector:** Because logits are a linear projection of the normalized final residual stream, $\text{LD}$ decomposes additively into component-by-component contributions.
+2. **Linearity in the final residual vector:** Because raw answer scores are a linear projection of the normalized final residual stream, $\text{LD}$ decomposes additively into component-by-component contributions.
 
 ### Minimal-Pair Experimental Baseline (160 Prompt Pairs)
 All quantitative measurements in Slides 6–24 come from **160 prompt pairs** built from one template using **40 name pairs**, both name orders (`Mary and John` vs `John and Mary`), and both choices of which name repeats (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 6). Each **clean** prompt is paired with a **counterfactual** twin that changes **exactly one word (`S2`)**, flipping the correct answer:
@@ -103,7 +103,7 @@ Measured baseline on GPT-2 Small (`Mechanistic_Interpretability_Lecture_Notes.tx
 - **Clean mean $\text{LD}$:** `+3.90` (sd `1.43`).
 - **Counterfactual mean $\text{LD}$** (scored using clean prompt's names): `-3.97` (sd `1.44`).
 - **Mean two-name probability of right name:** `0.958` (`93.8%` single most likely entry over the full 50,257-word vocabulary).
-- **Reference normalization gap:** `3.90 - (-3.97) = 7.86` logits (reported after rounding from unrounded means).
+- **Reference normalization gap:** `3.90 - (-3.97) = 7.86` score units (reported after rounding from unrounded means).
 
 ---
 
