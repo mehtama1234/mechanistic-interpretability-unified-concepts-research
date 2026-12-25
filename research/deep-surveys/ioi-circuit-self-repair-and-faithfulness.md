@@ -1,10 +1,17 @@
-# The IOI Circuit, Direct vs. Total Effects, Self-Repair, and Circuit Faithfulness
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Backup Circuits and Downstream Self-Repair Mask Real Components During Single-Site Knockouts
 
 > **Evidence Status:** Grounded strictly in verified local course materials:
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 20–24)
 > - `raw-material/auto-ingested/05-slides.txt` (Stanford CS 221M Lecture 5: Causal Methods & Benchmarks)
 > - `raw-material/auto-ingested/08-slides.txt` (Stanford CS 221M Lecture 8: Causal Mediation Analysis)
 > - `raw-material/auto-ingested/09-slides.txt` (Stanford CS 221M Lecture 9: IOI Pointer Mechanism)
+
+**Why** can knocking out a head that writes `+1.18` logits directly toward the right answer produce almost zero change in the final output—and what does that tell us about faithfulness, completeness, and minimality?
 
 ---
 
@@ -33,7 +40,7 @@ Combining residual-stream patching (Slide 17), head-level patching (Slide 18), a
 
 | Stage | Position / Layers | Head Class & Measured Heads | Causal Role |
 | :--- | :--- | :--- | :--- |
-| **1. Detect repetition** | `S2` (early layers) | **Duplicate-token** (e.g., `0.1`) & **Induction** heads | Attend from `S2` back to `S1`, marking that `John` has appeared twice. Invisible to patching at `END`. |
+| **1. Detect repetition** | `S2` (early layers) | **Repeated-word** (e.g., `0.1`) & **Induction** heads | Attend from `S2` back to `S1`, marking that `John` has appeared twice. Invisible to patching at `END`. |
 | **2. Move inhibition signal** | `S2` $\rightarrow$ `END` (Layers 7–8) | **S-inhibition heads** (`8.6` `+0.29`, `8.10` `+0.26`, `7.9` `+0.19`, `7.3` `+0.11`) | Carry *"S is repeated"* (and positional pointer info; `09-slides.txt`, Pages 8–12) from `S2` to `END`, reducing name movers' attention to `John`. |
 | **3. Copy unrepeated name** | `END` (Layers 9–10) | **Name movers** (`9.9` `+0.22`, `10.0` `+0.11`, and `9.6` with Slide 20 caveat) | Attend to `Mary` (e.g., Head `9.9` puts `83.1%` attention on `IO`) and copy her into the output logits. |
 | **4. Calibrate / oppose** | `END` (Layers 10–11) | **Negative name movers** (`10.7` `-0.49`, `11.10` `-0.23`) | Write *against* the attended name, dampening overconfidence. |
@@ -42,9 +49,9 @@ Combining residual-stream patching (Slide 17), head-level patching (Slide 18), a
 In Wang et al. (2023), the full circuit comprises **26 heads across 7 classes**. In plain summary: **find the repeated name, suppress it, copy the other one.**
 
 ### Induction Heads as a Canonical Example of Composition
-`Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 21, Page 23; Olsson et al., 2022) highlights **induction heads** because they appear across nearly all studied transformers and demonstrate cross-layer head composition directly:
+`Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 21, Page 23; Olsson et al., 2022) highlights **induction heads** because they appear across nearly all studied language models and demonstrate cross-layer head composition directly:
 - **Rule:** Given `"A B ... A"`, predict `"B"` (e.g., `"Mr Dursley was ... Mr"` $\rightarrow$ `"Dursley"`).
-- **Two-head mechanism:** An earlier **previous-token head** writes information about the preceding token at every position. A later **induction head** uses that written signal in its keys: from the second `"Mr"`, it matches earlier positions whose previous token was `"Mr"`, lands on `"Dursley"`, and copies `"Dursley"` via its OV circuit.
+- **Two-head mechanism:** An earlier **previous-word head** writes information about the preceding word at every position. A later **induction head** uses that written signal in its keys: from the second `"Mr"`, it matches earlier positions whose previous word was `"Mr"`, lands on `"Dursley"`, and copies `"Dursley"` via its OV circuit.
 - **Training dynamics:** Induction heads emerge during a sudden phase transition early in training, coinciding with a sharp jump in in-context learning ability.
 
 ---

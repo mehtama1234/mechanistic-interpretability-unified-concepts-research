@@ -1,4 +1,9 @@
-# Hidden-State Decoding and Feature Geometry
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Fixed Word-Table Lenses Miss Multi-Step and Curved Internal Representations
 
 > **Primary Local Sources:**
 > - `raw-material/frontier-sources/patchscopes-latentqa-activation-oracles-2026.md` (Patchscopes `arXiv:2401.06102`; LatentQA `arXiv:2412.08686v2`, March 2026; Activation Oracles `arXiv:2512.15674v2`, Jan 2026; PatchLens `arXiv:2611.28487`, Nov 2026; 2D circular feature manifolds)
@@ -7,26 +12,28 @@
 > - `raw-material/auto-ingested/08-slides.txt` (Pages 6–9: Revisiting Logit Lens and moving to causal mediation)
 > - `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md` (Section 1: Multidimensional and nonlinear feature geometry)
 
+**Why** do fixed output-table readouts fail to decode multi-word thoughts, rotated middle-layer coordinates, and cyclic concepts—and why do natural-language activation decoders need null-vector controls to avoid hallucinating?
+
 ---
 
 ## 1. Core Problem: The Information Bottleneck of Fixed Unembedding Readouts
 
-To inspect what a transformer "knows" at intermediate layer $\ell$, early interpretability relied on the **Logit Lens** (nostalgebraist, 2020; `Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 11; `04-slides.txt`, Pages 6–11): apply the final unembedding matrix $W_U$ directly to an intermediate residual vector $h^{(\ell)}$ to read off next-token probabilities. The **Tuned Lens** (Belrose et al., 2023; Slide 11) improved this by learning a per-layer affine translator $A_\ell h^{(\ell)} + b_\ell$ before multiplying by $W_U$. Related lenses (Backward Lens, Future Lens, Diffusion Lens; `04-slides.txt`, Page 12) extended this projection method across gradients, future tokens, and diffusion steps.
+To inspect what a language model "knows" at intermediate layer $\ell$, early interpretability relied on the **Logit Lens** (nostalgebraist, 2020; `Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 11; `04-slides.txt`, Pages 6–11): apply the final unembedding matrix $W_U$ directly to an intermediate residual vector $h^{(\ell)}$ to read off next-word probabilities. The **Tuned Lens** (Belrose et al., 2023; Slide 11) improved this by learning a per-layer affine translator $A_\ell h^{(\ell)} + b_\ell$ before multiplying by $W_U$. Related lenses (Backward Lens, Future Lens, Diffusion Lens; `04-slides.txt`, Page 12) extended this projection method across gradients, future words, and diffusion steps.
 
 Yet fixed linear unembedding lenses hit an **information** limit (`patchscopes-latentqa-activation-oracles-2026.md`, Section 1):
-1. **Single-token output bottleneck:** Multiplying by $W_U$ forces every rich internal representation through a single next-token probability distribution. It cannot naturally verbalize multi-token entity descriptions, latent reasoning steps, or hidden personas.
+1. **Single-word output bottleneck:** Multiplying by $W_U$ forces every rich internal representation through a single next-word probability distribution. It cannot naturally verbalize multi-word entity descriptions, latent reasoning steps, or hidden personas.
 2. **Coordinate-frame drift:** Early and middle layers use rotated or intermediate coordinate systems not yet aligned with the final vocabulary basis; Slide 11 warns that the safe reading of a logit lens is *where* the answer begins to appear, not *how strong* the internal signal truly is (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 11).
 
 ---
 
 ## 2. Patchscopes: Turning the Language Model Into Its Own Decoder (2024)
 
-**Patchscopes** (Ghandeharioun et al., ICML 2024, `arXiv:2401.06102`; `patchscopes-latentqa-activation-oracles-2026.md`, Section 2) breaks the single-token bottleneck by replacing the fixed matrix $W_U$ with the language model itself:
-- Extract an intermediate hidden vector $h$ from a **source prompt** at layer $\ell$ and token position $i$.
-- Patch $h$ (optionally after a mapping $f$) into a **target inspection prompt**—for example, a few-shot description template ending in a placeholder token `x:`—at target layer $\ell^*$ of the same or a more capable target model.
-- Allow the target model to generate a multi-token natural-language explanation of the entity or concept stored in $h$.
+**Patchscopes** (Ghandeharioun et al., ICML 2024, `arXiv:2401.06102`; `patchscopes-latentqa-activation-oracles-2026.md`, Section 2) breaks the single-word bottleneck by replacing the fixed matrix $W_U$ with the language model itself:
+- Extract an intermediate hidden vector $h$ from a **source prompt** at layer $\ell$ and word position $i$.
+- Patch $h$ (optionally after a mapping $f$) into a **target inspection prompt**—for example, a few-shot description template ending in a placeholder symbol `x:`—at target layer $\ell^*$ of the same or a more capable target model.
+- Allow the target model to generate a multi-word natural-language explanation of the entity or concept stored in $h$.
 
-Because the target model's full nonlinear layers interpret $h$ in context, Patchscopes unifies Logit Lens and Tuned Lens as degenerate special cases while enabling multi-token entity resolution, multi-hop intermediate state decoding, and cross-layer error diagnosis (`patchscopes-latentqa-activation-oracles-2026.md`, Section 2).
+Because the target model's full nonlinear layers interpret $h$ in context, Patchscopes unifies Logit Lens and Tuned Lens as degenerate special cases while enabling multi-word entity resolution, multi-hop intermediate state decoding, and cross-layer error diagnosis (`patchscopes-latentqa-activation-oracles-2026.md`, Section 2).
 
 ---
 

@@ -1,10 +1,17 @@
-# Steering, Concept Erasure, and Mechanistic Shaping
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Controlling Behavior Requires Shaping Reliance Rather Than Erasing Linear Expression
 
 > **Primary Local Sources:**
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 29–30, 33–34, 36, 38)
 > - `raw-material/auto-ingested/04-slides.txt` (Pages 28–36: Logistic Regression vs. Difference-in-Means steering)
 > - `raw-material/auto-ingested/05-slides.txt` (Pages 6–9, 14: Difference-in-Means steering, AxBench, concept erasure pointers)
 > - `raw-material/auto-ingested/06-slides.txt` (Pages 5–13, 25–28, 33–35: INLP, ablation types, zero-ablation failure on ReLU `max(x,y)`)
+
+**Why** does pushing on an internal direction or erasing a linear probe fail to guarantee safe behavior—and why does penalizing output reliance succeed where penalizing concept expression breaks?
 
 ---
 

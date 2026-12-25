@@ -1,10 +1,17 @@
-# Induction Heads, Grokking, and Learning Dynamics
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Sudden Capability Jumps Reflect Continuous Internal Circuit Formation Under Weight Decay
 
 > **Primary Local Sources:**
 > - `raw-material/frontier-sources/developmental-interp-slt-grokking-2026.md` (Nanda et al. 2022/2023 modular addition Fourier Multiplication Algorithm; Olsson et al. 2022 induction heads up to 13B; `arXiv:2508.15841` Developmental Interpretability Review; `arXiv:2603.29262` Grokking & SLT)
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 21: Induction heads, two-layer composition, sudden transition early in training)
-> - `raw-material/auto-ingested/02-slides.txt` (Page 40: Induction head copying previous tokens via attention)
+> - `raw-material/auto-ingested/02-slides.txt` (Page 40: Induction head copying previous words via attention)
 > - `raw-material/frontier-sources/oxford-aigi-understanding-ai-from-inside-2026.md` (Developmental interpretability, saddle-to-saddle dynamics, Singular Learning Theory, internal progress measures)
+
+**Why** do test accuracy and in-context learning jump suddenly during training long after training loss has stabilized, and what internal circuit changes are happening quietly before the jump appears?
 
 ---
 
@@ -21,16 +28,16 @@ Developmental interpretability explains this paradox through the **feedback or d
 ## 2. Two-Layer Composition: How Induction Heads Emerge Across Scale
 
 An **induction head** implements in-context pattern completion: given `[A][B] ... [A]`, predict `[B]` (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 21; `02-slides.txt`, Page 40). It cannot be built by a single attention layer alone; it requires **K-composition across two layers**:
-1. **Previous-token head (earlier layer):** Attends from each position $t$ to position $t-1$ and writes information about the preceding token (`[A]`) into the residual stream at position `[B]`.
-2. **Induction head (later layer):** Uses that written previous-token tag in its keys. From the current query (`[A]`), it attends to earlier positions whose previous token was also `[A]` (landing on `[B]`), and copies `[B]` through its OV circuit into the output logits (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 21).
+1. **Previous-word head (earlier layer):** Attends from each position $t$ to position $t-1$ and writes information about the preceding item (`[A]`) into the residual stream at position `[B]`.
+2. **Induction head (later layer):** Uses that written previous-item tag in its keys. From the current query (`[A]`), it attends to earlier positions whose previous item was also `[A]` (landing on `[B]`), and copies `[B]` through its OV circuit into the output logits (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 21).
 
-Across small transformers and frontier-scale models up to **13B parameters**, Olsson et al. (2022) showed that induction heads form during a sharp phase change early in training—precisely coinciding with a jump in the model's in-context learning score (`developmental-interp-slt-grokking-2026.md`, Section 2). Ablating these heads removes most of the ICL jump in small models and remains a major causal driver in larger transformers.
+Across small multi-layer networks and frontier-scale models up to **13B parameters**, Olsson et al. (2022) showed that induction heads form during a sharp phase change early in training—precisely coinciding with a jump in the model's in-context learning score (`developmental-interp-slt-grokking-2026.md`, Section 2). Ablating these heads removes most of the ICL jump in small models and remains a major causal driver in larger attention-based networks.
 
 ---
 
 ## 3. Grokking and the Fourier Multiplication Algorithm (Nanda et al., 2022/2023)
 
-On modular addition $(a + b) \bmod P$ (e.g., $P = 113$), a one-layer transformer trained with weight decay memorizes training pairs first, yet later discovers an exact **Fourier Multiplication Algorithm** (`developmental-interp-slt-grokking-2026.md`, Section 1):
+On modular addition $(a + b) \bmod P$ (e.g., $P = 113$), a one-layer attention network trained with weight decay memorizes training pairs first, yet later discovers an exact **Fourier Multiplication Algorithm** (`developmental-interp-slt-grokking-2026.md`, Section 1):
 1. **Circular embedding:** Inputs $a, b$ are mapped onto trigonometric waves $\cos(\omega_k a), \sin(\omega_k a)$ and $\cos(\omega_k b), \sin(\omega_k b)$ at a small set of key frequencies $\omega_k = 2\pi k / P$.
 2. **Trigonometric angle addition:** Nonlinear MLP neurons multiply these components to compute:
    $$\cos(\omega_k(a + b)) = \cos(\omega_k a)\cos(\omega_k b) - \sin(\omega_k a)\sin(\omega_k b)$$

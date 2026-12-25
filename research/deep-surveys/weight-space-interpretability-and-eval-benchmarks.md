@@ -1,10 +1,17 @@
-# Weight-Space Interpretability and Evaluation Benchmarks
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Weight-Space Splitting and Causal Benchmarks Close the Gap Between Proxy Scores and Real Circuits
 
 > **Primary Local Sources:**
-> - `raw-material/frontier-sources/parameter-decomposition-spd-tpd-2026.md` (APD Braun et al. 2025; Stochastic Parameter Decomposition `arXiv:2506.20790`, June 2025; Targeted Parameter Decomposition `arXiv:2607.13047`, June 2026)
+> - `raw-material/frontier-sources/parameter-decomposition-spd-tpd-2026.md` (APD Braun et al. 2025; Parameter Decomposition `arXiv:2506.20790`, June 2025; Targeted Parameter Decomposition `arXiv:2607.13047`, June 2026)
 > - `raw-material/frontier-sources/mib-saebench-variance-eval-2026.md` (MIB `arXiv:2504.13151`, ICML 2025; SAEBench Karvonen, Marks & Nanda 2025; Mechanistic Interpretability as Statistical Estimation `arXiv:2510.00845v4`, May 2026)
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 23: Wang et al. faithfulness/completeness/minimality & Mueller et al. 2025 MIB; Slide 38: "The right unit is still open... something defined on the weights themselves")
 > - `raw-material/frontier-sources/sharkey-open-problems-mech-interp-2025.md` (Section 1: Weight-space & parameter decomposition, evaluation, faithfulness, and avoiding illusory explanations)
+
+**Why** do unsupervised dictionary winners fail to beat raw neurons on causal variable localization—and how does splitting weights directly expose dormant circuits?
 
 ---
 
@@ -21,10 +28,10 @@ Two foundational questions define the 2025–2026 frontier of mechanistic interp
 Parameter decomposition moves directly into **weight space**, factoring each network weight matrix $W$ into a sum of simple, low-rank subcomponents that reconstruct the original parameters (`parameter-decomposition-spd-tpd-2026.md`, Sections 1–3):
 $$W = \sum_{c=1}^{C} W_c \qquad \text{(in tPD, rank-1 outer products } W_c = U_c V_c^\top\text{)}$$
 1. **APD (Braun et al., 2025):** Proposed minimizing mechanistic description length directly in parameter space so that only a sparse set of simple weight subcomponents is active per input, though top-$k$ attribution made optimization brittle (`parameter-decomposition-spd-tpd-2026.md`, Section 2).
-2. **Stochastic Parameter Decomposition (SPD, Bushnaq, Braun & Sharkey, `arXiv:2506.20790`, June 2025):** Replaced brittle attribution with **stochastic causal masks** over subcomponents, training learned importance gates $g_c(x) \in [0, 1]$ so randomly masked subnetworks faithfully preserve model activations and outputs (`parameter-decomposition-spd-tpd-2026.md`, Section 2).
+2. **Randomized Parameter Decomposition (SPD, Bushnaq, Braun & Sharkey, `arXiv:2506.20790`, June 2025):** Replaced brittle attribution with **random causal masks** over subcomponents, training learned importance gates $g_c(x) \in [0, 1]$ so randomly masked subnetworks faithfully preserve model activations and outputs (`parameter-decomposition-spd-tpd-2026.md`, Section 2).
 3. **Targeted Parameter Decomposition (tPD, `arXiv:2607.13047`, June 2026):** Focused rank-1 decomposition $W = \sum_c U_c V_c^\top$ on target behaviors to scale to multi-layer language models:
-   - Extracted a self-contained **CSS submodel** from a **4-block, 28M-parameter transformer** running at only **~7% of the full model's FLOPs**.
-   - Isolated rank-1 memorized-sequence subcomponents in a **12-block transformer**, enabling surgical ablation and rewiring without destroying general language modeling (`parameter-decomposition-spd-tpd-2026.md`, Section 3).
+   - Extracted a self-contained **CSS submodel** from a **4-block, 28M-parameter language model** running at only **~7% of the full model's FLOPs**.
+   - Isolated rank-1 memorized-sequence subcomponents in a **12-block language model**, enabling surgical ablation and rewiring without destroying general language modeling (`parameter-decomposition-spd-tpd-2026.md`, Section 3).
 
 ---
 
@@ -48,5 +55,5 @@ Standardized benchmarks in 2025–2026 replaced bespoke visual anecdotes with he
 ---
 
 ## 5. Evidence Boundaries
-- Weight-space decomposition (SPD, tPD) is validated up to 4-block (28M) and 12-block transformers; decomposing frontier 70B+ models end-to-end in parameter space remains an open engineering challenge (`parameter-decomposition-spd-tpd-2026.md`, Section 4).
+- Weight-space decomposition (SPD, tPD) is validated up to 4-block (28M) and 12-block language models; decomposing frontier 70B+ models end-to-end in parameter space remains an open engineering challenge (`parameter-decomposition-spd-tpd-2026.md`, Section 4).
 - MIB's finding that SAE features did not beat raw neurons on Track 2 applies to unsupervised SAEs on the evaluated causal variable localization tasks; supervised alignment (DAS) or task-conditioned decompositions remain strong when causal objectives are directly optimized (`mib-saebench-variance-eval-2026.md`, Section 4).

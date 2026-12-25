@@ -1,9 +1,16 @@
-# Transcoders, Crosscoders, and Attribution Graphs
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Transcoders Trace Multi-Step Computation Across Layers Only Within Unmodeled Residual Bounds
 
 > **Primary Local Sources:**
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 27 Pages 31–32; Slides 32, 36, 38)
 > - `raw-material/auto-ingested/08-slides.txt` (Pages 4–45: Causal Mediation Analysis, multi-step information flow, composition of interventions)
 > - `raw-material/auto-ingested/09-slides.txt` (Pages 4–12, 36–49: Pointer-reference lookbacks, entity binding, mixing mechanisms)
+
+**Why** do single-site feature dictionaries fail to show how an earlier concept drives a later one—and why can attribution graphs still mislead if unmodeled leftover signal carries part of the computation?
 
 ---
 
@@ -11,7 +18,7 @@
 
 Standard Sparse Autoencoders (SAEs) decompose activations at a single site $x \mapsto f(x) \mapsto \hat{x}$, revealing *what* concepts are present in a residual stream or MLP activation (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 27). However, knowing that a feature is active at layer $\ell$ does not directly explain *how* an earlier feature drives a later feature through a nonlinear MLP block.
 
-In multi-step tasks—such as factual recall ("The Eiffel Tower is in the country of France" vs. "The Tokyo Tower is in the country of Japan"), state tracking ("Alice poured coffee into a cup. Then, she put it in the fridge. Now, the cup is cold"), or entity binding via pointer lookbacks (`raw-material/auto-ingested/08-slides.txt`, Pages 16–36; `raw-material/auto-ingested/09-slides.txt`, Pages 8–12, 36–45)—meaningful behavior depends on **movement of information across layers and token positions**. Tracing that movement via brute-force causal mediation analysis requires appropriate minimal pairs for every aspect of behavior and is computationally expensive (`raw-material/auto-ingested/08-slides.txt`, Page 45).
+In multi-step tasks—such as factual recall ("The Eiffel Tower is in the country of France" vs. "The Tokyo Tower is in the country of Japan"), state tracking ("Alice poured coffee into a cup. Then, she put it in the fridge. Now, the cup is cold"), or entity binding via pointer lookbacks (`raw-material/auto-ingested/08-slides.txt`, Pages 16–36; `raw-material/auto-ingested/09-slides.txt`, Pages 8–12, 36–45)—meaningful behavior depends on **movement of information across layers and word positions**. Tracing that movement via brute-force causal mediation analysis requires appropriate minimal pairs for every aspect of behavior and is computationally expensive (`raw-material/auto-ingested/08-slides.txt`, Page 45).
 
 ---
 
@@ -29,7 +36,7 @@ Stacking transcoders across layers allows researchers to construct **attribution
 
 The lecture notes highlight two concrete empirical discoveries from attribution graphs in **Claude 3.5 Haiku** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 27, Page 31):
 1. **Multi-hop factual reasoning:** On the prompt *"the capital of the state containing Dallas,"* the attribution graph reveals an explicit intermediate **"Texas" feature** activating before the output **"Austin,"** providing direct evidence of a two-hop internal computation rather than a single memorized shortcut.
-2. **Forward planning in poetry:** When generating rhyming verse, features corresponding to the upcoming **rhyme word** light up *before* the model writes the line that ends with it, demonstrating internal look-ahead planning rather than purely reactive token-by-token continuation.
+2. **Forward planning in poetry:** When generating rhyming verse, features corresponding to the upcoming **rhyme word** light up *before* the model writes the line that ends with it, demonstrating internal look-ahead planning rather than purely reactive word-by-word continuation.
 
 ---
 
@@ -48,4 +55,4 @@ A central open challenge highlighted on Slide 38 of `Mechanistic_Interpretabilit
 - **Scaling causal validation:** Researchers can now find millions of features and draw prompt-level attribution graphs, yet rarely verify complete end-to-end mechanisms.
 - **Generalization across prompts, training runs, and model families:** A prompt-specific attribution graph or single-layer dictionary does not automatically tell us how features persist across layers or align across training runs and model checkpoints.
 - **Explicit Evidence Boundary (Crosscoders):** While the theme title includes *crosscoders* (architectures designed to learn shared sparse dictionaries across multiple layers or across two models to track cross-layer persistence and model diffs), the inspected local source files (`Mechanistic_Interpretability_Lecture_Notes.txt` and `raw-material/auto-ingested/*.txt`) explicitly document **transcoders** and **attribution graphs** (Slide 27, Pages 31–32) and the open **cross-run / cross-family generalization** problem (Slide 38), but do **not** contain mathematical specifications or empirical benchmarks for crosscoders. Therefore, no quantitative claims about crosscoders are made here beyond noting the cross-layer/cross-model gap they aim to address.
-- **Unmodeled leftover signal and faithfulness:** Just as with SAEs, transcoders are sparse approximations of real MLP blocks; unmodeled residual error (leftover signal not captured by the sparse features) and non-fixed attention pathways mean an attribution graph is a hypothesis about information movement until verified by direct causal intervention on the underlying model (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 27, 36, 38).
+- **Unmodeled leftover signal and faithfulness:** Similarly to SAEs, transcoders are sparse approximations of real MLP blocks; unmodeled residual error (leftover signal not captured by the sparse features) and non-fixed attention pathways mean an attribution graph is a hypothesis about information movement until verified by direct causal intervention on the underlying model (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 27, 36, 38).

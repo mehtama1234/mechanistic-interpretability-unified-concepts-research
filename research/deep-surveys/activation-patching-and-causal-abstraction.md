@@ -1,4 +1,9 @@
-# Activation Patching, Causal Mediation, and Causal Abstraction
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Swapping One Internal Activation Proves Causation Only When Downstream Paths Are Controlled
 
 > **Evidence Status:** Grounded strictly in verified local course materials:
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 15–19)
@@ -7,11 +12,13 @@
 > - `raw-material/auto-ingested/08-slides.txt` (Stanford CS 221M Lecture 8: Causal Mediation Analysis)
 > - `raw-material/auto-ingested/09-slides.txt` (Stanford CS 221M Lecture 9: Designing Counterfactuals for Causal Abstraction)
 
+**Why** can a model component show strong correlation with the right answer yet still fail to prove the model relies on it—and why can swapping a single internal activation return zero effect even when that component is actively writing to the output?
+
 ---
 
 ## 1. From Observing Activations to Intervening on Them
 
-Observational tools (Logit Lens, DLA, attention maps) cannot tell whether a model *relies* on an internal activation or whether the activation merely correlates with the output. To establish causal evidence, **activation patching** (also called **interchange intervention** in Geiger et al., 2020; `05-slides.txt`, Page 23; `08-slides.txt`, Page 2) compares two normal runs that differ in exactly one semantic variable (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 15; Vig et al., 2020; Meng et al., 2022; Chan et al., 2022):
+Observational tools (Logit Lens, Direct Logit Attribution, attention maps) cannot tell whether a model *relies* on an internal activation or whether the activation merely correlates with the output. To establish causal evidence, **activation patching** (also called **interchange intervention** in Geiger et al., 2020; `05-slides.txt`, Page 23; `08-slides.txt`, Page 2) compares two normal runs that differ in exactly one semantic variable (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 15; Vig et al., 2020; Meng et al., 2022; Chan et al., 2022):
 
 1. Run the model on a **clean** prompt (`...John gave a book to` $\rightarrow$ `Mary`) and cache every internal activation.
 2. Run the model on a **counterfactual** prompt (`...Mary gave a book to` $\rightarrow$ `John`) and cache its activations.
@@ -53,7 +60,7 @@ Because this linear approximation can fail sharply across strongly nonlinear ope
 ## 3. Locating Information Flow in GPT-2 Small (IOI)
 
 ### Residual-Stream Patching Map (180 Experiments)
-Patching the residual stream entering each of the **12 layers** across all **15 token positions** produces 180 measurements (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 17). Only two token columns light up — `S2` (where the prompts differ) and `END` (where the prediction is made):
+Patching the residual stream entering each of the **12 layers** across all **15 word positions** produces 180 measurements (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 17). Only two position columns light up — `S2` (where the prompts differ) and `END` (where the prediction is made):
 
 | Entering Layer | Patch at `S2` ($R$) | Patch at `END` ($R$) |
 | :--- | :---: | :---: |
@@ -84,7 +91,7 @@ Patching Head 9.9 across *every* position yields `0.23`, confirming its causal e
 
 ### Two Crucial Patching Pitfalls (Slide 19)
 1. **Total effects do not add linearly:** Patching the three name movers (`9.6`, `9.9`, `10.0`) together recovers **`0.36`**, exceeding the **`0.31`** sum of their individual effects.
-2. **A zero at the wrong position proves nothing:** Head `0.1` recovers **`0.00`** at `END`, yet Wang et al. identify it as a duplicate-token head operating at **`S2`**, not `END`.
+2. **A zero at the wrong position proves nothing:** Head `0.1` recovers **`0.00`** at `END`, yet Wang et al. identify it as a repeated-word head operating at **`S2`**, not `END`.
 
 ---
 
@@ -94,7 +101,7 @@ Stanford CS 221M (`05-slides.txt`, `08-slides.txt`, `09-slides.txt`) situates ac
 
 1. **Causal Mediation Analysis (`08-slides.txt`; Robins & Greenland, 1992; Pearl, 2001; Vig et al., 2020; Meng et al., 2022):** Treats an internal component as a *mediator* between input and output, separating **direct** vs **indirect** effects using metrics such as $\text{LogOdds}(\text{France}, \text{Japan} \mid \text{Eiffel Tower})$ when patching between *"The Eiffel Tower is in the country of France"* and *"The Tokyo Tower is in the country of Japan"*.
 2. **Causal Abstraction (`05-slides.txt`, Pages 16–28; Geiger et al., 2020, 2021, 2024, 2025a/b):** Formalizes what it means for a neural network $\mathcal{N}$ to implement a high-level symbolic algorithm $\mathcal{A}$. For two-digit addition ($17 + 25 = 42$ vs $30 + 47 = 77$), swapping the internal neural representation aligned with the high-level **carry variable** $C = [X_1 + Y_1 \ge 10]$ must produce the exact counterfactual sum predicted by $\mathcal{A}$ (measured by **Interchange Intervention Accuracy**, $\text{IIA}$; `09-slides.txt`, Page 18).
-3. **Distributed Alignment Search (DAS) & Desiderata-Based Masking (DBM) (`05-slides.txt`, Pages 25–27):** Because neural variables often live in rotated linear subspaces rather than single neurons, DAS (Geiger et al., 2024) freezes the model weights and learns an orthogonal rotation $F$ via SGD so that interchange interventions match the causal model; DBM (Davies et al., 2023) trains masks over fixed frozen features.
+3. **Distributed Alignment Search (DAS) & Desiderata-Based Masking (DBM) (`05-slides.txt`, Pages 25–27):** Because neural variables often live in rotated linear subspaces rather than single neurons, DAS (Geiger et al., 2024) freezes the model weights and learns an orthogonal rotation $F$ via gradient descent so that interchange interventions match the causal model; DBM (Davies et al., 2023) trains masks over fixed frozen features.
 4. **Three Criteria for Designing Counterfactuals (`09-slides.txt`, Page 19):** A base/source pair $(b, s)$ tests a target causal variable $X$ cleanly only if:
    - **Change variable:** $\mathcal{A}(b)[X] \neq \mathcal{A}(s)[X]$ (base and source assign different values to $X$).
    - **Change output:** Intervening on $X$ changes the high-level output ($\mathcal{A}_{X \leftarrow \mathcal{A}(s)[X]}(b) \neq \mathcal{A}(b)$).
@@ -107,5 +114,5 @@ As a concrete example (`09-slides.txt`, Pages 8–12), CS 221M tests whether GPT
 ## 5. Evidence Boundaries
 
 - **Single-site patching cannot separate redundancy from compensation:** As Slide 19–20 emphasize, an $R \approx 0$ score can mask an active head that is backed up or cancelled downstream.
-- **Linear approximations break near sharp nonlinearities:** Attribution patching is a screening heuristic, not a substitute for exact patching.
+- **Linear approximations break near sharp nonlinearities:** Attribution patching is a rough screening method, not a substitute for exact patching.
 - **Counterfactuals are model-relative:** The three counterfactual design criteria (`09-slides.txt`, Page 19) are defined *relative to a candidate high-level algorithm $\mathcal{A}$*; if the true mechanism lies outside the candidate space, IIA remains incomplete.

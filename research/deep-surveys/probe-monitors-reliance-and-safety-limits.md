@@ -1,9 +1,16 @@
-# Probe Monitors, Reliance, and Safety Limits
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
+
+# Frozen Probe Monitors Fail Under Optimization Pressure Because Gradient Descent Rotates Concepts Away
 
 > **Primary Local Sources:**
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 34–38: Reliance vs. Expression, Probe Monitors under Optimization Pressure, Summary of Evidence, Do Language Models Understand?, Takeaways)
 > - `raw-material/auto-ingested/04-slides.txt` (Pages 25–33: Supervised linear probes, Professor X confounding story, correlation vs. causation)
 > - `raw-material/auto-ingested/08-slides.txt` (Pages 2, 45: Probing vs. causal interventions, sufficiency limits)
+
+**Why** does a safety probe's accuracy collapse when used as a training penalty even though the underlying concept remains completely decodable by a fresh probe?
 
 ---
 
@@ -55,7 +62,7 @@ The same dynamic appears in reasoning models: Baker et al. (2025) showed that pe
 Slides 36–38 of `Mechanistic_Interpretability_Lecture_Notes.txt` synthesize what mechanistic interpretability has and has not established for safety:
 - **What observational evidence gives:** Logit lens, direct logit attribution, attention patterns, SAEs, and probes locate candidate directions and sites—but remain correlational.
 - **What causal evidence gives:** Activation patching localized IOI to a small set of heads in layers 7–11; steering, ablating, and clamping directions change behavior as predicted; mechanistic shaping trains against reliance or expression.
-- **Heuristics vs. general algorithms:** Mechanistic analysis cannot settle philosophical debates over "understanding" (stochastic parrots vs. world models; Bender et al., 2021; Li et al., 2023; Mitchell & Krakauer, 2023), but it can distinguish a narrow heuristic from a general algorithm. On IOI, the both-names-repeated distribution-shift test dropped accuracy from **100% to 86%** and logit margin from **3.72 to 1.28**—exactly matching the heuristic "predict the name that was not repeated" (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 37).
+- **Shortcut rules vs. general algorithms:** Mechanistic analysis cannot settle philosophical debates over "understanding" (surface parrots vs. world models; Bender et al., 2021; Li et al., 2023; Mitchell & Krakauer, 2023), but it can distinguish a narrow shortcut rule from a general algorithm. On IOI, the both-names-repeated distribution-shift test dropped accuracy from **100% to 86%** and logit margin from **3.72 to 1.28**—exactly matching the shortcut rule "predict the name that was not repeated" (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 37).
 - **Bounded scope:** Even clean causal results are bounded to the prompt distribution tested (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 38; `08-slides.txt`, Page 45 notes causal mediation provides a sufficiency condition). At frontier scale, we have strong evidence for specific features and directions, rarely complete end-to-end mechanisms, and **monitors that survive optimization pressure remain an open problem**.
 
 ---

@@ -1,9 +1,16 @@
-# The Residual Stream, QK/OV Attention Circuits, Logit Lens, and Direct Logit Attribution
+---
+review_status: draft_awaiting_meaning_review
+claims_allowed: false
+---
 
-> **Evidence Status:** Grounded strictly in verified local course materials:
+# Additive Residual Updates Let Attention Heads Compose Across Layers Without Proving Causation
+
+> **Primary Local Sources:**
 > - `raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt` (Slides 7–14)
 > - `raw-material/auto-ingested/02-slides.txt` (Stanford CS 221M Lecture 2: Review of Language Models)
 > - `raw-material/auto-ingested/04-slides.txt` (Stanford CS 221M Lecture 4: Probes and Logit Lens)
+
+**Why** does decomposing the final residual sum into per-head logit contributions still leave causal evidence at zero until an intervention perturbs the stream?
 
 ---
 
@@ -14,7 +21,7 @@ GPT-2 Small is a stack of **12 layers**, each containing an **attention block** 
 - It computes an update vector and **adds** that vector element-by-element into the running sum.
 - Nothing is overwritten directly; the final vector is the literal sum of the initial embedding and every block's output.
 
-In GPT-2 Small, at every token position there is one **residual-stream vector** of **768 numbers** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8). The embedding writes the initial token vector plus a learned position vector $x^{(0)}$. Each block reads the stream, computes an output, and adds it back:
+In GPT-2 Small, at every word position there is one **residual-stream vector** of **768 numbers** (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8). The embedding writes the initial word vector plus a learned position vector $x^{(0)}$. Each block reads the stream, computes an output, and adds it back:
 $$x^{(L)} = x^{(0)} + \sum_{\ell=0}^{L-1} \text{Attn}_\ell + \sum_{\ell=0}^{L-1} \text{MLP}_\ell$$
 After layer 11, a final layer normalization ($\text{LN}_f$) rescales the vector and the unembedding matrix $W_U$ maps it to **50,257** vocabulary logits.
 
@@ -22,16 +29,16 @@ After layer 11, a final layer normalization ($\text{LN}_f$) rescales the vector 
 1. **Additive is not linear:** Although the final vector $x^{(L)}$ is a literal sum of block outputs, each block's output depends *nonlinearly* on everything written by earlier layers. The sum decomposes the final vector, not the upstream causal chain that produced each term (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8, Page 9).
 2. **Layer Normalization couples all coordinates:** Before each block and before unembedding, LayerNorm subtracts the vector's mean, divides by its standard deviation, and applies learned scale and shift (Ba, Kiros, & Hinton, 2016). Because the final standard deviation depends on the entire vector, linear attribution to individual blocks must **hold that prompt-specific scale fixed**.
 
-Meanwhile, **MLP blocks** operate independently at each token position, expanding 768 dimensions to **3,072** hidden neurons, applying a nonlinearity, and projecting back to 768. Following Geva et al. (2021), MLPs act as key–value memories where much factual knowledge resides, whereas IOI is carried primarily by attention (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8, Page 9).
+Meanwhile, **MLP blocks** operate independently at each word position, expanding 768 dimensions to **3,072** hidden neurons, applying a nonlinearity, and projecting back to 768. Following Geva et al. (2021), MLPs act as key–value memories where much factual knowledge resides, whereas IOI is carried primarily by attention (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 8, Page 9).
 
 ---
 
 ## 2. Attention Heads as Two Independent Circuits: QK and OV
 
-Attention is the **only** component in a transformer that moves information between token positions (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 9). GPT-2 Small has **12 parallel attention heads per layer** (**144 heads** total, indexed `layer.head` from zero, e.g., `9.9` = layer 9, head 9), each with internal head width $d_k = 64$.
+Attention is the **only** component in a language model that moves information between word positions (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slide 9). GPT-2 Small has **12 parallel attention heads per layer** (**144 heads** total, indexed `layer.head` from zero, e.g., `9.9` = layer 9, head 9), each with internal head width $d_k = 64$.
 
 Each head factors into two distinct linear-bilinear circuits (Elhage et al., 2021):
-1. **The QK circuit ($W_{QK} = W_Q^\top W_K$) — Where to look:** From the current position, scores every earlier token position.
+1. **The QK circuit ($W_{QK} = W_Q^\top W_K$) — Where to look:** From the current position, scores every earlier word position.
 2. **The OV circuit ($W_{OV} = W_O W_V$) — What to copy:** Determines what information to extract from the attended positions and write back into the residual stream.
 
 In matrix form, with $X$ holding the normalized residual-stream vectors across positions and causal mask $M$ setting future positions to $-\infty$:
@@ -39,7 +46,7 @@ $$\text{head}(X) = \text{softmax}\!\left(\frac{X W_{QK} X^\top}{\sqrt{d_k}} + M\
 *(Note: Newer architectures often replace learned additive position embeddings with rotary position embeddings / RoPE, Su et al., 2021, making QK scores depend on relative position, while preserving the QK/OV split.)*
 
 ### Sharpness of Softmax Attention (Worked Example B)
-In `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 10), suppose a head at `END` assigns a QK score of **4.0** to `Mary` and **2.0** to `John` (ignoring other tokens):
+In `Mechanistic_Interpretability_Lecture_Notes.txt` (Slide 10), suppose a head at `END` assigns a QK score of **4.0** to `Mary` and **2.0** to `John` (ignoring other words):
 $$\text{weight}(\text{Mary}) = \frac{e^4}{e^4 + e^2} = \frac{1}{1 + e^{-2}} = 0.881, \qquad \text{weight}(\text{John}) = 0.119$$
 A modest score gap of 2 already sends **88.1%** of the attention weight to Mary, writing $0.881\,v_{\text{Mary}} + 0.119\,v_{\text{John}}$ into the residual stream.
 
@@ -90,7 +97,7 @@ Inspecting **Head 9.9's attention pattern** from `END` across the 160 clean prom
 ## 5. Why Observational Decomposition Alone Stops Short of Causality
 
 Both DLA and attention patterns carry built-in evidence limits (`Mechanistic_Interpretability_Lecture_Notes.txt`, Slides 12–14):
-1. **DLA is blind to indirect paths:** By definition, DLA only credits the direct residual-stream write from a component to the unembedding. Earlier heads that matter by steering *where* later heads attend (such as S-inhibition heads or duplicate-token heads) receive zero DLA credit.
+1. **DLA is blind to indirect paths:** By definition, DLA only credits the direct residual-stream write from a component to the unembedding. Earlier heads that matter by steering *where* later heads attend (such as S-inhibition heads or repeated-word heads) receive zero DLA credit.
 2. **Attention patterns are correlational:** Where a head looks does not prove the model relies on what it writes there — another redundant or compensating pathway could carry or cancel the decision (as later revealed for Head 9.6).
 
 Thus, at Slide 14, Logit Lens + DLA + Head 9.9 attention provide strong **observational evidence** and a crisp hypothesis ("name movers in layers 9–10 copy the unrepeated name"), but **zero causal evidence**. Moving up the ladder requires activation patching.
