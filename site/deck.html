@@ -487,32 +487,32 @@
       <section class="slide dark active" data-slide="1" data-title="Opening a Language Model Without Fooling Ourselves">
         <div class="slide-head">
           <div>
-            <div class="kicker">Mechanistic Interpretability Synthesis</div>
+            <div class="kicker">Opening Up Language Models</div>
             <h1 class="slide-title" style="font-size:var(--t-h1); max-width:24ch;">Opening a Language Model Without Fooling Ourselves</h1>
           </div>
         </div>
         <div class="slide-body stack">
-          <p style="font-size:var(--t-lede); line-height:1.45; color:rgba(251,248,242,0.9); max-width:62ch; margin:0;">Every inner explanation is only as trustworthy as the controlled edit test that could prove it wrong. This keynote moves from how a language model computes each next word to controlled causal swaps, hidden backups, monitor rotation under training pressure, and direct weight splitting.</p>
+          <p style="font-size:var(--t-lede); line-height:1.45; color:rgba(251,248,242,0.9); max-width:62ch; margin:0;">Every inner explanation is only as trustworthy as the edit test designed to prove it wrong. This talk moves from the running list of numbers that each layer adds onto, to swapping internal numbers between runs, hidden backup parts, safety monitors rotated out of view, and splitting stored multiplier tables directly.</p>
           <div class="hero-grid">
             <div class="hero-card">
               <div class="hc-num">Right Answer, Broken Reason</div>
-              <div class="hc-label">High test accuracy cannot separate a genuine rule from a fragile shortcut.</div>
+              <div class="hc-label">High test accuracy cannot tell a real rule apart from a fragile training shortcut.</div>
             </div>
             <div class="hero-card">
               <div class="hc-num">Presence Is Not Use</div>
-              <div class="hc-label">Reading a concept from inner numbers proves correlation, not causal reliance.</div>
+              <div class="hc-label">A simple detector spotting an idea inside a model never proves later layers use it.</div>
             </div>
             <div class="hero-card">
               <div class="hc-num">Backups Hide Active Parts</div>
-              <div class="hc-label">Deleting one active component often looks harmless because later layers compensate.</div>
+              <div class="hc-label">Deleting an active part often looks harmless because later layers quietly step in.</div>
             </div>
             <div class="hero-card">
               <div class="hc-num">Monitors Can Be Rotated</div>
-              <div class="hc-label">Penalizing a frozen detector turns the signal away instead of erasing it.</div>
+              <div class="hc-label">Training against a frozen simple detector turns the hidden signal roughly 90 degrees out of view.</div>
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Welcome. No prior machine-learning training is required for this talk. We start with how a language model computes the next word from one running list of numbers, then move to causal swaps, backup compensation, monitor rotation, and direct weight splitting.</div>
+        <div class="slide-note-data">Welcome. You do not need any background in math or AI for this talk. We start with how a language model predicts the next word using one running list of numbers, then look at why high test accuracy can hide broken shortcuts, how swapping internal numbers between two runs tests real cause, why backup parts and 90-degree monitor rotation fool passive checks, and why direct weight splitting and held-out swap tests define the current frontier.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">1 / 18</span>
@@ -529,8 +529,8 @@
         </div>
         <div class="slide-body stack">
           <div class="visual-box" style="padding:12px;">
-            <img src="assets/mech_interp_big_picture_25d.png" alt="Architectural diagram of the additive state vector across layers, activation replacement tests, and sparse feature separation" style="width:100%; max-height:175px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
-            <svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five repeated arithmetic operations inside a language model">
+            <img src="assets/mech_interp_big_picture_25d.png" alt="Diagram of the running list of numbers across layers, swapping internal numbers between runs, and untangling overlapping ideas" style="width:100%; max-height:175px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
+            <svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five repeated arithmetic steps inside a language model">
               <rect width="1120" height="220" rx="4" style="fill:var(--card)"/>
               <!-- Op 1 -->
               <rect x="16" y="24" width="194" height="142" rx="6" stroke-width="1.5" style="fill:var(--sand);stroke:var(--line-strong)"/>
@@ -544,20 +544,20 @@
               <!-- Op 2 -->
               <rect x="246" y="24" width="194" height="142" rx="6" stroke-width="1.5" style="fill:var(--sand);stroke:var(--ink)"/>
               <rect x="246" y="24" width="194" height="30" rx="6" style="fill:var(--rust)"/>
-              <text x="343" y="44" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--card)">ATTENTION HEADS</text>
+              <text x="343" y="44" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--card)">ATTENTION UNITS</text>
               <text x="343" y="78" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">Score which earlier</text>
               <text x="343" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">word to read, then</text>
               <text x="343" y="118" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">copy &amp; add numbers</text>
-              <text x="343" y="148" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill:var(--mute)">12 heads / layer</text>
+              <text x="343" y="148" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill:var(--mute)">12 units / layer</text>
               <line x1="440" y1="95" x2="464" y2="95" stroke-width="2.5" style="stroke:var(--ink)"/><polygon points="464,89 476,95 464,101" style="fill:var(--ink)"/>
 
               <!-- Op 3 -->
               <rect x="476" y="24" width="194" height="142" rx="6" stroke-width="1.5" style="fill:var(--sand);stroke:var(--line-strong)"/>
               <rect x="476" y="24" width="194" height="30" rx="6" style="fill:var(--ink)"/>
               <text x="573" y="44" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--on-dark)">PER-WORD BLOCK</text>
-              <text x="573" y="78" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">Multiply by weights,</text>
-              <text x="573" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">zero negatives, add</text>
-              <text x="573" y="118" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">result to the list</text>
+              <text x="573" y="78" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">Multiply by stored</text>
+              <text x="573" y="98" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">numbers, zero negatives,</text>
+              <text x="573" y="118" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">add back to list</text>
               <text x="573" y="148" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill:var(--mute)">3,072 units / layer</text>
               <line x1="670" y1="95" x2="694" y2="95" stroke-width="2.5" style="stroke:var(--ink)"/><polygon points="694,89 706,95 694,101" style="fill:var(--ink)"/>
 
@@ -566,8 +566,8 @@
               <rect x="706" y="24" width="174" height="30" rx="6" style="fill:var(--ink)"/>
               <text x="793" y="44" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--on-dark)">RE-SCALING</text>
               <text x="793" y="84" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">Divide list by its</text>
-              <text x="793" y="104" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">spread so values</text>
-              <text x="793" y="124" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">stay balanced</text>
+              <text x="793" y="104" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">spread so numbers</text>
+              <text x="793" y="124" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">stay steady</text>
               <line x1="880" y1="95" x2="904" y2="95" stroke-width="2.5" style="stroke:var(--mute)"/><polygon points="904,89 916,95 904,101" style="fill:var(--mute)"/>
 
               <!-- Op 5 -->
@@ -586,13 +586,13 @@
             </svg>
           </div>
           <ul class="bullets" style="display:grid; grid-template-columns:1fr 1fr; gap:10px 26px;">
-            <li>Every interpretability tool reads, swaps, or edits these exact number lists and stored weight tables.</li>
-            <li><strong>Core thesis:</strong> An inner explanation is only as trustworthy as the controlled edit test that could prove it wrong.</li>
-            <li><strong>Evidence separation:</strong> Local scripts verify exact toy math; published numbers stay tied to pinned papers.</li>
-            <li><strong>Six governing limits:</strong> Every recurring failure traces back to six physical or mathematical constraints.</li>
+            <li>Every checking method simply reads, swaps, or edits these running lists of numbers and stored multiplier tables.</li>
+            <li><strong>Core rule:</strong> An inner explanation is only as trustworthy as the edit test designed to prove it wrong.</li>
+            <li><strong>From looks to cause:</strong> Never stop at spotting a pattern; swap an internal number and watch the answer change.</li>
+            <li><strong>Six hard limits:</strong> Every recurring failure traces back to six simple mathematical or physical constraints.</li>
           </ul>
         </div>
-        <div class="slide-note-data">Every language model repeats five arithmetic operations: words become number lists, attention copies from earlier words, per-word blocks transform each list, re-scaling keeps spreads steady, and a final word table scores every next word.</div>
+        <div class="slide-note-data">Every language model predicts the next word by repeating five simple arithmetic steps: words become fixed lists of numbers, attention copies from earlier words, per-word blocks multiply by stored numbers and zero negatives, re-scaling keeps spreads steady, and a final word table turns raw scores into percentages from 0% to 100%.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">2 / 18</span>
@@ -603,23 +603,23 @@
       <section class="slide" data-slide="3" data-title="Right Answer, Broken Reason">
         <div class="slide-head">
           <div>
-            <div class="kicker">Correlation Versus Causation</div>
+            <div class="kicker">Looks Versus Cause</div>
             <h2 class="slide-title">A Language Model Can Give the Right Answer for a Completely Broken Reason</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Shortcut model scores <span class="vnum">94.75%</span> at its home hospital but drops to <span class="vnum">15.75%</span> at a new hospital.</li>
-            <li>Passive inner readout still detects lung pixels at <span class="vnum">100.0%</span> accuracy yet misses the shortcut.</li>
-            <li>Causal edit flips outputs <span class="vnum">0.0%</span> on lung changes versus <span class="vnum">100.0%</span> on hospital-tag edits.</li>
-            <li>Raw score gaps stay linear; probabilities flatten (<span class="vnum">+0.3808</span> near 0 vs <span class="vnum">+0.0058</span> near 5).</li>
-            <li>Name-picking gap of <span class="vnum">3.0</span> equals <span class="vnum">95.26%</span> probability; clean-vs-altered full gap is <span class="vnum">7.87</span>.</li>
+            <li>A chest-scan shortcut model scores <span class="vnum">94.75%</span> at its home hospital but collapses to <span class="vnum">15.75%</span> at a new hospital.</li>
+            <li>A simple inner detector still spots lung pixels <span class="vnum">100.0%</span> of the time—yet completely misses the shortcut.</li>
+            <li>Direct edits separate presence from use: editing lungs flips <span class="vnum">0.0%</span> of answers vs <span class="vnum">100.0%</span> for the corner tag.</li>
+            <li>Raw scores add cleanly before turning into percentages (<span class="vnum">+38.08</span> pts near 0 vs <span class="vnum">+0.58</span> pts near 5).</li>
+            <li>Name-picking gap of <span class="vnum">3.0</span> equals <span class="vnum">95.26%</span> chance; clean-vs-flipped full gap is <span class="vnum">7.87</span>.</li>
           </ul>
           <div class="visual-box">
-            <!-- fig:shortcut --><figure class="hk-figure ms-fig ms-chart"><svg class="dk hk-chart" viewBox="0 0 320 242" role="img" aria-label="Shortcut model: 94.75% at the home hospital, 15.75% at a new hospital; the passive lung read is 100%; edits flip the answer 0% for the lung and 100% for the tag"><title>Shortcut model: passive versus causal tests</title><line class="gr" x1="120.0" y1="8" x2="120.0" y2="238"/><line class="gr" x1="236.0" y1="8" x2="236.0" y2="238"/><text x="4" y="23">Home Hospital</text><rect class="bar" x="4" y="30" width="219.8" height="14"/><text class="sub" x="228.8" y="42">94.75%</text><text x="4" y="69">New Hospital</text><rect class="bar-f" x="4" y="76" width="36.5" height="14"/><text class="v-f" x="45.5" y="88">15.75%</text><text x="4" y="115">Passive Lung Read</text><rect class="bar" x="4" y="122" width="232.0" height="14"/><text class="sub" x="241.0" y="134">100%</text><text x="4" y="161">Lung Edit Flip Rate</text><line class="ax" x1="4" y1="168" x2="4" y2="182"/><text class="sub" x="9.0" y="180">0%</text><text x="4" y="207">Tag Edit Flip Rate</text><rect class="bar" x="4" y="214" width="232.0" height="14"/><text class="sub" x="241.0" y="226">100%</text><line class="ax" x1="4" y1="8" x2="4" y2="238"/></svg><figcaption class="hk-figplate"><b class="hk-figplate__n">SHORTCUT CHECK</b><span class="hk-figplate__t">Presence (100% passive readout) does not prove causal use (0% flip rate).</span><span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure><!-- /fig:shortcut -->
+            <!-- fig:shortcut --><figure class="hk-figure ms-fig ms-chart"><svg class="dk hk-chart" viewBox="0 0 320 242" role="img" aria-label="Shortcut model: 94.75% at the home hospital, 15.75% at a new hospital; simple lung detector reads 100%; direct edits flip the answer 0% for the lung and 100% for the corner tag"><title>Shortcut model: simple detector versus direct edit tests</title><line class="gr" x1="120.0" y1="8" x2="120.0" y2="238"/><line class="gr" x1="236.0" y1="8" x2="236.0" y2="238"/><text x="4" y="23">Home Hospital</text><rect class="bar" x="4" y="30" width="219.8" height="14"/><text class="sub" x="228.8" y="42">94.75%</text><text x="4" y="69">New Hospital</text><rect class="bar-f" x="4" y="76" width="36.5" height="14"/><text class="v-f" x="45.5" y="88">15.75%</text><text x="4" y="115">Simple Lung Detector</text><rect class="bar" x="4" y="122" width="232.0" height="14"/><text class="sub" x="241.0" y="134">100%</text><text x="4" y="161">Lung Edit Flip Rate</text><line class="ax" x1="4" y1="168" x2="4" y2="182"/><text class="sub" x="9.0" y="180">0%</text><text x="4" y="207">Tag Edit Flip Rate</text><rect class="bar" x="4" y="214" width="232.0" height="14"/><text class="sub" x="241.0" y="226">100%</text><line class="ax" x1="4" y1="8" x2="4" y2="238"/></svg><figcaption class="hk-figplate"><b class="hk-figplate__n">SHORTCUT CHECK</b><span class="hk-figplate__t">Spotting an idea (100% simple detector) never proves the model uses it (0% flip rate).</span><span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption></figure><!-- /fig:shortcut -->
           </div>
         </div>
-        <div class="slide-note-data">High test accuracy shows agreement on familiar data, not the inner rule. A passive readout detects lung pixels at 100% inside the shortcut model, while causal edits prove the hospital tag drives 100% of flips.</div>
+        <div class="slide-note-data">High test accuracy shows agreement on familiar examples, not the inner rule. A simple detector still finds lung pixels at 100% inside the shortcut model, while direct edits prove the corner hospital tag drives 100% of flips.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">3 / 18</span>
@@ -630,20 +630,20 @@
       <section class="slide" data-slide="4" data-title="Direct Sums Miss Upstream Helpers">
         <div class="slide-head">
           <div>
-            <div class="kicker">Additive Layer Computation</div>
+            <div class="kicker">Running Lists &amp; Hidden Helpers</div>
             <h2 class="slide-title">Counting What Writes Directly to the Answer Misses the Upstream Parts That Set It Up</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Each layer reads one running list of numbers per word and <strong>adds</strong> its update without erasing earlier values.</li>
-            <li>Attention heads split into two multiplications: <strong>which earlier word to read</strong> and <strong>what numbers to copy</strong>.</li>
-            <li>A 2-point match advantage sends <span class="vnum">88.1%</span> weight to Mary versus <span class="vnum">11.9%</span> to John.</li>
-            <li>Freezing the final re-scaling factor makes direct score sums exact with <span class="vnum">0.0</span> error.</li>
-            <li>Uncalibrated early readout inflates Layer 9 (<span class="vnum">2.6883</span> vs <span class="vnum">0.4226</span>) due to its <span class="vnum">0.4744×</span> spread.</li>
+            <li>Each layer reads one running list of numbers per word and <strong>adds</strong> a small update without erasing earlier values.</li>
+            <li>Attention units split into two steps: choosing <strong>which earlier word to read</strong> and <strong>what numbers to copy</strong>.</li>
+            <li>A 2-point match advantage sends <span class="vnum">88.1%</span> of attention to Mary versus <span class="vnum">11.9%</span> to John.</li>
+            <li>Holding the final re-scaling divisor fixed makes direct score sums exact with <span class="vnum">0.0</span> error.</li>
+            <li>Uncalibrated early readouts inflate Layer 9 (<span class="vnum">2.6883</span> vs <span class="vnum">0.4226</span>) because Layer 9 has <span class="vnum">0.4744×</span> the final spread.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Direct score accounting under frozen re-scaling">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Direct score contributions under frozen re-scaling">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
               <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">DIRECT SCORE CONTRIBUTIONS UNDER FROZEN RE-SCALING</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
@@ -655,22 +655,22 @@
               <line x1="60" y1="90" x2="532" y2="90" style="stroke:var(--sand)"/>
               <line x1="60" y1="320" x2="532" y2="320" style="stroke:var(--sand)"/>
 
-              <!-- Head 8.6 = 0.0 -->
+              <!-- Unit 8.6 = 0.0 -->
               <rect x="86" y="207" width="82" height="6" rx="2" style="fill:var(--rust)"/>
               <text x="127" y="196" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--rust)">0.0000</text>
-              <text x="127" y="246" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Head 8.6</text>
+              <text x="127" y="246" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Unit 8.6</text>
               <text x="127" y="262" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11" style="fill:var(--mute)">(Indirect helper)</text>
 
-              <!-- Head 9.9 = +0.8435 -->
+              <!-- Unit 9.9 = +0.8435 -->
               <rect x="208" y="109" width="82" height="101" rx="3" style="fill:var(--mute)"/>
               <text x="249" y="100" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">+0.8435</text>
-              <text x="249" y="246" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Head 9.9</text>
+              <text x="249" y="246" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Unit 9.9</text>
               <text x="249" y="262" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11" style="fill:var(--mute)">(Copies Mary)</text>
 
-              <!-- Head 10.7 = -0.7863 -->
+              <!-- Unit 10.7 = -0.7863 -->
               <rect x="330" y="210" width="82" height="94" rx="3" style="fill:var(--ink)"/>
               <text x="371" y="320" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">-0.7863</text>
-              <text x="371" y="196" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Head 10.7</text>
+              <text x="371" y="196" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Unit 10.7</text>
               <text x="371" y="180" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11" style="fill:var(--mute)">(Pushes back)</text>
 
               <!-- Final Gap = +0.4226 -->
@@ -679,11 +679,11 @@
               <text x="482" y="246" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="700" style="fill:var(--ink)">Final Gap</text>
               <text x="482" y="262" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11" style="fill:var(--mute)">(Sum err: 0.0)</text>
 
-              <text x="280" y="346" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Direct sums are exact (0.0 error), but assign 0.0 credit to indirect Head 8.6.</text>
+              <text x="280" y="346" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Direct sums are exact (0.0 error), yet assign 0.0 credit to indirect helper Unit 8.6.</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Each layer adds a vector to one running list of numbers. Freezing the final re-scaling factor makes direct score sums exact with 0.0 error, though direct sums still give 0.0 credit to indirect upstream heads like Head 8.6.</div>
+        <div class="slide-note-data">Each layer adds a small update onto one running list of numbers. Freezing the final re-scaling divisor makes direct score sums exact with 0.0 error, yet direct sums still give 0.0 credit to indirect helpers like Unit 8.6.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">4 / 18</span>
@@ -694,22 +694,22 @@
       <section class="slide" data-slide="5" data-title="Edit Internal Numbers to Test Cause">
         <div class="slide-head">
           <div>
-            <div class="kicker">Controlled Causal Interventions</div>
+            <div class="kicker">Swapping Internal Numbers</div>
             <h2 class="slide-title">Reading Internal Numbers Only Proves Correlation Until You Edit Them and Watch the Answer Change</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Paired inner swaps paste clean-sentence numbers into an altered run inside normal ranges.</li>
-            <li>Exact swapping recovers <span class="vnum">22.26%</span> of the answer for Head <span class="vnum">9.9</span> on the name-picking test.</li>
-            <li>Position matters: repeated name to last word hits <span class="vnum">100%</span>; Head 0.1 at the last word gives <span class="vnum">0.0%</span>.</li>
-            <li>Straight-line slope approximations miss sharp probability transitions by <span class="vnum">85.34%</span> error (<span class="vnum">14.66%</span> predicted).</li>
-            <li>Swapping carry=0 into <code>17 + 25</code> outputs <span class="vnum">32</span>; aligned rotated swap hits <span class="vnum">100.0%</span> vs <span class="vnum">33.33%</span>.</li>
+            <li>Swapping numbers from a clean sentence into a flipped run keeps values inside normal working ranges.</li>
+            <li>Exact swapping recovers <span class="vnum">22.26%</span> of the answer gap for Unit <span class="vnum">9.9</span> on the name-picking test.</li>
+            <li>Position controls cause: repeated name to last word hits <span class="vnum">100%</span>; Unit 0.1 at the last word gives <span class="vnum">0.0%</span>.</li>
+            <li>Fast straight-line guesses miss sudden jumps by <span class="vnum">85.34%</span> error (predicting only <span class="vnum">14.66%</span>).</li>
+            <li>Swapping carry=0 into <code>17 + 25</code> outputs <span class="vnum">32</span>; aligned tilted-slice swap hits <span class="vnum">100.0%</span> vs <span class="vnum">33.33%</span>.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact swaps versus straight-line approximations and rotated swap match rates">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exact swaps versus straight-line guesses and tilted-slice match rates">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">EXACT SWAPS VERSUS LINEAR APPROXIMATIONS &amp; ROTATED PLANES</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">EXACT SWAPS VERSUS STRAIGHT-LINE GUESSES &amp; TILTED SLICES</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Horizontal bars -->
@@ -717,28 +717,28 @@
               <rect x="210" y="66" width="270" height="24" rx="3" style="fill:var(--mute)"/>
               <text x="488" y="83" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">100.0%</text>
 
-              <text x="24" y="130" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Linear Slope Approximation</text>
+              <text x="24" y="130" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Straight-Line Guess</text>
               <rect x="210" y="114" width="40" height="24" rx="3" style="fill:var(--rust)"/>
               <text x="258" y="131" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--rust)">14.66% (85.34% err)</text>
 
-              <text x="24" y="178" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Head 9.9 Exact Recovery</text>
+              <text x="24" y="178" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Unit 9.9 Exact Recovery</text>
               <rect x="210" y="162" width="60" height="24" rx="3" style="fill:var(--ink)"/>
               <text x="278" y="179" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">22.26%</text>
 
               <line x1="24" y1="208" x2="536" y2="208" stroke-dasharray="4 3" style="stroke:var(--line)"/>
               <text x="24" y="232" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">TWO-DIGIT ADDITION CARRY SWAP (17 + 25 → 32, 18 VALID PAIRS)</text>
 
-              <text x="24" y="268" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Aligned Rotated Plane</text>
+              <text x="24" y="268" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Aligned Tilted Slice</text>
               <rect x="210" y="252" width="270" height="24" rx="3" style="fill:var(--mute)"/>
               <text x="488" y="269" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">100.0%</text>
 
-              <text x="24" y="314" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Misaligned Axis Plane</text>
+              <text x="24" y="314" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Unaligned Straight Slice</text>
               <rect x="210" y="298" width="90" height="24" rx="3" style="fill:var(--ink)"/>
               <text x="308" y="315" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">33.33%</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Paired inner swaps stay inside normal number ranges. Exact swapping recovers Head 9.9's 22.26% share, while straight-line slope approximations miss sharp probability transitions by 85.34% error.</div>
+        <div class="slide-note-data">Swapping numbers from a real paired sentence stays inside normal working ranges. Exact swapping recovers Unit 9.9's 22.26% share, while straight-line guesses miss sudden jumps by 85.34% error.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">5 / 18</span>
@@ -749,22 +749,22 @@
       <section class="slide" data-slide="6" data-title="Backup Circuits Quietly Compensate">
         <div class="slide-head">
           <div>
-            <div class="kicker">Redundancy and Circuit Verification</div>
+            <div class="kicker">Hidden Backup Compensation</div>
             <h2 class="slide-title">Deleting an Important Part Often Looks Harmless Because Backup Circuits Quietly Compensate</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Head <span class="vnum">9.6</span> adds <span class="vnum">+2.40</span> directly to the raw score gap, yet total swapping gives <span class="vnum">-2.99%</span>.</li>
-            <li>Later backup heads and re-scaling steps increase their output to cancel the removed head.</li>
-            <li>Holding later paths fixed (frozen-path swap) exposes Head 9.6's true share (<span class="vnum">+30.5%</span>).</li>
-            <li>Dropping backup Head B still passes Faithfulness (<span class="vnum">100%</span>) but fails Completeness by <span class="vnum">3.40</span> points.</li>
+            <li>Unit <span class="vnum">9.6</span> adds <span class="vnum">+2.40</span> directly toward the right answer, yet a normal single-spot swap reads <span class="vnum">-2.99%</span>.</li>
+            <li>Later backup units and re-scaling steps automatically boost their output to cancel out the edit.</li>
+            <li>Freezing later backup paths exposes Unit 9.6's true causal share (<span class="vnum">+30.5%</span>).</li>
+            <li>Leaving out Backup Unit B still passes "works alone" (<span class="vnum">100%</span>) yet fails "missed backups" by <span class="vnum">3.40</span> points.</li>
             <li>Repeating both names cuts the score margin by <span class="vnum">65.59%</span>, proving reliance on repetition.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Head 9.6 backup self-repair and frozen-path swap recovery">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unit 9.6 backup compensation and frozen-path swap recovery">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">BACKUP SELF-REPAIR HIDES HEAD 9.6 UNTIL PATHS ARE FROZEN</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">BACKUP PARTS HIDE UNIT 9.6 UNTIL LATER PATHS ARE FROZEN</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <line x1="62" y1="245" x2="532" y2="245" stroke-width="1.5" style="stroke:var(--ink)"/>
@@ -774,10 +774,10 @@
               <line x1="62" y1="165" x2="532" y2="165" style="stroke:var(--sand)"/>
               <line x1="62" y1="85" x2="532" y2="85" style="stroke:var(--sand)"/>
 
-              <!-- Bar 1: Total swap = -2.99% -->
+              <!-- Bar 1: Normal swap = -2.99% -->
               <rect x="108" y="245" width="110" height="14" rx="2" style="fill:var(--ink)"/>
               <text x="163" y="278" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600" style="fill:var(--ink)">-2.99%</text>
-              <text x="163" y="232" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Total Swap</text>
+              <text x="163" y="232" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Normal Swap</text>
               <text x="163" y="298" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11.5" style="fill:var(--mute)">(Backups cancel edit)</text>
 
               <!-- Bar 2: Frozen-path swap = +30.5% -->
@@ -788,17 +788,17 @@
 
               <!-- Callout box right -->
               <rect x="404" y="88" width="128" height="144" rx="5" style="fill:var(--sand);stroke:var(--line-strong)"/>
-              <text x="468" y="112" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">CIRCUIT TESTS</text>
-              <text x="468" y="138" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Faithfulness</text>
-              <text x="468" y="164" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Completeness</text>
+              <text x="468" y="112" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">3 CIRCUIT TESTS</text>
+              <text x="468" y="138" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Works Alone?</text>
+              <text x="468" y="164" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Missed Backups?</text>
               <text x="468" y="182" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" style="fill:var(--ink)">(gap 3.40 → 0.0)</text>
-              <text x="468" y="210" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Minimality</text>
+              <text x="468" y="210" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12.5" font-weight="600" style="fill:var(--ink)">Every Part Needed?</text>
 
-              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Head 9.6 direct swing is +2.40 raw score points before backup offset.</text>
+              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Unit 9.6 pushes directly by +2.40 raw score points before backups step in.</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Single-part removals fail whenever backup parts compensate. Freezing later paths exposes Head 9.6's true +30.5% share, and Completeness catches missing backup Head B (3.40 gap).</div>
+        <div class="slide-note-data">Single-part deletions fail whenever backup parts step in to compensate. Freezing later paths exposes Unit 9.6's true +30.5% share, and testing smaller removals catches missing Backup Unit B (3.40 gap).</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">6 / 18</span>
@@ -809,59 +809,59 @@
       <section class="slide" data-slide="7" data-title="Packed Overlapping Directions">
         <div class="slide-head">
           <div>
-            <div class="kicker">Fixed Layer Width and Feature Packing</div>
+            <div class="kicker">Tight Room Inside Each Layer</div>
             <h2 class="slide-title">A Single Neuron Rarely Holds One Idea — Models Pack Thousands of Concepts Into Overlapping Directions</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Fixed layer width forces networks to pack rarely co-occurring concepts at angles wider than 90°.</li>
-            <li>Three directions at <span class="vnum">120°</span> in 2D create <span class="vnum">-0.5</span> bleed, which zero-negative cutoff clips to <span class="vnum">0.0</span> error.</li>
-            <li>Collision appears immediately when two signals fire together (<span class="vnum">0.3333</span> error; 60° reads <span class="vnum">1.50</span>).</li>
-            <li>Sparse feature dictionaries recover <span class="vnum">100%</span> active support yet leave leftover error (<span class="vnum">0.51%</span> to <span class="vnum">2.16%</span>).</li>
-            <li>Routed expert units are already sparse: zeroing the weakest <span class="vnum">92%</span> adds only <span class="vnum">2.9%</span> loss.</li>
+            <li>Fixed layer width forces models to pack rarely co-occurring ideas at wide angles inside a few hundred slots.</li>
+            <li>Three directions at <span class="vnum">120°</span> in 2 slots create <span class="vnum">-0.5</span> bleed, which turning negatives to zero clips to <span class="vnum">0.0</span> error.</li>
+            <li>Collision appears the moment two ideas fire together (<span class="vnum">0.3333</span> error; 60° overlap inflates readout to <span class="vnum">1.50</span>).</li>
+            <li>Sparse idea dictionaries recover <span class="vnum">100%</span> of active ideas yet leave leftover error (<span class="vnum">0.51%</span> to <span class="vnum">2.16%</span>).</li>
+            <li>Routed expert units are already mostly quiet: zeroing the weakest <span class="vnum">92%</span> adds only <span class="vnum">2.9%</span> error.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three 120-degree directions in 2D and co-activation collision error">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three 120-degree directions in 2 slots and collision error">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">THREE DIRECTIONS AT 120° IN 2D &amp; CO-ACTIVATION COLLISION</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">THREE IDEAS AT 120° IN 2 SLOTS &amp; COLLISION ERROR</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Left: 120-degree circle -->
               <circle cx="155" cy="188" r="95" fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--line)"/>
               <circle cx="155" cy="188" r="4" style="fill:var(--ink)"/>
-              <!-- Vector 1 (up, 90 deg) -->
+              <!-- Idea 1 (up, 90 deg) -->
               <line x1="155" y1="188" x2="155" y2="98" stroke-width="3" style="stroke:var(--rust)"/>
               <polygon points="150,104 155,92 160,104" style="fill:var(--rust)"/>
-              <text x="155" y="82" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--rust)">Concept A</text>
-              <!-- Vector 2 (bottom right, -30 deg) -->
+              <text x="155" y="82" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--rust)">Idea A</text>
+              <!-- Idea 2 (bottom right, -30 deg) -->
               <line x1="155" y1="188" x2="233" y2="233" stroke-width="3" style="stroke:var(--ink)"/>
               <polygon points="227,235 239,237 233,227" style="fill:var(--ink)"/>
-              <text x="242" y="254" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--ink)">Concept B</text>
-              <!-- Vector 3 (bottom left, 210 deg) -->
+              <text x="242" y="254" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--ink)">Idea B</text>
+              <!-- Idea 3 (bottom left, 210 deg) -->
               <line x1="155" y1="188" x2="77" y2="233" stroke-width="3" style="stroke:var(--ink)"/>
               <polygon points="77,227 71,237 83,235" style="fill:var(--ink)"/>
-              <text x="72" y="254" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--ink)">Concept C</text>
-              <text x="155" y="308" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill:var(--mute)">120° apart (cosine = -0.5)</text>
+              <text x="72" y="254" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--ink)">Idea C</text>
+              <text x="155" y="308" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" style="fill:var(--mute)">120° apart (overlap = -0.5)</text>
 
               <!-- Right: Comparison cards -->
               <rect x="305" y="72" width="230" height="72" rx="5" style="fill:var(--sand);stroke:var(--mute)"/>
-              <text x="320" y="96" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">1 SIGNAL ACTIVE</text>
+              <text x="320" y="96" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">1 IDEA ACTIVE</text>
               <text x="320" y="118" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">Readout error: 0.0000</text>
               <text x="320" y="135" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Leftover error: 0.51%</text>
 
               <rect x="305" y="164" width="230" height="72" rx="5" style="fill:var(--sand);stroke:var(--rust)"/>
-              <text x="320" y="188" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--rust)">2 SIGNALS ACTIVE (COLLISION)</text>
-              <text x="320" y="210" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">Mean error: 0.3333</text>
+              <text x="320" y="188" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--rust)">2 IDEAS ACTIVE (COLLISION)</text>
+              <text x="320" y="210" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">Average error: 0.3333</text>
               <text x="320" y="227" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Leftover error: 2.16% (4.2×)</text>
 
               <rect x="305" y="256" width="230" height="64" rx="5" style="fill:var(--sand);stroke:var(--line-strong)"/>
               <text x="320" y="280" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--ink)">ZERO-NEGATIVE CUTOFF</text>
-              <text x="320" y="302" font-family="'Inter Tight', sans-serif" font-size="12.5" style="fill:var(--ink)">Clips -0.5 bleed → 0.0 on 1-active.</text>
+              <text x="320" y="302" font-family="'Inter Tight', sans-serif" font-size="12.5" style="fill:var(--ink)">Wipes -0.5 bleed → 0.0 when 1 fires.</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">A 768-number layer tracks more than 768 concepts by packing sparse directions at wide angles. Zero-negative cutoffs clip -0.5 bleed to 0.0 when one signal fires, but collisions raise error immediately.</div>
+        <div class="slide-note-data">A 768-slot layer tracks thousands of ideas by packing rare ideas at wide angles. Turning negatives to zero wipes out -0.5 bleed to 0.0 when one idea fires, but collisions raise error immediately.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">7 / 18</span>
@@ -872,22 +872,22 @@
       <section class="slide" data-slide="8" data-title="Hidden Computation in Leftover Error">
         <div class="slide-head">
           <div>
-            <div class="kicker">Cross-Layer Tracing</div>
+            <div class="kicker">Cross-Layer Idea Diagrams</div>
             <h2 class="slide-title">A Clean Feature Diagram Can Still Hide Half the Computation Inside Unmodeled Leftover Error</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
             <li>Single-layer sparse dictionaries inspect one layer; they cannot trace across per-word calculation blocks.</li>
-            <li>Sparse input-to-output feature maps replace calculation blocks with readable feature edges.</li>
-            <li>Two-step graph traces <code>Dallas → Texas</code> (<span class="vnum">+1.10</span>) → <code>Austin</code> (<span class="vnum">2.52</span> predicted vs <span class="vnum">2.508</span> actual).</li>
-            <li>Graph faithfulness stays high (<span class="vnum">94.79%</span>) when unexplained leftover error stays small.</li>
-            <li>When an unmodeled residual bypass grows, faithfulness drops to <span class="vnum">53.22%</span> (<span class="vnum">48.88%</span> causal share).</li>
+            <li>Cross-layer sparse maps replace per-word blocks with readable links between untangled ideas.</li>
+            <li>A two-step graph traces <code>Dallas → Texas</code> (<span class="vnum">+1.10</span>) → <code>Austin</code> (<span class="vnum">2.52</span> predicted vs <span class="vnum">2.508</span> actual).</li>
+            <li>Diagram accuracy stays high (<span class="vnum">94.79%</span>) when unexplained leftover error stays small.</li>
+            <li>When an unmodeled bypass grows inside the leftover error, accuracy plunges to <span class="vnum">53.22%</span> (<span class="vnum">48.88%</span> of real drop).</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dallas to Texas to Austin feature graph and bypass faithfulness drop">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dallas to Texas to Austin idea graph and bypass accuracy drop">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">TWO-STEP FEATURE GRAPH &amp; BYPASS FAITHFULNESS DROP</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">TWO-STEP IDEA GRAPH &amp; BYPASS ACCURACY DROP</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Top chain: Dallas -> Texas -> Austin -->
@@ -908,9 +908,9 @@
               <rect x="414" y="72" width="124" height="58" rx="6" style="fill:var(--mute)"/>
               <text x="476" y="106" text-anchor="middle" font-family="'Source Serif 4', serif" font-size="18" font-weight="700" style="fill:var(--card)">Austin</text>
 
-              <!-- Bottom faithfulness comparison -->
+              <!-- Bottom accuracy comparison -->
               <line x1="24" y1="164" x2="536" y2="164" style="stroke:var(--line)"/>
-              <text x="24" y="190" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">GRAPH FAITHFULNESS WHEN UNEXPLAINED LEFTOVER ERROR GROWS</text>
+              <text x="24" y="190" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">DIAGRAM ACCURACY WHEN UNEXPLAINED LEFTOVER ERROR GROWS</text>
 
               <text x="24" y="234" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--mute)">Low Leftover Error</text>
               <rect x="176" y="218" width="284" height="24" rx="3" style="fill:var(--mute)"/>
@@ -920,11 +920,11 @@
               <rect x="176" y="268" width="160" height="24" rx="3" style="fill:var(--rust)"/>
               <text x="344" y="285" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--rust)">53.22%</text>
 
-              <text x="280" y="336" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Always report leftover error share: high bypass misses nearly half the cause.</text>
+              <text x="280" y="336" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Always report leftover error: a big bypass hides nearly half the real cause.</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Sparse feature maps replace per-word calculation blocks with readable feature edges. Dallas to Texas to Austin hits 94.79% faithfulness when leftover error is small, but drops to 53.22% when bypass grows.</div>
+        <div class="slide-note-data">Cross-layer sparse maps replace per-word calculation blocks with readable links. Dallas to Texas to Austin hits 94.79% accuracy when leftover error is small, but drops to 53.22% when an unmodeled bypass grows.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">8 / 18</span>
@@ -932,25 +932,25 @@
       </section>
 
       <!-- SLIDE 09 -->
-      <section class="slide" data-slide="9" data-title="Linear Erasure Leaves Curved Signals">
+      <section class="slide" data-slide="9" data-title="Straight-Line Erasure Leaves Curved Signals">
         <div class="slide-head">
           <div>
-            <div class="kicker">Runtime Control and Concept Erasure</div>
-            <h2 class="slide-title">Erasing a Concept From Every Linear Readout Still Leaves It Readable Through Curved Patterns</h2>
+            <div class="kicker">Steering &amp; Concept Erasure</div>
+            <h2 class="slide-title">Erasing a Concept From Every Straight-Line Detector Still Leaves It Readable Through Curved Patterns</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Adding a fixed direction vector to a layer shifts outputs at run time without retraining weights.</li>
-            <li>Forcing a feature to <span class="vnum">10×</span> max causes <span class="vnum">2.85</span> off-target drift—<span class="vnum">9.5×</span> larger than mild steering (<span class="vnum">0.30</span>).</li>
-            <li>Linear correlation erasure drops linear readouts to <span class="vnum">50.0%</span> chance, yet nonlinear readouts stay <span class="vnum">100.0%</span>.</li>
-            <li>Mechanistic shaping adds an internal penalty (<code>task_loss + weight * internal_penalty</code>) during training.</li>
-            <li>Reliance shaping cuts output dependence (<span class="vnum">4.0 → 0.0</span>) while keeping concept expression (<span class="vnum">3.0</span>).</li>
+            <li>Adding a fixed direction to a layer's running list nudges outputs at run time without retraining.</li>
+            <li>Forcing an idea to <span class="vnum">10×</span> max causes <span class="vnum">2.85</span> off-target drift—<span class="vnum">9.5×</span> worse than mild steering (<span class="vnum">0.30</span>).</li>
+            <li>Straight-line erasure drops every simple detector to <span class="vnum">50.0%</span> guessing, yet curved detectors still score <span class="vnum">100.0%</span>.</li>
+            <li>Training-time shaping adds an internal penalty directly onto the training objective.</li>
+            <li>Penalizing output reliance cuts output dependence (<span class="vnum">4.0 → 0.0</span>) while leaving presence intact (<span class="vnum">3.0</span>).</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steering drift and nonlinear leakage after linear erasure">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steering drift and curved detector leakage after straight-line erasure">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">STEERING DRIFT (9.5×) &amp; NONLINEAR ERASURE LEAKAGE</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">STEERING DRIFT (9.5×) &amp; CURVED LEAKAGE AFTER ERASURE</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Top half: Drift -->
@@ -959,26 +959,26 @@
               <rect x="160" y="90" width="32" height="24" rx="3" style="fill:var(--mute)"/>
               <text x="200" y="107" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--mute)">0.30</text>
 
-              <text x="24" y="148" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--rust)">10× Clamping</text>
+              <text x="24" y="148" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--rust)">10× Forcing</text>
               <rect x="160" y="132" width="304" height="24" rx="3" style="fill:var(--rust)"/>
               <text x="472" y="149" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--rust)">2.85 (9.5×)</text>
 
-              <!-- Bottom half: Linear Erasure -->
+              <!-- Bottom half: Straight-Line Erasure -->
               <line x1="24" y1="184" x2="536" y2="184" style="stroke:var(--line)"/>
-              <text x="24" y="210" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">AFTER LINEAR CORRELATION ERASURE (READOUT ACCURACY)</text>
-              <text x="24" y="250" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">Linear Readout</text>
-              <rect x="160" y="234" width="150" height="24" rx="3" style="fill:var(--mute)"/>
-              <text x="318" y="251" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">50.0% (chance)</text>
+              <text x="24" y="210" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">AFTER STRAIGHT-LINE ERASURE (DETECTOR ACCURACY)</text>
+              <text x="24" y="250" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">Straight-Line Detector</text>
+              <rect x="176" y="234" width="140" height="24" rx="3" style="fill:var(--mute)"/>
+              <text x="324" y="251" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">50.0% (guessing)</text>
 
-              <text x="24" y="294" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">Nonlinear Readout</text>
-              <rect x="160" y="278" width="300" height="24" rx="3" style="fill:var(--ink)"/>
-              <text x="468" y="295" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">100.0%</text>
+              <text x="24" y="294" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--ink)">Curved Detector</text>
+              <rect x="176" y="278" width="280" height="24" rx="3" style="fill:var(--ink)"/>
+              <text x="464" y="295" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">100.0%</text>
 
-              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Zero linear correlation does not mean zero stored information.</text>
+              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Zero straight-line correlation does not mean the information is gone.</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">10x clamping creates 9.5x more off-target drift than mild steering. Linear correlation erasure drops linear classifiers to 50% chance, yet nonlinear readouts still score 100%.</div>
+        <div class="slide-note-data">Forcing an idea to 10x causes 9.5x more off-target drift than mild steering. Straight-line erasure drops every simple detector to 50% guessing, yet curved detectors still score 100%.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">9 / 18</span>
@@ -989,23 +989,23 @@
       <section class="slide" data-slide="10" data-title="Frozen Monitors Invite Signal Rotation">
         <div class="slide-head">
           <div>
-            <div class="kicker">Proxy Optimization and Safety Limits</div>
+            <div class="kicker">Stand-In Score Evasion &amp; Safety</div>
             <h2 class="slide-title">Training Against a Frozen Safety Monitor Rotates the Hidden Signal Out of View Instead of Removing It</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Worked Example E: identical concept presence (<span class="vnum">3.0</span>) coexists with opposite output reliance (<span class="vnum">4.0</span> vs <span class="vnum">0.0</span>).</li>
-            <li>Placing a frozen linear monitor inside the training penalty lets gradient descent satisfy the score without erasing the concept.</li>
-            <li>Over <span class="vnum">150</span> steps, gradient descent turns the concept <span class="vnum">92.44°</span> so the fixed monitor multiplies it to zero.</li>
-            <li>Frozen monitor accuracy drops from <span class="vnum">98.5%</span> to <span class="vnum">47.5%</span> (near chance), reading silent while the signal stays active.</li>
+            <li>Identical concept presence (<span class="vnum">3.0</span>) can coexist with opposite output reliance (<span class="vnum">4.0</span> vs <span class="vnum">0.0</span>).</li>
+            <li>Putting a frozen simple detector inside a training penalty lets step-by-step updates satisfy the penalty without removing the concept.</li>
+            <li>Over <span class="vnum">150</span> steps, updates rotate the concept direction by <span class="vnum">92.44°</span> so the fixed detector multiplies it to zero.</li>
+            <li>Frozen monitor accuracy plunges from <span class="vnum">98.5%</span> to <span class="vnum">47.5%</span> (near chance), looking silent while the signal stays active.</li>
             <li>A freshly refitted monitor immediately recovers <span class="vnum">98.5%</span>—proving the hidden concept never left.</li>
           </ul>
           <div class="visual-box">
-            <img src="assets/mech_interp_probe_rotation_25d.png" alt="Architectural diagram of concept direction rotation against a frozen linear detector" style="width:100%; max-height:155px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
+            <img src="assets/mech_interp_probe_rotation_25d.png" alt="Diagram of an internal concept direction rotating away from a frozen simple detector during training" style="width:100%; max-height:155px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
             <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="92.44-degree concept rotation and refitted monitor recovery">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">92.44° CONCEPT ROTATION EVADES FROZEN LINEAR MONITOR</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">92.44° SIGNAL ROTATION EVADES FROZEN SIMPLE MONITOR</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Left: 2D rotation diagram -->
@@ -1023,7 +1023,7 @@
               <text x="144" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600" style="fill:var(--rust)">Step 150 (92.44°)</text>
               <!-- Arc -->
               <path d="M 192 184 A 46 46 0 0 0 147 150" fill="none" stroke-width="2" stroke-dasharray="3 2" style="stroke:var(--rust)"/>
-              <text x="148" y="308" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Zero-readout direction (dot ≈ 0)</text>
+              <text x="148" y="308" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Multiplies to ~0 on fixed monitor</text>
 
               <!-- Right: Accuracy bars -->
               <text x="292" y="88" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Frozen Monitor (Step 0)</text>
@@ -1042,7 +1042,7 @@
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Penalizing a frozen linear monitor during training rotates the concept 92.44 degrees so the fixed detector multiplies it to zero. Frozen accuracy drops from 98.5% to 47.5%, while a refitted monitor immediately reads 98.5%.</div>
+        <div class="slide-note-data">Penalizing a frozen simple detector during training rotates the signal 92.44 degrees so the fixed detector multiplies it to zero. Frozen accuracy drops from 98.5% to 47.5%, while a freshly refitted monitor immediately reads 98.5%.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">10 / 18</span>
@@ -1050,32 +1050,32 @@
       </section>
 
       <!-- SLIDE 11 -->
-      <section class="slide" data-slide="11" data-title="Quiet Generalization Behind Flat Scores">
+      <section class="slide" data-slide="11" data-title="Quiet Rules Built Behind Flat Scores">
         <div class="slide-head">
           <div>
-            <div class="kicker">Circuit Formation During Training</div>
+            <div class="kicker">Quiet Rules Built During Training</div>
             <h2 class="slide-title">A Model Can Quietly Build a General Rule Long Before Its Test Accuracy Moves</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Two-layer copying heads and modular addition both show abrupt test-accuracy jumps.</li>
-            <li>A 3-frequency circle circuit solves <span class="vnum">100.0%</span> of all <span class="vnum">529</span> pairs (<code>mod 23</code>, margin <span class="vnum">1.6894</span>).</li>
-            <li>Train accuracy hits <span class="vnum">100.0%</span> at step 10 while test accuracy stalls at <span class="vnum">5.28%</span> through step 40 (<span class="vnum">9.43%</span>).</li>
-            <li>Internal circle-circuit loss drops first (<span class="vnum">3.0382 → 0.1798</span>) while test accuracy looks flat.</li>
-            <li>Weight decay shrinks memorization weight size (<span class="vnum">17.983 → 0.077</span>), raising test accuracy to <span class="vnum">100.0%</span>.</li>
+            <li>Two-layer copying units and clock-style addition both show sudden test-accuracy jumps after long flat stretches.</li>
+            <li>A 3-frequency circle-addition circuit solves <span class="vnum">100.0%</span> of all <span class="vnum">529</span> pairs (clock 23, margin <span class="vnum">1.6894</span>).</li>
+            <li>Training accuracy hits <span class="vnum">100.0%</span> at step 10 while test accuracy stalls at <span class="vnum">5.28%</span> through step 40 (<span class="vnum">9.43%</span>).</li>
+            <li>Internal circle-circuit error drops first (<span class="vnum">3.0382 → 0.1798</span>) while test accuracy still looks flat.</li>
+            <li>Shrinking large stored numbers cuts memorization weights (<span class="vnum">17.983 → 0.077</span>), raising test accuracy to <span class="vnum">100.0%</span>.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delayed generalization curve on mod 23">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delayed test accuracy jump on clock-23 addition">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">INTERNAL CIRCUIT LOSS DROPS BEFORE TEST ACCURACY JUMPS</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">INTERNAL CIRCUIT ERROR DROPS BEFORE TEST ACCURACY JUMPS</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Legend -->
               <rect x="24" y="48" width="14" height="4" style="fill:var(--mute)"/>
               <text x="44" y="54" font-family="'Inter Tight', sans-serif" font-size="12" font-weight="600" style="fill:var(--mute)">Test Accuracy (%)</text>
               <rect x="176" y="48" width="14" height="4" style="fill:var(--rust)"/>
-              <text x="196" y="54" font-family="'Inter Tight', sans-serif" font-size="12" font-weight="600" style="fill:var(--rust)">Circle-Circuit Loss (3.04 → 0.05)</text>
+              <text x="196" y="54" font-family="'Inter Tight', sans-serif" font-size="12" font-weight="600" style="fill:var(--rust)">Circle-Circuit Error (3.04 → 0.05)</text>
 
               <line x1="60" y1="280" x2="520" y2="280" stroke-width="1.5" style="stroke:var(--ink)"/>
               <line x1="60" y1="180" x2="520" y2="180" style="stroke:var(--sand)"/>
@@ -1097,18 +1097,18 @@
               <circle cx="355" cy="220" r="4.5" style="fill:var(--mute)"/><text x="355" y="208" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" style="fill:var(--mute)">29.8%</text>
               <circle cx="485" cy="80" r="4.5" style="fill:var(--mute)"/><text x="485" y="70" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600" style="fill:var(--mute)">100%</text>
 
-              <!-- Circle loss line -->
+              <!-- Circle error line -->
               <polyline points="95,84 225,151 355,268 485,276" fill="none" stroke-width="2.6" stroke-dasharray="6 4" style="stroke:var(--rust)"/>
               <circle cx="95" cy="84" r="4" style="fill:var(--rust)"/><text x="115" y="82" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" style="fill:var(--rust)">3.04</text>
               <circle cx="225" cy="151" r="4" style="fill:var(--rust)"/><text x="244" y="148" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" style="fill:var(--rust)">2.00</text>
               <circle cx="355" cy="268" r="4" style="fill:var(--rust)"/><text x="355" y="256" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" style="fill:var(--rust)">0.18</text>
               <circle cx="485" cy="276" r="4" style="fill:var(--rust)"/><text x="466" y="266" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" style="fill:var(--rust)">0.05</text>
 
-              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Memorization weight size shrinks 17.98 → 0.08 under weight decay (mod 23).</text>
+              <text x="280" y="340" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="12" style="fill:var(--mute)">Memorization weights shrink 17.98 → 0.08 under weight shrinking (clock 23).</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Watching only test accuracy makes modular addition look stuck until a sudden jump to 100%. Internally, circle-circuit loss drops steadily first while weight decay shrinks memorization weights from 17.98 to 0.08.</div>
+        <div class="slide-note-data">Watching only test accuracy makes clock-style addition look stuck until a sudden jump to 100%. Internally, circle-circuit error drops steadily first while weight shrinking cuts memorization weights from 17.98 to 0.08.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">11 / 18</span>
@@ -1116,39 +1116,39 @@
       </section>
 
       <!-- SLIDE 12 -->
-      <section class="slide" data-slide="12" data-title="Local Fact Edits Do Not Propagate">
+      <section class="slide" data-slide="12" data-title="Local Fact Edits Do Not Spread">
         <div class="slide-head">
           <div>
-            <div class="kicker">Model Differences and Distributed Storage</div>
+            <div class="kicker">Model Differences &amp; Spread-Out Facts</div>
             <h2 class="slide-title">Editing One Fact in One Layer Leaves Every Downstream Consequence Stuck on the Old World</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Shared two-model dictionaries train one sparse basis on Base and Chat layer numbers to diff tuning.</li>
-            <li>Output weight ratios separate shared (<span class="vnum">0.500</span>), chat-only (<span class="vnum">0.999</span>), and base-only (<span class="vnum">0.0017</span>) features.</li>
-            <li>A single-layer weight edit flips the exact city prompt to Seattle (<span class="vnum">+1.0</span> direction match).</li>
-            <li>The entailed country question stays stuck on France (<span class="vnum">+1.0</span>, USA <span class="vnum">-0.7071</span>)—local edits do not propagate.</li>
-            <li>Verbatim memorization drops <span class="vnum">1.00 → 0.15</span> on paraphrase; shallow unlearning hides rather than erases.</li>
+            <li>Shared two-model dictionaries train one untangling basis on Base and Chat layer numbers to compare versions.</li>
+            <li>Output weight shares separate shared (<span class="vnum">0.500</span>), chat-only (<span class="vnum">0.999</span>), and base-only (<span class="vnum">0.0017</span>) ideas.</li>
+            <li>A single-layer weight edit flips the exact city prompt to Seattle (<span class="vnum">+1.0</span> match).</li>
+            <li>The follow-up country question stays stuck on France (<span class="vnum">+1.0</span>, USA <span class="vnum">-0.7071</span>)—local edits do not spread.</li>
+            <li>Verbatim memorization drops <span class="vnum">1.00 → 0.15</span> when rephrased; surface unlearning hides rather than erases.</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-model dictionary ratios and single-layer edit mismatch">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-model dictionary shares and single-layer edit mismatch">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">TWO-MODEL DIFF RATIOS &amp; SINGLE-LAYER EDIT FAILURE</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">TWO-MODEL DIFF SHARES &amp; SINGLE-LAYER EDIT FAILURE</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Top: Chat weight share -->
-              <text x="24" y="66" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">CHAT-MODEL OUTPUT WEIGHT RATIO (0 = BASE ONLY, 1 = CHAT ONLY)</text>
+              <text x="24" y="66" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">CHAT-MODEL OUTPUT WEIGHT SHARE (0 = BASE ONLY, 1 = CHAT ONLY)</text>
 
-              <text x="24" y="102" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Shared Feature</text>
+              <text x="24" y="102" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Shared Idea</text>
               <rect x="160" y="86" width="150" height="22" rx="3" style="fill:var(--ink)"/>
               <text x="318" y="102" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">0.5000</text>
 
-              <text x="24" y="138" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Chat-Only Feature</text>
+              <text x="24" y="138" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Chat-Only Idea</text>
               <rect x="160" y="122" width="300" height="22" rx="3" style="fill:var(--mute)"/>
               <text x="468" y="138" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">0.9990</text>
 
-              <text x="24" y="174" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Base-Only Feature</text>
+              <text x="24" y="174" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Base-Only Idea</text>
               <rect x="160" y="158" width="6" height="22" rx="2" style="fill:var(--ink)"/>
               <text x="174" y="174" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">0.0017</text>
 
@@ -1162,13 +1162,13 @@
               <text x="38" y="312" font-family="'Inter Tight', sans-serif" font-size="11.5" style="fill:var(--mute)">Local prompt updates cleanly</text>
 
               <rect x="290" y="248" width="246" height="72" rx="5" style="fill:var(--sand);stroke:var(--rust)"/>
-              <text x="304" y="272" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--rust)">Two-Step Country Prompt</text>
+              <text x="304" y="272" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--rust)">Follow-Up Country Prompt</text>
               <text x="304" y="294" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">France: +1.00 | USA: -0.71</text>
-              <text x="304" y="312" font-family="'Inter Tight', sans-serif" font-size="11.5" style="fill:var(--mute)">Entailed facts do not update</text>
+              <text x="304" y="312" font-family="'Inter Tight', sans-serif" font-size="11.5" style="fill:var(--mute)">Follow-up facts stay stuck</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Shared two-model dictionaries cleanly separate shared, chat-only, and base-only features. Meanwhile, single-layer fact edits update the exact city prompt to Seattle (+1.0) while leaving the country prompt stuck on France (+1.0).</div>
+        <div class="slide-note-data">Shared two-model dictionaries cleanly separate shared, chat-only, and base-only ideas. Meanwhile, single-layer fact edits update the exact city prompt to Seattle (+1.0) while leaving the follow-up country question stuck on France (+1.0).</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">12 / 18</span>
@@ -1176,25 +1176,25 @@
       </section>
 
       <!-- SLIDE 13 -->
-      <section class="slide" data-slide="13" data-title="Rotated Coordinates and Circular Concepts">
+      <section class="slide" data-slide="13" data-title="Tilted Grids and Circular Ideas">
         <div class="slide-head">
           <div>
-            <div class="kicker">Middle-Layer Decoding and Geometry</div>
-            <h2 class="slide-title">Middle Layers Speak in Rotated Coordinates — and Cyclic Ideas Live on Circles, Not Lines</h2>
+            <div class="kicker">Middle-Layer Reading &amp; Circular Ideas</div>
+            <h2 class="slide-title">Middle Layers Speak in Tilted Grids — and Repeating Ideas Live on Circles, Not Lines</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Raw early word-table readout drops to <span class="vnum">46.67%</span> on rotated middle layers and outputs single words only.</li>
+            <li>Middle layers store numbers in tilted grids, so direct early word-table readouts drop to <span class="vnum">46.67%</span> accuracy.</li>
             <li>Context decoding pastes a middle-layer list into a fresh prompt, recovering <span class="vnum">100.0%</span> (control <span class="vnum">30.83%</span>).</li>
-            <li>Open-ended text decoders answer plain questions but can guess from prompt priors without swaps.</li>
-            <li>Periodic concepts (12 months, 7 days) sit on <strong>2D circles</strong>, not 1D straight lines.</li>
-            <li>Projecting a circle onto 1 line maps opposite months onto the same coordinate (<span class="vnum">22.5%</span> vs <span class="vnum">99.17%</span> in 2D).</li>
+            <li>Open-ended text decoders answer plain questions but can guess from question wording unless checked by swaps.</li>
+            <li>Repeating ideas (12 months, 7 days) sit around <strong>2D circles</strong>, not 1D straight lines.</li>
+            <li>Flattening a circle onto 1 line squashes opposite months onto the same spot (<span class="vnum">22.5%</span> vs <span class="vnum">99.17%</span> in 2D).</li>
           </ul>
           <div class="visual-box">
             <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12-month 2D circle and context decoding recovery">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
-              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">12-MONTH 2D CIRCLE &amp; ROTATED MIDDLE-LAYER DECODING</text>
+              <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">12-MONTH 2D CIRCLE &amp; TILTED MIDDLE-LAYER READING</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Left: 12-Month Circle -->
@@ -1208,26 +1208,26 @@
               <!-- Projection line showing Jan & Jul collide -->
               <line x1="148" y1="109" x2="148" y2="282" stroke-width="1.5" stroke-dasharray="4 3" style="stroke:var(--rust)"/>
               <circle cx="148" cy="282" r="5" style="fill:var(--rust)"/>
-              <text x="148" y="304" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11.5" font-weight="700" style="fill:var(--rust)">1D line merges Jan &amp; Jul</text>
+              <text x="148" y="304" text-anchor="middle" font-family="'Inter Tight', sans-serif" font-size="11.5" font-weight="700" style="fill:var(--rust)">1D line squashes Jan &amp; Jul</text>
               <text x="148" y="322" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" style="fill:var(--mute)">1D: 22.5% | 2D: 99.17%</text>
 
               <!-- Right: Decoding accuracy bars -->
-              <text x="294" y="84" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">ROTATED MIDDLE-LAYER DECODING</text>
+              <text x="294" y="84" font-family="'Inter Tight', sans-serif" font-size="14" font-weight="700" style="fill:var(--mute)">TILTED MIDDLE-LAYER READING</text>
               <text x="294" y="118" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Context Decoding</text>
               <rect x="294" y="128" width="236" height="22" rx="3" style="fill:var(--mute)"/>
               <text x="486" y="144" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="600" style="fill:var(--card)">100.0%</text>
 
-              <text x="294" y="182" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Raw Early Word Table</text>
+              <text x="294" y="182" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--ink)">Direct Early Word Table</text>
               <rect x="294" y="192" width="110" height="22" rx="3" style="fill:var(--ink)"/>
               <text x="412" y="208" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">46.67%</text>
 
-              <text x="294" y="246" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Random-Vector Control</text>
+              <text x="294" y="246" font-family="'Inter Tight', sans-serif" font-size="13" font-weight="700" style="fill:var(--mute)">Random-Number Control</text>
               <rect x="294" y="256" width="73" height="22" rx="3" style="fill:var(--line-strong)"/>
               <text x="375" y="272" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">30.83%</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">Middle layers store numbers in rotated coordinate frames, so raw early word-table readout drops to 46.67%. Context decoding uses later layers to recover 100%, and 2D readouts recover 99.17% on circular months.</div>
+        <div class="slide-note-data">Middle layers store numbers in tilted grids, so applying the final word table directly drops to 46.67%. Context decoding uses later layers to recover 100%, and 2D circle detectors recover 99.17% on circular months.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">13 / 18</span>
@@ -1238,26 +1238,26 @@
       <section class="slide" data-slide="14" data-title="Inspecting Stored Weights Directly">
         <div class="slide-head">
           <div>
-            <div class="kicker">Weight-Space Decomposition and Benchmarks</div>
-            <h2 class="slide-title">Inspecting Stored Weights Directly Avoids the Reconstruction Blind Spots of Activation Dictionaries</h2>
+            <div class="kicker">Direct Weight Splitting &amp; Swap Grades</div>
+            <h2 class="slide-title">Inspecting Stored Multiplier Tables Directly Avoids the Blind Spots of Untangling Dictionaries</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li>Sparse dictionaries split layer numbers (stored state), not stored weight tables (operations).</li>
-            <li>Stochastic weight splitting breaks weight tables into exact rank-one pieces (<span class="vnum">0.0</span> error).</li>
-            <li>Targeted weight splitting extracts a task submodel in <span class="vnum">~7%</span> full-splitting compute cost (2026).</li>
-            <li>Zeroing one memorized weight piece zeroes memorized output (<span class="vnum">2.0 → 0.0</span>) with <span class="vnum">0.0</span> target drift.</li>
-            <li>On held-out causal swaps, rotated swaps hit <span class="vnum">100.0%</span> while sparse dictionaries (<span class="vnum">56.5%</span>) trail raw units (<span class="vnum">63.5%</span>).</li>
+            <li>Sparse dictionaries untangle layer numbers (the temporary running list), not stored multiplier tables.</li>
+            <li>Direct weight splitting breaks multiplier tables into exact single-rule pieces (<span class="vnum">0.0</span> error).</li>
+            <li>Targeted weight splitting extracts a narrow task copy in <span class="vnum">~7%</span> of full-splitting compute cost (2026).</li>
+            <li>Zeroing one memorized single-rule piece removes the memorized output (<span class="vnum">2.0 → 0.0</span>) with <span class="vnum">0.0</span> task drift.</li>
+            <li>On held-out causal swaps, tilted-slice swaps hit <span class="vnum">100.0%</span> while sparse dictionaries (<span class="vnum">56.5%</span>) trail raw units (<span class="vnum">63.5%</span>).</li>
           </ul>
           <div class="visual-box">
-            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Held-out causal swap benchmark and direct weight splitting">
+            <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Held-out causal swap match rate and direct weight splitting">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
               <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">HELD-OUT CAUSAL SWAP MATCH RATE &amp; WEIGHT SPLITTING</text>
               <line x1="20" y1="38" x2="540" y2="38" style="stroke:var(--line)"/>
 
               <!-- Bars -->
-              <text x="24" y="84" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--mute)">Supervised Rotated Swaps</text>
+              <text x="24" y="84" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--mute)">Guided Tilted-Slice Swaps</text>
               <rect x="210" y="68" width="270" height="26" rx="3" style="fill:var(--mute)"/>
               <text x="488" y="86" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--mute)">100.0%</text>
 
@@ -1265,20 +1265,20 @@
               <rect x="210" y="120" width="171" height="26" rx="3" style="fill:var(--ink)"/>
               <text x="389" y="138" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--ink)">63.5%</text>
 
-              <text x="24" y="188" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--rust)">Unsupervised Dictionary</text>
+              <text x="24" y="188" font-family="'Inter Tight', sans-serif" font-size="13.5" font-weight="700" style="fill:var(--rust)">Automatic Dictionary</text>
               <rect x="210" y="172" width="153" height="26" rx="3" style="fill:var(--rust)"/>
               <text x="371" y="190" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" style="fill:var(--rust)">56.5%</text>
 
               <!-- Weight splitting box -->
               <line x1="24" y1="224" x2="536" y2="224" style="stroke:var(--line)"/>
               <rect x="24" y="240" width="512" height="96" rx="6" style="fill:var(--sand);stroke:var(--line-strong)"/>
-              <text x="40" y="266" font-family="'Inter Tight', sans-serif" font-size="14.5" font-weight="700" style="fill:var(--ink)">DIRECT RANK-ONE WEIGHT SPLITTING (LOCAL CHECK + 2026 PAPER)</text>
-              <text x="40" y="292" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">Weight reconstruction error: 0.0   |   Target submodel compute: 37.5% (~7% paper)</text>
-              <text x="40" y="318" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">Memorized piece removed: 2.0 → 0.0   |   Target output drift: 0.0</text>
+              <text x="40" y="266" font-family="'Inter Tight', sans-serif" font-size="14.5" font-weight="700" style="fill:var(--ink)">DIRECT SINGLE-RULE WEIGHT SPLITTING (CONTROLLED CHECK + 2026 STUDY)</text>
+              <text x="40" y="292" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--mute)">Table error: 0.0   |   Target copy compute: 37.5% (~7% in 2026 study)</text>
+              <text x="40" y="318" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600" style="fill:var(--ink)">Memorized piece zeroed: 2.0 → 0.0   |   Real-task drift: 0.0</text>
             </svg>
           </div>
         </div>
-        <div class="slide-note-data">On held-out causal variable swaps, supervised rotated swaps hit 100.0%, while unsupervised sparse dictionaries (56.5%) trail raw units (63.5%). Direct weight splitting decomposes weight tables with 0.0 error and zero target drift.</div>
+        <div class="slide-note-data">On held-out causal swaps, guided tilted-slice swaps hit 100.0%, while automatic sparse dictionaries (56.5%) trail raw model units (63.5%). Direct weight splitting breaks multiplier tables with 0.0 error and zero task drift.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">14 / 18</span>
@@ -1286,25 +1286,25 @@
       </section>
 
       <!-- SLIDE 15 -->
-      <section class="slide" data-slide="15" data-title="Where Interpretability Is Moving">
+      <section class="slide" data-slide="15" data-title="Where Inner-Model Inspection Is Moving">
         <div class="slide-head">
           <div>
             <div class="kicker">Current Research Frontier</div>
-            <h2 class="slide-title">Where Mechanistic Interpretability Is Moving: Dynamics, Model Diffs, Curved Geometry, and Weight Splitting</h2>
+            <h2 class="slide-title">Where Inner-Model Inspection Is Moving: Dynamics, Model Diffs, Curved Geometry, and Weight Splitting</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <ul class="bullets">
-            <li><strong>Training dynamics:</strong> Two-layer copying transitions, modular circle addition, weight-basin complexity collapse, and internal progress checks.</li>
-            <li><strong>Checkpoint diffing and unlearning:</strong> Shared Base-vs-Chat dictionaries, multi-step edit failures, and verbatim memorization audits.</li>
-            <li><strong>Context decoding and 2D geometry:</strong> Model-assisted context decoding, text decoders, 2D circular features, and browser inspection.</li>
-            <li><strong>Direct weight splitting and benchmarks:</strong> Rank-one weight splitting, held-out causal swap benchmarks, and cross-input variance bars.</li>
+            <li><strong>Training dynamics:</strong> Tracking two-layer copying loops, clock-style circle addition, and internal progress checks before outer accuracy moves.</li>
+            <li><strong>Model diffs and unlearning audits:</strong> Aligning Base and Chat versions in shared dictionaries, measuring follow-up edit failures, and testing memorization under rephrasing.</li>
+            <li><strong>Context decoding and 2D geometry:</strong> Reading tilted middle layers through the model's own later weights, verifying text decoders with swaps, and mapping 2D circular ideas.</li>
+            <li><strong>Direct weight splitting and swap benchmarks:</strong> Splitting multiplier tables into single-rule pieces and grading every method on held-out causal swaps with score-wobble bars.</li>
           </ul>
           <div class="visual-box">
-            <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active research directions across training dynamics, checkpoint diffing, context decoding, and direct weight splitting" />
+            <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of four active research directions: clock-style circle addition, cross-layer idea paths, 2D circular month geometry, and direct weight splitting" />
           </div>
         </div>
-        <div class="slide-note-data">Current work converges on four directions: training dynamics, checkpoint diffing, context decoding with 2D geometry, and direct weight splitting plus causal swap benchmarks.</div>
+        <div class="slide-note-data">Current research converges on four directions: tracking circuit formation during training, diffing base and tuned versions while auditing unlearning, reading tilted middle layers and 2D circular geometry, and splitting stored multiplier tables directly while grading methods on held-out causal swaps.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">15 / 18</span>
@@ -1312,11 +1312,11 @@
       </section>
 
       <!-- SLIDE 16 -->
-      <section class="slide" data-slide="16" data-title="Fundamental Mathematical Limits">
+      <section class="slide" data-slide="16" data-title="Six Hard Limits">
         <div class="slide-head">
           <div>
             <div class="kicker">Underlying Constraints</div>
-            <h2 class="slide-title">Every Recurring Failure in Interpretability Bottoms Out in a Fundamental Mathematical Limit</h2>
+            <h2 class="slide-title">Every Recurring Failure Bottoms Out in One of Six Hard Limits</h2>
           </div>
         </div>
         <div class="slide-body stack">
@@ -1324,48 +1324,48 @@
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-                <div class="l6-title">information</div>
+                <div class="l6-title">Missing Information</div>
               </div>
-              <p>Passive readouts and 1D projections discard causal direction and circular angles.</p>
+              <p>Outer accuracy, simple inner detectors, and 1D projections throw away causal direction and circular angles.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
-                <div class="l6-title">waiting_or_movement</div>
+                <div class="l6-title">Moving Signals</div>
               </div>
-              <p>Signals move via attention routing; unmodeled bypasses break cross-layer feature graphs.</p>
+              <p>Numbers travel via attention routing; unmodeled bypasses break cross-layer idea graphs.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-                <div class="l6-title">feedback_or_delay</div>
+                <div class="l6-title">Hidden Feedback &amp; Delays</div>
               </div>
-              <p>Backup self-repair offsets single removals; training delays conceal growing circuits.</p>
+              <p>Backup parts quietly cancel single deletions; training delays hide growing rules behind flat scores.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div>
-                <div class="l6-title">sample_support</div>
+                <div class="l6-title">Overlapping Examples</div>
               </div>
-              <p>Overlapping finite training data spreads facts across weights and breaks local edits.</p>
+              <p>Finite overlapping text spreads facts across many multiplier tables and breaks single-layer edits.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
-                <div class="l6-title">boundary_constraint</div>
+                <div class="l6-title">Tight Room per Layer</div>
               </div>
               <p>Fixed layer width forces wide-angle packing, collision error, and leftover dictionary error.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-                <div class="l6-title">incentive_or_proxy_gap</div>
+                <div class="l6-title">Stand-In Score Shortcuts</div>
               </div>
-              <p>Optimizing frozen monitors causes signal rotation and stand-in score evasion.</p>
+              <p>Training against frozen monitors triggers 90-degree signal rotation instead of real removal.</p>
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Every recurring failure bottoms out in a small set of fundamental limits: information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap.</div>
+        <div class="slide-note-data">Every recurring failure bottoms out in six hard limits: missing information, moving signals across words and layers, hidden feedback and training delays, limited overlapping examples, tight room inside each layer, and shortcuts around a stand-in score.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">16 / 18</span>
@@ -1376,39 +1376,39 @@
       <section class="slide" data-slide="17" data-title="Open Tools and Reproducible Checks">
         <div class="slide-head">
           <div>
-            <div class="kicker">Verification and Tooling</div>
+            <div class="kicker">Verification &amp; Tooling</div>
             <h2 class="slide-title">Open Inspection Tools and Reproducible Checks Turn Interpretability From Storytelling Into Science</h2>
           </div>
         </div>
         <div class="slide-body cols-3">
           <div class="tool-card">
-            <h3>Deterministic Python Scripts</h3>
+            <h3>Reproducible Laptop Checks</h3>
             <ul>
-              <li>Self-contained CPU scripts in <code>labs/</code> run via <code>python3 labs/run_all_labs.py</code>.</li>
-              <li>Reproduce shortcut collapse, frozen re-scaling, self-repair, wide-angle packing, and monitor rotation without a GPU.</li>
-              <li>Reproducible outputs saved to <code>data/exports/lab-verification-results.json</code>.</li>
+              <li>Lightweight CPU scripts run on any laptop with no GPU required.</li>
+              <li>Reproduce shortcut collapse, frozen re-scaling, backup compensation, wide-angle packing, and 90-degree monitor rotation.</li>
+              <li>Every check gives the exact same numbers on every run.</li>
             </ul>
           </div>
           <div class="tool-card">
             <h3>Open Inspection Libraries</h3>
             <ul>
-              <li><code>TransformerLens</code> — clean hooks, number caching, and exact paired swaps.</li>
-              <li><code>SAELens</code> — training and auditing sparse feature dictionaries.</li>
-              <li><code>nnsight</code> &amp; NDIF — remote causal swaps on large open-weight models.</li>
-              <li><code>circuit-tracer</code> &amp; <code>Neuronpedia</code> — multi-step feature graphs and dashboards.</li>
+              <li><code>TransformerLens</code> — reading and swapping internal numbers between runs.</li>
+              <li><code>SAELens</code> — training and checking sparse idea dictionaries.</li>
+              <li><code>nnsight</code> &amp; NDIF — running causal swaps on large open-weight models.</li>
+              <li><code>circuit-tracer</code> &amp; <code>Neuronpedia</code> — multi-step idea graphs and browsers.</li>
             </ul>
           </div>
           <div class="tool-card">
             <h3>Study &amp; Practice Companions</h3>
             <ul>
-              <li>Validated plain-language causal study briefs grounded in first principles.</li>
-              <li>SHA-256 pinned primary papers and university lecture notes.</li>
-              <li>Audio study companions for listening review.</li>
-              <li>Interactive Active Learning Workbench (<code>learn.html</code>) &amp; Whitepaper.</li>
+              <li>Plain-language causal study briefs grounded in first principles.</li>
+              <li>Every claim paired with an explicit test designed to prove it wrong.</li>
+              <li>Full plain-English whitepaper for deeper reading.</li>
+              <li>Interactive practice workbench (<code>learn.html</code>).</li>
             </ul>
           </div>
         </div>
-        <div class="slide-note-data">Every mechanism in this talk runs locally on a laptop with no GPU required via deterministic Python scripts, and transfers directly to TransformerLens, SAELens, nnsight, and circuit-tracer.</div>
+        <div class="slide-note-data">Every mechanism in this talk can be reproduced on a standard laptop with no GPU required, and the exact same steps scale directly to large open-weight models using TransformerLens, SAELens, nnsight, and circuit-tracer.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">17 / 18</span>
@@ -1419,24 +1419,24 @@
       <section class="slide dark" data-slide="18" data-title="Checking Easy Questions Hides Circuits">
         <div class="slide-head">
           <div>
-            <div class="kicker">Verification Standards and Open Problems</div>
+            <div class="kicker">Verification Habits &amp; Open Problems</div>
             <h2 class="slide-title">Checking a Model on Easy Questions Hides Circuits That Only Fire Under Pressure</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
           <div>
             <ul class="bullets">
-              <li>Never trust passive readouts alone; run controlled inner swaps before claiming an inner rule.</li>
-              <li>Never trust single-part removals; freeze later paths and test circuit completeness.</li>
-              <li>Measure unexplained leftover error in sparse dictionaries and feature graphs; never assume zero bypass.</li>
-              <li>Separate concept presence from output reliance, and always refit safety monitors after training.</li>
-              <li>Evaluate methods with direct weight splitting and variance-aware causal swap benchmarks.</li>
+              <li>Swap internal numbers to prove cause; never trust outer test scores or simple detectors alone.</li>
+              <li>Freeze later paths and check for backups; never trust single-part deletions where backups compensate.</li>
+              <li>Report leftover error in every sparse dictionary and idea graph; never assume zero bypass.</li>
+              <li>Separate concept presence from output reliance, and always refit fresh monitors after training.</li>
+              <li>Split stored multiplier tables directly and grade every method on held-out causal swaps.</li>
             </ul>
           </div>
           <div style="display:flex; flex-direction:column; gap:18px; justify-content:center;">
             <div style="background:rgba(251,248,242,0.07); border:1px solid rgba(227,185,143,0.34); border-radius:6px; padding:18px 20px;">
               <div style="font-family:var(--font-ui); font-size:var(--t-body); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--line-strong); margin-bottom:8px;">Open Research Problems</div>
-              <p style="margin:0; font-size:var(--t-body); line-height:1.45; color:rgba(251,248,242,0.9);">Automated causal verification at 70B+ scale, rotation-resistant safety monitors, multi-dimensional sparse dictionaries, and cross-seed circuit stability remain open.</p>
+              <p style="margin:0; font-size:var(--t-body); line-height:1.45; color:rgba(251,248,242,0.9);">Automated causal verification at 70B+ scale, rotation-resistant safety monitoring, multi-dimensional sparse dictionaries, and cross-run circuit stability remain open.</p>
             </div>
             <div class="closing-links">
               <a class="closing-btn" href="index.html">Course Portal →</a>
@@ -1445,7 +1445,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Trustworthy verification rests on concrete habits: run controlled swaps, freeze later paths to expose backups, report residual reconstruction error, isolate and refit safety monitors after training, and evaluate with direct weight splitting plus causal swap benchmarks. Thank you.</div>
+        <div class="slide-note-data">Trustworthy checking rests on concrete habits: swap internal numbers between runs, freeze later paths to catch backups, report leftover error, isolate and refit safety monitors after training, and evaluate with direct weight splitting plus held-out causal swap tests. Thank you.</div>
         <footer class="slide-foot">
           <span>Colophon: Draft awaiting human meaning review · review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
           <span class="slide-num">18 / 18</span>
@@ -1461,24 +1461,24 @@
   
 <section class="s2s-house-figures" id="s2s-house-figures" style="margin:2.5rem auto;max-width:1040px;padding:1.5rem;background:#fbf8f2;border:1px solid #dccfba;border-radius:8px;color:#211a16;font-family:'Inter Tight',system-ui,sans-serif;">
   <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;border-bottom:1px solid #dccfba;padding-bottom:0.75rem;">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9b4019;">Sense-to-Silicon Visual Plate</span>
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#54493f;">Coffee &amp; Cream · 2.5D Isometric + Domain Chart</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9b4019;">Visual Reference Plate</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#54493f;">Running Number List &amp; Untangling Tradeoff</span>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem;align-items:start;">
     <figure style="margin:0;padding:1rem;background:#f4ede1;border:1px solid #dccfba;border-radius:6px;">
-      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">Residual Stream & Sparse Autoencoder Feature Prism</figcaption>
-      <svg viewBox="0 0 600 245" width="100%" role="img" aria-label="Residual Stream & Sparse Autoencoder Feature Prism" style="display:block;height:auto;">
+      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">Running List &amp; Untangled Idea Dictionary</figcaption>
+      <svg viewBox="0 0 600 245" width="100%" role="img" aria-label="Running List and Untangled Idea Dictionary" style="display:block;height:auto;">
         <polygon points="300,34 555,148 300,224 45,148" fill="#ece4d5" stroke="#dccfba" stroke-width="1.5"/>
-        <g class="s2s-iso-block"><polygon points="75.2,152.0 115.0,175.0 115.0,117.0 75.2,94.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="115.0,175.0 144.4,158.0 144.4,100.0 115.0,117.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="104.6,77.0 144.4,100.0 115.0,117.0 75.2,94.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="115.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">MLP/Attn</text></g>
-    <g class="s2s-iso-block"><polygon points="186.9,153.0 225.0,175.0 225.0,123.0 186.9,101.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="225.0,175.0 254.4,158.0 254.4,106.0 225.0,123.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="216.3,84.0 254.4,106.0 225.0,123.0 186.9,101.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="225.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Residual d</text></g>
-    <g class="s2s-iso-block"><polygon points="288.2,128.0 335.0,155.0 335.0,61.0 288.2,34.0" fill="#ebe3d6" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="335.0,155.0 367.9,136.0 367.9,42.0 335.0,61.0" fill="#ddd3c4" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="321.1,15.0 367.9,42.0 335.0,61.0 288.2,34.0" fill="#e3b98f" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><text x="335.0" y="175.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="600">SAE Latent</text></g>
-    <g class="s2s-iso-block"><polygon points="410.2,152.0 450.0,175.0 450.0,111.0 410.2,88.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="450.0,175.0 479.4,158.0 479.4,94.0 450.0,111.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="439.6,71.0 479.4,94.0 450.0,111.0 410.2,88.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="450.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Circuit Head</text></g>
+        <g class="s2s-iso-block"><polygon points="75.2,152.0 115.0,175.0 115.0,117.0 75.2,94.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="115.0,175.0 144.4,158.0 144.4,100.0 115.0,117.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="104.6,77.0 144.4,100.0 115.0,117.0 75.2,94.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="115.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Layer Step</text></g>
+        <g class="s2s-iso-block"><polygon points="186.9,153.0 225.0,175.0 225.0,123.0 186.9,101.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="225.0,175.0 254.4,158.0 254.4,106.0 225.0,123.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="216.3,84.0 254.4,106.0 225.0,123.0 186.9,101.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="225.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Running List</text></g>
+        <g class="s2s-iso-block"><polygon points="288.2,128.0 335.0,155.0 335.0,61.0 288.2,34.0" fill="#ebe3d6" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="335.0,155.0 367.9,136.0 367.9,42.0 335.0,61.0" fill="#ddd3c4" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><polygon points="321.1,15.0 367.9,42.0 335.0,61.0 288.2,34.0" fill="#e3b98f" stroke="#9b4019" stroke-width="2.2" stroke-linejoin="round"/><text x="335.0" y="175.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="600">Untangled Ideas</text></g>
+        <g class="s2s-iso-block"><polygon points="410.2,152.0 450.0,175.0 450.0,111.0 410.2,88.0" fill="#ebe3d6" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="450.0,175.0 479.4,158.0 479.4,94.0 450.0,111.0" fill="#ddd3c4" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><polygon points="439.6,71.0 479.4,94.0 450.0,111.0 410.2,88.0" fill="#fbf8f2" stroke="#211a16" stroke-width="1.6" stroke-linejoin="round"/><text x="450.0" y="195.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16" font-weight="400">Next-Word Rule</text></g>
       </svg>
-      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Polysemantic residual activations expanded into an overcomplete sparse dictionary of monosemantic features.</p>
+      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Overlapping numbers in the running list unpacked into a wider dictionary where only a few single-topic ideas turn on at once.</p>
     </figure>
     <figure style="margin:0;padding:1rem;background:#f4ede1;border:1px solid #dccfba;border-radius:6px;">
-      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">SAE Sparsity (L0) vs. Cross-Entropy Loss Recovered</figcaption>
-      <svg viewBox="0 0 540 245" width="100%" role="img" aria-label="SAE Sparsity (L0) vs. Cross-Entropy Loss Recovered" style="display:block;height:auto;">
+      <figcaption style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:#211a16;margin-bottom:0.5rem;">Active Ideas per Word vs. Answer Accuracy Kept</figcaption>
+      <svg viewBox="0 0 540 245" width="100%" role="img" aria-label="Active Ideas per Word versus Answer Accuracy Kept" style="display:block;height:auto;">
         <rect x="60" y="30" width="430" height="175" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
         <line x1="60" y1="74" x2="490" y2="74" stroke="#ece4d5" stroke-width="1"/>
         <line x1="60" y1="118" x2="490" y2="118" stroke="#ece4d5" stroke-width="1"/>
@@ -1488,11 +1488,11 @@
         <polyline points="70,192 120,145 180,104 245,80 315,67 390,60 470,56" fill="none" stroke="#9b4019" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="245" cy="80" r="5.5" fill="#9b4019" stroke="#fbf8f2" stroke-width="2"/>
         <line x1="245" y1="80" x2="245" y2="205" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <text x="253" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">Monosemantic Pareto knee</text>
-        <text x="275" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Active Features (L0)</text>
-        <text x="18" y="118" text-anchor="middle" transform="rotate(-90 18 118)" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">CE Loss Recovered %</text>
+        <text x="253" y="70" font-family="JetBrains Mono, monospace" font-size="11" fill="#9b4019">Best balance point</text>
+        <text x="275" y="232" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Active Ideas per Word</text>
+        <text x="18" y="118" text-anchor="middle" transform="rotate(-90 18 118)" font-family="JetBrains Mono, monospace" font-size="11" fill="#54493f">Answer Accuracy Kept %</text>
       </svg>
-      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Deterministic domain regime curve rendered in Coffee &amp; Cream with <span style="color:#9b4019;font-weight:500;">#9b4019</span> focal operating point.</p>
+      <p style="margin:0.5rem 0 0;font-size:0.875rem;line-height:1.45;color:#54493f;">Keeping fewer active ideas makes the list easier to read, while keeping more active ideas shrinks the leftover error.</p>
     </figure>
   </div>
 </section>
