@@ -353,15 +353,17 @@ h1 {
 .kpi-num {
   display: block;
   font-family: var(--font-read);
-  font-size: var(--t-h3);
+  font-size: var(--t-body);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.25;
   color: var(--ink);
+  margin-bottom: 4px;
 }
 
 .kpi-lbl {
   font-size: var(--t-label);
   color: var(--mute);
+  line-height: 1.4;
 }
 
 /* ─── Sections ─── */
@@ -548,8 +550,10 @@ tbody tr:hover { background: var(--sand); }
 }
 
 .metric-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--t-label);
+  font-weight: 600;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -875,41 +879,25 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
   .gov-seal { border-radius: 6px; font-size: var(--t-label); }
 }
   </style>
-<style id="s2s-house-kit">
-/* Sense-to-Silicon House Kit: Fraunces, Inter Tight, JetBrains Mono + Coffee & Cream */
-@font-face{font-family:"Fraunces";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Fraunces";font-style:italic;font-weight:400;font-display:swap;src:url("guide/fonts/fraunces-latin-400-italic.woff2") format("woff2")}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/inter-tight-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/inter-tight-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("guide/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
-:root{
-  --paper:#f4ede1;--card:#fbf8f2;--sand:#ece4d5;--line:#dccfba;
-  --ink:#211a16;--mute:#54493f;--muted:#54493f;--espresso:#3a2e26;--peach:#e3b98f;--rust:#9b4019;
-  --face-top:#fbf8f2;--face-left:#ebe3d6;--face-right:#ddd3c4;
-  --font-display:"Fraunces",Georgia,serif;--font-read:"Fraunces",Georgia,serif;
-  --font-ui:"Inter Tight",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
-}
-</style>
 </head>
 <body>
   <!-- dk-defs --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><!-- /dk-defs -->
   <header class="hk-appbar">
     <a class="hk-appbar__brand" href="#top">Mechanistic Interpretability — Unified Course</a>
     <nav class="ms-nav" aria-label="Primary navigation">
-      <a href="#start-here">Start Here</a>
-      <a href="#roadmap">10-Week Roadmap</a>
-      <a href="#pillars">8 Pillars &amp; Labs</a>
-      <a href="#sota-map">32-Subtopic Research Map</a>
-      <a href="#provenance">Provenance</a>
-      <a href="whitepaper.html">Conference Whitepaper</a>
-      <a href="deck.html">18-Slide Conference Deck</a>
-      <a href="learn.html">Active Learning Workbench &rarr;</a>
+      <a href="#start-here">How Models Compute</a>
+      <a href="#roadmap">Curriculum</a>
+      <a href="#pillars">Core Mechanisms</a>
+      <a href="#sota-map">Research Map</a>
+      <a href="#provenance">Sources</a>
+      <a href="whitepaper.html">Whitepaper</a>
+      <a href="deck.html">Keynote Deck</a>
+      <a href="learn.html">Practice Workbench &rarr;</a>
     </nav>
   </header>
   <div class="hk-where" aria-label="Review state">
     <span class="hk-where__k">review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
-    <span class="hk-where__now">Signal-Desk OS · 4 Curricula · 60 Pinned Papers · 48 Research Subtopics · 12 CPU-Only Labs</span>
+    <span class="hk-where__now">Plain-Language First-Principles Course · Evidence-Pinned Mechanistic Interpretability</span>
   </div>
 
   <main id="top">
@@ -917,55 +905,55 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
       <div class="ms-open">
         <div class="ms-open__text">
           <p class="hk-kicker"><span>Signal Desk Studio · Plain-Language &amp; First-Principles</span><span>Multi-University Course &amp; Research Guide</span></p>
-          <h1>How Neural Networks <em>Actually Compute Answers Inside</em></h1>
+          <h1>A Language Model Can Give the Right Answer <em>for a Completely Broken Reason</em></h1>
           <p class="hk-lede">
-            A 12-week course that combines four university syllabi with 2025–2026 research on how language models store and move information. Every claim is checked by 12 plain-language briefs, 12 runnable Python tests, and a 48-topic map of what works and what breaks.
+            An evidence-pinned course combining university curricula with frontier mechanistic interpretability research. Learn how language models compute answers inside, why passive readouts mistake correlation for cause, and how controlled edits separate genuine rules from fragile shortcuts.
           </p>
           <div class="curricula-pills" aria-label="Integrated curricula and frontier sources">
-            <span class="curr-pill">43-Page / 39-Slide Lecture Notes</span>
+            <span class="curr-pill">Primary Lecture Notes</span>
             <span class="curr-pill">Stanford CS 221M (Spring 2026)</span>
             <span class="curr-pill">ARENA Chapter 1</span>
-            <span class="curr-pill">LearnMI (87 Articles)</span>
+            <span class="curr-pill">LearnMI Textbook</span>
             <span class="curr-pill curr-pill-frontier">Oxford AIGI (arXiv:2611.08438)</span>
             <span class="curr-pill curr-pill-frontier">Anthropic Circuit Tracing (2025)</span>
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="learn.html">Open Active Learning Workbench &rarr;</a>
-            <a class="btn btn-outline" href="#sota-map">Explore 32-Subtopic Research Map &darr;</a>
+            <a class="btn btn-outline" href="#sota-map">Explore the Research Map &darr;</a>
           </div>
         </div>
-        <!-- fig:model --><figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.139"><svg class="dk" viewBox="-141.10 -106.00 439.82 386.10" preserveAspectRatio="xMidYMid meet" role="img" aria-label="How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word"><title>How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word</title><polygon class="ft e" points="0.0,-7.8 292.7,161.2 157.6,239.2 -135.1,70.2"/><polygon class="fl e" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><polygon class="fr e" points="292.7,169.0 157.6,247.0 157.6,239.2 292.7,161.2"/><polygon class="side-h" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><path class="gl" d="M22.5 5.2L-112.6 83.2M45.0 18.2L-90.1 96.2M67.5 31.2L-67.5 109.2M90.1 44.2L-45.0 122.2M112.6 57.2L-22.5 135.2M135.1 70.2L0.0 148.2M157.6 83.2L22.5 161.2M180.1 96.2L45.0 174.2M202.6 109.2L67.5 187.2M225.2 122.2L90.1 200.2M247.7 135.2L112.6 213.2M270.2 148.2L135.1 226.2M-22.5 5.2L270.2 174.2M-45.0 18.2L247.7 187.2M-67.5 31.2L225.2 200.2M-90.1 44.2L202.6 213.2M-112.6 57.2L180.1 226.2"/><g data-sp="word pieces"><polygon class="ft e" points="-22.5,1.3 -5.6,11.1 -22.5,20.8 -39.4,11.1"/><polygon class="fl e" points="-39.4,30.6 -22.5,40.3 -22.5,20.8 -39.4,11.1"/><polygon class="fr e" points="-5.6,30.6 -22.5,40.3 -22.5,20.8 -5.6,11.1"/></g><g data-sp="word pieces"><polygon class="ft e" points="-43.9,13.6 -27.0,23.4 -43.9,33.2 -60.8,23.4"/><polygon class="fl e" points="-60.8,42.9 -43.9,52.7 -43.9,33.2 -60.8,23.4"/><polygon class="fr e" points="-27.0,42.9 -43.9,52.7 -43.9,33.2 -27.0,23.4"/></g><g data-sp="word pieces"><polygon class="ft e" points="-65.3,26.0 -48.4,35.8 -65.3,45.5 -82.2,35.8"/><polygon class="fl e" points="-82.2,55.2 -65.3,65.0 -65.3,45.5 -82.2,35.8"/><polygon class="fr e" points="-48.4,55.2 -65.3,65.0 -65.3,45.5 -48.4,35.8"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,15.6 72.1,31.2 42.8,48.1 15.8,32.5"/><polygon class="fl e" points="15.8,53.3 42.8,68.9 42.8,48.1 15.8,32.5"/><polygon class="fr e" points="72.1,52.0 42.8,68.9 42.8,48.1 72.1,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,-7.8 72.1,7.8 42.8,24.7 15.8,9.1"/><polygon class="fl e" points="15.8,29.9 42.8,45.5 42.8,24.7 15.8,9.1"/><polygon class="fr e" points="72.1,28.6 42.8,45.5 42.8,24.7 72.1,7.8"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,39.0 112.6,54.6 83.3,71.5 56.3,55.9"/><polygon class="fl e" points="56.3,76.7 83.3,92.3 83.3,71.5 56.3,55.9"/><polygon class="fr e" points="112.6,75.4 83.3,92.3 83.3,71.5 112.6,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,15.6 112.6,31.2 83.3,48.1 56.3,32.5"/><polygon class="fl e" points="56.3,53.3 83.3,68.9 83.3,48.1 56.3,32.5"/><polygon class="fr e" points="112.6,52.0 83.3,68.9 83.3,48.1 112.6,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,62.4 153.1,78.0 123.8,94.9 96.8,79.3"/><polygon class="fl e" points="96.8,100.1 123.8,115.7 123.8,94.9 96.8,79.3"/><polygon class="fr e" points="153.1,98.8 123.8,115.7 123.8,94.9 153.1,78.0"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,39.0 153.1,54.6 123.8,71.5 96.8,55.9"/><polygon class="fl e" points="96.8,76.7 123.8,92.3 123.8,71.5 96.8,55.9"/><polygon class="fr e" points="153.1,75.4 123.8,92.3 123.8,71.5 153.1,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,85.8 193.6,101.4 164.4,118.3 137.4,102.7"/><polygon class="fl e" points="137.4,123.5 164.4,139.1 164.4,118.3 137.4,102.7"/><polygon class="fr e" points="193.6,122.2 164.4,139.1 164.4,118.3 193.6,101.4"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,62.4 193.6,78.0 164.4,94.9 137.4,79.3"/><polygon class="fl e" points="137.4,100.1 164.4,115.7 164.4,94.9 137.4,79.3"/><polygon class="fr e" points="193.6,98.8 164.4,115.7 164.4,94.9 193.6,78.0"/></g><g data-sp="layers"><path class="ln" d="M29.3 53.3L6.8 66.3"/></g><g data-sp="layers"><path class="ln" d="M69.8 76.7L47.3 89.7"/></g><g data-sp="layers"><path class="ln" d="M110.3 100.1L87.8 113.1"/></g><g data-sp="layers"><path class="ln" d="M150.9 123.5L128.3 136.5"/></g><g data-sp="running sum"><g class="focus"><polygon class="ft e" points="-31.5,40.3 164.4,153.4 144.1,165.1 -51.8,52.0"/><polygon class="fl e" points="-51.8,63.7 144.1,176.8 144.1,165.1 -51.8,52.0"/><polygon class="fr e" points="164.4,165.1 144.1,176.8 144.1,165.1 164.4,153.4"/></g></g><g data-sp="scores for every word"><polygon class="ft e" points="200.4,148.2 240.9,171.6 173.4,210.6 132.8,187.2"/><polygon class="fl e" points="132.8,193.7 173.4,217.1 173.4,210.6 132.8,187.2"/><polygon class="fr e" points="240.9,178.1 173.4,217.1 173.4,210.6 240.9,171.6"/></g><g data-sp="scores for every word"><polygon class="ft e" points="201.5,146.2 211.7,152.1 203.8,156.6 193.6,150.8"/><polygon class="fl e" points="193.6,158.6 203.8,164.4 203.8,156.6 193.6,150.8"/><polygon class="fr e" points="211.7,159.9 203.8,164.4 203.8,156.6 211.7,152.1"/></g><g data-sp="scores for every word"><polygon class="ft e" points="206.0,155.3 216.2,161.2 208.3,165.7 198.1,159.9"/><polygon class="fl e" points="198.1,174.2 208.3,180.0 208.3,165.7 198.1,159.9"/><polygon class="fr e" points="216.2,175.5 208.3,180.0 208.3,165.7 216.2,161.2"/></g><g data-sp="scores for every word"><polygon class="ft e" points="179.0,160.5 189.1,166.4 181.3,170.9 171.1,165.1"/><polygon class="fl e" points="171.1,171.6 181.3,177.4 181.3,170.9 171.1,165.1"/><polygon class="fr e" points="189.1,172.9 181.3,177.4 181.3,170.9 189.1,166.4"/></g><g data-sp="scores for every word"><polygon class="ft e" points="183.5,151.4 193.6,157.3 185.8,161.8 175.6,156.0"/><polygon class="fl e" points="175.6,187.2 185.8,193.0 185.8,161.8 175.6,156.0"/><polygon class="fr e" points="193.6,188.5 185.8,193.0 185.8,161.8 193.6,157.3"/></g><g data-sp="scores for every word"><polygon class="ft e" points="156.5,169.6 166.6,175.5 158.7,180.0 148.6,174.2"/><polygon class="fl e" points="148.6,184.6 158.7,190.4 158.7,180.0 148.6,174.2"/><polygon class="fr e" points="166.6,185.9 158.7,190.4 158.7,180.0 166.6,175.5"/></g><path class="co-l" d="M-22.5 11.1L-82.5 -28.9"/><circle class="co-d" cx="-22.5" cy="11.1" r="2.6"/><path class="co-l" d="M58.5 0.0L98.5 -70.0"/><circle class="co-d" cx="58.5" cy="0.0" r="2.6"/><path class="co-l" d="M141.9 48.1L201.9 8.1"/><circle class="co-d" cx="141.9" cy="48.1" r="2.6"/><path class="co-l co-f" d="M47.3 109.2L17.3 169.2"/><circle class="co-d co-f" cx="47.3" cy="109.2" r="2.6"/><path class="co-l" d="M162.1 204.1L202.1 244.1"/><circle class="co-d" cx="162.1" cy="204.1" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:13.32%;--y:19.96%"><span class="hk-co__k" aria-hidden="true">A</span><b>Word pieces</b><span class="hk-co__v">768 numbers each</span></span><span class="hk-co" data-side="above" style="--x:54.49%;--y:9.32%"><span class="hk-co__k" aria-hidden="true">B</span><b>Attention</b><span class="hk-co__v">looks across words</span></span><span class="hk-co" data-side="above" style="--x:77.98%;--y:29.55%"><span class="hk-co__k" aria-hidden="true">C</span><b>Feed-forward</b><span class="hk-co__v">one word at a time</span></span><span class="hk-co" data-side="below" data-state="focus" style="--x:36.01%;--y:71.28%"><span class="hk-co__k" aria-hidden="true">1</span><b>Running sum</b><span class="hk-co__v">every layer adds to it</span></span><span class="hk-co" data-side="below" style="--x:78.04%;--y:90.68%"><span class="hk-co__k" aria-hidden="true">D</span><b>Scores</b><span class="hk-co__v">one per word</span></span></div></div><ul class="hk-sr"><li>A: Word pieces, 768 numbers each</li><li>B: Attention, looks across words</li><li>C: Feed-forward, one word at a time</li><li>1: Running sum, every layer adds to it</li><li>D: Scores, one per word</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">The four steps; the running sum is what this course measures. 768 numbers per word piece is GPT-2 Small&#x27;s size. Source: the GPT-2 release (OpenAI, 2019)</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption></figure><!-- /fig:model -->
+        <!-- fig:model --><figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.139"><svg class="dk" viewBox="-141.10 -106.00 439.82 386.10" preserveAspectRatio="xMidYMid meet" role="img" aria-label="How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word"><title>How a language model turns words into a next-word score: word pieces, layers that add to a running sum, and a score for every word</title><polygon class="ft e" points="0.0,-7.8 292.7,161.2 157.6,239.2 -135.1,70.2"/><polygon class="fl e" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><polygon class="fr e" points="292.7,169.0 157.6,247.0 157.6,239.2 292.7,161.2"/><polygon class="side-h" points="-135.1,78.0 157.6,247.0 157.6,239.2 -135.1,70.2"/><path class="gl" d="M22.5 5.2L-112.6 83.2M45.0 18.2L-90.1 96.2M67.5 31.2L-67.5 109.2M90.1 44.2L-45.0 122.2M112.6 57.2L-22.5 135.2M135.1 70.2L0.0 148.2M157.6 83.2L22.5 161.2M180.1 96.2L45.0 174.2M202.6 109.2L67.5 187.2M225.2 122.2L90.1 200.2M247.7 135.2L112.6 213.2M270.2 148.2L135.1 226.2M-22.5 5.2L270.2 174.2M-45.0 18.2L247.7 187.2M-67.5 31.2L225.2 200.2M-90.1 44.2L202.6 213.2M-112.6 57.2L180.1 226.2"/><g data-sp="word pieces"><polygon class="ft e" points="-22.5,1.3 -5.6,11.1 -22.5,20.8 -39.4,11.1"/><polygon class="fl e" points="-39.4,30.6 -22.5,40.3 -22.5,20.8 -39.4,11.1"/><polygon class="fr e" points="-5.6,30.6 -22.5,40.3 -22.5,20.8 -5.6,11.1"/></g><g data-sp="word pieces"><polygon class="ft e" points="-43.9,13.6 -27.0,23.4 -43.9,33.2 -60.8,23.4"/><polygon class="fl e" points="-60.8,42.9 -43.9,52.7 -43.9,33.2 -60.8,23.4"/><polygon class="fr e" points="-27.0,42.9 -43.9,52.7 -43.9,33.2 -27.0,23.4"/></g><g data-sp="word pieces"><polygon class="ft e" points="-65.3,26.0 -48.4,35.8 -65.3,45.5 -82.2,35.8"/><polygon class="fl e" points="-82.2,55.2 -65.3,65.0 -65.3,45.5 -82.2,35.8"/><polygon class="fr e" points="-48.4,55.2 -65.3,65.0 -65.3,45.5 -48.4,35.8"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,15.6 72.1,31.2 42.8,48.1 15.8,32.5"/><polygon class="fl e" points="15.8,53.3 42.8,68.9 42.8,48.1 15.8,32.5"/><polygon class="fr e" points="72.1,52.0 42.8,68.9 42.8,48.1 72.1,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="45.0,-7.8 72.1,7.8 42.8,24.7 15.8,9.1"/><polygon class="fl e" points="15.8,29.9 42.8,45.5 42.8,24.7 15.8,9.1"/><polygon class="fr e" points="72.1,28.6 42.8,45.5 42.8,24.7 72.1,7.8"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,39.0 112.6,54.6 83.3,71.5 56.3,55.9"/><polygon class="fl e" points="56.3,76.7 83.3,92.3 83.3,71.5 56.3,55.9"/><polygon class="fr e" points="112.6,75.4 83.3,92.3 83.3,71.5 112.6,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="85.6,15.6 112.6,31.2 83.3,48.1 56.3,32.5"/><polygon class="fl e" points="56.3,53.3 83.3,68.9 83.3,48.1 56.3,32.5"/><polygon class="fr e" points="112.6,52.0 83.3,68.9 83.3,48.1 112.6,31.2"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,62.4 153.1,78.0 123.8,94.9 96.8,79.3"/><polygon class="fl e" points="96.8,100.1 123.8,115.7 123.8,94.9 96.8,79.3"/><polygon class="fr e" points="153.1,98.8 123.8,115.7 123.8,94.9 153.1,78.0"/></g><g data-sp="layers"><polygon class="ft e" points="126.1,39.0 153.1,54.6 123.8,71.5 96.8,55.9"/><polygon class="fl e" points="96.8,76.7 123.8,92.3 123.8,71.5 96.8,55.9"/><polygon class="fr e" points="153.1,75.4 123.8,92.3 123.8,71.5 153.1,54.6"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,85.8 193.6,101.4 164.4,118.3 137.4,102.7"/><polygon class="fl e" points="137.4,123.5 164.4,139.1 164.4,118.3 137.4,102.7"/><polygon class="fr e" points="193.6,122.2 164.4,139.1 164.4,118.3 193.6,101.4"/></g><g data-sp="layers"><polygon class="ft e" points="166.6,62.4 193.6,78.0 164.4,94.9 137.4,79.3"/><polygon class="fl e" points="137.4,100.1 164.4,115.7 164.4,94.9 137.4,79.3"/><polygon class="fr e" points="193.6,98.8 164.4,115.7 164.4,94.9 193.6,78.0"/></g><g data-sp="layers"><path class="ln" d="M29.3 53.3L6.8 66.3"/></g><g data-sp="layers"><path class="ln" d="M69.8 76.7L47.3 89.7"/></g><g data-sp="layers"><path class="ln" d="M110.3 100.1L87.8 113.1"/></g><g data-sp="layers"><path class="ln" d="M150.9 123.5L128.3 136.5"/></g><g data-sp="running sum"><g class="focus"><polygon class="ft e" points="-31.5,40.3 164.4,153.4 144.1,165.1 -51.8,52.0"/><polygon class="fl e" points="-51.8,63.7 144.1,176.8 144.1,165.1 -51.8,52.0"/><polygon class="fr e" points="164.4,165.1 144.1,176.8 144.1,165.1 164.4,153.4"/></g></g><g data-sp="scores for every word"><polygon class="ft e" points="200.4,148.2 240.9,171.6 173.4,210.6 132.8,187.2"/><polygon class="fl e" points="132.8,193.7 173.4,217.1 173.4,210.6 132.8,187.2"/><polygon class="fr e" points="240.9,178.1 173.4,217.1 173.4,210.6 240.9,171.6"/></g><g data-sp="scores for every word"><polygon class="ft e" points="201.5,146.2 211.7,152.1 203.8,156.6 193.6,150.8"/><polygon class="fl e" points="193.6,158.6 203.8,164.4 203.8,156.6 193.6,150.8"/><polygon class="fr e" points="211.7,159.9 203.8,164.4 203.8,156.6 211.7,152.1"/></g><g data-sp="scores for every word"><polygon class="ft e" points="206.0,155.3 216.2,161.2 208.3,165.7 198.1,159.9"/><polygon class="fl e" points="198.1,174.2 208.3,180.0 208.3,165.7 198.1,159.9"/><polygon class="fr e" points="216.2,175.5 208.3,180.0 208.3,165.7 216.2,161.2"/></g><g data-sp="scores for every word"><polygon class="ft e" points="179.0,160.5 189.1,166.4 181.3,170.9 171.1,165.1"/><polygon class="fl e" points="171.1,171.6 181.3,177.4 181.3,170.9 171.1,165.1"/><polygon class="fr e" points="189.1,172.9 181.3,177.4 181.3,170.9 189.1,166.4"/></g><g data-sp="scores for every word"><polygon class="ft e" points="183.5,151.4 193.6,157.3 185.8,161.8 175.6,156.0"/><polygon class="fl e" points="175.6,187.2 185.8,193.0 185.8,161.8 175.6,156.0"/><polygon class="fr e" points="193.6,188.5 185.8,193.0 185.8,161.8 193.6,157.3"/></g><g data-sp="scores for every word"><polygon class="ft e" points="156.5,169.6 166.6,175.5 158.7,180.0 148.6,174.2"/><polygon class="fl e" points="148.6,184.6 158.7,190.4 158.7,180.0 148.6,174.2"/><polygon class="fr e" points="166.6,185.9 158.7,190.4 158.7,180.0 166.6,175.5"/></g><path class="co-l" d="M-22.5 11.1L-82.5 -28.9"/><circle class="co-d" cx="-22.5" cy="11.1" r="2.6"/><path class="co-l" d="M58.5 0.0L98.5 -70.0"/><circle class="co-d" cx="58.5" cy="0.0" r="2.6"/><path class="co-l" d="M141.9 48.1L201.9 8.1"/><circle class="co-d" cx="141.9" cy="48.1" r="2.6"/><path class="co-l co-f" d="M47.3 109.2L17.3 169.2"/><circle class="co-d co-f" cx="47.3" cy="109.2" r="2.6"/><path class="co-l" d="M162.1 204.1L202.1 244.1"/><circle class="co-d" cx="162.1" cy="204.1" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:13.32%;--y:19.96%"><span class="hk-co__k" aria-hidden="true">A</span><b>Word pieces</b><span class="hk-co__v">768 numbers each</span></span><span class="hk-co" data-side="above" style="--x:54.49%;--y:9.32%"><span class="hk-co__k" aria-hidden="true">B</span><b>Attention</b><span class="hk-co__v">looks across words</span></span><span class="hk-co" data-side="above" style="--x:77.98%;--y:29.55%"><span class="hk-co__k" aria-hidden="true">C</span><b>Feed-forward</b><span class="hk-co__v">one word at a time</span></span><span class="hk-co" data-side="below" data-state="focus" style="--x:36.01%;--y:71.28%"><span class="hk-co__k" aria-hidden="true">1</span><b>Running sum</b><span class="hk-co__v">every layer adds to it</span></span><span class="hk-co" data-side="below" style="--x:78.04%;--y:90.68%"><span class="hk-co__k" aria-hidden="true">D</span><b>Scores</b><span class="hk-co__v">one per word</span></span></div></div><ul class="hk-sr"><li>A: Word pieces, 768 numbers each</li><li>B: Attention, looks across words</li><li>C: Feed-forward, one word at a time</li><li>1: Running sum, every layer adds to it</li><li>D: Scores, one per word</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">The running sum is what this course measures. 768 numbers per word piece is GPT-2 Small&#x27;s size. Source: the GPT-2 release (OpenAI, 2019)</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption></figure><!-- /fig:model -->
       </div>
       <div class="ms-gap" role="note" aria-label="Evidence and review notice">
         <div class="hk-zone"><span><strong>Evidence &amp; Review Notice:</strong> Every survey, plain-language brief, topic map, and Python test is linked to checked local files with SHA-256 hashes. All drafts stay at <code>review_status: "draft_awaiting_meaning_review"</code> (<code>claims_allowed: false</code>) until a human reviews them. <code>inspection_scope: complete_source_read</code></span></div>
       </div>
       <div class="wrap hero-grid ms-ledger">
-        <aside class="kpi-panel" aria-label="Key mechanisms at a glance">
-          <h2>Six Numbers That Explain How Models Think</h2>
+        <aside class="kpi-panel" aria-label="Core mechanistic insights">
+          <h2>Surprising Truths Inside Language Models</h2>
           <div class="kpi-grid">
             <div class="kpi-card">
-              <span class="kpi-num">5 Ops</span>
-              <span class="kpi-lbl">Embed, attend, add, normalize, score</span>
+              <span class="kpi-num">Right Answer, Broken Reason</span>
+              <span class="kpi-lbl">High test accuracy cannot tell a real rule from a fragile shortcut.</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-num">5 Rungs</span>
-              <span class="kpi-lbl">From test scores to causal swaps</span>
+              <span class="kpi-num">Presence Is Not Use</span>
+              <span class="kpi-lbl">Reading a concept from inner numbers proves correlation until an edit changes the answer.</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-num">92.44°</span>
-              <span class="kpi-lbl">Probe rotation under frozen penalty</span>
+              <span class="kpi-num">Hidden Backups</span>
+              <span class="kpi-lbl">Deleting an active part often looks harmless because later layers quietly compensate.</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-num">96%</span>
-              <span class="kpi-lbl">Drop masked by backup self-repair</span>
+              <span class="kpi-num">Overlapping Directions</span>
+              <span class="kpi-lbl">A single neuron rarely holds one idea; models pack thousands of concepts into shared space.</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-num">26 Heads</span>
-              <span class="kpi-lbl">Full indirect-object circuit</span>
+              <span class="kpi-num">Rotation Under Pressure</span>
+              <span class="kpi-lbl">Penalizing a frozen safety monitor rotates the hidden signal away instead of erasing it.</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-num">6 Limits</span>
-              <span class="kpi-lbl">Hard boundaries every explanation hits</span>
+              <span class="kpi-num">Quiet Generalization</span>
+              <span class="kpi-lbl">General rules often form inside the weights long before outer test accuracy moves.</span>
             </div>
           </div>
         </aside>
@@ -976,34 +964,34 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
       <div class="wrap">
         <div class="start-here-head">
           <p class="eyebrow">Beginner Primer · No Prior Math or Machine-Learning Background Needed</p>
-          <h2 class="start-here-title" id="start-here-heading">Start Here: How a Language Model Works (In 5 Plain Steps)</h2>
+          <h2 class="start-here-title" id="start-here-heading">Every Next-Word Prediction Comes From One Running List of Numbers That Layers Only Add To</h2>
           <p class="start-here-sub">
-            Before reading the 12-week course and 48 topics below, here are the five concrete steps a language model runs every time it predicts the next word.
+            Before diving into causal swaps and safety limits below, here is the literal arithmetic loop a language model runs every time it predicts the next word.
           </p>
         </div>
         <div class="start-steps-grid">
           <article class="start-step-card">
-            <span class="start-step-num">Step 1</span>
+            <span class="start-step-num">Word Lookup</span>
             <h3 class="start-step-title">Words Become Number Lists</h3>
             <p class="start-step-body">Each word in your prompt is turned into a fixed-length list of numbers. Every later layer reads from that same running list and adds small numerical updates to it.</p>
           </article>
           <article class="start-step-card">
-            <span class="start-step-num">Step 2</span>
+            <span class="start-step-num">Attention Routing</span>
             <h3 class="start-step-title">Attention Reads &amp; Copies</h3>
             <p class="start-step-body">Each attention unit splits into two separate parts: one decides which earlier words to look at, and the other decides what information to copy into the current word's number list.</p>
           </article>
           <article class="start-step-card">
-            <span class="start-step-num">Step 3</span>
-            <h3 class="start-step-title">Per-Word Math Blocks</h3>
+            <span class="start-step-num">Per-Word Blocks</span>
+            <h3 class="start-step-title">Stored Patterns Add Updates</h3>
             <p class="start-step-body">Next, a per-word calculation block inspects each word's updated number list on its own, checks stored patterns and facts, and adds another update back to the list.</p>
           </article>
           <article class="start-step-card">
-            <span class="start-step-num">Step 4</span>
+            <span class="start-step-num">Scale Balancing</span>
             <h3 class="start-step-title">Re-Scaling Keeps Balance</h3>
             <p class="start-step-body">Before each block and right before the final guess, a re-scaling step adjusts the overall size of the number list so values stay in a steady range instead of blowing up.</p>
           </article>
           <article class="start-step-card">
-            <span class="start-step-num">Step 5</span>
+            <span class="start-step-num">Vocabulary Scoring</span>
             <h3 class="start-step-title">Next-Word Output Scores</h3>
             <p class="start-step-body">At the end, the model scores every word in its vocabulary against the final number list to get raw output scores, then converts those scores into percentages that sum to 100%.</p>
           </article>
@@ -1016,9 +1004,9 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
         <div class="section-head">
           <div>
             <p class="eyebrow">Curriculum Spine</p>
-            <h2 class="section-title">Unified 10-Week Lecture &amp; Lab Roadmap</h2>
+            <h2 class="section-title">From Surface Shortcuts to Weight-Level Verification</h2>
             <p class="section-sub">
-              Grounded in <code>analysis/syllabus/unified-course-lecture-structure.md</code>. Tracks one concrete name-picking test in GPT-2 Small from observational clues to causal swap tests, then scales to packing more concepts than coordinates, sparse feature finders, sparse block translators, output steering, training-time shaping, and detector metric gaming.
+              Grounded in <code>analysis/syllabus/unified-course-lecture-structure.md</code>. Tracks one concrete name-picking test in GPT-2 Small from observational clues to causal swap tests, then scales to concept packing, sparse feature finders, sparse block translators, output steering, training-time shaping, and detector evasion.
             </p>
           </div>
         </div>
@@ -1112,8 +1100,8 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
             <td>Learning Dynamics, Delayed Generalization, Six Research Orientations &amp; Synthesis</td>
             <td class="mono-sm">Slides 37–39 (pp. 42–43) + AIGI</td>
             <td><span>Cross-Pillar Capstone</span></td>
-            <td class="mono-sm">Full 8-Lab Suite + Paper Replication</td>
-            <td><span class="limit-badge limit-all">All 6 Limits</span></td>
+            <td class="mono-sm">Full Lab Suite + Paper Replication</td>
+            <td><span class="limit-badge limit-all">All Limits</span></td>
           </tr>
             </tbody>
           </table>
@@ -1126,9 +1114,9 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
         <div class="section-head">
           <div>
             <p class="eyebrow">First-Principles Core</p>
-            <h2 class="section-title">8 Thematic Pillars &amp; Verified CPU-Only Lab Metrics</h2>
+            <h2 class="section-title">Core Mechanisms That Explain How Language Models Succeed, Hide, and Break</h2>
             <p class="section-sub">
-              Every pillar bottoms out in one of the 6 fundamental limits and pairs a validated 3-layer plain-language brief with a deterministic CPU-only simulation in <code>labs/</code> (metrics loaded verbatim from <code>data/exports/lab-verification-results.json</code>).
+              Every mechanism bottoms out in a fundamental mathematical limit and pairs a validated plain-language brief with a deterministic local Python check in <code>labs/</code>.
             </p>
           </div>
           <a class="btn btn-outline" href="learn.html">Launch Full Plain-Language Workbench &rarr;</a>
@@ -1136,162 +1124,162 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
         <div class="pillars-grid">
       <article class="pillar-card" id="pillar-evidence-hierarchy-and-shortcuts">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 01</span>
+          <span class="pillar-num">Shortcuts &amp; Evidence</span>
           <span class="limit-badge limit-information">information</span>
         </div>
-        <h3 class="pillar-title">Evidence Hierarchy &amp; Shortcut Learning</h3>
+        <h3 class="pillar-title">A Language Model Can Give the Right Answer for a Completely Broken Reason</h3>
         <p class="pillar-why">Why can two models reach identical test accuracy while using completely different internal rules, and what separates surface correlation from a real causal mechanism?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab01_evidence_hierarchy_and_shortcuts.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Same-Source Acc (Shortcut)</span><strong class="metric-val">0.9475</strong></div><div class="metric-pill"><span class="metric-label">New Hospital Acc</span><strong class="metric-val">0.1575</strong></div><div class="metric-pill"><span class="metric-label">Lung Edit Flip</span><strong class="metric-val">0.00</strong></div><div class="metric-pill"><span class="metric-label">Tag Edit Flip</span><strong class="metric-val">1.00</strong></div></div>
-          <p class="lab-takeaway">Same-source accuracy (0.96 vs 1.00) and a 100%-accurate passive detector on the shortcut model both fail to expose shortcut reliance; only causal editing (0.00 flip on lung edit vs 1.00 on tag edit) and unsaturated raw output score differences separate genuine computation from surface cues.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">What Misleads</span><strong class="metric-val">High home accuracy and passive readouts pass shortcut models</strong></div><div class="metric-pill"><span class="metric-label">What Proves Cause</span><strong class="metric-val">Editing each cue directly exposes which signal drives the answer</strong></div></div>
+          <p class="lab-takeaway">Home-site accuracy and a passive lung detector both fail to expose a hospital-tag shortcut; only direct causal edits and linear raw score gaps separate genuine rules from surface cues.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="evidence-hierarchy-and-shortcuts">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="evidence-hierarchy-and-shortcuts">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-residual-stream-and-qk-ov-circuits">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 02</span>
+          <span class="pillar-num">Additive Stream &amp; Attention</span>
           <span class="limit-badge limit-information">information</span>
         </div>
-        <h3 class="pillar-title">Running Number List &amp; Attention Read/Copy Circuits</h3>
+        <h3 class="pillar-title">Counting What Writes Directly to the Answer Misses the Upstream Parts That Set It Up</h3>
         <p class="pillar-why">How does a language model move information across word positions through a shared additive number list, and why can attention heads be split into separate 'where to look' and 'what to copy' circuits?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab02_residual_stream_and_qk_ov_circuits.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Where-to-Look Weight (Mary)</span><strong class="metric-val">88.1%</strong></div><div class="metric-pill"><span class="metric-label">Early Score Readout L9 Peak</span><strong class="metric-val">2.69</strong></div><div class="metric-pill"><span class="metric-label">Direct Score Credit Head 9.9</span><strong class="metric-val">+0.8435</strong></div><div class="metric-pill"><span class="metric-label">Direct Credit Sum Error</span><strong class="metric-val">0.0</strong></div></div>
-          <p class="lab-takeaway">A 2-point where-to-look score gap sends 88.1% attention weight to Mary; freezing the final re-scaling step recovers exact additive direct score credit (error 0.0), while an uncalibrated early score readout inflates the Layer 9 peak due to smaller intermediate list length and direct credit gives zero credit to indirect repeated-name suppression.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Why Sums Work</span><strong class="metric-val">Freezing final re-scaling makes direct score sums exact</strong></div><div class="metric-pill"><span class="metric-label">What Sums Miss</span><strong class="metric-val">Upstream helpers score zero directly even when they steer later heads</strong></div></div>
+          <p class="lab-takeaway">Freezing the final re-scaling step recovers exact additive direct score credit, while uncalibrated early readouts inflate middle layers and direct accounting gives zero credit to indirect upstream routing.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="residual-stream-and-qk-ov-circuits">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="residual-stream-and-qk-ov-circuits">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-activation-patching-and-causal-abstraction">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 03</span>
+          <span class="pillar-num">Causal Swaps</span>
           <span class="limit-badge limit-feedback_or_delay">feedback_or_delay</span>
         </div>
-        <h3 class="pillar-title">Activation Swapping &amp; Causal Matching</h3>
+        <h3 class="pillar-title">Reading Internal Numbers Only Proves Correlation Until You Edit Them and Watch the Answer Change</h3>
         <p class="pillar-why">How do paired-input swap tests isolate which internal numbers actually carry task variables instead of merely correlating with them?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab03_activation_patching_and_causal_abstraction.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Head 9.9 Swap Recovery</span><strong class="metric-val">0.2226</strong></div><div class="metric-pill"><span class="metric-label">Fast-Guess Curve Error</span><strong class="metric-val">0.8534</strong></div><div class="metric-pill"><span class="metric-label">Aligned Direction Match</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Misaligned Match</span><strong class="metric-val">0.3333</strong></div></div>
-          <p class="lab-takeaway">Exact activation swapping reproduces Head 9.9's 0.2226 recovery and isolates repeated-name to final-word transfer, while a fast straight-line guess severely underestimates effects across a sharp score-to-percentage curve (error 0.8534), and causal matching cleanly separates aligned (1.0) from misaligned coordinate directions.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Why Pairing Matters</span><strong class="metric-val">Swapping real paired runs keeps numbers inside normal ranges</strong></div><div class="metric-pill"><span class="metric-label">Where Shortcuts Break</span><strong class="metric-val">Fast linear slope guesses fail across sharp probability curves</strong></div></div>
+          <p class="lab-takeaway">Exact activation swapping tracks signals moving across word positions and layers, while fast straight-line approximations break across sharp score-to-percentage curves and rotated swaps verify aligned subspaces.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="activation-patching-and-causal-abstraction">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="activation-patching-and-causal-abstraction">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-ioi-circuit-self-repair-and-faithfulness">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 04</span>
+          <span class="pillar-num">Backups &amp; Circuit Tests</span>
           <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
         </div>
-        <h3 class="pillar-title">Name-Picking Circuit, Self-Repair &amp; Faithfulness Criteria</h3>
+        <h3 class="pillar-title">Deleting an Important Part Often Looks Harmless Because Backup Circuits Quietly Compensate</h3>
         <p class="pillar-why">Why does knocking out a strongly contributing head like GPT-2 Small's 9.6 barely move the output, and what strict checks prove a discovered circuit is faithful, complete, and minimal?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab04_ioi_circuit_self_repair_and_faithfulness.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">9.6 Direct Swing</span><strong class="metric-val">+2.40</strong></div><div class="metric-pill"><span class="metric-label">9.6 Total Swap Recovery</span><strong class="metric-val">-0.0299</strong></div><div class="metric-pill"><span class="metric-label">9.6 Path Swap Recovery</span><strong class="metric-val">+0.305</strong></div><div class="metric-pill"><span class="metric-label">Shift Margin Drop</span><strong class="metric-val">65.6%</strong></div></div>
-          <p class="lab-takeaway">Downstream backup self-repair cancels Head 9.6's +2.40 direct raw output score swing down to -0.03 until path swapping freezes the offset (+0.305); omitting backup head B still passes Faithfulness (1.0) while failing Completeness (gap 3.40 raw score points), and removing the repetition cue cuts margin by 65.6%.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Why Deletion Fails</span><strong class="metric-val">Later backup heads increase output to cancel a single removal</strong></div><div class="metric-pill"><span class="metric-label">How to Expose It</span><strong class="metric-val">Freeze downstream paths and test circuit completeness</strong></div></div>
+          <p class="lab-takeaway">Downstream backup self-repair hides an active head until path swapping freezes later layers; omitting a backup head still passes Faithfulness alone while failing Completeness.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="ioi-circuit-self-repair-and-faithfulness">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="ioi-circuit-self-repair-and-faithfulness">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-linear-representation-superposition-and-saes">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 05</span>
+          <span class="pillar-num">Overlapping Directions</span>
           <span class="limit-badge limit-boundary_constraint">boundary_constraint</span>
         </div>
-        <h3 class="pillar-title">Linear Directions, Concept Packing &amp; Sparse Feature Finders</h3>
+        <h3 class="pillar-title">A Single Neuron Rarely Holds One Idea — Models Pack Thousands of Concepts Into Overlapping Directions</h3>
         <p class="pillar-why">Why do single per-word calculation-block units respond to multiple unrelated concepts, how does rarity let models pack more concepts than coordinates, and what stops sparse feature finders from recovering every true feature?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab05_linear_representation_superposition_and_saes.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">120° Cross-Talk</span><strong class="metric-val">-0.5</strong></div><div class="metric-pill"><span class="metric-label">Zero-Floor False Positive</span><strong class="metric-val">0.0</strong></div><div class="metric-pill"><span class="metric-label">2-Active Collision Err</span><strong class="metric-val">0.3333</strong></div><div class="metric-pill"><span class="metric-label">2-Active Leftover Signal</span><strong class="metric-val">0.0216</strong></div></div>
-          <p class="lab-takeaway">Three 120-degree directions in 2D achieve zero false-positive readout error under a zero-floor filter when only 1 concept is active (cross-talk -0.5 to 0.0), but suffer immediate collision distortion when 2 are active at once; sparsity-penalty coding unpacks single active signals cleanly while leaving measurable unmodeled leftover signal.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Why Packing Works</span><strong class="metric-val">Zero-negative cutoffs clip wide-angle bleed when signals are rare</strong></div><div class="metric-pill"><span class="metric-label">Where It Breaks</span><strong class="metric-val">Co-occurring signals collide and leave unmodeled leftover error</strong></div></div>
+          <p class="lab-takeaway">Packing sparse directions at wide angles works cleanly when one concept fires alone, but produces immediate collision distortion when two fire together and leaves measurable reconstruction error in sparse dictionaries.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="linear-representation-superposition-and-saes">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="linear-representation-superposition-and-saes">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-transcoders-crosscoders-and-attribution-graphs">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 06</span>
+          <span class="pillar-num">Multi-Step Graphs</span>
           <span class="limit-badge limit-waiting_or_movement">waiting_or_movement</span>
         </div>
-        <h3 class="pillar-title">Sparse Block Translators, Cross-Model Translators &amp; Feature Graphs</h3>
+        <h3 class="pillar-title">A Clean Feature Diagram Can Still Hide Half the Computation Inside Unmodeled Leftover Error</h3>
         <p class="pillar-why">Why do single-layer sparse feature finders fail to trace multi-step computation across nonlinear per-word calculation blocks, and how do sparse block translators and feature graphs expose end-to-end circuits?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab06_transcoders_crosscoders_and_attribution_graphs.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Dallas→Texas Edge</span><strong class="metric-val">1.10</strong></div><div class="metric-pill"><span class="metric-label">Low-Leftover Match</span><strong class="metric-val">0.9479</strong></div><div class="metric-pill"><span class="metric-label">High-Leftover Match</span><strong class="metric-val">0.5322</strong></div><div class="metric-pill"><span class="metric-label">High-Leftover Causal Drop</span><strong class="metric-val">0.4888</strong></div></div>
-          <p class="lab-takeaway">Replacing per-word calculation blocks with sparse block translators exposes direct linear feature-to-feature links (Dallas &rarr; Texas &rarr; Austin) that match causal removal tests when unmodeled leftover signal is small (match 0.9479), but lose causal coverage as unmodeled bypass grows (match drops to 0.5322).</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">What Graphs Show</span><strong class="metric-val">Sparse block maps trace multi-step links across layers</strong></div><div class="metric-pill"><span class="metric-label">Hidden Blind Spot</span><strong class="metric-val">Growing residual bypasses quietly drain causal coverage</strong></div></div>
+          <p class="lab-takeaway">Replacing per-word blocks with sparse maps exposes direct feature-to-feature chains that match causal removal when leftover error is small, but lose causal coverage as unmodeled residual bypasses grow.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="transcoders-crosscoders-and-attribution-graphs">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="transcoders-crosscoders-and-attribution-graphs">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-steering-concept-erasure-and-mechanistic-shaping">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 07</span>
+          <span class="pillar-num">Steering &amp; Erasure</span>
           <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
         </div>
-        <h3 class="pillar-title">Steering, Concept Erasure &amp; Training-Time Shaping</h3>
+        <h3 class="pillar-title">Erasing a Concept From Every Linear Readout Still Leaves It Readable Through Curved Patterns</h3>
         <p class="pillar-why">How can we move from reading internal number patterns to controlling or training them directly, and why do run-time steering and training-time shaping trade off target control against off-target side effects?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">10x Clamp Drift</span><strong class="metric-val">2.85</strong></div><div class="metric-pill"><span class="metric-label">Post-Erasure Linear Acc</span><strong class="metric-val">0.50</strong></div><div class="metric-pill"><span class="metric-label">Post-Erasure Curved Acc</span><strong class="metric-val">1.00</strong></div><div class="metric-pill"><span class="metric-label">Reliance Shaping</span><strong class="metric-val">0.0 (exp 3.0)</strong></div></div>
-          <p class="lab-takeaway">Strong 10x clamping causes 9.5x more collateral drift than mild steering; linear concept erasure drops a straight-line detector to chance (0.50) while a curved readout still achieves 1.00; reliance shaping removes output dependence (4.0 &rarr; 0.0) while preserving concept expression (3.0).</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Linear Erasure Limit</span><strong class="metric-val">Zero linear correlation still leaves nonlinear readouts intact</strong></div><div class="metric-pill"><span class="metric-label">Targeted Shaping</span><strong class="metric-val">Reliance penalties cut output use while preserving expression</strong></div></div>
+          <p class="lab-takeaway">Heavy clamping triggers severe collateral drift, linear erasure drops straight-line detectors to chance while curved readouts still recover the concept, and reliance shaping removes output dependence directly.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="steering-concept-erasure-and-mechanistic-shaping">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="steering-concept-erasure-and-mechanistic-shaping">View Related Topics &darr;</button>
         </div>
       </article>
       <article class="pillar-card" id="pillar-probe-monitors-reliance-and-safety-limits">
         <div class="pillar-head">
-          <span class="pillar-num">Pillar 08</span>
+          <span class="pillar-num">Safety &amp; Monitor Evasion</span>
           <span class="limit-badge limit-incentive_or_proxy_gap">incentive_or_proxy_gap</span>
         </div>
-        <h3 class="pillar-title">Detector Monitors, Reliance vs. Expression &amp; Safety Limits</h3>
+        <h3 class="pillar-title">Training Against a Frozen Safety Monitor Rotates the Hidden Signal Out of View Instead of Removing It</h3>
         <p class="pillar-why">Why does a quiet internal detector or clean written reasoning fail to guarantee a concept or misbehavior is gone when a model is trained under pressure to fool the monitor?</p>
         <div class="lab-box">
           <div class="lab-box-head">
-            <span class="lab-tag">Verified CPU-Only Lab</span>
+            <span class="lab-tag">Local CPU Verification</span>
             <code>labs/lab08_probe_monitors_reliance_and_safety_limits.py</code>
           </div>
-          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Ex E Reliance (A vs B)</span><strong class="metric-val">4.0 vs 0.0</strong></div><div class="metric-pill"><span class="metric-label">Frozen Detector Step 150</span><strong class="metric-val">0.475</strong></div><div class="metric-pill"><span class="metric-label">Refitted Detector Step 150</span><strong class="metric-val">0.985</strong></div><div class="metric-pill"><span class="metric-label">Concept Rotation</span><strong class="metric-val">92.44°</strong></div></div>
-          <p class="lab-takeaway">Worked Example E confirms expression (3.0) cannot distinguish reliance (4.0 vs 0.0). Under 150 steps of training pressure against a frozen detector, concept rotation (92.4 deg) collapses frozen balanced accuracy from 0.985 to 0.475 (near chance), while a freshly refitted detector immediately recovers 0.985.</p>
+          <div class="metric-grid"><div class="metric-pill"><span class="metric-label">Why Monitors Fail</span><strong class="metric-val">Gradient descent rotates the concept away from a fixed detector</strong></div><div class="metric-pill"><span class="metric-label">How to Catch It</span><strong class="metric-val">Keep audit monitors outside training and refit afterward</strong></div></div>
+          <p class="lab-takeaway">Identical concept presence can hide opposite output reliance; under training pressure against a frozen detector, signal rotation silences the frozen monitor while a freshly refitted detector catches it immediately.</p>
         </div>
         <div class="pillar-actions">
           <a class="btn btn-primary-sm" href="learn.html">Practice in Workbench &rarr;</a>
-          <button type="button" class="btn btn-ghost-sm" data-jump-topic="probe-monitors-reliance-and-safety-limits">View 4 Research Subtopics &darr;</button>
+          <button type="button" class="btn btn-ghost-sm" data-jump-topic="probe-monitors-reliance-and-safety-limits">View Related Topics &darr;</button>
         </div>
       </article>
         </div>
@@ -1303,22 +1291,22 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
         <div class="section-head">
           <div>
             <p class="eyebrow">Interactive Research Map</p>
-            <h2 class="section-title">32-Subtopic Research Taxonomy Map</h2>
+            <h2 class="section-title">Research Map: Open Problems, Methods, and Where They Break</h2>
             <p class="section-sub">
-              Filter by thematic pillar, fundamental limit, or instant keyword search (press <code>/</code>) across all 32 subtopics: <em>Research Problem &rarr; Solution Approaches &rarr; Open Gap</em>.
+              Filter by thematic area, fundamental limit, or instant keyword search (press <code>/</code>) across the map: <em>Research Problem &rarr; Solution Approaches &rarr; Open Gap</em>.
             </p>
           </div>
         </div>
 
         <div class="sota-controls">
           <div class="search-row">
-            <input type="search" id="sota-search" class="search-input" placeholder="Search 32 subtopics (e.g., self-repair, concept erasure, metric gaming, head 9.6, steering)..." aria-label="Search 32 research subtopics" />
+            <input type="search" id="sota-search" class="search-input" placeholder="Search research topics (e.g., self-repair, concept erasure, metric gaming, head 9.6, steering)..." aria-label="Search research topics" />
             <button type="button" id="sota-reset" class="btn btn-ghost-sm">Reset Filters</button>
-            <span class="sota-count" id="sota-count">Showing 32 of 32 subtopics</span>
+            <span class="sota-count" id="sota-count">Showing all topics</span>
           </div>
-          <div class="filter-group" id="topic-filters" role="group" aria-label="Filter by thematic pillar">
-            <span class="filter-lbl">Pillar:</span>
-            <button type="button" class="filter-pill is-active" data-topic="all">All 8 Pillars (32)</button><button type="button" class="filter-pill" data-topic="evidence-hierarchy-and-shortcuts">01 · Evidence Hierarchy</button><button type="button" class="filter-pill" data-topic="residual-stream-and-qk-ov-circuits">02 · Running Number List</button><button type="button" class="filter-pill" data-topic="activation-patching-and-causal-abstraction">03 · Activation Swapping</button><button type="button" class="filter-pill" data-topic="ioi-circuit-self-repair-and-faithfulness">04 · Name-Picking &amp; Self-Repair</button><button type="button" class="filter-pill" data-topic="linear-representation-superposition-and-saes">05 · Concept Packing &amp; Feature Finders</button><button type="button" class="filter-pill" data-topic="transcoders-crosscoders-and-attribution-graphs">06 · Sparse Block Translators</button><button type="button" class="filter-pill" data-topic="steering-concept-erasure-and-mechanistic-shaping">07 · Steering &amp; Concept Erasure</button><button type="button" class="filter-pill" data-topic="probe-monitors-reliance-and-safety-limits">08 · Detector Monitors &amp; Safety Limits</button>
+          <div class="filter-group" id="topic-filters" role="group" aria-label="Filter by thematic area">
+            <span class="filter-lbl">Area:</span>
+            <button type="button" class="filter-pill is-active" data-topic="all">All Areas</button><button type="button" class="filter-pill" data-topic="evidence-hierarchy-and-shortcuts">Evidence Hierarchy</button><button type="button" class="filter-pill" data-topic="residual-stream-and-qk-ov-circuits">Running Number List</button><button type="button" class="filter-pill" data-topic="activation-patching-and-causal-abstraction">Activation Swapping</button><button type="button" class="filter-pill" data-topic="ioi-circuit-self-repair-and-faithfulness">Name-Picking &amp; Self-Repair</button><button type="button" class="filter-pill" data-topic="linear-representation-superposition-and-saes">Concept Packing &amp; Feature Finders</button><button type="button" class="filter-pill" data-topic="transcoders-crosscoders-and-attribution-graphs">Sparse Block Translators</button><button type="button" class="filter-pill" data-topic="steering-concept-erasure-and-mechanistic-shaping">Steering &amp; Concept Erasure</button><button type="button" class="filter-pill" data-topic="probe-monitors-reliance-and-safety-limits">Detector Monitors &amp; Safety Limits</button>
           </div>
           <div class="filter-group" id="limit-filters" role="group" aria-label="Filter by fundamental limit">
             <span class="filter-lbl">Limit:</span>
@@ -1339,8 +1327,8 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Primary Sources</p>
-            <h2 class="section-title">Where Every Explanation Comes From</h2>
+            <p class="eyebrow">Evidence Pinning</p>
+            <h2 class="section-title">Primary Sources Pinned by Hash &amp; Study Kit</h2>
             <p class="section-sub">
               Every claim in this studio traces back to pinned local files in <code>raw-material/</code>, <code>data/papers-ledger.json</code>, and <code>data/exports/</code>.
             </p>
@@ -1350,15 +1338,15 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
           <div class="prov-card">
             <h3>Primary &amp; Course Sources</h3>
             <ul>
-              <li><strong>43-Page / 39-Slide Lecture Notes</strong> (<code>sha256: 6b914839...</code> PDF, <code>4e947840...</code> TXT)</li>
-              <li><strong>Stanford CS 221M (Spring 2026)</strong> — 7 slide decks (<code>02</code>–<code>06</code>, <code>08</code>–<code>09</code>), syllabus &amp; final project</li>
-              <li><strong>Companion Curricula</strong> — ARENA Chapter 1, Learn Mechanistic Interpretability (87 articles), CS 221M summary</li>
+              <li><strong>Primary Lecture Notes</strong> (<code>sha256: 6b914839...</code> PDF, <code>4e947840...</code> TXT)</li>
+              <li><strong>Stanford CS 221M (Spring 2026)</strong> — lecture slides (<code>02</code>–<code>06</code>, <code>08</code>–<code>09</code>), syllabus &amp; final project</li>
+              <li><strong>Companion Curricula</strong> — ARENA Chapter 1, Learn Mechanistic Interpretability, CS 221M summary</li>
             </ul>
           </div>
           <div class="prov-card">
             <h3>Frontier Anchors (2024–2026)</h3>
             <ul>
-              <li><strong>Oxford AIGI</strong> (<code>arXiv:2611.08438</code>) — 6 research orientations &amp; safety risk taxonomy</li>
+              <li><strong>Oxford AIGI</strong> (<code>arXiv:2611.08438</code>) — research orientations &amp; safety risk taxonomy</li>
               <li><strong>Anthropic Circuit Tracing &amp; Biology</strong> (2025) — Cross-layer sparse block translators &amp; feature graphs</li>
               <li><strong>Anthropic Cross-Model Sparse Translators</strong> (2024) &amp; <strong>Sharkey et al.</strong> (<code>arXiv:2501.16496</code>)</li>
             </ul>
@@ -1366,9 +1354,9 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
           <div class="prov-card">
             <h3>Study &amp; Audio Kit</h3>
             <ul>
-              <li><strong>Active Learning Workbench:</strong> <a href="learn.html"><code>site/learn.html</code></a> (plain-language explanations + transfer puzzles)</li>
-              <li><strong>NotebookLM Podcast Kit:</strong> Plain-language writeups, source notes, and audio study prompts in <code>data/exports/notebooklm/</code></li>
-              <li><strong>3-Lens Survey:</strong> <code>analysis/survey/themes-and-3-lens-survey.md</code></li>
+              <li><strong>Active Learning Workbench:</strong> <a href="learn.html"><code>site/learn.html</code></a> (plain-language study briefs &amp; transfer puzzles)</li>
+              <li><strong>Audio &amp; NotebookLM Kit:</strong> clean writeups, source documents, and audio prompts in <code>data/exports/notebooklm/</code></li>
+              <li><strong>Three-Lens Survey:</strong> <code>analysis/survey/themes-and-3-lens-survey.md</code></li>
             </ul>
           </div>
         </div>
@@ -1378,12 +1366,12 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
   <section id="illustrations-25d" style="max-width: 1180px; margin: 36px auto; padding: 0 20px;">
     <div style="border-top: 2px solid var(--ink); padding-top: 18px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
       <div>
-        <div style="font-family: monospace; font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);">Coffee · Cream · Espresso · 2.5D Architectural Plates</div>
-        <h2 style="margin: 4px 0 0; font-size: var(--t-h2); color: var(--ink);">Visual Big Picture &amp; Conference Deliverables</h2>
+        <div style="font-family: monospace; font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);">Architectural Plates &amp; Companion Editions</div>
+        <h2 style="margin: 4px 0 0; font-size: var(--t-h2); color: var(--ink);">How Language Models Compute, Hide Signals, and Break — In Three Plates</h2>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a class="btn btn-primary" href="whitepaper.html" style=" text-decoration: none; font-weight: 600; font-size: var(--t-label);">Read Conference Whitepaper →</a>
-        <a class="btn btn-primary" href="deck.html" style=" text-decoration: none; font-weight: 600; font-size: var(--t-label);">Open 18-Slide Keynote Deck →</a>
+        <a class="btn btn-primary" href="deck.html" style=" text-decoration: none; font-weight: 600; font-size: var(--t-label);">Open Keynote Deck →</a>
       </div>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px;">
@@ -1392,12 +1380,12 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
         <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 1 · Inside a Language Model:</strong> Each layer adds a small update vector to the same running number list, while activation swaps test which layer actually changes the output. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
       <figure style="margin: 0; background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0;">
-        <img src="assets/mech_interp_probe_rotation_25d.png" alt="Diagram of a 92.44-degree concept direction rotation against a frozen linear detector" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 2 · Concept Rotation (92.44°):</strong> Training against a frozen straight-line detector rotates the internal direction by 92.44°, dropping frozen accuracy from 98.5% to 47.5% while a newly trained detector still reads 98.5%. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+        <img src="assets/mech_interp_probe_rotation_25d.png" alt="Diagram of concept direction rotation against a frozen linear detector" style="width: 100%; height: auto; display: block;" />
+        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 2 · Signal Rotation Under Pressure:</strong> Training against a frozen straight-line detector rotates the internal concept out of view, silencing the fixed check while a freshly refitted detector still finds it. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
       <figure style="margin: 0; background: var(--card); border: 1px solid var(--line); padding: 12px; min-width: 0;">
-        <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of four 2025-2026 research areas: modular addition waves, cross-layer paths, 2D circular month geometry, and rank-1 weight decomposition" style="width: 100%; height: auto; display: block;" />
-        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 3 · Four 2025–2026 Frontiers:</strong> Periodic waves in delayed generalization, cross-layer feature paths, 2D circular month coordinates, and exact rank-1 weight decomposition. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+        <img src="assets/mech_interp_sota_frontier_25d.png" alt="Diagram of four active research areas: modular addition waves, cross-layer paths, 2D circular month geometry, and rank-1 weight decomposition" style="width: 100%; height: auto; display: block;" />
+        <figcaption style="margin-top: 8px; font-size: var(--t-label); color: var(--mute);"><strong>Figure 3 · Active Research Directions:</strong> Periodic waves in delayed generalization, cross-layer feature paths, 2D circular month coordinates, and exact rank-1 weight decomposition. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
       </figure>
     </div>
   </section>
@@ -1407,7 +1395,7 @@ footer code { background: transparent; color: var(--on-dark); border-color: var(
   <footer>
     <div class="wrap footer-inner">
       <div>
-        <strong>Mechanistic Interpretability Field Guide</strong> · Plain-Language Course &amp; Research Synthesis
+        <strong>Signal Desk Studio</strong> · <code>mehtama1234/mechanistic-interpretability-unified-concepts-research</code>
       </div>
       <div>
         <code>review_status: "draft_awaiting_meaning_review"</code> · <code>claims_allowed: false</code> · <a href="learn.html">Open Active Learning Workbench</a>

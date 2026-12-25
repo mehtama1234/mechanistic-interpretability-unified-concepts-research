@@ -1,21 +1,21 @@
 ---
-title: "Reading the Inner Numbers of a Neural Network Without Fooling Ourselves"
+title: "Opening a Neural Network Without Fooling Ourselves"
 review_status: "draft_awaiting_meaning_review"
 claims_allowed: false
 ---
 
-# Reading the Inner Numbers of a Neural Network Without Fooling Ourselves
+# Opening a Neural Network Without Fooling Ourselves
 
-*Source basis: SHA-256 pinned lecture notes (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`), companion curricula (`ARENA Ch. 1`, `Stanford CS 221M`, `LearnMI`), recent technical reports (`raw-material/frontier-sources/`), and twelve deterministic local Python scripts (`labs/lab01`–`lab12`, recorded in `data/exports/lab-verification-results.json`). Throughout this paper, figures marked **[Lab Check]** come from local deterministic toy scripts and figures marked **[Published Paper]** come from inspected papers and lecture slides; the two are never mixed.*
+*Source basis: SHA-256 pinned lecture notes (`raw-material/uploaded/Mechanistic_Interpretability_Lecture_Notes.txt`), companion curricula (`ARENA Ch. 1`, `Stanford CS 221M`, `LearnMI`), recent technical reports (`raw-material/frontier-sources/`), and deterministic local Python scripts (`labs/`, recorded in `data/exports/lab-verification-results.json`). Throughout this paper, figures marked **[Lab Check]** come from local deterministic toy scripts and figures marked **[Published Paper]** come from inspected papers and lecture slides; the two are never mixed.*
 
 ---
 
-## Every Language Model Predicts the Next Word by Repeating Five Arithmetic Operations
+## Every Next-Word Prediction Comes From One Running List of Numbers That Layers Only Add To
 
 ![Architectural diagram of the additive state vector across layers, activation replacement tests, and sparse feature separation](../site/assets/mech_interp_big_picture_25d.png)
 *Figure 1 — End-to-end view from outer outputs to inner layers: each layer adds an update vector to the same running state vector, while activation swaps test which layer changes the answer.*
 
-No prior machine-learning or advanced mathematics background is required to read this whitepaper. Every modern language model predicts the next word by repeating five arithmetic operations:
+No prior machine-learning or advanced mathematics background is required to read this whitepaper. Every modern language model predicts the next word by repeating a small loop of literal arithmetic:
 
 - **Each input word becomes a fixed list of numbers.** The model looks up every word in a stored table. In a 12-layer model (`GPT-2 Small`), each word starts as a list of `768` decimal numbers.
 - **Attention heads copy numbers from earlier words.** At each layer, attention heads run two matrix multiplications. The first multiplication scores **which earlier word to read**. The second multiplication computes **what numbers to copy** from that word and adds them to the current word's list.
@@ -27,16 +27,16 @@ Every method in this whitepaper reads, swaps, or edits those exact number lists 
 
 ---
 
-## Opening a Neural Network Requires Controlled Causal Tests Grounded in Six Mathematical Limits
+## Checking a Model on Easy Questions Hides Circuits That Only Fire Under Pressure
 
 Modern neural networks frequently output right answers for wrong reasons. Standard testing checks only the final output text and cannot tell whether a network learned a general rule or memorized a fragile cue from training data.
 
 **Mechanistic interpretability** reads and tests the inner numbers and stored weights of a neural network to verify the exact arithmetic steps that produce each output. Inspecting inner numbers introduces a second risk: **false confidence from passive correlation**. A high-scoring linear readout or clean feature label can resemble causal proof while measuring a side effect that downstream layers ignore.
 
-This whitepaper synthesizes twelve core mechanisms and forty-eight inspected research topics around two organizing principles:
+This whitepaper organizes mechanistic interpretability around two organizing principles:
 
-- **Five levels of causal evidence:** Progressing from outer test accuracy, input-word slope highlights, passive inner readouts, and sparse feature lists up to controlled inner swaps and falsification tests.
-- **Six governing physical and mathematical limits:** Every recurring failure in interpretability traces back to one of six constraints:
+- **An evidence ladder from observation to causal disproof:** Progressing from outer test accuracy, input-word slope highlights, passive inner readouts, and sparse feature lists up to controlled inner swaps and falsification tests.
+- **Fundamental physical and mathematical limits:** Every recurring failure in interpretability traces back to one of six constraints:
   - `information` — outer outputs cannot separate two different inner rules that agree on training inputs.
   - `waiting_or_movement` — signals must travel across word positions and layers without losing track of routing steps.
   - `feedback_or_delay` — sharp nonlinear transitions, backup parts that cancel edits, and training delays obscure inner changes.
@@ -48,9 +48,9 @@ The central conclusion is direct: **an explanation of a model's inner math is on
 
 ---
 
-## High Test Accuracy and Passive Inner Readouts Cannot Distinguish a Genuine Rule From a Fragile Shortcut
+## A Language Model Can Give the Right Answer for a Completely Broken Reason
 
-### Identical Outer Scores Hide Different Inner Multiplication Rules
+### Identical Test Scores Can Hide Completely Different Internal Rules
 
 A classifier multiplies input pixels or word numbers by stored weights to produce one raw score per answer choice, then converts those raw scores into probabilities between `0` and `1`.
 
@@ -58,7 +58,7 @@ Two different weight sets can produce nearly identical training scores. In our c
 
 A passive linear readout trained on Model B's inner layer numbers still detects the true lung signal at **`100.0%`** accuracy (`shortcut_probe_lung_decodability = 1.0`). The lung numbers sit inside Model B, yet Model B ignores them. Only a direct causal edit separates presence from use: editing the lung numbers flips Model B's answer **`0.0%`** of the time, whereas editing the hospital tag flips it **`100.0%`** of the time (**[Lab Check, `lab01`]**).
 
-To prevent passive correlations from passing as causal proof, researchers organize methods into five evidence levels (**[Published Paper / Slide 4]**; Oxford AIGI, `arXiv:2611.08438`, Nov 2026):
+To prevent passive correlations from passing as causal proof, researchers organize methods along an evidence ladder (**[Published Paper / Slide 4]**; Oxford AIGI, `arXiv:2611.08438`, Nov 2026):
 
 | Level | Method Type | What It Measures | What It Cannot Prove |
 | :---: | :--- | :--- | :--- |
@@ -68,7 +68,7 @@ To prevent passive correlations from passing as causal proof, researchers organi
 | **4** | **Sparse Feature Lists** | Unpacked directions active on an input | That those features drive the output without hidden bypasses |
 | **5** | **Causal Swaps & Disproof** | Controlled swaps and path edits inside the run | Valid only inside the tested input family |
 
-### Raw Score Gaps Preserve Linear Addition Where Probabilities Flatten
+### Raw Score Gaps Stay Honest Where Probabilities Flatten Out
 
 Raw output scores before probability conversion add linearly, whereas probabilities flatten near `0` and `1`. Adding `+2.0` to a raw score near `0` shifts probability by **`+0.3808`**. Adding the same `+2.0` when the raw score is already `5.0` shifts probability by only **`+0.0058`** (**[Lab Check, `lab01`]**).
 
@@ -82,9 +82,9 @@ To preserve linear accounting, researchers measure the **raw score gap**: the ra
 
 ---
 
-## Each Layer Adds Its Update to One Running Number List, Making Direct Score Accounting Exact Only for Direct Paths
+## Counting What Writes Directly to the Answer Misses the Upstream Parts That Set It Up
 
-### Additive Updates and Two-Step Attention Routing
+### Layers Add to One Shared Number List While Attention Moves Signals Across Words
 
 A language model keeps one running list of numbers per word position from Layer 1 to the last layer. Each layer reads that list, computes an update, and **adds** it without erasing earlier values:
 
@@ -100,7 +100,7 @@ Attention heads are the only parts that move numbers from earlier words to later
 - **Which earlier word to read:** Multiplies the current word's search numbers against each earlier word's label numbers, then converts those match scores into weights summing to `1`. In Worked Example B (**[Lab Check, `lab02`]**), a 2-point advantage for *"Mary"* over *"John"* sends **`0.8808` (`88.1%`)** weight to *"Mary"* and **`0.1192` (`11.9%`)** to *"John"*.
 - **What numbers to copy:** Multiplies the attended word's number list by a copy matrix and adds the result into the current word's running list.
 
-### Uncalibrated Early Readouts Inflate Scores Until Re-Scaling Is Frozen
+### Early Readouts Look Artificially Inflated Until Re-Scaling Is Held Fixed
 
 At the end of the network, the **final word-score table** multiplies the running list into one raw score per vocabulary word. Applying that table to an earlier layer gives an **early word-table readout**, while measuring each head's added vector along *"Mary minus John"* gives **direct score accounting**.
 
@@ -116,9 +116,9 @@ Under frozen re-scaling (**[Lab Check, `lab02`]**), Head `9.9` adds **`+0.8435`*
 
 ---
 
-## Paired Inner Swaps Isolate Causal Pathways, While Backup Compensation Hides Active Parts Until Downstream Paths Are Frozen
+## Reading Internal Numbers Only Proves Correlation Until You Edit Them and Watch the Answer Change
 
-### Paired Inner Swaps Stay Inside Normal Ranges Where Linear Slope Approximations Fail
+### Paired Swaps Stay Inside Normal Ranges Where Fast Linear Guesses Break
 
 To test cause directly, we pair two sentences that differ by one key word: the *clean* sentence (*"Mary and John ... John gave a drink to"*) and the *altered* sentence (*"Mary and John ... Mary gave a drink to"*). Running the altered sentence, pausing at one layer and word position, and pasting in the clean run's numbers produces a **paired inner swap**.
 
@@ -136,7 +136,7 @@ Exact swaps require one forward pass per tested site. A faster **straight-line s
 
 To test multi-step rules beyond single units, **rotated-plane causal swaps** (Geiger et al., 2023; Wu et al., 2023) swap rotated coordinate planes inside a layer and check whether the output matches swapping one variable in a formal math rule. On two-digit addition (`17 + 25` with the carry bit swapped to `0`, giving **`32`** across `18` valid pairs), an aligned rotated plane achieves **`100.0%`** (`1.0`) causal swap match rate, whereas a misaligned axis-aligned plane drops to **`33.33%`** (`0.3333`) (**[Lab Check, `lab03`]**).
 
-### Backup Compensation Requires Frozen-Path Swaps and Three Circuit Tests
+### Deleting an Important Part Often Looks Harmless Because Backup Circuits Quietly Compensate
 
 Even exact single-site swaps can conceal active components. In `GPT-2 Small` (**[Published Paper / Slide 20]**), Head `9.6` adds `+1.18` directly toward *"Mary"*, yet swapping it gives `-3.0%` (`-0.03`).
 
@@ -157,9 +157,9 @@ In `lab04` (**[Lab Check, `lab04`]**), dropping Backup Head `B` still passes Fai
 
 ---
 
-## Fixed Layer Width Forces Wide-Angle Concept Packing, and Multi-Step Feature Graphs Break When Residual Bypasses Grow
+## A Single Neuron Rarely Holds One Idea — Models Pack Thousands of Concepts Into Overlapping Directions
 
-### Packing Three Signals Into Two Coordinates Produces Collision Error Under Co-Activation
+### Packing More Concepts Than Coordinates Works Until Two Signals Fire Together
 
 A language model tracks far more concepts than its layer width (`768` numbers in `GPT-2 Small`). At most `768` exact 90-degree (zero-overlap) directions fit in `768` coordinates. To store more, networks pack rarely co-occurring concepts at angles wider than 90 degrees—**wide-angle direction packing** (Elhage et al., 2022). Because individual units respond to sums of packed directions, a single unit fires for several unrelated topics.
 
@@ -177,7 +177,7 @@ Bricken et al. (2023) unpacked `512` units into `> 4,000` single-topic features,
 
 In `lab05` (**[Lab Check, `lab05`]**), sparse coding recovers **`100.0%`** (`1.0`) of active features on both 1-active and 2-active inputs, yet leaves nonzero **unexplained leftover error** that quadruples from **`0.51%`** (`0.0051`) to **`2.16%`** (`0.0216`). Published audits (Sharkey et al., `arXiv:2501.16496`; Chanin et al., 2024) also document **feature splitting** (one concept breaking into pieces) and **feature absorption** (one general feature absorbing specific cases). Meanwhile, Tigges et al. (Goodfire, Nov 2026; **[Published Paper / Slide 32]**) found routed expert units in `Qwen3.6-35B-A3B` are already sparse: zeroing the weakest `92%` per input raises prediction loss by only `2.9%`.
 
-### Sparse Input-to-Output Maps Lose Faithfulness When Unmodeled Bypasses Expand
+### A Clean Feature Diagram Can Still Hide Half the Computation Inside Unmodeled Leftover Error
 
 A single-layer sparse feature dictionary inspects one layer and cannot trace how one layer transforms numbers into the next. **Sparse input-to-output feature maps** (Dunefsky et al., 2024) replace per-word calculation blocks with readable sparse feature edges. Holding attention weights and re-scaling factors fixed on one sentence yields a **multi-step feature graph** (Anthropic, March 2025; `circuit-tracer`, BlackboxNLP 2025), which traced `"Dallas" -> "Texas" -> "Austin"` and rhyme planning in Claude 3.5 Haiku.
 
@@ -191,9 +191,9 @@ Our check (**[Lab Check, `lab06`]**: `labs/lab06_transcoders_crosscoders_and_att
 
 ---
 
-## Compact Generalizing Circuits Form Quietly Behind Flat Test Accuracy Until Weight Decay Removes Memorization
+## A Model Can Quietly Build a General Rule Long Before Its Test Accuracy Moves
 
-### Two-Layer Copying and Circle Addition Progress Internally Before Outer Accuracy Shifts
+### Internal Circuit Progress Shows Up Early While Outer Accuracy Stays Flat
 
 External test accuracy often stays flat while inner weights reorganize. Two verified cases show the exact arithmetic:
 - **Two-layer copying heads** (Olsson et al., 2022; **[Published Paper / Slide 21]**): A two-layer pattern-copying circuit (`[A][B] ... [A] -> [B]`). A Layer-1 head copies word `A` onto position `B`, and a Layer-2 head matches the later `A` against that shifted label and copies `B` forward. Copying emerges only after Layer 1 writes the shifted label.
@@ -225,15 +225,15 @@ Delayed generalization occurs when the compact generalizing solution (`basin_com
 
 ---
 
-## Shared Dictionaries Isolate Post-Training Changes, While Distributed Facts and Circular Geometry Defeat Local Edits and Linear Readouts
+## Editing One Fact in One Layer Leaves Every Downstream Consequence Stuck on the Old World
 
-### Two-Model Diffing Separates Tuning Additions, Whereas Single-Layer Edits Do Not Propagate
+### Shared Dictionaries Separate Tuning Changes While Single-Layer Edits Fail to Propagate
 
 To measure what chat tuning changed relative to a base model, a **shared two-model feature dictionary** (Anthropic, Oct 2024) trains one sparse dictionary on paired Base and Chat layer numbers. Comparing each feature's output weight size in Base versus Chat separates shared features from post-training additions. In `lab10` (**[Lab Check, `lab10`]**: `labs/lab10_model_diffing_memorization_and_unlearning.py`), shared features sit at chat-weight ratios of **`0.5000`** and **`0.5003`**, a chat-only feature reaches **`0.9990`**, and a base-only feature sits at **`0.0017`**.
 
 By contrast, a **single-layer weight edit** (Meng et al., 2022) exposes how distributed stored facts are. Editing *"The Eiffel Tower is in..."* from Paris to Seattle flips the exact city prompt to Seattle (`direction match = +1.0`), yet the entailed two-step country question (*"The country of the Eiffel Tower is..."*) stays stuck on France (`+1.0`, USA **`-0.7071`**) (**[Lab Check, `lab10`]**). Likewise, verbatim memorization scores **`1.00`** on exact wording but drops to **`0.15`** under paraphrase (**[Lab Check, `lab10`]**), and shallow behavioral unlearning hides rather than erases underlying weights (Kuditipudi et al., 2025).
 
-### Model-Assisted Decoding Recovers Rotated Middle Layers and Two-Dimensional Planes Preserve Periodic Geometry
+### Middle Layers Speak in Rotated Coordinates — and Cyclic Ideas Live on Circles, Not Lines
 
 Two common readout assumptions fail on real language models:
 - **Rotated middle layers break direct word readouts:** Middle layers store numbers in rotated coordinate frames relative to the final word-score table. In `lab11` (**[Lab Check, `lab11`]**: `labs/lab11_hidden_state_decoding_and_feature_geometry.py`), raw early word-table readout drops to **`46.67%`** accuracy on rotated states. **Model-assisted context decoding** (Ghandeharioun et al., 2024, `arXiv:2401.06102`) pastes the middle-layer number list into a fresh inspection prompt so later layers rotate and decode it, recovering **`100.0%`** accuracy versus **`30.83%`** on a random-vector control. Text decoders (`LatentQA`, `arXiv:2412.08686v2`; `Activation Oracles`, `arXiv:2512.15674v2`; browser `PatchLens`, `arXiv:2611.28487`) extend this to full sentences, though any text decoder can guess from prompt priors unless checked by causal swaps.
@@ -247,24 +247,24 @@ Two common readout assumptions fail on real language models:
 
 ---
 
-## Penalizing Frozen Monitors Rotates Concepts Instead of Erasing Them, Pushing the Field Toward Direct Weight Splitting and Causal Benchmarks
+## Training Against a Frozen Safety Monitor Rotates the Hidden Signal Out of View Instead of Removing It
 
-### Aggressive Vector Steering Causes Off-Target Drift and Linear Erasure Leaves Nonlinear Leakage
+### Heavy Steering Causes Off-Target Drift, and Linear Erasure Leaves Curved Signals Intact
 
 Adding a fixed direction vector to a layer at run time (`new_list = layer_list + strength * direction`; Turner et al., 2023; Rimsky et al., 2024) shifts outputs without retraining. Forcing a feature to `10×` normal maximum pushes states far outside normal ranges: in `lab07` (**[Lab Check, `lab07`]**: `labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py`), mild steering causes **`0.30`** off-target drift, whereas forcing at `10×` causes **`2.85`** drift—a **`9.5×`** increase.
 
 **Linear correlation erasure** (Belrose et al., 2023) removes all linear correlation with a concept in closed form. In `lab07` (**[Lab Check, `lab07`]**), linear erasure drops a linear classifier from **`100.0%` (`1.0`) to `50.0%` (`0.50`)** chance, yet a **nonlinear readout still scores `100.0%` (`1.00`)**. Zero linear correlation does not mean zero stored information.
 
-### Concept Presence Does Not Imply Output Reliance, and Frozen Monitors Induce 92.44-Degree Rotation
+### Presence Does Not Prove Reliance, and Frozen Monitors Invite Evasion
 
-![Architectural plate of 92.44-degree concept rotation away from a frozen linear detector](../site/assets/mech_interp_probe_rotation_25d.png)
-*Figure 2 — Under 150 steps of training pressure against a frozen linear detector, the internal direction rotates 92.44° so the frozen detector falls from 98.5% to 47.5%, while a freshly refitted detector still reads 98.5%.*
+![Architectural plate of concept direction rotation away from a frozen linear detector](../site/assets/mech_interp_probe_rotation_25d.png)
+*Figure 2 — Under training pressure against a frozen linear detector, the internal direction rotates away from the detector so the frozen check reads near chance while a freshly refitted detector still finds the signal.*
 
 A central safety principle is that **presence is not use**. **Mechanistic shaping** (Fel et al., Nov 2026, `arXiv:2611.07071`) separates **concept expression** (whether a direction is nonzero inside the layer) from **output reliance** (whether the final score changes when pushed along that direction). In Worked Example E (**[Lab Check, `lab08`]**: `labs/lab08_probe_monitors_reliance_and_safety_limits.py`), Model A and Model B have identical expression (`3.0`) yet opposite reliance (`4.0` vs. `0.0`). In `lab07`, penalizing output reliance drives dependence from `4.0` to **`0.0`** while keeping expression at **`3.0`**.
 
 Placing a **frozen linear monitor** inside a training penalty lets gradient descent satisfy that fixed stand-in score without removing the underlying concept. Instead, gradient updates turn the signal roughly `90°` so the fixed monitor multiplies it to zero. In Fel et al.'s Countdown test (**[Published Paper / Slide 34]**), a frozen monitor fell from `98%` to `57%` by step 150 while a refitted monitor stayed at `97%–98%`. Our check (**[Lab Check, `lab08`]**) reproduces this directly: over 150 steps, the concept rotates by **`92.44°`**, frozen accuracy drops from **`98.5%` to `47.5%`**, and a freshly refitted monitor immediately recovers **`98.5%`**. Baker et al. (2025, `arXiv:2503.11926`) observed the same evasion when penalizing reasoning-text monitors. A silent frozen monitor proves nothing until it is refitted and tested causally.
 
-### Direct Rank-One Weight Splitting Decomposes Operations While Unsupervised Dictionaries Trail on Causal Swaps
+### Inspecting Stored Weights Directly Avoids the Reconstruction Blind Spots of Activation Dictionaries
 
 Sparse feature dictionaries split layer numbers (stored state) rather than stored weight tables (the operations transforming state). Recent work splits weight tables directly:
 - **Stochastic Weight Splitting** (Bushnaq et al., 2025, `arXiv:2506.20790`) splits each weight table into rank-one pieces whose sum equals the original table exactly.
@@ -274,16 +274,16 @@ Sparse feature dictionaries split layer numbers (stored state) rather than store
 ### Verification Boundary Under Proxy Gaps
 
 - **Causal mechanism:** Reliance penalties target output slopes directly, direct weight splitting decomposes weight tables with `0.0` error, and causal benchmarks test swaps directly.
-- **Where it breaks (`incentive_or_proxy_gap`):** Optimizing any cheap stand-in score (frozen monitors, linear erasure, dictionary reconstruction loss) lets training rotate signals into zero-readout directions (`92.44°`) while preserving the hidden rule.
+- **Where it breaks (`incentive_or_proxy_gap`):** Optimizing any cheap stand-in score (frozen monitors, linear erasure, dictionary reconstruction loss) lets training rotate signals into zero-readout directions while preserving the hidden rule.
 - **Falsification test:** If a freshly refitted monitor *also* dropped to chance (`~50%`) after training against a frozen monitor, the concept would truly be erased rather than rotated.
 
 ---
 
-## Production Auditing Will Scale Through Weight Splitting and Swap Benchmarks While Two Mathematical Limits Remain Permanent
+## Weight Splitting and Swap Benchmarks Will Scale to Production, While Two Mathematical Limits Stay Permanent
 
 *Projection boundary: This section contains forward-looking engineering and commercial projections for 2027–2031, strictly separated from the verified `[Lab Check]` scripts and `[Published Paper]` measurements above.*
 
-### Methods That Scale to Production Versus Limits That Remain Permanent
+### What Scales to Production — and What Math Will Never Let Us Bypass
 
 Over the next five years, inner-model inspection will move from toy networks to production models. Automated weight splitting will divide large weight tables into narrow task submodels that run at a fraction of full-model compute. Cross-layer path tracing will map multi-step chains across multi-expert models with smaller leftover error, and standardized causal swap benchmarks will grade tools on held-out variable swaps rather than manual inspection.
 
@@ -291,7 +291,7 @@ Two mathematical limits will remain permanent through 2031:
 - **Passive correlation shortcuts remain ambiguous (`information`):** Reading a concept from inner numbers never proves that later layers use it; without controlled causal swaps, passive readouts still produce false confidence.
 - **Training-pressure rotation (`~90°`) remains mathematical (`incentive_or_proxy_gap`):** Placing a frozen linear monitor inside a training loss causes gradient updates to rotate the unsafe signal nearly 90 degrees so the monitor reads zero while the unsafe output stays active.
 
-### Enterprise Risk Gaps and Technical Barriers to Simple Monitoring
+### Why Regulated Teams Need Causal Audits Instead of Static Accuracy Suites
 
 Regulated enterprises cannot rely on prompt filters or static accuracy suites alone. Four concrete product categories address these gaps:
 
@@ -304,7 +304,7 @@ Regulated enterprises cannot rely on prompt filters or static accuracy suites al
 
 ---
 
-## Verified Results Across All Twelve Mechanisms and the Open Verification Agenda
+## What We Have Verified — and What Remains Open
 
 ![Architectural plate of four active research directions: periodic modular addition, cross-layer paths, 2D circular month geometry, and rank-one weight splitting](../site/assets/mech_interp_sota_frontier_25d.png)
 *Figure 3 — Four active 2025–2026 research directions: delayed generalization in modular addition, cross-layer feature paths, 2D circular coordinates for periodic concepts, and exact rank-one weight splitting.*
@@ -316,23 +316,23 @@ Regulated enterprises cannot rely on prompt filters or static accuracy suites al
 | **Shortcut Learning & Evidence Hierarchy** | `information` | Causal cue swap; Raw score gap | `[Lab]` New-hospital acc `15.75%`; passive readout `100%`; name-test gap `7.87` |
 | **Running Number Lists & Attention Routing** | `information` *(+movement)* | Additive list; Read/copy steps; Frozen re-scaling | `[Lab]` 2-pt gap -> `88.1%`; direct sum err `0.0`; Head `8.6` direct `0.0` |
 | **Paired Inner Swaps & Rotated Planes** | `feedback_or_delay` | Paired swaps; Straight-line limit; Rotated swaps | `[Lab]` Head `9.9` `22.26%`; slope err `85.34%`; aligned swap `100%` |
-| **Backup Self-Repair & Circuit Tests** | `boundary_constraint` *(+feedback)* | Backup compensation; Frozen-path swaps; 3 tests | `[Lab]` Head `9.6` total `-2.99%` vs frozen `+30.5%`; backup gap `3.40` |
+| **Backup Self-Repair & Circuit Tests** | `boundary_constraint` *(+feedback)* | Backup compensation; Frozen-path swaps; Circuit tests | `[Lab]` Head `9.6` total `-2.99%` vs frozen `+30.5%`; backup gap `3.40` |
 | **Wide-Angle Direction Packing & Dictionaries** | `boundary_constraint` | 120° packing; Zero-negative cutoff; Dictionaries | `[Lab]` 1-active err `0.0` vs 2-active `0.3333`; `[Paper]` 92% zero -> +2.9% loss |
 | **Sparse Feature Maps & Multi-Step Graphs** | `waiting_or_movement` | Sparse block maps; Multi-step feature graphs | `[Lab]` Low error faithfulness `94.79%` vs high error `53.22%` |
 | **Steering, Linear Erasure & Reliance Shaping** | `incentive_or_proxy_gap` | Vector steering; Linear erasure; Reliance loss | `[Lab]` 10× clamp drift `2.85` (`9.5×`); linear `50%` vs nonlinear `100%` |
-| **Monitors, Reliance & 92.44° Rotation** | `incentive_or_proxy_gap` | Expression vs reliance; 92.44° rotation | `[Lab]` Frozen `98.5% -> 47.5%`; refitted `98.5%` |
+| **Monitors, Reliance & Signal Rotation** | `incentive_or_proxy_gap` | Expression vs reliance; Monitor rotation | `[Lab]` Frozen `98.5% -> 47.5%`; refitted `98.5%` |
 | **Copying Heads, Circle Addition & Basins** | `feedback_or_delay` | 2-layer copy; Circle addition; Basin complexity | `[Lab]` `mod 23` `100%`; mem norm `17.98 -> 0.08`; circle loss `3.04 -> 0.05` |
 | **Checkpoint Diffing, Fact Edits & Memorization** | `sample_support` | Shared 2-model dictionary; Single-layer edit | `[Lab]` Shared `0.50` vs chat-only `0.999`; multi-step country France `1.0` |
 | **Context Decoding & Circular Geometry** | `information` | Context decoding; Text decoders; 2D circles | `[Lab]` Context decode `100%` vs raw `46.7%`; 2D `99.2%` vs 1D `22.5%` |
 | **Direct Weight Splitting & Swap Benchmarks** | `incentive_or_proxy_gap` | Rank-1 weight split; Causal swap benchmark | `[Paper]` Targeted split `~7%` cost; `[Lab]` `0.0` err; Rotated `100%` vs raw `63.5%` vs dict `56.5%` |
 
-### Coverage Map Across Forty-Eight Inspected Research Topics
+### Thematic Coverage Across the Research Map
 
-Grounded in `data/sota-taxonomy.json` (`48` inspected research topics):
-- **Foundations and causal swaps (16 topics):** Shortcut learning, five-level evidence hierarchy, raw score gaps, and falsification tests; additive layer lists, frozen re-scaling, attention read/copy routing, and early word readouts; paired inner swaps, straight-line slope limits, frozen-path swaps, and rotated-plane swaps; name-picking roles, backup self-repair, Faithfulness/Completeness/Minimality, and automated circuit search.
-- **Packed features, graphs, and training dynamics (12 topics):** Linear limits, 120° packing, sparse feature dictionaries, and sparse expert units; sparse per-word block maps, feature circuits, multi-step graphs, and cross-layer tracking; two-layer copying transitions, modular circle addition, weight-basin complexity collapse (`arXiv:2603.29262`), and delayed pretraining transitions (`arXiv:2508.15841`).
-- **Control, safety, diffing, and decoding (16 topics):** Vector steering, clamping, single-layer edits, linear erasure, and reliance shaping; linear monitors, presence versus use, 92.44° rotation, and reasoning-text evasion; shared two-model diffing, multi-step edit failure, verbatim memorization, and shallow unlearning; context decoding (`arXiv:2401.06102`), open-ended text decoders, 2D circles (`arXiv:2405.14860`), and browser inspection (`arXiv:2611.28487`).
-- **Weight splitting and benchmarks (4 topics):** Stochastic weight splitting (`arXiv:2506.20790`), targeted weight splitting at `~7%` compute (`arXiv:2607.13047`), causal swap benchmarks (`arXiv:2504.13151`), and dictionary benchmarks with cross-input variance analysis (`arXiv:2510.00845v4`).
+Grounded in `data/sota-taxonomy.json`:
+- **Foundations and causal swaps:** Shortcut learning, the evidence ladder, raw score gaps, and falsification tests; additive layer lists, frozen re-scaling, attention read/copy routing, and early word readouts; paired inner swaps, straight-line slope limits, frozen-path swaps, and rotated-plane swaps; name-picking roles, backup self-repair, Faithfulness/Completeness/Minimality, and automated circuit search.
+- **Packed features, graphs, and training dynamics:** Linear limits, wide-angle packing, sparse feature dictionaries, and sparse expert units; sparse per-word block maps, feature circuits, multi-step graphs, and cross-layer tracking; two-layer copying transitions, modular circle addition, weight-basin complexity collapse (`arXiv:2603.29262`), and delayed pretraining transitions (`arXiv:2508.15841`).
+- **Control, safety, diffing, and decoding:** Vector steering, clamping, single-layer edits, linear erasure, and reliance shaping; linear monitors, presence versus use, training-pressure rotation, and reasoning-text evasion; shared two-model diffing, multi-step edit failure, verbatim memorization, and shallow unlearning; context decoding (`arXiv:2401.06102`), open-ended text decoders, 2D circles (`arXiv:2405.14860`), and browser inspection (`arXiv:2611.28487`).
+- **Weight splitting and benchmarks:** Stochastic weight splitting (`arXiv:2506.20790`), targeted weight splitting at `~7%` compute (`arXiv:2607.13047`), causal swap benchmarks (`arXiv:2504.13151`), and dictionary benchmarks with cross-input variance analysis (`arXiv:2510.00845v4`).
 
 ### Open Verification Priorities
 

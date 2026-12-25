@@ -12,7 +12,7 @@
   <script src="house-kit/premium.js"></script>
   <script src="house-kit/components.js" defer></script>
 
-  <title>Reading the Inner Numbers of Language Models Without Fooling Ourselves</title>
+  <title>Opening a Language Model Without Fooling Ourselves</title>
   <style>
     :root {
 
@@ -262,11 +262,12 @@
       padding: 16px 18px;
     }
     .hero-card .hc-num {
-      font-family: var(--font-mono);
-      font-size: var(--t-h2);
-      font-weight: 600;
+      font-family: var(--font-read);
+      font-size: var(--t-read);
+      font-weight: 700;
+      line-height: 1.25;
       color: var(--on-dark);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .hero-card .hc-label {
       font-size: var(--t-label);
@@ -483,35 +484,35 @@
     <div class="deck-viewport" id="deckViewport">
 
       <!-- SLIDE 01 -->
-      <section class="slide dark active" data-slide="1" data-title="Reading the Inner Numbers of Language Models">
+      <section class="slide dark active" data-slide="1" data-title="Opening a Language Model Without Fooling Ourselves">
         <div class="slide-head">
           <div>
             <div class="kicker">Mechanistic Interpretability Synthesis</div>
-            <h1 class="slide-title" style="font-size:var(--t-h1); max-width:24ch;">Reading the Inner Numbers of Language Models Without Fooling Ourselves</h1>
+            <h1 class="slide-title" style="font-size:var(--t-h1); max-width:24ch;">Opening a Language Model Without Fooling Ourselves</h1>
           </div>
         </div>
         <div class="slide-body stack">
-          <p style="font-size:var(--t-lede); line-height:1.45; color:rgba(251,248,242,0.9); max-width:62ch; margin:0;">Every inner explanation is only as trustworthy as the controlled edit test that could prove it wrong. This keynote moves from the five arithmetic operations inside a language model to causal swaps, backup compensation, 92.44-degree monitor rotation, and direct weight splitting.</p>
+          <p style="font-size:var(--t-lede); line-height:1.45; color:rgba(251,248,242,0.9); max-width:62ch; margin:0;">Every inner explanation is only as trustworthy as the controlled edit test that could prove it wrong. This keynote moves from how a language model computes each next word to controlled causal swaps, hidden backups, monitor rotation under training pressure, and direct weight splitting.</p>
           <div class="hero-grid">
             <div class="hero-card">
-              <div class="hc-num">5 Ops</div>
-              <div class="hc-label">Starts with zero assumed machine-learning or advanced mathematics background.</div>
+              <div class="hc-num">Right Answer, Broken Reason</div>
+              <div class="hc-label">High test accuracy cannot separate a genuine rule from a fragile shortcut.</div>
             </div>
             <div class="hero-card">
-              <div class="hc-num">48 Topics</div>
-              <div class="hc-label">Twelve core mechanisms mapped to six governing physical and mathematical limits.</div>
+              <div class="hc-num">Presence Is Not Use</div>
+              <div class="hc-label">Reading a concept from inner numbers proves correlation, not causal reliance.</div>
             </div>
             <div class="hero-card">
-              <div class="hc-num">12 Scripts</div>
-              <div class="hc-label">Deterministic local Python checks reproducing every toy calculation without a GPU.</div>
+              <div class="hc-num">Backups Hide Active Parts</div>
+              <div class="hc-label">Deleting one active component often looks harmless because later layers compensate.</div>
             </div>
             <div class="hero-card">
-              <div class="hc-num">60 Sources</div>
-              <div class="hc-label">SHA-256 pinned primary papers and lecture notes separated from toy checks.</div>
+              <div class="hc-num">Monitors Can Be Rotated</div>
+              <div class="hc-label">Penalizing a frozen detector turns the signal away instead of erasing it.</div>
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Welcome. No prior machine-learning training is required for this talk. We start with the five arithmetic operations a language model runs to predict the next word, then move to causal swaps, backup compensation, monitor rotation, and direct weight splitting.</div>
+        <div class="slide-note-data">Welcome. No prior machine-learning training is required for this talk. We start with how a language model computes the next word from one running list of numbers, then move to causal swaps, backup compensation, monitor rotation, and direct weight splitting.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">1 / 18</span>
@@ -519,11 +520,11 @@
       </section>
 
       <!-- SLIDE 02 -->
-      <section class="slide" data-slide="2" data-title="Five Repeated Arithmetic Operations">
+      <section class="slide" data-slide="2" data-title="One Running List of Numbers">
         <div class="slide-head">
           <div>
             <div class="kicker">How Language Models Compute</div>
-            <h2 class="slide-title">Every Language Model Predicts the Next Word by Repeating Five Arithmetic Operations</h2>
+            <h2 class="slide-title">Every Next-Word Prediction Comes From One Running List of Numbers That Layers Only Add To</h2>
           </div>
         </div>
         <div class="slide-body stack">
@@ -599,11 +600,11 @@
       </section>
 
       <!-- SLIDE 03 -->
-      <section class="slide" data-slide="3" data-title="Shortcuts and Passive Readouts">
+      <section class="slide" data-slide="3" data-title="Right Answer, Broken Reason">
         <div class="slide-head">
           <div>
             <div class="kicker">Correlation Versus Causation</div>
-            <h2 class="slide-title">High Test Accuracy and Passive Inner Readouts Cannot Distinguish a Genuine Rule From a Fragile Shortcut</h2>
+            <h2 class="slide-title">A Language Model Can Give the Right Answer for a Completely Broken Reason</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -626,11 +627,11 @@
       </section>
 
       <!-- SLIDE 04 -->
-      <section class="slide" data-slide="4" data-title="Running Lists and Direct Score Accounting">
+      <section class="slide" data-slide="4" data-title="Direct Sums Miss Upstream Helpers">
         <div class="slide-head">
           <div>
             <div class="kicker">Additive Layer Computation</div>
-            <h2 class="slide-title">Each Layer Adds Its Update to One Running Number List, Making Direct Score Accounting Exact Only for Direct Paths</h2>
+            <h2 class="slide-title">Counting What Writes Directly to the Answer Misses the Upstream Parts That Set It Up</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -690,11 +691,11 @@
       </section>
 
       <!-- SLIDE 05 -->
-      <section class="slide" data-slide="5" data-title="Paired Inner Swaps and Rotated Planes">
+      <section class="slide" data-slide="5" data-title="Edit Internal Numbers to Test Cause">
         <div class="slide-head">
           <div>
             <div class="kicker">Controlled Causal Interventions</div>
-            <h2 class="slide-title">Paired Inner Swaps Isolate Causal Pathways Inside Normal Operating Ranges Where Linear Slope Approximations Fail</h2>
+            <h2 class="slide-title">Reading Internal Numbers Only Proves Correlation Until You Edit Them and Watch the Answer Change</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -745,11 +746,11 @@
       </section>
 
       <!-- SLIDE 06 -->
-      <section class="slide" data-slide="6" data-title="Backup Compensation and Circuit Tests">
+      <section class="slide" data-slide="6" data-title="Backup Circuits Quietly Compensate">
         <div class="slide-head">
           <div>
             <div class="kicker">Redundancy and Circuit Verification</div>
-            <h2 class="slide-title">Backup Components Cancel Single-Part Removals Until Downstream Paths Are Frozen and Tested for Completeness</h2>
+            <h2 class="slide-title">Deleting an Important Part Often Looks Harmless Because Backup Circuits Quietly Compensate</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -805,11 +806,11 @@
       </section>
 
       <!-- SLIDE 07 -->
-      <section class="slide" data-slide="7" data-title="Wide-Angle Packing and Sparse Dictionaries">
+      <section class="slide" data-slide="7" data-title="Packed Overlapping Directions">
         <div class="slide-head">
           <div>
             <div class="kicker">Fixed Layer Width and Feature Packing</div>
-            <h2 class="slide-title">Fixed Layer Width Forces Networks to Pack Sparse Concepts at Wide Angles That Collide When Signals Co-Occur</h2>
+            <h2 class="slide-title">A Single Neuron Rarely Holds One Idea — Models Pack Thousands of Concepts Into Overlapping Directions</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -868,11 +869,11 @@
       </section>
 
       <!-- SLIDE 08 -->
-      <section class="slide" data-slide="8" data-title="Multi-Step Feature Graphs and Bypasses">
+      <section class="slide" data-slide="8" data-title="Hidden Computation in Leftover Error">
         <div class="slide-head">
           <div>
             <div class="kicker">Cross-Layer Tracing</div>
-            <h2 class="slide-title">Sparse Input-to-Output Maps Trace Multi-Step Reasoning Only While Unmodeled Residual Bypasses Stay Small</h2>
+            <h2 class="slide-title">A Clean Feature Diagram Can Still Hide Half the Computation Inside Unmodeled Leftover Error</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -931,11 +932,11 @@
       </section>
 
       <!-- SLIDE 09 -->
-      <section class="slide" data-slide="9" data-title="Steering Drift and Linear Erasure Leakage">
+      <section class="slide" data-slide="9" data-title="Linear Erasure Leaves Curved Signals">
         <div class="slide-head">
           <div>
             <div class="kicker">Runtime Control and Concept Erasure</div>
-            <h2 class="slide-title">Aggressive Vector Steering Causes Off-Target Drift and Linear Erasure Leaves Concealed Nonlinear Information Intact</h2>
+            <h2 class="slide-title">Erasing a Concept From Every Linear Readout Still Leaves It Readable Through Curved Patterns</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -985,11 +986,11 @@
       </section>
 
       <!-- SLIDE 10 -->
-      <section class="slide" data-slide="10" data-title="92.44-Degree Monitor Rotation Under Pressure">
+      <section class="slide" data-slide="10" data-title="Frozen Monitors Invite Signal Rotation">
         <div class="slide-head">
           <div>
             <div class="kicker">Proxy Optimization and Safety Limits</div>
-            <h2 class="slide-title">Penalizing a Frozen Linear Monitor During Training Rotates the Concept 92.44 Degrees Instead of Removing It</h2>
+            <h2 class="slide-title">Training Against a Frozen Safety Monitor Rotates the Hidden Signal Out of View Instead of Removing It</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1001,7 +1002,7 @@
             <li>A freshly refitted monitor immediately recovers <span class="vnum">98.5%</span>—proving the hidden concept never left.</li>
           </ul>
           <div class="visual-box">
-            <img src="assets/mech_interp_probe_rotation_25d.png" alt="Architectural diagram of a 92.44-degree concept direction rotation against a frozen linear detector" style="width:100%; max-height:155px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
+            <img src="assets/mech_interp_probe_rotation_25d.png" alt="Architectural diagram of concept direction rotation against a frozen linear detector" style="width:100%; max-height:155px; object-fit:cover; border-radius:4px; margin-bottom:10px; border:1px solid var(--line);" />
             <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="92.44-degree concept rotation and refitted monitor recovery">
               <rect width="560" height="360" rx="4" style="fill:var(--card)"/>
               <text x="20" y="28" font-family="'Inter Tight', sans-serif" font-size="15.5" font-weight="700" style="fill:var(--ink)">92.44° CONCEPT ROTATION EVADES FROZEN LINEAR MONITOR</text>
@@ -1049,11 +1050,11 @@
       </section>
 
       <!-- SLIDE 11 -->
-      <section class="slide" data-slide="11" data-title="Circuit Formation During Training">
+      <section class="slide" data-slide="11" data-title="Quiet Generalization Behind Flat Scores">
         <div class="slide-head">
           <div>
             <div class="kicker">Circuit Formation During Training</div>
-            <h2 class="slide-title">Compact Generalizing Circuits Form Quietly Behind Flat Test Accuracy Until Weight Decay Removes Memorization</h2>
+            <h2 class="slide-title">A Model Can Quietly Build a General Rule Long Before Its Test Accuracy Moves</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1115,11 +1116,11 @@
       </section>
 
       <!-- SLIDE 12 -->
-      <section class="slide" data-slide="12" data-title="Checkpoint Diffing and Distributed Facts">
+      <section class="slide" data-slide="12" data-title="Local Fact Edits Do Not Propagate">
         <div class="slide-head">
           <div>
             <div class="kicker">Model Differences and Distributed Storage</div>
-            <h2 class="slide-title">Shared Dictionaries Separate Post-Training Additions, While Single-Layer Fact Edits Fail to Propagate to Entailed Queries</h2>
+            <h2 class="slide-title">Editing One Fact in One Layer Leaves Every Downstream Consequence Stuck on the Old World</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1175,11 +1176,11 @@
       </section>
 
       <!-- SLIDE 13 -->
-      <section class="slide" data-slide="13" data-title="Context Decoding and 2D Circular Geometry">
+      <section class="slide" data-slide="13" data-title="Rotated Coordinates and Circular Concepts">
         <div class="slide-head">
           <div>
             <div class="kicker">Middle-Layer Decoding and Geometry</div>
-            <h2 class="slide-title">Rotated Middle Layers Require Model-Assisted Decoding, and Periodic Concepts Live on Two-Dimensional Circles</h2>
+            <h2 class="slide-title">Middle Layers Speak in Rotated Coordinates — and Cyclic Ideas Live on Circles, Not Lines</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1234,11 +1235,11 @@
       </section>
 
       <!-- SLIDE 14 -->
-      <section class="slide" data-slide="14" data-title="Direct Weight Splitting and Causal Swap Benchmarks">
+      <section class="slide" data-slide="14" data-title="Inspecting Stored Weights Directly">
         <div class="slide-head">
           <div>
             <div class="kicker">Weight-Space Decomposition and Benchmarks</div>
-            <h2 class="slide-title">Direct Rank-One Weight Splitting Decomposes Operations Exactly, While Unsupervised Dictionaries Trail Raw Units on Causal Swaps</h2>
+            <h2 class="slide-title">Inspecting Stored Weights Directly Avoids the Reconstruction Blind Spots of Activation Dictionaries</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1285,11 +1286,11 @@
       </section>
 
       <!-- SLIDE 15 -->
-      <section class="slide" data-slide="15" data-title="Current Interpretability Research Frontier">
+      <section class="slide" data-slide="15" data-title="Where Interpretability Is Moving">
         <div class="slide-head">
           <div>
             <div class="kicker">Current Research Frontier</div>
-            <h2 class="slide-title">Current Interpretability Research Converges on Training Dynamics, Checkpoint Diffing, Nonlinear Geometry, and Weight Splitting</h2>
+            <h2 class="slide-title">Where Mechanistic Interpretability Is Moving: Dynamics, Model Diffs, Curved Geometry, and Weight Splitting</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1303,7 +1304,7 @@
             <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active research directions across training dynamics, checkpoint diffing, context decoding, and direct weight splitting" />
           </div>
         </div>
-        <div class="slide-note-data">Across forty-eight inspected research topics, current work converges on four directions: training dynamics, checkpoint diffing, context decoding with 2D geometry, and direct weight splitting plus causal swap benchmarks.</div>
+        <div class="slide-note-data">Current work converges on four directions: training dynamics, checkpoint diffing, context decoding with 2D geometry, and direct weight splitting plus causal swap benchmarks.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">15 / 18</span>
@@ -1311,11 +1312,11 @@
       </section>
 
       <!-- SLIDE 16 -->
-      <section class="slide" data-slide="16" data-title="Six Governing Physical and Mathematical Limits">
+      <section class="slide" data-slide="16" data-title="Fundamental Mathematical Limits">
         <div class="slide-head">
           <div>
             <div class="kicker">Underlying Constraints</div>
-            <h2 class="slide-title">Every Interpretability Failure Traces Back to Information, Movement, Delay, Finite Data, Fixed Width, or Proxy Gaps</h2>
+            <h2 class="slide-title">Every Recurring Failure in Interpretability Bottoms Out in a Fundamental Mathematical Limit</h2>
           </div>
         </div>
         <div class="slide-body stack">
@@ -1353,18 +1354,18 @@
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
                 <div class="l6-title">boundary_constraint</div>
               </div>
-              <p>Fixed layer width forces 120° packing, collision error, and leftover dictionary error.</p>
+              <p>Fixed layer width forces wide-angle packing, collision error, and leftover dictionary error.</p>
             </div>
             <div class="l6-card">
               <div class="l6-head">
                 <div class="l6-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
                 <div class="l6-title">incentive_or_proxy_gap</div>
               </div>
-              <p>Optimizing frozen monitors causes 92.44° rotation and stand-in score evasion.</p>
+              <p>Optimizing frozen monitors causes signal rotation and stand-in score evasion.</p>
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Every recurring failure across all forty-eight topics bottoms out in six fundamental limits: information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap.</div>
+        <div class="slide-note-data">Every recurring failure bottoms out in a small set of fundamental limits: information, waiting or movement, feedback or delay, sample support, boundary constraint, and incentive or proxy gap.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">16 / 18</span>
@@ -1372,20 +1373,20 @@
       </section>
 
       <!-- SLIDE 17 -->
-      <section class="slide" data-slide="17" data-title="Deterministic Verification and Open Tooling">
+      <section class="slide" data-slide="17" data-title="Open Tools and Reproducible Checks">
         <div class="slide-head">
           <div>
             <div class="kicker">Verification and Tooling</div>
-            <h2 class="slide-title">Deterministic Local Calculations and Open Inspection Libraries Make Every Causal Claim Independently Checkable</h2>
+            <h2 class="slide-title">Open Inspection Tools and Reproducible Checks Turn Interpretability From Storytelling Into Science</h2>
           </div>
         </div>
         <div class="slide-body cols-3">
           <div class="tool-card">
             <h3>Deterministic Python Scripts</h3>
             <ul>
-              <li>Twelve self-contained scripts (<code>labs/lab01</code>–<code>lab12</code>) run via <code>python3 labs/run_all_labs.py</code>.</li>
-              <li>Reproduce shortcut collapse, frozen re-scaling, self-repair, 120° packing, and 92.44° rotation without a GPU.</li>
-              <li>All verified numbers saved to <code>data/exports/lab-verification-results.json</code>.</li>
+              <li>Self-contained CPU scripts in <code>labs/</code> run via <code>python3 labs/run_all_labs.py</code>.</li>
+              <li>Reproduce shortcut collapse, frozen re-scaling, self-repair, wide-angle packing, and monitor rotation without a GPU.</li>
+              <li>Reproducible outputs saved to <code>data/exports/lab-verification-results.json</code>.</li>
             </ul>
           </div>
           <div class="tool-card">
@@ -1400,14 +1401,14 @@
           <div class="tool-card">
             <h3>Study &amp; Practice Companions</h3>
             <ul>
-              <li><span class="vnum">12</span> validated plain-language causal study briefs.</li>
-              <li><span class="vnum">60</span> SHA-256 pinned primary papers and lecture sources.</li>
-              <li><span class="vnum">36</span> audio study files for listening review.</li>
+              <li>Validated plain-language causal study briefs grounded in first principles.</li>
+              <li>SHA-256 pinned primary papers and university lecture notes.</li>
+              <li>Audio study companions for listening review.</li>
               <li>Interactive Active Learning Workbench (<code>learn.html</code>) &amp; Whitepaper.</li>
             </ul>
           </div>
         </div>
-        <div class="slide-note-data">Every mechanism in this talk runs locally on a laptop with no GPU required via twelve deterministic Python scripts, and transfers directly to TransformerLens, SAELens, nnsight, and circuit-tracer.</div>
+        <div class="slide-note-data">Every mechanism in this talk runs locally on a laptop with no GPU required via deterministic Python scripts, and transfers directly to TransformerLens, SAELens, nnsight, and circuit-tracer.</div>
         <footer class="slide-foot">
           <span>Draft awaiting human meaning review · claims not yet approved</span>
           <span class="slide-num">17 / 18</span>
@@ -1415,11 +1416,11 @@
       </section>
 
       <!-- SLIDE 18 -->
-      <section class="slide dark" data-slide="18" data-title="Verification Standards and Open Problems">
+      <section class="slide dark" data-slide="18" data-title="Checking Easy Questions Hides Circuits">
         <div class="slide-head">
           <div>
             <div class="kicker">Verification Standards and Open Problems</div>
-            <h2 class="slide-title">Trustworthy Interpretability Requires Controlled Swaps, Frozen Paths, Residual Audits, Refitted Monitors, and Weight-Level Tests</h2>
+            <h2 class="slide-title">Checking a Model on Easy Questions Hides Circuits That Only Fire Under Pressure</h2>
           </div>
         </div>
         <div class="slide-body cols-2">
@@ -1444,7 +1445,7 @@
             </div>
           </div>
         </div>
-        <div class="slide-note-data">Take five habits from this talk: run controlled swaps, freeze later paths to expose backups, report residual reconstruction error, isolate and refit safety monitors after training, and evaluate with direct weight splitting plus causal swap benchmarks. Thank you.</div>
+        <div class="slide-note-data">Trustworthy verification rests on concrete habits: run controlled swaps, freeze later paths to expose backups, report residual reconstruction error, isolate and refit safety monitors after training, and evaluate with direct weight splitting plus causal swap benchmarks. Thank you.</div>
         <footer class="slide-foot">
           <span>Colophon: Draft awaiting human meaning review · review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
           <span class="slide-num">18 / 18</span>

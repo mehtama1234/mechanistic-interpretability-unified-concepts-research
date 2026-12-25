@@ -1,45 +1,44 @@
-# Mechanistic Interpretability — Unified Multi-University Concepts & Research Studio
+# Opening a Language Model Without Fooling Ourselves
 
-> **Evidence Boundary & Review Gate:** Every survey, 5-Rung Why-Ladder + 3-Layer plain-language brief, research taxonomy entry, and CPU verification lab in this repository is pinned to verified local files with SHA-256 hashes. All files remain in `review_status: "draft_awaiting_meaning_review"` (`claims_allowed: false`) until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
+*A plain-language, first-principles mechanistic interpretability course and research studio.*
+
+> **Evidence Boundary & Review Gate:** Every survey, plain-language brief, research map entry, and local Python check in this repository is pinned to verified local files with SHA-256 hashes. All files remain in `review_status: "draft_awaiting_meaning_review"` (`claims_allowed: false`) until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
 >
-> **Labeling Rule:** Numbers from our local CPU Python simulations are tagged `[Lab Check]`. Numbers reported in published papers or lecture slides are tagged `[Published Paper]`.
+> **Labeling Rule:** Numbers from local CPU Python simulations are tagged `[Lab Check]`. Numbers reported in published papers or lecture slides are tagged `[Published Paper]`.
 
 ---
 
-## Start Here: How a Language Model Works in 4 Steps
+## Every Next-Word Prediction Comes From One Running List of Numbers That Layers Only Add To
 
-You do not need any prior machine learning or advanced math background to read this repository. A modern language model predicts the next word in a sentence using four literal arithmetic steps.
+You do not need prior machine-learning or advanced mathematics background to read this repository. A modern language model predicts the next word in a sentence by repeating a small set of literal arithmetic operations:
 
-1. **Turn words into lists of numbers.** The model splits text into short word pieces (tokens). It looks up a fixed-length list of numbers (a vector) for each piece. In GPT-2 Small, each list holds 768 numbers.
-2. **Pass the lists through repeated layers.** Each layer reads the current list of numbers for every word position and adds new numbers back into it. That running sum is called the **residual stream**.
-3. **Move information across words, then process each word.** Every layer has two kinds of math blocks:
-   - **Attention heads** compare words across positions to decide where to look (Query-Key scores) and what numbers to copy over (Output-Value writes).
-   - **Feed-forward blocks** (multi-layer perceptrons, or MLPs) process one word position at a time. They check stored patterns and add matching numbers into the running sum.
-   - Between blocks, a rescaling step (**layer normalization**) divides each list by its spread so the numbers stay within a steady range.
-4. **Score every possible next word.** After the final layer, the model multiplies the last word's list of numbers against a vocabulary table. This produces one raw score (**logit**) for every word in its dictionary. A final step (**softmax**) converts those raw scores into percentages that add up to 100%.
+- **Word lookup turns text into lists of numbers.** The model splits text into short word pieces (tokens) and looks up a fixed-length list of numbers (a vector) for each piece. In GPT-2 Small, each list holds 768 numbers.
+- **Layers add to one running sum instead of overwriting it.** Each layer reads the current list of numbers for every word position and adds new numbers back into it. That running sum is called the **residual stream**.
+- **Attention moves numbers across words; per-word blocks process each position alone.** Attention heads compare words across positions to decide where to look and what numbers to copy over. Feed-forward blocks (MLPs) process one word position at a time, checking stored patterns and adding matching numbers into the running sum. Between blocks, a re-scaling step (layer normalization) divides each list by its spread so values stay balanced.
+- **A final vocabulary table scores every possible next word.** After the last layer, the model multiplies the final word's number list against a vocabulary table to produce one raw score (**logit**) per word, then converts those raw scores into percentages summing to 100%.
 
-**What this course asks:** A language model can output the right word for the wrong internal reason. Mechanistic interpretability measures the internal numbers, swaps them between paired inputs, and tests which exact internal steps caused the output.
+**The surprising truth at the heart of this course:** A language model can give the right answer for a completely broken reason. Reading its internal numbers only proves correlation until you edit them and watch the answer change.
 
 ---
 
-## What Is Inside This Repository
+## What You Will Find in This Studio
 
-This is a **12-week, evidence-pinned mechanistic interpretability curriculum and research repository**. It combines four university and open-research courses with 2024–2026 research papers.
+This curriculum combines university lecture notes and open-research courses with recent mechanistic interpretability papers around one goal: separating real internal rules from fragile shortcuts and passive illusions.
 
-- **Signal Desk Studio ([`site/index.html`](site/index.html))** — Full curriculum overview, 12-week roadmap, pillar cards with verified lab metrics, and an interactive **48-Subtopic Research Taxonomy Map** (`#sota-map`) with search and filtering.
-- **Active Learning Workbench ([`site/learn.html`](site/learn.html))** — Plain-language study studio with 5-Rung Why-Ladders, transfer puzzles, and grading rubrics.
-- **12 Deep Surveys ([`research/deep-surveys/`](research/deep-surveys/)) & 12 Plain-Language Briefs ([`mml/`](mml/))** — Each traces one topic down to one of the 6 fundamental limits (`information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`).
-- **12 Deterministic CPU Verification Labs ([`labs/`](labs/))** — Zero-GPU Python scripts verifying every core mathematical mechanism. Results are saved in [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json).
-- **48-Subtopic Research Taxonomy ([`data/sota-taxonomy.json`](data/sota-taxonomy.json), [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md))** — Maps 12 core topics × 4 subtopics into problem, solution approaches, fundamental limit, and open gap.
-- **3-Lens Frontier Survey ([`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md))** — Separates academic theory, industrial lab work, production deployment limits, and the gap between them.
+- **Signal Desk Studio ([`site/index.html`](site/index.html))** — Plain-language overview, curriculum roadmap, core mechanisms with local verification notes, and an interactive **Research Map** (`#sota-map`) with search and filtering.
+- **Active Learning Workbench ([`site/learn.html`](site/learn.html))** — Plain-language study studio with causal explanations, transfer puzzles, and grading rubrics.
+- **Deep Surveys ([`research/deep-surveys/`](research/deep-surveys/)) & Plain-Language Briefs ([`mml/`](mml/))** — Each topic traces a concrete failure mode down to its underlying mathematical limit (`information`, `waiting_or_movement`, `feedback_or_delay`, `sample_support`, `boundary_constraint`, or `incentive_or_proxy_gap`).
+- **Deterministic CPU Verification Labs ([`labs/`](labs/))** — Zero-GPU Python scripts that reproduce each core mechanism locally and save outputs to [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json).
+- **Research Taxonomy ([`data/sota-taxonomy.json`](data/sota-taxonomy.json), [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md))** — Organizes core mechanisms by research problem, solution approaches, governing limit, and open gap.
+- **Three-Lens Frontier Survey ([`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md))** — Separates academic theory, industrial lab recipes, production deployment limits, and the gap between them.
 - **Worked Problem Sets & Code Guide ([`analysis/problem-sets/worked-problem-sets-and-code-labs.md`](analysis/problem-sets/worked-problem-sets-and-code-labs.md))** — Worked math problems and Python blueprints for `TransformerLens`, `SAELens`, `nnsight`, and `circuit-tracer`.
-- **36-File NotebookLM Podcast Kit ([`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md))** — Clean writeups, source documents, and audio prompts across all 12 topics.
+- **Audio & Study Kit ([`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md))** — Clean writeups, source documents, and audio prompts across the curriculum.
 
 ---
 
-## 1. Source Provenance (SHA-256 Pinned)
+## Primary Lecture Notes and Frontier Papers Pinned by Hash
 
-Every claim and number traces to verified local files cataloged in [`data/papers-ledger.json`](data/papers-ledger.json) (**13 local ingested files + 60 cited papers**), [`raw-material/companion-courses/index.json`](raw-material/companion-courses/index.json), and [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
+Every claim and published figure traces to verified local files cataloged in [`data/papers-ledger.json`](data/papers-ledger.json), [`raw-material/companion-courses/index.json`](raw-material/companion-courses/index.json), and [`raw-material/frontier-sources/index.json`](raw-material/frontier-sources/index.json).
 
 ### Primary Lecture Notes & Stanford CS 221M (Spring 2026)
 
@@ -57,12 +56,12 @@ Every claim and number traces to verified local files cataloged in [`data/papers
 | **CS 221M Deck 08** — Causal Mediation Analysis | `raw-material/auto-ingested/08-slides.txt` | `selected_sections_read` | 7,052 B / 45 pp. | `c7238a9b835ad74f...` |
 | **CS 221M Deck 09** — Designing Paired Inputs & Subspace Alignment | `raw-material/auto-ingested/09-slides.txt` | `selected_sections_read` | 12,017 B / 50 pp. | `ed9c7dfee06cebb2...` |
 
-### Companion Courses (3) & Frontier Sources (4)
+### Companion Courses & Frontier Sources
 
 | Category | Source | Local Path | SHA-256 (prefix) |
 |---|---|---|---|
 | **Companion Course** | **ARENA Chapter 1** (`TransformerLens`, `SAELens`, `nnsight`, name-copying, delayed generalization, OthelloGPT) | `raw-material/companion-courses/arena-chapter1-mech-interp.md` | `edeccd788693a846...` |
-| **Companion Course** | **Learn Mechanistic Interpretability** (87 articles, 17 blocks) | `raw-material/companion-courses/learn-mech-interp-textbook.md` | `07b56ba9a611d2d2...` |
+| **Companion Course** | **Learn Mechanistic Interpretability** | `raw-material/companion-courses/learn-mech-interp-textbook.md` | `07b56ba9a611d2d2...` |
 | **Companion Course** | **Stanford CS 221M (Spring 2026)** Curriculum Synthesis | `raw-material/companion-courses/stanford-cs221m-spring-2026.md` | `65e3fffde3af87e4...` |
 | **Frontier Source** | **Anthropic Circuit Tracing & Biology of an LLM** (2025) | `raw-material/frontier-sources/anthropic-circuit-tracing-biology-2025.md` | `1f58dd0d590af125...` |
 | **Frontier Source** | **Anthropic Sparse Crosscoders & Model Diffing** (2024) | `raw-material/frontier-sources/anthropic-sparse-crosscoders-model-diffing.md` | `59fd2b1c9e1108c6...` |
@@ -71,11 +70,11 @@ Every claim and number traces to verified local files cataloged in [`data/papers
 
 ---
 
-## 2. Unified 12-Week Lecture & Lab Structure
+## How the Curriculum Builds From Surface Shortcuts to Weight-Level Verification
 
 Read the full week-by-week syllabus in [`analysis/syllabus/unified-course-lecture-structure.md`](analysis/syllabus/unified-course-lecture-structure.md).
 
-| Week | Module Title | Primary Slides (Pages) | Pillar Mapping | Zero-GPU Verification Lab | Fundamental Limit |
+| Stage | Core Question & Topic | Primary Slides (Pages) | Pillar Mapping | Zero-GPU Verification Lab | Fundamental Limit |
 |---|---|---|---|---|---|
 | **Week 1** | Shortcuts, Evidence Ladder & Name-Copying Benchmark | Slides 1–6 (pp. 1–6) | `evidence-hierarchy-and-shortcuts` | `lab01_evidence_hierarchy_and_shortcuts.py` | `information` |
 | **Week 2** | Additive Vector Stream, Attention Circuits & Readout Lenses | Slides 7–14 (pp. 7–15) | `residual-stream-and-qk-ov-circuits` | `lab02_residual_stream_and_qk_ov_circuits.py` | `information` |
@@ -86,63 +85,63 @@ Read the full week-by-week syllabus in [`analysis/syllabus/unified-course-lectur
 | **Week 7** | Vector Steering, Direction Removal, Value Pinning & Linear Erasure | Slides 29–30 (pp. 33–35) | `steering-concept-erasure-and-mechanistic-shaping` | `lab07_steering_concept_erasure_and_mechanistic_shaping.py` | `incentive_or_proxy_gap` |
 | **Week 8** | Routed Expert Neurons & Training-Time Internal Shaping | Slides 31–34 (pp. 35–40) | `steering-concept-erasure-and-mechanistic-shaping` | `lab07` + Reliance-vs-Expression Check | `incentive_or_proxy_gap` |
 | **Week 9** | Internal Readout Monitors Under Training Pressure & Safety Limits | Slides 34–36 (pp. 39–42) | `probe-monitors-reliance-and-safety-limits` | `lab08_probe_monitors_reliance_and_safety_limits.py` | `incentive_or_proxy_gap` |
-| **Week 10** | Synthesis, Six Research Approaches & Testing Claims of Understanding | Slides 37–39 (pp. 42–43) + AIGI | Cross-Pillar Synthesis | Full 12-Lab Suite + Paper Replication | All 6 Limits |
-| **Week 11** | **Frontier I:** Delayed Generalization, Training Dynamics & Model Diffing | Wave 3 Frontier + CS 221M Wk 8 | `induction-heads-grokking-and-learning-dynamics`, `model-diffing-memorization-and-unlearning` | `lab09` & `lab10` + Worked Problems 9–10 | `feedback_or_delay`, `sample_support` |
-| **Week 12** | **Frontier II:** Hidden-State Decoding, Weight Splitting & Evaluation Benchmarks | Wave 3 Frontier (2025–2026) | `hidden-state-decoding-and-feature-geometry`, `weight-space-interpretability-and-eval-benchmarks` | `lab11` & `lab12` + Worked Problems 11–12 | `information`, `incentive_or_proxy_gap` |
+| **Week 10** | Synthesis, Research Approaches & Testing Claims of Understanding | Slides 37–39 (pp. 42–43) + AIGI | Cross-Pillar Synthesis | Full Lab Suite + Paper Replication | All Limits |
+| **Week 11** | **Frontier I:** Delayed Generalization, Training Dynamics & Model Diffing | Frontier + CS 221M Wk 8 | `induction-heads-grokking-and-learning-dynamics`, `model-diffing-memorization-and-unlearning` | `lab09` & `lab10` + Worked Problems | `feedback_or_delay`, `sample_support` |
+| **Week 12** | **Frontier II:** Hidden-State Decoding, Weight Splitting & Evaluation Benchmarks | Frontier (2025–2026) | `hidden-state-decoding-and-feature-geometry`, `weight-space-interpretability-and-eval-benchmarks` | `lab11` & `lab12` + Worked Problems | `information`, `incentive_or_proxy_gap` |
 
 ---
 
-## 3. Twelve Thematic Pillars & Zero-GPU Lab Verification Table
+## Core Mechanisms, Governing Limits, and Local Verification Checks
 
-All 12 labs run deterministically on CPU via `python3 labs/run_all_labs.py`. They write exact outputs to [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json). Every metric in the right column below is a `[Lab Check]`.
+Each verification script runs deterministically on CPU via `python3 labs/run_all_labs.py` and writes reproducible outputs to [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json).
 
-| # | Pillar, Deep Survey & Plain-Language Brief | Fundamental Limit | CPU Lab | Verified `[Lab Check]` Key Metrics |
-|---|---|---|---|---|
-| **01** | **Evidence Ladder & Shortcut Learning** ([Survey](research/deep-surveys/evidence-hierarchy-and-shortcuts.md) · [Brief](mml/evidence-hierarchy-and-shortcuts.md)) | `information` | [`lab01`](labs/lab01_evidence_hierarchy_and_shortcuts.py) | Shortcut in-distribution accuracy `0.9475` vs. new-hospital `0.1575`; passive lung readout `1.00`; causal lung edit flips `0.00` vs. tag edit `1.00`; raw score gap `3` gives `95.26%` |
-| **02** | **Additive Vector Stream & Attention Circuits** ([Survey](research/deep-surveys/residual-stream-and-qk-ov-circuits.md) · [Brief](mml/residual-stream-and-qk-ov-circuits.md)) | `information` | [`lab02`](labs/lab02_residual_stream_and_qk_ov_circuits.py) | Worked Ex. B attention weight `88.08%` Mary vs. `11.92%` John; uncalibrated Layer 9 readout peak `2.6883` vs. final `0.4226`; frozen-scale direct attribution error `0.0`; Head 8.6 direct credit `0.0` |
-| **03** | **Activation Swapping & Causal Alignment** ([Survey](research/deep-surveys/activation-patching-and-causal-abstraction.md) · [Brief](mml/activation-patching-and-causal-abstraction.md)) | `feedback_or_delay` | [`lab03`](labs/lab03_activation_patching_and_causal_abstraction.py) | Head 9.9 exact swap recovery `R = 0.2226`; wrong-position Head 0.1 at end token `R = 0.0`; gradient-estimate error near sharp percentage gate `0.8534`; aligned subspace swap accuracy `1.00` vs. misaligned `0.3333` |
-| **04** | **Name-Copying Circuit, Self-Repair & Circuit Tests** ([Survey](research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md) · [Brief](mml/ioi-circuit-self-repair-and-faithfulness.md)) | `boundary_constraint` | [`lab04`](labs/lab04_ioi_circuit_self_repair_and_faithfulness.py) | Head 9.6 direct score swing `+2.40` vs. total swap `R = -0.0299` vs. path-frozen swap `R = +0.305`; incomplete circuit faithfulness `1.0` with completeness gap `3.40`; distribution shift cuts margin by `65.59%` |
-| **05** | **Linear Directions, Packed Concepts & Sparse Autoencoders** ([Survey](research/deep-surveys/linear-representation-superposition-and-saes.md) · [Brief](mml/linear-representation-superposition-and-saes.md)) | `boundary_constraint` | [`lab05`](labs/lab05_linear_representation_superposition_and_saes.py) | Three 120-degree directions in 2D have cross-talk `-0.5`, giving zero-clamp false positive `0.0` (1 active) and collision error `0.3333` (2 active); sparse autoencoder 2-active leftover error ratio `0.0216` |
-| **06** | **Layer-to-Layer Sparse Maps & Attribution Graphs** ([Survey](research/deep-surveys/transcoders-crosscoders-and-attribution-graphs.md) · [Brief](mml/transcoders-crosscoders-and-attribution-graphs.md)) | `waiting_or_movement` | [`lab06`](labs/lab06_transcoders_crosscoders_and_attribution_graphs.py) | Dallas-to-Texas edge `1.10`; Texas-to-Austin predicted drop `2.52` vs. low-error actual drop `2.508` (faithfulness `0.9479`); high leftover error drops faithfulness to `0.5322` |
-| **07** | **Steering, Linear Erasure & Internal Shaping** ([Survey](research/deep-surveys/steering-concept-erasure-and-mechanistic-shaping.md) · [Brief](mml/steering-concept-erasure-and-mechanistic-shaping.md)) | `incentive_or_proxy_gap` | [`lab07`](labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py) | 10x value-pinning drift `2.85` vs. mild steering `0.30`; after linear erasure, linear readout accuracy drops to `0.50` while nonlinear readout stays `1.00`; reliance shaping cuts output reliance to `0.0` while keeping presence at `3.0` |
-| **08** | **Internal Readout Monitors & Safety Limits** ([Survey](research/deep-surveys/probe-monitors-reliance-and-safety-limits.md) · [Brief](mml/probe-monitors-reliance-and-safety-limits.md)) | `incentive_or_proxy_gap` | [`lab08`](labs/lab08_probe_monitors_reliance_and_safety_limits.py) | Worked Ex. E presence `3.0` (both models) vs. reliance `4.0` (Model A) and `0.0` (Model B); 92.44-degree rotation drops frozen monitor accuracy `0.985 -> 0.475`, while a refitted monitor recovers `0.985` |
-| **09** | **Induction Heads, Delayed Generalization & Training Dynamics** ([Survey](research/deep-surveys/induction-heads-grokking-and-learning-dynamics.md) · [Brief](mml/induction-heads-grokking-and-learning-dynamics.md)) | `feedback_or_delay` | [`lab09`](labs/lab09_induction_heads_grokking_and_learning_dynamics.py) | Exact 3-frequency mod-23 addition circuit hits `100%` on all 529 pairs (mean margin `1.6894`); weight decay drives test accuracy `0.0528 -> 1.0` while memorization weight norm drops `17.983 -> 0.077` |
-| **10** | **Model Diffing, Memorization & Unlearning** ([Survey](research/deep-surveys/model-diffing-memorization-and-unlearning.md) · [Brief](mml/model-diffing-memorization-and-unlearning.md)) | `sample_support` | [`lab10`](labs/lab10_model_diffing_memorization_and_unlearning.py) | Shared cross-model sparse map separates shared (`0.50`, `0.5003`), chat-only (`0.999`), and base-only (`0.0017`) features; rank-one fact edit flips exact prompt (`1.0`) while multi-hop prompt stays stale (`1.0`); paraphrase cuts memorization score `1.0 -> 0.15` |
-| **11** | **Hidden-State Decoding & Non-Linear Feature Shapes** ([Survey](research/deep-surveys/hidden-state-decoding-and-feature-geometry.md) · [Brief](mml/hidden-state-decoding-and-feature-geometry.md)) | `information` | [`lab11`](labs/lab11_hidden_state_decoding_and_feature_geometry.py) | On rotated middle-layer states, direct vocabulary readout drops to `46.7%` while contextual prompt decoding recovers `100%` (null control `30.8%`); on 12 cyclic months, a 1D line readout gets `22.5%` vs. `99.2%` for a 2D plane |
-| **12** | **Weight-Space Splitting & Evaluation Benchmarks** ([Survey](research/deep-surveys/weight-space-interpretability-and-eval-benchmarks.md) · [Brief](mml/weight-space-interpretability-and-eval-benchmarks.md)) | `incentive_or_proxy_gap` | [`lab12`](labs/lab12_weight_space_interpretability_and_eval_benchmarks.py) | Rank-1 weight splitting achieves `0.0` weight error, `37.5%` target compute cost, and exact memorization removal (`2.0 -> 0.0`, `0.0` drift); supervised subspace alignment hits `1.0` swap accuracy vs. raw neurons `0.635` and sparse autoencoders `0.565` |
+| Core Insight & Study Links | Fundamental Limit | CPU Lab | What the Local Check Demonstrates (`[Lab Check]`) |
+|---|---|---|---|
+| **A model can give the right answer for a broken reason** ([Survey](research/deep-surveys/evidence-hierarchy-and-shortcuts.md) · [Brief](mml/evidence-hierarchy-and-shortcuts.md)) | `information` | [`lab01`](labs/lab01_evidence_hierarchy_and_shortcuts.py) | A shortcut classifier scores high at its home hospital, collapses at a new hospital, and fools a passive lung readout; only direct causal edits expose the tag shortcut. |
+| **Direct score accounting misses upstream parts that set up the answer** ([Survey](research/deep-surveys/residual-stream-and-qk-ov-circuits.md) · [Brief](mml/residual-stream-and-qk-ov-circuits.md)) | `information` | [`lab02`](labs/lab02_residual_stream_and_qk_ov_circuits.py) | Freezing the final re-scaling factor makes direct score sums exact, yet assigns zero direct credit to an upstream attention head that controls where later heads look. |
+| **Reading internal numbers proves correlation until an edit changes the answer** ([Survey](research/deep-surveys/activation-patching-and-causal-abstraction.md) · [Brief](mml/activation-patching-and-causal-abstraction.md)) | `feedback_or_delay` | [`lab03`](labs/lab03_activation_patching_and_causal_abstraction.py) | Paired inner swaps isolate which layer and word position carry the answer, while fast linear slope approximations miss sharp probability transitions. |
+| **Deleting an active part looks harmless when backup circuits compensate** ([Survey](research/deep-surveys/ioi-circuit-self-repair-and-faithfulness.md) · [Brief](mml/ioi-circuit-self-repair-and-faithfulness.md)) | `boundary_constraint` | [`lab04`](labs/lab04_ioi_circuit_self_repair_and_faithfulness.py) | Downstream backup heads cancel a single-head removal until later paths are frozen, and completeness checks catch missing backups that faithfulness misses. |
+| **A single neuron rarely holds one idea — models pack concepts into overlapping directions** ([Survey](research/deep-surveys/linear-representation-superposition-and-saes.md) · [Brief](mml/linear-representation-superposition-and-saes.md)) | `boundary_constraint` | [`lab05`](labs/lab05_linear_representation_superposition_and_saes.py) | Wide-angle packing works cleanly when one signal fires alone, collides when two fire together, and leaves measurable reconstruction error in sparse dictionaries. |
+| **A clean feature diagram can hide half the computation inside leftover error** ([Survey](research/deep-surveys/transcoders-crosscoders-and-attribution-graphs.md) · [Brief](mml/transcoders-crosscoders-and-attribution-graphs.md)) | `waiting_or_movement` | [`lab06`](labs/lab06_transcoders_crosscoders_and_attribution_graphs.py) | Layer-to-layer sparse maps trace multi-step chains cleanly when leftover error is small, but lose causal faithfulness as unmodeled residual bypasses grow. |
+| **Linear erasure hides a concept from linear readouts while curved readouts still see it** ([Survey](research/deep-surveys/steering-concept-erasure-and-mechanistic-shaping.md) · [Brief](mml/steering-concept-erasure-and-mechanistic-shaping.md)) | `incentive_or_proxy_gap` | [`lab07`](labs/lab07_steering_concept_erasure_and_mechanistic_shaping.py) | Heavy clamping causes severe off-target drift, linear erasure leaves nonlinear readouts intact, and reliance shaping cuts output dependence without erasing harmless expression. |
+| **Penalizing a frozen monitor rotates the hidden signal out of view instead of erasing it** ([Survey](research/deep-surveys/probe-monitors-reliance-and-safety-limits.md) · [Brief](mml/probe-monitors-reliance-and-safety-limits.md)) | `incentive_or_proxy_gap` | [`lab08`](labs/lab08_probe_monitors_reliance_and_safety_limits.py) | Under training pressure, gradient descent turns the concept direction away from a frozen linear detector until it reads silent, while a freshly refitted detector catches it immediately. |
+| **Generalizing circuits form quietly behind flat test accuracy** ([Survey](research/deep-surveys/induction-heads-grokking-and-learning-dynamics.md) · [Brief](mml/induction-heads-grokking-and-learning-dynamics.md)) | `feedback_or_delay` | [`lab09`](labs/lab09_induction_heads_grokking_and_learning_dynamics.py) | Internal circle-circuit loss falls steadily while outer test accuracy appears stalled, until weight decay shrinks memorization weights and the compact rule takes over. |
+| **Editing one fact in one layer leaves entailed consequences stuck on the old world** ([Survey](research/deep-surveys/model-diffing-memorization-and-unlearning.md) · [Brief](mml/model-diffing-memorization-and-unlearning.md)) | `sample_support` | [`lab10`](labs/lab10_model_diffing_memorization_and_unlearning.py) | Shared cross-model dictionaries isolate post-training additions cleanly, while single-layer fact edits flip an exact prompt without updating multi-step entailed questions. |
+| **Middle layers speak in rotated coordinates — and cyclic ideas live on circles, not lines** ([Survey](research/deep-surveys/hidden-state-decoding-and-feature-geometry.md) · [Brief](mml/hidden-state-decoding-and-feature-geometry.md)) | `information` | [`lab11`](labs/lab11_hidden_state_decoding_and_feature_geometry.py) | Model-assisted context decoding recovers rotated middle-layer states that break direct word readouts, and 2D planes separate cyclic months that collapse on a 1D line. |
+| **Inspecting stored weights directly avoids the blind spots of activation dictionaries** ([Survey](research/deep-surveys/weight-space-interpretability-and-eval-benchmarks.md) · [Brief](mml/weight-space-interpretability-and-eval-benchmarks.md)) | `incentive_or_proxy_gap` | [`lab12`](labs/lab12_weight_space_interpretability_and_eval_benchmarks.py) | Direct rank-one weight splitting decomposes stored operations exactly with zero target drift, while unsupervised activation dictionaries trail supervised rotated swaps on held-out causal tests. |
 
 ---
 
-## 4. Interactive Views, Whitepaper, Slide Deck & Visuals
+## Interactive Studio, Whitepaper, Keynote Deck, and Architectural Plates
 
-- **Interactive 48-Subtopic Taxonomy Map:** Open [`site/index.html`](site/index.html) (`#sota-map`) to search and filter all 48 subtopics. Data file: [`data/sota-taxonomy.json`](data/sota-taxonomy.json). Markdown version: [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md).
-- **3-Lens Frontier Survey:** Read [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) for academic, lab, and production comparisons across all 12 pillars.
-- **Active Learning Workbench:** Open [`site/learn.html`](site/learn.html) to practice all 12 plain-language briefs and transfer puzzles.
-- **36-File NotebookLM Podcast Kit:** Browse [`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md) for 12 pillars × 3 files (`*-clean-writeup.md`, `*-notebooklm-source.md`, `*-podcast-prompt.txt`).
+- **Interactive Research Map:** Open [`site/index.html`](site/index.html) (`#sota-map`) to search and filter across research problems, methods, and open gaps. Data file: [`data/sota-taxonomy.json`](data/sota-taxonomy.json). Markdown version: [`analysis/sota/sota-taxonomy.md`](analysis/sota/sota-taxonomy.md).
+- **Three-Lens Frontier Survey:** Read [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) for academic, industrial lab, and production comparisons.
+- **Active Learning Workbench:** Open [`site/learn.html`](site/learn.html) to practice plain-language explanations and transfer puzzles.
+- **Audio & Study Kit:** Browse [`data/exports/notebooklm/INDEX.md`](data/exports/notebooklm/INDEX.md) for clean writeups, source documents, and audio prompts.
 - **Conference Whitepaper:**
   - Markdown: [`whitepaper/mechanistic-interpretability-big-picture-whitepaper.md`](whitepaper/mechanistic-interpretability-big-picture-whitepaper.md)
   - Printable HTML: [`site/whitepaper.html`](site/whitepaper.html)
-- **18-Slide Conference Keynote Deck:**
+- **Conference Keynote Deck:**
   - Presenter Script: [`slides/conference-keynote-deck.md`](slides/conference-keynote-deck.md)
   - Interactive Slide Deck: [`site/deck.html`](site/deck.html)
-- **Architectural Diagrams:**
-  - `assets/illustrations/mech_interp_big_picture_25d.jpg` (Additive Vector Stream, Direct Value Pinning, and Sparse Concept Splitting)
-  - `assets/illustrations/mech_interp_probe_rotation_25d.jpg` (92.44-Degree Direction Rotation Away From a Frozen Readout)
-  - `assets/illustrations/mech_interp_sota_frontier_25d.jpg` (Frequency-Based Addition, Cross-Layer Attribution Graph, Circular Feature Layout, and Rank-1 Weight Splitting)
+- **Architectural Plates:**
+  - `assets/illustrations/mech_interp_big_picture_25d.jpg` (Additive Vector Stream, Activation Replacement, and Sparse Concept Separation)
+  - `assets/illustrations/mech_interp_probe_rotation_25d.jpg` (Concept Direction Rotation Away From a Frozen Linear Monitor)
+  - `assets/illustrations/mech_interp_sota_frontier_25d.jpg` (Modular Addition Dynamics, Cross-Layer Attribution Graphs, Circular Feature Geometry, and Direct Weight Splitting)
 
 ---
 
-## 5. Reproducible Local Verification
+## Running the Local Verification Scripts
 
 ```bash
-# Run all 12 deterministic CPU labs and regenerate data/exports/lab-verification-results.json
+# Run the deterministic CPU verification suite and regenerate data/exports/lab-verification-results.json
 python3 labs/run_all_labs.py
 ```
 
 ---
 
-## 6. Evidence Boundaries
+## Evidence Boundaries and Review Gate
 
-1. **Draft Status Until Human Meaning Review:** All 12 plain-language briefs, deep surveys, taxonomy entries, and web views stay in `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until a human completes Meaning Review (`Accept / Revise / Reject`).
-2. **Scope of CPU Verification Labs:** The 12 Python labs in [`labs/`](labs/) are small, deterministic CPU simulations. They test exact mathematical mechanisms—such as percentage-gate flattening, scale-factor freezing, gradient-estimate error, downstream self-repair, 120-degree concept packing, leftover reconstruction error, nonlinear residual recovery, and direction rotation under training pressure. They do not replace full-scale GPU experiments on billion-parameter models.
+1. **Draft Status Until Human Meaning Review:** All plain-language briefs, deep surveys, taxonomy entries, and web views stay in `review_status: "draft_awaiting_meaning_review"` and `claims_allowed: false` until a human completes Meaning Review (`Accept / Revise / Reject`).
+2. **Scope of CPU Verification Labs:** The Python scripts in [`labs/`](labs/) are small, deterministic CPU simulations. They test exact mathematical mechanisms—such as probability flattening, scale-factor freezing, linear-slope approximation error, downstream backup self-repair, wide-angle concept packing, leftover reconstruction error, nonlinear residual recovery, and direction rotation under training pressure. They do not replace full-scale GPU experiments on billion-parameter models.
 3. **No Unpinned Claims:** Every metric, slide reference, and paper citation links back to a local SHA-256 pinned file listed in [`data/papers-ledger.json`](data/papers-ledger.json) and `raw-material/`.
