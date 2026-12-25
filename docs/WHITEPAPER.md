@@ -95,7 +95,7 @@ Turning internal readings into control exposes an **incentive or proxy gap** (`r
 
 ## 8. Six Fundamental Limits and Open Boundaries
 
-Every failure mode across these 12 surveys bottoms out in six limits:
+Every failure mode across circuit discovery, feature geometry, and safety monitoring bottoms out in six limits:
 1. **Information:** Fixed word-table lenses and 1D probes miss multi-word thoughts and 2D circular concepts.
 2. **Waiting or Movement:** Multi-step reasoning moves signals across positions (`S2` $\rightarrow$ `END`) and layers, invisible to single-site direct attribution.
 3. **Feedback or Delay:** External test accuracy lags behind internal circuit formation (grokking) and downstream self-repair masks single-site knockouts.
