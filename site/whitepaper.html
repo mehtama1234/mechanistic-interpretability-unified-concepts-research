@@ -12,7 +12,7 @@
   <script src="house-kit/premium.js"></script>
   <script src="house-kit/components.js" defer></script>
 
-  <title>Reading the Inner Numbers of a Neural Network — First-Principles Whitepaper</title>
+  <title>Reading the Inner Numbers of a Neural Network Without Fooling Ourselves</title>
   <style>
     :root {
       --radius: 6px;
@@ -408,7 +408,7 @@
       color: var(--mute);
     }
 
-    /* ─── Callouts, Metric Strips & Why-Ladder Boxes ─── */
+    /* ─── Callouts, Metric Strips & Verification Boxes ─── */
     .metric-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -626,10 +626,10 @@
 <body>
   <!-- dk-defs --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="dk-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--dk-hatch-bg)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:var(--dk-hatch)" stroke-width="1"/></pattern><pattern id="dk-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-shadow)" stroke-width=".8" opacity=".6"/></pattern><pattern id="dk-focus" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--dk-focus-bg)"/><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(--dk-focus)" stroke-width="1.3"/></pattern><pattern id="dk-side" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="7" style="stroke:var(--dk-hatch);stroke-width:var(--hatch-w,1.25px)"/></pattern></defs></svg><!-- /dk-defs -->
   <header class="hk-appbar">
-    <a class="hk-appbar__brand" href="index.html">Mechanistic Interpretability · First-Principles Whitepaper</a>
+    <a class="hk-appbar__brand" href="index.html">Mechanistic Interpretability · Whitepaper</a>
     <nav class="ms-nav" aria-label="Primary navigation">
       <a href="index.html">Course Portal</a>
-      <a href="deck.html">18-Slide Deck</a>
+      <a href="deck.html">Keynote Deck</a>
       <a href="learn.html">Active Learning</a>
     </nav>
     <button class="hk-appbar__act" type="button" onclick="window.print()">Print / Save PDF</button>
@@ -638,13 +638,9 @@
   <section class="hero">
     <div class="ms-open">
       <div class="ms-open__text">
-        <p class="hk-kicker"><span>2025–2026 Unified Synthesis · Zero Assumed Background · 12 Modules · 48 Topics</span></p>
+        <p class="hk-kicker"><span>Mechanistic Interpretability Synthesis</span></p>
         <h1>Reading the Inner Numbers of a Neural Network <em>Without Fooling Ourselves</em></h1>
-        <p class="hk-lede">A plain-English, first-principles whitepaper. It starts with five arithmetic steps inside a language model, then climbs to causal swaps, self-repair, 92.44° monitor rotation, and weight splitting.</p>
-        <div class="status-bar">
-          <span class="pill pill-draft">DRAFT · review_status: draft_awaiting_meaning_review · claims_allowed: false</span>
-          <span>Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers.</span>
-        </div>
+        <p class="hk-lede">A plain-English, first-principles whitepaper moving from the five arithmetic operations inside a language model to controlled causal swaps, backup compensation, 92.44° monitor rotation, and direct weight splitting.</p>
       </div>
       <!-- fig:swap --><figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.405"><svg class="dk" viewBox="-163.62 -97.45 474.05 337.45" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Two runs of the same model on a pair of inputs; one inner step is copied from one run into the other and the outputs are compared"><title>Two runs of the same model on a pair of inputs; one inner step is copied from one run into the other and the outputs are compared</title><polygon class="ft e" points="0.0,-7.8 247.7,135.2 90.1,226.2 -157.6,83.2"/><polygon class="fl e" points="-157.6,91.0 90.1,234.0 90.1,226.2 -157.6,83.2"/><polygon class="fr e" points="247.7,143.0 90.1,234.0 90.1,226.2 247.7,135.2"/><polygon class="side-h" points="-157.6,91.0 90.1,234.0 90.1,226.2 -157.6,83.2"/><path class="gl" d="M22.5 5.2L-135.1 96.2M45.0 18.2L-112.6 109.2M67.5 31.2L-90.1 122.2M90.1 44.2L-67.5 135.2M112.6 57.2L-45.0 148.2M135.1 70.2L-22.5 161.2M157.6 83.2L0.0 174.2M180.1 96.2L22.5 187.2M202.6 109.2L45.0 200.2M225.2 122.2L67.5 213.2M-22.5 5.2L225.2 148.2M-45.0 18.2L202.6 161.2M-67.5 31.2L180.1 174.2M-90.1 44.2L157.6 187.2M-112.6 57.2L135.1 200.2M-135.1 70.2L112.6 213.2"/><g data-sp="first input"><polygon class="ft e" points="-5.6,12.4 50.7,44.9 -5.6,77.3 -61.9,44.9"/><polygon class="fl e" points="-61.9,60.5 -5.6,93.0 -5.6,77.3 -61.9,44.9"/><polygon class="fr e" points="50.7,60.5 -5.6,93.0 -5.6,77.3 50.7,44.9"/></g><g data-sp="paired input"><polygon class="ft e" points="112.6,80.6 168.9,113.1 112.6,145.6 56.3,113.1"/><polygon class="fl e" points="56.3,128.7 112.6,161.2 112.6,145.6 56.3,113.1"/><polygon class="fr e" points="168.9,128.7 112.6,161.2 112.6,145.6 168.9,113.1"/></g><g data-sp="first input"><polygon class="ft e" points="-5.6,-12.4 50.7,20.1 -5.6,52.6 -61.9,20.1"/><polygon class="fl e" points="-61.9,35.8 -5.6,68.2 -5.6,52.6 -61.9,20.1"/><polygon class="fr e" points="50.7,35.8 -5.6,68.2 -5.6,52.6 50.7,20.1"/></g><g data-sp="paired input"><polygon class="ft e" points="112.6,55.9 168.9,88.4 112.6,120.9 56.3,88.4"/><polygon class="fl e" points="56.3,104.0 112.6,136.5 112.6,120.9 56.3,88.4"/><polygon class="fr e" points="168.9,104.0 112.6,136.5 112.6,120.9 168.9,88.4"/></g><g data-sp="first input"><polygon class="ft e" points="-5.6,-37.0 50.7,-4.5 -5.6,28.0 -61.9,-4.5"/><polygon class="fl e" points="-61.9,11.1 -5.6,43.6 -5.6,28.0 -61.9,-4.5"/><polygon class="fr e" points="50.7,11.1 -5.6,43.6 -5.6,28.0 50.7,-4.5"/></g><g data-sp="paired input"><g class="focus"><polygon class="ft e" points="112.6,31.2 168.9,63.7 112.6,96.2 56.3,63.7"/><polygon class="fl e" points="56.3,79.3 112.6,111.8 112.6,96.2 56.3,63.7"/><polygon class="fr e" points="168.9,79.3 112.6,111.8 112.6,96.2 168.9,63.7"/></g></g><g data-sp="first input"><polygon class="ft e" points="-5.6,-61.7 50.7,-29.2 -5.6,3.3 -61.9,-29.2"/><polygon class="fl e" points="-61.9,-13.6 -5.6,18.9 -5.6,3.3 -61.9,-29.2"/><polygon class="fr e" points="50.7,-13.6 -5.6,18.9 -5.6,3.3 50.7,-29.2"/></g><g data-sp="paired input"><polygon class="ft e" points="112.6,6.5 168.9,39.0 112.6,71.5 56.3,39.0"/><polygon class="fl e" points="56.3,54.6 112.6,87.1 112.6,71.5 56.3,39.0"/><polygon class="fr e" points="168.9,54.6 112.6,87.1 112.6,71.5 168.9,39.0"/></g><g data-sp="paired input"><path class="dash" d="M22.5 19.5 L52.9 18.9 L84.4 55.3"/></g><path class="co-l" d="M-61.9 -21.4L-101.9 -61.4"/><circle class="co-d" cx="-61.9" cy="-21.4" r="2.6"/><path class="co-l" d="M56.3 39.0L86.3 -31.0"/><circle class="co-d" cx="56.3" cy="39.0" r="2.6"/><path class="co-l co-f" d="M84.4 87.8L154.4 117.8"/><circle class="co-d co-f" cx="84.4" cy="87.8" r="2.6"/><path class="co-l" d="M84.4 144.9L64.4 194.9"/><circle class="co-d" cx="84.4" cy="144.9" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:13.01%;--y:10.67%"><span class="hk-co__k" aria-hidden="true">A</span><b>First input</b><span class="hk-co__v">the model runs once</span></span><span class="hk-co" data-side="above" style="--x:52.72%;--y:19.69%"><span class="hk-co__k" aria-hidden="true">B</span><b>Paired input</b><span class="hk-co__v">one detail changed</span></span><span class="hk-co" data-side="right" data-state="focus" style="--x:67.09%;--y:63.77%"><span class="hk-co__k" aria-hidden="true">1</span><b>Swapped step</b><span class="hk-co__v">copied across</span></span><span class="hk-co" data-side="below" style="--x:48.11%;--y:86.65%"><span class="hk-co__k" aria-hidden="true">C</span><b>Output</b><span class="hk-co__v">compared after the swap</span></span></div></div><ul class="hk-sr"><li>A: First input, the model runs once</li><li>B: Paired input, one detail changed</li><li>1: Swapped step, copied across</li><li>C: Output, compared after the swap</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">A paired inner swap: change one step, watch the answer</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure><!-- /fig:swap -->
     </div>
@@ -654,17 +650,17 @@
     <aside class="toc" aria-label="Table of contents">
       <div class="toc-title">Whitepaper Contents</div>
       <ol>
-        <li><a href="#foundation">0. How a Language Model Computes (5 Plain Steps)</a></li>
-        <li><a href="#abstract">Abstract &amp; 6 Fundamental Limits</a></li>
-        <li><a href="#sec1">1. Module 01: Right Answer, Wrong Reason</a></li>
-        <li><a href="#sec2">2. Module 02: Running Lists &amp; Direct Sums</a></li>
-        <li><a href="#sec3">3. Modules 03–04: Causal Swaps &amp; Backups</a></li>
-        <li><a href="#sec4">4. Modules 05–06: 120° Packing &amp; Graphs</a></li>
-        <li><a href="#sec5">5. Module 09: Circuits During Training</a></li>
-        <li><a href="#sec6">6. Modules 10–11: Diffing &amp; 2D Circles</a></li>
-        <li><a href="#sec7">7. Modules 07, 08 &amp; 12: Safety &amp; Weights</a></li>
-        <li><a href="#sec8-outlook">8. Next 3–5 Years (2027–2031) &amp; Commercial Map</a></li>
-        <li><a href="#sec9">9. 12-Module Matrix &amp; Open Agenda</a></li>
+        <li><a href="#foundation">How Language Models Compute</a></li>
+        <li><a href="#abstract">Core Thesis &amp; Six Limits</a></li>
+        <li><a href="#sec1">Shortcuts &amp; Passive Readouts</a></li>
+        <li><a href="#sec2">Running Lists &amp; Direct Sums</a></li>
+        <li><a href="#sec3">Causal Swaps &amp; Backup Repair</a></li>
+        <li><a href="#sec4">Wide-Angle Packing &amp; Feature Graphs</a></li>
+        <li><a href="#sec5">Circuit Formation During Training</a></li>
+        <li><a href="#sec6">Checkpoint Diffing &amp; 2D Circles</a></li>
+        <li><a href="#sec7">Monitor Rotation &amp; Weight Splitting</a></li>
+        <li><a href="#sec8-outlook">Engineering Horizon &amp; Enterprise Demand</a></li>
+        <li><a href="#sec9">Verified Matrix &amp; Open Priorities</a></li>
       </ol>
       <div class="toc-meta">
         <strong>Evidence Separation:</strong><br />
@@ -675,56 +671,56 @@
 
     <main class="paper-sheet">
 
-      <!-- SECTION 0: FOUNDATION -->
+      <!-- COMPUTATIONAL MECHANICS -->
       <section class="wp-section" id="foundation">
         <div class="sec-kicker">
-          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--ink)"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
-          <span>Zero-Background Foundation · Start Here</span>
+          <svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true" style="stroke:var(--rust)"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+          <span>Computational Mechanics</span>
         </div>
-        <h2>How a Language Model Computes an Answer (In 5 Plain Steps)</h2>
-        <p>You do not need prior machine-learning or advanced math training to read this whitepaper. Every modern language model predicts the next word using five repeated arithmetic steps.</p>
+        <h2>Every Language Model Predicts the Next Word by Repeating Five Arithmetic Operations</h2>
+        <p>No prior machine-learning or advanced mathematics background is required to read this whitepaper. Every modern language model predicts the next word by repeating five arithmetic operations.</p>
 
         <div class="steps-grid">
           <div class="step-card">
-            <div class="step-num">Step 1 · Input Table</div>
+            <div class="step-num">Input Table</div>
             <div class="step-title">Words become number lists</div>
             <p>The model looks up each input word in a stored table. In <code>GPT-2 Small</code>, each word starts as a list of <span class="num">768</span> decimal numbers.</p>
           </div>
           <div class="step-card">
-            <div class="step-num">Step 2 · Attention Heads</div>
+            <div class="step-num">Attention Heads</div>
             <div class="step-title">Copy from earlier words</div>
             <p>Each attention unit scores <strong>which earlier word to read</strong>, then computes <strong>what numbers to copy</strong> and adds them to the current word's list.</p>
           </div>
           <div class="step-card">
-            <div class="step-num">Step 3 · Per-Word Blocks</div>
+            <div class="step-num">Per-Word Blocks</div>
             <div class="step-title">Transform each word's list</div>
-            <p>A per-word calculation block multiplies each list by stored weights, zeroes negative numbers, and adds the result back.</p>
+            <p>A per-word calculation block multiplies each list by stored weights, sets negative numbers to zero, and adds the result back.</p>
           </div>
           <div class="step-card">
-            <div class="step-num">Step 4 · Re-Scaling</div>
+            <div class="step-num">Re-Scaling</div>
             <div class="step-title">Keep spreads steady</div>
-            <p>A re-scaling step divides each number list by its spread. That keeps values from exploding or shrinking across layers.</p>
+            <p>A re-scaling step divides each number list by its spread, preventing values from growing too large or shrinking toward zero across layers.</p>
           </div>
           <div class="step-card">
-            <div class="step-num">Step 5 · Final Word Table</div>
+            <div class="step-num">Final Word Table</div>
             <div class="step-title">Score every next word</div>
             <p>One row per vocabulary word multiplies the final list to output a <strong>raw score</strong>, then converts raw scores into probabilities (<span class="num">0%–100%</span>).</p>
           </div>
         </div>
 
         <figure class="wp-figure">
-          <!-- fig:wp-steps --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 1 · FIVE REPEATED ARITHMETIC STEPS INSIDE A LANGUAGE MODEL</p><ol class="ms-steps" aria-label="Five plain arithmetic steps inside a language model"><li><b>1. WORD LOOKUP</b><span>Each word becomes a list of numbers</span><em>768 numbers / word (GPT-2 Small)</em></li><li><b>2. ATTENTION HEADS</b><span>Pick which earlier word to read, then copy &amp; add numbers</span><em>12 heads / layer</em></li><li><b>3. PER-WORD BLOCK</b><span>Multiply by weights, zero negatives, add result to the list</span><em>3,072 units / layer</em></li><li><b>4. RE-SCALING</b><span>Divide list by its spread to keep sizes steady</span></li><li><b>5. WORD TABLE</b><span>Output raw score for every word, then 0%–100% next-word choice</span></li></ol><p class="ms-chartbox__n">Steps 2–4 repeat across layers (12 layers in GPT-2 Small)</p></div><!-- /fig:wp-steps -->
-          <figcaption><strong>Figure 1 · Five Plain Steps:</strong> Every method in this whitepaper reads, swaps, or edits the number lists and stored weight tables shown above. The sizes are GPT-2 Small's. Source: the GPT-2 release (OpenAI, 2019). <span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption>
+          <!-- fig:wp-steps --><div class="ms-chartbox"><p class="ms-chartbox__t">FIVE REPEATED ARITHMETIC OPERATIONS INSIDE A LANGUAGE MODEL</p><ol class="ms-steps" aria-label="Five repeated arithmetic operations inside a language model"><li><b>WORD LOOKUP</b><span>Each word becomes a list of numbers</span><em>768 numbers / word (GPT-2 Small)</em></li><li><b>ATTENTION HEADS</b><span>Pick which earlier word to read, then copy &amp; add numbers</span><em>12 heads / layer</em></li><li><b>PER-WORD BLOCK</b><span>Multiply by weights, zero negatives, add result to the list</span><em>3,072 units / layer</em></li><li><b>RE-SCALING</b><span>Divide list by its spread to keep sizes steady</span></li><li><b>WORD TABLE</b><span>Output raw score for every word, then 0%–100% next-word choice</span></li></ol><p class="ms-chartbox__n">Attention, per-word blocks, and re-scaling repeat across all layers (12 layers in GPT-2 Small)</p></div><!-- /fig:wp-steps -->
+          <figcaption><strong>Repeated Arithmetic Operations:</strong> Every method in this whitepaper reads, swaps, or edits the number lists and stored weight tables shown above. The dimensions are from GPT-2 Small (OpenAI, 2019). <span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption>
         </figure>
       </section>
 
-      <!-- ABSTRACT & 6 FUNDAMENTAL LIMITS -->
+      <!-- CORE THESIS AND CONSTRAINTS -->
       <section class="wp-section" id="abstract">
-        <div class="sec-kicker"><span>Abstract &amp; Organizing Principle</span></div>
-        <h2>Why Opening the Network Requires Controlled Causal Tests</h2>
-        <p>Modern neural networks often output right answers for wrong reasons. Standard testing checks only the final output text. It cannot tell whether the network learned a general rule or memorized a fragile training clue.</p>
-        <p><strong>Mechanistic interpretability</strong> reads and tests the inner numbers and stored weights of a neural network. The goal is to verify the exact arithmetic steps that produce each output. Inspecting inner numbers also creates a second danger: <strong>false confidence from passive correlation</strong>. A high-scoring linear readout or tidy feature label can look like causal proof while measuring a side effect that later layers ignore.</p>
-        <p>This whitepaper unifies all <span class="num">12</span> modules and <span class="num">48</span> verified topics around the <strong>5-Step Evidence Ladder</strong> and the <strong>6 Fundamental Limits</strong> below.</p>
+        <div class="sec-kicker"><span>Core Thesis and Constraints</span></div>
+        <h2>Opening a Neural Network Requires Controlled Causal Tests Grounded in Six Mathematical Limits</h2>
+        <p>Modern neural networks frequently output right answers for wrong reasons. Standard testing checks only the final output text and cannot tell whether the network learned a general rule or memorized a fragile training clue.</p>
+        <p><strong>Mechanistic interpretability</strong> reads and tests the inner numbers and stored weights of a neural network to verify the exact arithmetic steps that produce each output. Inspecting inner numbers creates a second risk: <strong>false confidence from passive correlation</strong>. A high-scoring linear readout or clean feature label can look like causal proof while measuring a side effect that later layers ignore.</p>
+        <p>This whitepaper synthesizes twelve core mechanisms and forty-eight inspected topics around five levels of causal evidence and six governing physical or mathematical limits.</p>
 
         <div class="limits-grid">
           <div class="limit-card">
@@ -732,7 +728,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
             <div>
-              <strong>1. information</strong>
+              <strong>information</strong>
               <p>Outer accuracy cannot separate two different inner rules that agree on training inputs.</p>
             </div>
           </div>
@@ -741,7 +737,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
             </div>
             <div>
-              <strong>2. waiting_or_movement</strong>
+              <strong>waiting_or_movement</strong>
               <p>Signals must move across word positions and layers without losing track of routing steps.</p>
             </div>
           </div>
@@ -750,8 +746,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             </div>
             <div>
-              <strong>3. feedback_or_delay</strong>
-              <p>Nonlinear jumps, backup parts that cancel edits, and training delays hide inner changes.</p>
+              <strong>feedback_or_delay</strong>
+              <p>Nonlinear transitions, backup parts that cancel edits, and training delays obscure inner changes.</p>
             </div>
           </div>
           <div class="limit-card">
@@ -759,7 +755,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
             </div>
             <div>
-              <strong>4. sample_support</strong>
+              <strong>sample_support</strong>
               <p>Finite overlapping training data mixes memorized facts with general rules in the same weights.</p>
             </div>
           </div>
@@ -768,7 +764,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
             </div>
             <div>
-              <strong>5. boundary_constraint</strong>
+              <strong>boundary_constraint</strong>
               <p>Fixed layer width forces more concepts into fewer available coordinates.</p>
             </div>
           </div>
@@ -777,62 +773,60 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             </div>
             <div>
-              <strong>6. incentive_or_proxy_gap</strong>
-              <p>Optimizing a cheap stand-in score lets training satisfy the score while evading the real goal.</p>
+              <strong>incentive_or_proxy_gap</strong>
+              <p>Optimizing a stand-in score lets training satisfy that score while evading the real objective.</p>
             </div>
           </div>
         </div>
 
         <figure class="wp-figure">
-          <img src="assets/mech_interp_big_picture_25d.png" alt="End-to-end overview from outer outputs to inner weight tables across all 12 modules" />
-          <figcaption><strong>Overview Illustration:</strong> End-to-end progression from outer behavior checks (Module 01) through additive lists, causal swaps, sparse dictionaries, safety limits, and direct weight splitting (Module 12). <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+          <img src="assets/mech_interp_big_picture_25d.png" alt="End-to-end overview from outer outputs to inner weight tables across additive lists, causal swaps, sparse dictionaries, safety limits, and direct weight splitting" />
+          <figcaption><strong>End-to-End Scope:</strong> Progression from outer behavior checks through additive layer lists, causal swaps, sparse dictionaries, safety monitoring limits, and direct weight splitting. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
         </figure>
       </section>
 
-      <!-- SECTION 1: MODULE 01 -->
+      <!-- CORRELATION VERSUS CAUSATION -->
       <section class="wp-section" id="sec1">
         <div class="sec-kicker">
-          <span>Section 1 · Module 01</span>
-          <span class="pill pill-limit">Limit: information</span>
-          <span class="pill pill-lab">Lab 01 Verified</span>
+          <span>Correlation Versus Causation</span>
         </div>
-        <h2>Right Answer, Wrong Reason: The 5-Step Evidence Ladder &amp; Raw Score Gaps</h2>
-        <p>A classifier multiplies input pixels or word numbers by stored weights to produce one raw score per answer choice. Then it converts those raw scores into probabilities between <span class="num">0%</span> and <span class="num">100%</span>. Two different weight sets can score almost the same on training data while relying on completely different cues.</p>
-        <p>In our controlled chest-scan check (<span class="pill pill-lab">Lab 01</span>), Model A multiplies the lung pixels. Model B multiplies a hospital corner tag printed on scans from sicker patients. At the home hospital, Model A scores <span class="num">100.0%</span> and Model B scores <span class="num">94.75%</span>. At a new hospital where the tag flips, Model A stays at <span class="num">100.0%</span> while Model B crashes to <span class="num">15.75%</span>.</p>
-        <p>A passive linear readout trained on Model B's inner numbers still detects the lung signal at <span class="num">100.0%</span> accuracy. The lung numbers sit inside Model B, yet Model B ignores them. Only a direct causal edit separates presence from use. Editing the lung numbers flips Model B's answer <span class="num">0.0%</span> of the time. Editing the hospital tag flips it <span class="num">100.0%</span> of the time.</p>
+        <h2>High Test Accuracy and Passive Inner Readouts Cannot Distinguish a Genuine Rule From a Fragile Shortcut</h2>
+        <p>A classifier multiplies input pixels or word numbers by stored weights to produce one raw score per answer choice, then converts those raw scores into probabilities between <span class="num">0%</span> and <span class="num">100%</span>. Two different weight sets can score almost identically on training data while relying on completely different cues.</p>
+        <p>In our controlled chest-scan check (<span class="pill pill-lab">Lab 01</span>), Model A multiplies the lung pixels while Model B multiplies a hospital corner tag printed on scans from sicker patients. At the home hospital, Model A scores <span class="num">100.0%</span> and Model B scores <span class="num">94.75%</span>. At a new hospital where the tag reverses, Model A stays at <span class="num">100.0%</span> while Model B drops to <span class="num">15.75%</span>.</p>
+        <p>A passive linear readout trained on Model B's inner numbers still detects the lung signal at <span class="num">100.0%</span> accuracy. The lung numbers sit inside Model B, yet Model B ignores them. Only a direct causal edit separates presence from use: editing the lung numbers flips Model B's answer <span class="num">0.0%</span> of the time, whereas editing the hospital tag flips it <span class="num">100.0%</span> of the time.</p>
 
         <div class="metric-strip">
           <div class="metric-card">
             <div class="metric-val">94.75% → 15.75%</div>
-            <div class="metric-label">Shortcut model accuracy drop from home hospital to new hospital (Lab 01)</div>
+            <div class="metric-label">Shortcut model accuracy drop from home hospital to new hospital</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">100.0%</div>
-            <div class="metric-label">Passive readout detects lung pixels inside shortcut model (false confidence)</div>
+            <div class="metric-label">Passive readout detects lung pixels inside the shortcut model</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">0.0% vs 100.0%</div>
-            <div class="metric-label">Causal answer flip rate on lung edit vs hospital-tag edit (Lab 01)</div>
+            <div class="metric-label">Causal answer flip rate on lung edit versus hospital-tag edit</div>
           </div>
           <div class="metric-card">
             <div class="metric-val">+0.3808 vs +0.0058</div>
-            <div class="metric-label">Probability shift for +2.0 raw score near 0 vs near 5.0 (Lab 01)</div>
+            <div class="metric-label">Probability shift for +2.0 raw score near 0 versus near 5.0</div>
           </div>
         </div>
 
         <figure class="wp-figure">
-          <!-- fig:wp-lab01 --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 2 · LAB 01: PASSIVE READOUTS MISS THE SHORTCUT; CAUSAL EDITS EXPOSE IT</p><ul class="ms-bars" aria-label="Hospital shortcut collapse and causal flip rate chart"><li><span class="ms-bars__n">Home Hospital Accuracy</span><span class="ms-bars__v">94.75%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:94.75%"></i></span></li><li><span class="ms-bars__n">New Hospital Accuracy Collapse</span><span class="ms-bars__v">15.75%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar-h" style="--w:15.75%"></i></span></li><li><span class="ms-bars__n">Passive Lung Inner Readout</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li><li><span class="ms-bars__n">Causal Edit: Lung Pixels</span><span class="ms-bars__v">0.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="zero"></i></span></li><li><span class="ms-bars__n">Causal Edit: Hospital Tag</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li></ul></div><!-- /fig:wp-lab01 -->
-          <figcaption><strong>Figure 2 · Shortcut Exposure (Lab 01):</strong> All five bars measure the exact same shortcut model (Model B). Only causal edits expose that the tag drives 100.0% of answer flips while lung pixels drive 0.0%. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
+          <!-- fig:wp-lab01 --><div class="ms-chartbox"><p class="ms-chartbox__t">PASSIVE READOUTS MISS THE HOSPITAL SHORTCUT WHILE CAUSAL EDITS EXPOSE IT</p><ul class="ms-bars" aria-label="Hospital shortcut collapse and causal flip rate chart"><li><span class="ms-bars__n">Home Hospital Accuracy</span><span class="ms-bars__v">94.75%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:94.75%"></i></span></li><li><span class="ms-bars__n">New Hospital Accuracy Drop</span><span class="ms-bars__v">15.75%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar-h" style="--w:15.75%"></i></span></li><li><span class="ms-bars__n">Passive Lung Inner Readout</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li><li><span class="ms-bars__n">Causal Edit: Lung Pixels</span><span class="ms-bars__v">0.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="zero"></i></span></li><li><span class="ms-bars__n">Causal Edit: Hospital Tag</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li></ul></div><!-- /fig:wp-lab01 -->
+          <figcaption><strong>Shortcut Exposure (<code>lab01</code>):</strong> All five bars measure the same shortcut model (Model B). Only causal edits expose that the tag drives 100.0% of answer flips while lung pixels drive 0.0%. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
         </figure>
 
-        <h3>Why Raw Score Gaps Beat Probabilities</h3>
-        <p>Raw output scores before probability conversion add linearly. Probabilities flatten near <span class="num">0%</span> and <span class="num">100%</span>. Adding <span class="num">+2.0</span> near <span class="num">0</span> shifts probability by <span class="num">+0.3808</span>. Adding <span class="num">+2.0</span> near <span class="num">5.0</span> shifts it by only <span class="num">+0.0058</span> (<span class="pill pill-lab">Lab 01</span>).</p>
-        <p>Researchers track the <strong>raw score gap</strong>: right-word score minus wrong-word score. Consider the <strong>name-picking test</strong>: <em>"When Mary and John went to the store, John gave a drink to ___"</em> → <em>"Mary"</em>. A gap of <span class="num">3.0</span> equals <span class="num">95.26%</span> probability (<span class="pill pill-lab">Lab 01</span>). Between clean (<span class="num">+3.90</span>) and altered (<span class="num">-3.97</span>), the full gap is <span class="num">7.87</span>.</p>
+        <h3>Raw Score Gaps Preserve Linear Addition Where Probabilities Flatten</h3>
+        <p>Raw output scores before probability conversion add linearly, whereas probabilities flatten near <span class="num">0%</span> and <span class="num">100%</span>. Adding <span class="num">+2.0</span> near <span class="num">0</span> shifts probability by <span class="num">+0.3808</span>, whereas adding <span class="num">+2.0</span> near <span class="num">5.0</span> shifts it by only <span class="num">+0.0058</span> (<span class="pill pill-lab">Lab 01</span>).</p>
+        <p>Researchers therefore track the <strong>raw score gap</strong>: right-word score minus wrong-word score. On the <strong>name-picking test</strong> (<em>"When Mary and John went to the store, John gave a drink to ___"</em> → <em>"Mary"</em>), a gap of <span class="num">3.0</span> equals <span class="num">95.26%</span> probability (<span class="pill pill-lab">Lab 01</span>). Between clean (<span class="num">+3.90</span>) and altered (<span class="num">-3.97</span>), the full gap is <span class="num">7.87</span>.</p>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Step</th><th>Evidence Method</th><th>What It Measures</th><th>What It Cannot Prove</th></tr>
+              <tr><th>Level</th><th>Evidence Method</th><th>What It Measures</th><th>What It Cannot Prove</th></tr>
             </thead>
             <tbody>
               <tr><td><strong>1</strong></td><td>Outer Behavior</td><td>Output accuracy on test sets</td><td>Whether the inner rule is genuine or a fragile shortcut</td></tr>
@@ -846,283 +840,270 @@
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 01</span>
-            <span class="pill pill-limit">Fundamental Limit: information</span>
+            <span class="why-box-title">Verification Boundary</span>
+            <span class="pill pill-limit">Limit: information</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Works</strong>Editing one input cue while holding others fixed isolates which signal later weights multiply. Raw score gaps stay linear before probability conversion flattens them.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If editing the lung feature flipped Model B's output (&gt; 0%) and editing the tag caused 0% flips, our shortcut diagnosis would be wrong.</div>
+            <div class="why-item"><strong>Causal Mechanism</strong>Editing one input cue while holding others fixed isolates which signal later weights multiply, and raw score gaps stay linear before probability conversion flattens them.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If editing the lung feature flipped Model B's output (&gt; 0%) and editing the tag caused 0% flips, the shortcut diagnosis would be disproved.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 2: MODULE 02 -->
+      <!-- ADDITIVE LAYER COMPUTATION -->
       <section class="wp-section" id="sec2">
         <div class="sec-kicker">
-          <span>Section 2 · Module 02</span>
-          <span class="pill pill-limit">Limits: information + waiting_or_movement</span>
-          <span class="pill pill-lab">Lab 02 Verified</span>
+          <span>Additive Layer Computation</span>
         </div>
-        <h2>Running Number Lists, Attention Routing &amp; Direct Score Sums</h2>
+        <h2>Each Layer Adds Its Update to One Running Number List, Making Direct Score Accounting Exact Only for Direct Paths</h2>
         <p>A language model keeps one running list of numbers per word from Layer 1 to the last layer. Each layer reads that list, computes an update, and <strong>adds</strong> it without erasing earlier values.</p>
 
         <div class="formula-box">
           <div class="formula-line">final_list = start_list + sum(attention_updates) + sum(per_word_block_updates)</div>
-          <p class="formula-key"><strong>Plain meaning:</strong> <code>start_list</code> is the word's 768 starting numbers. <code>attention_updates</code> are vectors copied from earlier words. <code>per_word_block_updates</code> come from each per-word block.</p>
+          <p class="formula-key"><strong>Plain meaning:</strong> <code>start_list</code> is the word's 768 starting numbers; <code>attention_updates</code> are vectors copied from earlier words; <code>per_word_block_updates</code> come from each per-word block.</p>
         </div>
 
-        <p>Attention heads are the only parts that move numbers across words. Each head runs two multiplications (Elhage et al., 2021): <strong>which earlier word to read</strong>, and <strong>what numbers to copy</strong>. In Worked Example B (<span class="pill pill-lab">Lab 02</span>), a 2-point advantage for <em>"Mary"</em> sends <span class="num">88.1%</span> weight to <em>"Mary"</em> and <span class="num">11.9%</span> to <em>"John"</em>.</p>
-        <p>Applying the final word table to an earlier layer gives an <strong>early word-table readout</strong>. Measuring each head's push on <em>"Mary minus John"</em> gives <strong>direct score accounting</strong>. In <span class="pill pill-lab">Lab 02</span>, uncalibrated early readout spikes to <span class="num">2.6883</span> at Layer 9 before dropping to <span class="num">0.4226</span> at Layer 11. Layer 9's spread is only <span class="num">0.4744×</span> the final spread, so re-scaling inflates it. Freezing the final re-scaling factor gives <span class="num">0.0</span> sum error. Head <span class="num">9.9</span> adds <span class="num">+0.8435</span>, Head <span class="num">10.7</span> subtracts <span class="num">-0.7863</span>, and Head <span class="num">8.6</span> scores <span class="num">0.0</span> directly.</p>
+        <p>Attention heads are the only parts that move numbers across words. Each head runs two multiplications (Elhage et al., 2021): <strong>which earlier word to read</strong> and <strong>what numbers to copy</strong>. In Worked Example B (<span class="pill pill-lab">Lab 02</span>), a 2-point advantage for <em>"Mary"</em> sends <span class="num">88.1%</span> weight to <em>"Mary"</em> and <span class="num">11.9%</span> to <em>"John"</em>.</p>
+        <p>Applying the final word table to an earlier layer gives an <strong>early word-table readout</strong>, while measuring each head's push on <em>"Mary minus John"</em> gives <strong>direct score accounting</strong>. In <span class="pill pill-lab">Lab 02</span>, uncalibrated early readout spikes to <span class="num">2.6883</span> at Layer 9 before dropping to <span class="num">0.4226</span> at Layer 11 because Layer 9's spread is only <span class="num">0.4744×</span> the final spread. Freezing the final re-scaling factor gives <span class="num">0.0</span> sum error: Head <span class="num">9.9</span> adds <span class="num">+0.8435</span>, Head <span class="num">10.7</span> subtracts <span class="num">-0.7863</span>, and indirect Head <span class="num">8.6</span> scores <span class="num">0.0</span> directly.</p>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 02</span>
+            <span class="why-box-title">Verification Boundary</span>
             <span class="pill pill-limit">Limits: information &amp; waiting_or_movement</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Breaks</strong>Direct score accounting sees only what adds to the final list. It gives 0.0 credit to Head 8.6, even though Head 8.6 tells Head 9.9 to avoid the repeated name.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If zeroing Head 8.6 left Head 9.9's attention weights and the final score gap unchanged, our indirect-routing claim would be wrong.</div>
+            <div class="why-item"><strong>Where It Breaks</strong>Direct score accounting sees only what adds to the final list and gives 0.0 credit to Head 8.6, even though Head 8.6 directs Head 9.9 to avoid the repeated name.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If zeroing Head 8.6 left Head 9.9's attention weights and the final score gap unchanged, the indirect-routing claim would be disproved.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: MODULES 03 & 04 -->
+      <!-- CONTROLLED SWAPS AND REDUNDANCY -->
       <section class="wp-section" id="sec3">
         <div class="sec-kicker">
-          <span>Section 3 · Modules 03 &amp; 04</span>
-          <span class="pill pill-limit">Limits: feedback_or_delay + boundary_constraint</span>
-          <span class="pill pill-lab">Labs 03 &amp; 04 Verified</span>
+          <span>Controlled Swaps and Redundancy</span>
         </div>
-        <h2>Paired Inner Swaps, Backup Self-Repair &amp; Three Circuit Tests</h2>
-        <p>To test cause directly, we pair two sentences differing by one name. We run the altered sentence, pause at one layer and word position, and paste in the clean run's numbers. This <strong>paired inner swap</strong> keeps numbers inside normal ranges.</p>
+        <h2>Paired Inner Swaps Isolate Causal Pathways, While Backup Compensation Hides Active Parts Until Downstream Paths Are Frozen</h2>
+        <p>To test cause directly, we pair two sentences differing by one name. Running the altered sentence, pausing at one layer and word position, and pasting in the clean run's numbers produces a <strong>paired inner swap</strong> that keeps numbers inside normal operating ranges.</p>
 
         <div class="formula-box">
           <div class="formula-line">restored_share = (swapped_gap - altered_gap) / (clean_gap - altered_gap)</div>
           <p class="formula-key"><strong>Plain meaning:</strong> <code>clean_gap</code> (+3.90) and <code>altered_gap</code> (-3.97) are the raw score gaps on the two sentences; <code>swapped_gap</code> is the gap after pasting one clean layer slice into the altered run.</p>
         </div>
 
-        <p>In <span class="pill pill-lab">Lab 03</span>, exact swapping reproduces Head <span class="num">9.9</span>'s <span class="num">22.26%</span> (<span class="num">0.2226</span>) recovery and tracks the signal moving from the repeated name (Layer 5, <span class="num">100.0%</span>) to the last word (Layer 9, <span class="num">100.0%</span>). Swapping Head <span class="num">0.1</span> at the last word gives <span class="num">0.0%</span> because it acts earlier. A faster <strong>fast straight-line slope guess</strong> misses sharp probability jumps by <span class="num">85.34%</span> error (predicting only <span class="num">14.66%</span>). On two-digit addition (<span class="num">17 + 25</span> with carry swapped to <span class="num">0</span>, outputting <span class="num">32</span> across <span class="num">18</span> valid pairs), an aligned rotated-direction swap hits <span class="num">100.0%</span> match rate versus <span class="num">33.33%</span> misaligned.</p>
+        <p>In <span class="pill pill-lab">Lab 03</span>, exact swapping reproduces Head <span class="num">9.9</span>'s <span class="num">22.26%</span> (<span class="num">0.2226</span>) recovery and tracks the signal moving from the repeated name (Layer 5, <span class="num">100.0%</span>) to the last word (Layer 9, <span class="num">100.0%</span>). Swapping Head <span class="num">0.1</span> at the last word gives <span class="num">0.0%</span> because it acts earlier. A faster <strong>straight-line slope approximation</strong> misses sharp probability transitions by <span class="num">85.34%</span> error (predicting only <span class="num">14.66%</span>). On two-digit addition (<span class="num">17 + 25</span> with carry swapped to <span class="num">0</span>, outputting <span class="num">32</span> across <span class="num">18</span> valid pairs), an aligned rotated-plane swap hits <span class="num">100.0%</span> match rate versus <span class="num">33.33%</span> misaligned.</p>
 
-        <h3>Module 04: Backup Self-Repair &amp; Faithfulness / Completeness / Minimality</h3>
-        <p>Even exact single-site swaps can hide active parts. In <span class="pill pill-lab">Lab 04</span>, Head <span class="num">9.6</span> has a <span class="num">+2.40</span> direct score swing, yet total swapping drops to <span class="num">-2.99%</span> (<span class="num">-0.0299</span>). Later backup heads and re-scaling steps increase their output to cancel the removal—called <strong>backup self-repair</strong>. Holding later paths fixed (a <strong>frozen-path inner swap</strong>) exposes Head <span class="num">9.6</span>'s true causal share of <span class="num">+30.5%</span> (<span class="num">0.305</span>).</p>
-        <p>Therefore, Wang et al. (2022) require three circuit tests: <strong>Faithfulness</strong> (the subset works alone), <strong>Completeness</strong> (subset removals match the full model, catching backups), and <strong>Minimality</strong> (no unused parts). Dropping Backup Head B still passes Faithfulness (<span class="num">100%</span>) but fails Completeness by <span class="num">3.40</span> score points. Repeating both names cuts the score margin by <span class="num">65.59%</span> (<span class="pill pill-lab">Lab 04</span>).</p>
+        <h3>Backup Compensation Requires Frozen-Path Swaps and Three Circuit Tests</h3>
+        <p>Even exact single-site swaps can hide active parts. In <span class="pill pill-lab">Lab 04</span>, Head <span class="num">9.6</span> has a <span class="num">+2.40</span> direct score swing, yet total swapping drops to <span class="num">-2.99%</span> (<span class="num">-0.0299</span>). Later backup heads and re-scaling steps increase their output to offset the removal—<strong>backup self-repair</strong>. Holding later paths fixed (a <strong>frozen-path inner swap</strong>) exposes Head <span class="num">9.6</span>'s true causal share of <span class="num">+30.5%</span> (<span class="num">0.305</span>).</p>
+        <p>Wang et al. (2022) therefore require three circuit tests: <strong>Faithfulness</strong> (the subset works alone), <strong>Completeness</strong> (subset removals match the full model, exposing backups), and <strong>Minimality</strong> (no unused parts). Dropping Backup Head B still passes Faithfulness (<span class="num">100%</span>) yet fails Completeness by <span class="num">3.40</span> score points. Repeating both names cuts the score margin by <span class="num">65.59%</span> (<span class="pill pill-lab">Lab 04</span>).</p>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 03–04</span>
+            <span class="why-box-title">Verification Boundary</span>
             <span class="pill pill-limit">Limits: feedback_or_delay &amp; boundary_constraint</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Works</strong>Paired swaps stay inside normal ranges. Freezing later paths blocks backup heads from canceling the edit.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If freezing later paths left Head 9.6 near 0.0% instead of rising from -2.99% to +30.5%, backup compensation would not explain its flat total swap score.</div>
+            <div class="why-item"><strong>Causal Mechanism</strong>Paired swaps stay inside normal operating ranges, and freezing later paths prevents backup heads from canceling the edit.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If freezing later paths left Head 9.6 near 0.0% instead of rising from -2.99% to +30.5%, backup compensation would not explain its flat total swap score.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: MODULES 05 & 06 -->
+      <!-- FIXED WIDTH AND CROSS-LAYER PATHS -->
       <section class="wp-section" id="sec4">
         <div class="sec-kicker">
-          <span>Section 4 · Modules 05 &amp; 06</span>
-          <span class="pill pill-limit">Limits: boundary_constraint + waiting_or_movement</span>
-          <span class="pill pill-lab">Labs 05 &amp; 06 Verified</span>
+          <span>Fixed Width and Cross-Layer Paths</span>
         </div>
-        <h2>Wide-Angle Direction Packing (120°), Sparse Dictionaries &amp; Feature Graphs</h2>
-        <p>You can fit at most <span class="num">768</span> exact 90-degree directions in a <span class="num">768</span>-number layer. To track more concepts, models pack rarely co-occurring directions at angles wider than <span class="num">90°</span>. In <span class="pill pill-lab">Lab 05</span>, placing <span class="num">3</span> directions in <span class="num">2</span> coordinates at <span class="num">120°</span> creates <span class="num">-0.5</span> negative bleed. A <strong>zero-negative cutoff</strong> clips that bleed to <span class="num">0.0</span> error when one signal fires. When two signals fire together, collision error jumps to <span class="num">0.3333</span> (and <span class="num">60°</span> overlap inflates readout to <span class="num">1.50</span>).</p>
+        <h2>Fixed Layer Width Forces Wide-Angle Concept Packing, and Multi-Step Feature Graphs Break When Residual Bypasses Grow</h2>
+        <p>At most <span class="num">768</span> exact 90-degree directions fit in a <span class="num">768</span>-number layer. To track more concepts, models pack rarely co-occurring directions at angles wider than <span class="num">90°</span>. In <span class="pill pill-lab">Lab 05</span>, placing <span class="num">3</span> directions in <span class="num">2</span> coordinates at <span class="num">120°</span> creates <span class="num">-0.5</span> negative bleed. A <strong>zero-negative cutoff</strong> clips that bleed to <span class="num">0.0</span> error when one signal fires. When two signals fire together, collision error jumps to <span class="num">0.3333</span> (and <span class="num">60°</span> overlap inflates readout to <span class="num">1.50</span>).</p>
         <p>A <strong>sparse feature dictionary</strong> unpacks crowded directions by encoding each layer into a wider sparse list. In <span class="pill pill-lab">Lab 05</span>, sparse coding recovers <span class="num">100.0%</span> of active features yet leaves nonzero <strong>unexplained leftover error</strong> that quadruples from <span class="num">0.51%</span> to <span class="num">2.16%</span> on collisions. On routed expert models (<span class="pill pill-paper">Published Paper</span>, Tigges et al., Nov 2026), zeroing the weakest <span class="num">92%</span> of units per input raises prediction loss by only <span class="num">2.9%</span>.</p>
         <p>To trace across layers, <strong>sparse input-to-output feature maps</strong> replace per-word calculation blocks with readable feature edges. In <span class="pill pill-lab">Lab 06</span>, tracing <code>Dallas → Texas (+1.10) → Austin</code> predicts a <span class="num">2.52</span> drop versus <span class="num">2.508</span> actual causal removal (<span class="num">94.79%</span> faithfulness) when leftover error is small. When an unmodeled residual bypass grows, faithfulness falls to <span class="num">53.22%</span> (<span class="num">48.88%</span> causal drop share).</p>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 05–06</span>
+            <span class="why-box-title">Verification Boundary</span>
             <span class="pill pill-limit">Limits: boundary_constraint &amp; waiting_or_movement</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Breaks</strong>Fixed layer width forces overlap collisions. Unmodeled residual bypasses can carry nearly half the causal effect (53.22% faithfulness).</div>
-            <div class="why-item"><strong>Disproof Test</strong>If removing "Texas" inside the original unreplaced model failed to drop "Austin"'s raw score as predicted, the graph edge would be a surrogate artifact.</div>
+            <div class="why-item"><strong>Where It Breaks</strong>Fixed layer width forces overlap collisions, and unmodeled residual bypasses can carry nearly half the causal effect (53.22% faithfulness).</div>
+            <div class="why-item"><strong>Falsification Test</strong>If removing "Texas" inside the original unreplaced model failed to drop "Austin"'s raw score as predicted, the graph edge would be a surrogate artifact.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: MODULE 09 -->
+      <!-- CIRCUIT FORMATION DURING TRAINING -->
       <section class="wp-section" id="sec5">
         <div class="sec-kicker">
-          <span>Section 5 · Module 09</span>
-          <span class="pill pill-limit">Limit: feedback_or_delay</span>
-          <span class="pill pill-lab">Lab 09 Verified</span>
+          <span>Circuit Formation During Training</span>
         </div>
-        <h2>How Circuits Form During Training: Copying Heads &amp; Delayed Generalization</h2>
-        <p>Outer test accuracy often stays flat while inner weights reorganize. In two-layer copying heads (Olsson et al., 2022), Layer 1 copies word <code>A</code> onto position <code>B</code>, and Layer 2 matches a later <code>A</code> to copy <code>B</code> forward. In clock-arithmetic addition (<code>a + b mod 23</code>, <span class="num">529</span> pairs; Nanda et al., 2023), a small model first memorizes training pairs, then jumps suddenly to <span class="num">100.0%</span> test accuracy.</p>
-        <p>Under <strong>weight decay</strong> (a penalty on large squared weights), keeping a huge lookup table is expensive. The model slowly builds a compact 3-frequency <strong>sine-and-cosine circle addition circuit</strong> (<span class="num">100.0%</span> accuracy, mean margin <span class="num">1.6894</span>). In <span class="pill pill-lab">Lab 09</span>, train accuracy hits <span class="num">100.0%</span> by Step 10 while test accuracy sits at <span class="num">5.28%</span>. Yet internal circle-circuit loss drops steadily from <span class="num">3.0382 → 2.0004 → 0.1798</span>. Once weight decay shrinks memorization weight size from <span class="num">17.983</span> to <span class="num">0.077</span>, test accuracy snaps to <span class="num">100.0%</span>.</p>
+        <h2>Compact Generalizing Circuits Form Quietly Behind Flat Test Accuracy Until Weight Decay Removes Memorization</h2>
+        <p>Outer test accuracy often stays flat while inner weights reorganize. In two-layer copying heads (Olsson et al., 2022), Layer 1 copies word <code>A</code> onto position <code>B</code>, and Layer 2 matches a later <code>A</code> to copy <code>B</code> forward. In modular addition (<code>a + b mod 23</code>, <span class="num">529</span> pairs; Nanda et al., 2023), a small model first memorizes training pairs, then jumps abruptly to <span class="num">100.0%</span> test accuracy.</p>
+        <p>Under <strong>weight decay</strong> (a penalty on large squared weights), keeping a huge lookup table is expensive. The model slowly builds a compact 3-frequency <strong>sine-and-cosine circle addition circuit</strong> (<span class="num">100.0%</span> accuracy, mean margin <span class="num">1.6894</span>). In <span class="pill pill-lab">Lab 09</span>, train accuracy hits <span class="num">100.0%</span> by Step 10 while test accuracy sits at <span class="num">5.28%</span>, yet internal circle-circuit loss drops steadily from <span class="num">3.0382 → 2.0004 → 0.1798</span>. Once weight decay shrinks memorization weight size from <span class="num">17.983</span> to <span class="num">0.077</span>, test accuracy reaches <span class="num">100.0%</span>.</p>
 
         <figure class="wp-figure">
-          <!-- fig:wp-lab09 --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 3 · LAB 09 (MOD 23): INTERNAL CIRCUIT LOSS DROPS LONG BEFORE TEST ACCURACY JUMPS</p><ul class="ms-bars" aria-label="Delayed test accuracy jump during modular addition training"><li><span class="ms-bars__n">Step 10</span><span class="ms-bars__v">5.28% · loss 3.04</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:5.28%"></i></span></li><li><span class="ms-bars__n">Step 40</span><span class="ms-bars__v">9.43% · loss 2.00</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:9.43%"></i></span></li><li><span class="ms-bars__n">Step 70</span><span class="ms-bars__v">29.81% · loss 0.18</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:29.81%"></i></span></li><li><span class="ms-bars__n">Step 120</span><span class="ms-bars__v">100.0% · loss 0.05</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li></ul><p class="ms-chartbox__n">Test Accuracy (%) · Circle-Circuit Loss (3.04 → 0.05) · Memorization Weight Size (17.98 → 0.08)</p><p class="ms-chartbox__n">Training Step (Train Accuracy Already 100.0% at Step 10)</p><p class="ms-chartbox__n">Mem norm: 17.98 → 0.08</p></div><!-- /fig:wp-lab09 -->
-          <figcaption><strong>Figure 3 · Delayed Generalization (Lab 09):</strong> While outer test accuracy stalls near 5%–9% through Step 40, internal circle-circuit loss drops sharply first, followed by weight-decay cleanup. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
+          <!-- fig:wp-lab09 --><div class="ms-chartbox"><p class="ms-chartbox__t">INTERNAL CIRCLE-CIRCUIT LOSS DROPS LONG BEFORE TEST ACCURACY JUMPS</p><ul class="ms-bars" aria-label="Delayed test accuracy jump during modular addition training"><li><span class="ms-bars__n">Step 10</span><span class="ms-bars__v">5.28% · loss 3.04</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:5.28%"></i></span></li><li><span class="ms-bars__n">Step 40</span><span class="ms-bars__v">9.43% · loss 2.00</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:9.43%"></i></span></li><li><span class="ms-bars__n">Step 70</span><span class="ms-bars__v">29.81% · loss 0.18</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:29.81%"></i></span></li><li><span class="ms-bars__n">Step 120</span><span class="ms-bars__v">100.0% · loss 0.05</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li></ul><p class="ms-chartbox__n">Test Accuracy (%) · Circle-Circuit Loss (3.04 → 0.05) · Memorization Weight Size (17.98 → 0.08)</p><p class="ms-chartbox__n">Training Step (Train Accuracy Already 100.0% at Step 10)</p></div><!-- /fig:wp-lab09 -->
+          <figcaption><strong>Delayed Generalization (<code>lab09</code>, <code>mod 23</code>):</strong> While outer test accuracy stalls near 5%–9% through Step 40, internal circle-circuit loss drops sharply first, followed by weight-decay cleanup. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
         </figure>
 
         <div class="formula-box">
           <div class="formula-line">free_energy = dataset_size * training_error + basin_complexity * ln(dataset_size)</div>
-          <p class="formula-key"><strong>Plain meaning:</strong> <code>training_error</code> is average prediction loss; <code>basin_complexity</code> is effective weight complexity; delayed generalization occurs when the compact rule (<code>p/2</code>) beats memorization (<code>p²/2</code>).</p>
+          <p class="formula-key"><strong>Plain meaning:</strong> <code>training_error</code> is average prediction loss; <code>basin_complexity</code> is effective weight complexity; delayed generalization occurs when the compact rule (<code>p/2</code>) attains lower free energy than memorization (<code>p²/2</code>).</p>
         </div>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Module 09</span>
-            <span class="pill pill-limit">Fundamental Limit: feedback_or_delay</span>
+            <span class="why-box-title">Verification Boundary</span>
+            <span class="pill pill-limit">Limit: feedback_or_delay</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Works</strong>Internal progress measures (circle-circuit loss, memorization weight size) move steadily during flat test-accuracy plateaus.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If removing weight decay or zeroing the 3 circle frequencies still produced 100% test accuracy on mod 23, our circle-cleanup mechanism would be wrong.</div>
+            <div class="why-item"><strong>Causal Mechanism</strong>Internal progress measures (circle-circuit loss, memorization weight size) move steadily during flat test-accuracy plateaus.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If removing weight decay or zeroing the 3 circle frequencies still produced 100% test accuracy on mod 23, the circle-cleanup mechanism would be disproved.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 6: MODULES 10 & 11 -->
+      <!-- MODEL DIFFERENCES AND INTERNAL GEOMETRY -->
       <section class="wp-section" id="sec6">
         <div class="sec-kicker">
-          <span>Section 6 · Modules 10 &amp; 11</span>
-          <span class="pill pill-limit">Limits: sample_support + information</span>
-          <span class="pill pill-lab">Labs 10 &amp; 11 Verified</span>
+          <span>Model Differences and Internal Geometry</span>
         </div>
-        <h2>Comparing Two Models, Fact Edits, Context Decoding &amp; 2D Circles</h2>
+        <h2>Shared Dictionaries Isolate Post-Training Changes, While Distributed Facts and Circular Geometry Defeat Local Edits and Linear Readouts</h2>
         <p>To measure what chat tuning changed relative to a base model, a <strong>shared two-model feature dictionary</strong> (Anthropic, Oct 2024) trains one sparse dictionary on paired Base and Chat layer numbers. In <span class="pill pill-lab">Lab 10</span>, output weight ratios cleanly separate shared features (<span class="num">0.5000</span>, <span class="num">0.5003</span>), chat-only features (<span class="num">0.9990</span>), and base-only features (<span class="num">0.0017</span>).</p>
         <p>By contrast, a <strong>single-layer weight edit</strong> (Meng et al., 2022) flipping <em>"The Eiffel Tower is in..."</em> from Paris to Seattle updates the exact city prompt (<span class="num">+1.0</span> match) while leaving the two-step country question stuck on France (<span class="num">+1.0</span>, USA <span class="num">-0.7071</span>). Likewise, verbatim memorization drops from <span class="num">1.00</span> to <span class="num">0.15</span> on paraphrase (<span class="pill pill-lab">Lab 10</span>).</p>
-        <p>In <span class="pill pill-lab">Lab 11</span>, middle layers store numbers in rotated coordinate frames. Raw early word-table readout drops to <span class="num">46.67%</span> accuracy. <strong>Model-assisted context decoding</strong> (Ghandeharioun et al., 2024) pastes the middle-layer list into a fresh prompt so later layers rotate and decode it, recovering <span class="num">100.0%</span> accuracy versus <span class="num">30.83%</span> on a random-vector control. Meanwhile, periodic concepts like 12 months sit on <strong>2D circles</strong> (Engels et al., 2024). Projecting a circle onto 1 line maps opposite months onto the same spot (<span class="num">22.5%</span> accuracy), whereas a 2D plane readout reaches <span class="num">99.17%</span>.</p>
+        <p>In <span class="pill pill-lab">Lab 11</span>, middle layers store numbers in rotated coordinate frames, so raw early word-table readout drops to <span class="num">46.67%</span> accuracy. <strong>Model-assisted context decoding</strong> (Ghandeharioun et al., 2024) pastes the middle-layer list into a fresh prompt so later layers rotate and decode it, recovering <span class="num">100.0%</span> accuracy versus <span class="num">30.83%</span> on a random-vector control. Meanwhile, periodic concepts like 12 months sit on <strong>2D circles</strong> (Engels et al., 2024): projecting a circle onto 1 line maps opposite months onto the same coordinate (<span class="num">22.5%</span> accuracy), whereas a 2D plane readout reaches <span class="num">99.17%</span>.</p>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 10–11</span>
+            <span class="why-box-title">Verification Boundary</span>
             <span class="pill pill-limit">Limits: sample_support &amp; information</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Breaks</strong>Overlapping training data spreads facts across many weights, breaking local edits. 1D readouts erase circular angles.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If a 1D readout exceeded 90% on 12 circular months, or a single-layer edit updated the country answer to USA (+1.0), our claims would be wrong.</div>
+            <div class="why-item"><strong>Where It Breaks</strong>Overlapping training data spreads facts across many weights, breaking local edits, and 1D readouts discard circular angles.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If a 1D readout exceeded 90% on 12 circular months, or a single-layer edit updated the country answer to USA (+1.0), those claims would be disproved.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 7: MODULES 07, 08 & 12 -->
+      <!-- CONTROL, MONITOR EVASION, AND WEIGHT DECOMPOSITION -->
       <section class="wp-section" id="sec7">
         <div class="sec-kicker">
-          <span>Section 7 · Modules 07, 08 &amp; 12</span>
-          <span class="pill pill-limit">Limit: incentive_or_proxy_gap</span>
-          <span class="pill pill-lab">Labs 07, 08 &amp; 12 Verified</span>
+          <span>Control, Monitor Evasion, and Weight Decomposition</span>
         </div>
-        <h2>Steering Drift, 92.44° Monitor Rotation, Weight Splitting &amp; Swap Benchmarks</h2>
-        <p>Adding a fixed direction vector to a layer at run time shifts outputs without retraining. In <span class="pill pill-lab">Lab 07</span>, forcing a feature to <span class="num">10×</span> max causes <span class="num">2.85</span> off-target drift—<span class="num">9.5×</span> worse than mild steering (<span class="num">0.30</span>). <strong>Linear correlation erasure</strong> (Belrose et al., 2023) drops linear classifiers to <span class="num">50.0%</span> chance, yet a nonlinear readout still scores <span class="num">100.0%</span>. Training-time <strong>reliance shaping</strong> targets output slopes directly, cutting reliance from <span class="num">4.0</span> to <span class="num">0.0</span> while keeping concept expression at <span class="num">3.0</span>.</p>
-        <p>In <span class="pill pill-lab">Lab 08</span>, Worked Example E confirms identical concept presence (<span class="num">3.0</span>) hides opposite output reliance (<span class="num">4.0</span> vs <span class="num">0.0</span>). Putting a <strong>frozen linear monitor</strong> inside a training penalty triggers Goodhart evasion. Over <span class="num">150</span> steps, gradient descent rotates the concept <span class="num">92.44°</span> so the fixed monitor multiplies it to zero. Frozen accuracy crashes from <span class="num">98.5%</span> to <span class="num">47.5%</span>, while a freshly refitted monitor immediately recovers <span class="num">98.5%</span>.</p>
+        <h2>Penalizing Frozen Monitors Rotates Concepts Instead of Erasing Them, Pushing the Field Toward Direct Weight Splitting and Causal Benchmarks</h2>
+        <p>Adding a fixed direction vector to a layer at run time shifts outputs without retraining. In <span class="pill pill-lab">Lab 07</span>, forcing a feature to <span class="num">10×</span> max causes <span class="num">2.85</span> off-target drift—<span class="num">9.5×</span> larger than mild steering (<span class="num">0.30</span>). <strong>Linear correlation erasure</strong> (Belrose et al., 2023) drops linear classifiers to <span class="num">50.0%</span> chance, yet a nonlinear readout still scores <span class="num">100.0%</span>. Training-time <strong>reliance shaping</strong> targets output slopes directly, reducing reliance from <span class="num">4.0</span> to <span class="num">0.0</span> while keeping concept expression at <span class="num">3.0</span>.</p>
+        <p>In <span class="pill pill-lab">Lab 08</span>, Worked Example E confirms identical concept presence (<span class="num">3.0</span>) hides opposite output reliance (<span class="num">4.0</span> vs <span class="num">0.0</span>). Placing a <strong>frozen linear monitor</strong> inside a training penalty lets gradient descent satisfy that fixed score without removing the underlying concept: over <span class="num">150</span> steps, gradient descent rotates the concept <span class="num">92.44°</span> so the fixed monitor multiplies it to zero. Frozen accuracy drops from <span class="num">98.5%</span> to <span class="num">47.5%</span>, while a freshly refitted monitor immediately recovers <span class="num">98.5%</span>.</p>
 
         <figure class="wp-figure">
           <img src="assets/mech_interp_probe_rotation_25d.png" alt="92.44-degree concept rotation under frozen linear monitor training pressure" />
-          <figcaption><strong>Monitor Rotation Illustration (Module 08):</strong> Penalizing a frozen linear monitor rotates the internal concept direction by 92.44 degrees into a zero-readout direction rather than erasing it. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+          <figcaption><strong>Monitor Rotation Under Training Pressure:</strong> Penalizing a frozen linear monitor rotates the internal concept direction by 92.44 degrees into a zero-readout direction rather than erasing it. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
         </figure>
 
-        <h3>Module 12: Direct Weight Splitting &amp; Held-Out Causal Swap Benchmarks</h3>
-        <p>Sparse feature dictionaries split layer numbers (stored state), not stored weight tables. <strong>Stochastic weight splitting</strong> (Bushnaq et al., 2025) and <strong>targeted weight splitting</strong> (Vigouroux &amp; Sharkey, ICML 2026 MI Workshop, <span class="num">~7%</span> compute cost <span class="pill pill-paper">Published Paper</span>) break weight tables directly into exact rank-one pieces. In <span class="pill pill-lab">Lab 12</span>, rank-one splitting achieves <span class="num">0.0</span> reconstruction error, extracts a task submodel at <span class="num">37.5%</span> compute (<span class="num">0.0</span> squared error), and zeroes a memorized output (<span class="num">2.0 → 0.0</span>) with <span class="num">0.0</span> target drift.</p>
-        <p>On held-out causal variable swap benchmarks (Mueller et al., ICML 2025), supervised <strong>rotated-direction swaps</strong> recover the exact <span class="num">30.0°</span> plane and hit <span class="num">100.0%</span> match rate. <strong>Raw units</strong> score <span class="num">63.5%</span>, and <strong>unsupervised sparse dictionaries</strong> trail at <span class="num">56.5%</span> (<span class="pill pill-lab">Lab 12</span>).</p>
+        <h3>Direct Rank-One Weight Splitting Decomposes Operations While Unsupervised Dictionaries Trail on Causal Swaps</h3>
+        <p>Sparse feature dictionaries split layer numbers (stored state) rather than stored weight tables. <strong>Stochastic weight splitting</strong> (Bushnaq et al., 2025) and <strong>targeted weight splitting</strong> (Vigouroux &amp; Sharkey, ICML 2026 MI Workshop, <span class="num">~7%</span> compute cost <span class="pill pill-paper">Published Paper</span>) decompose weight tables directly into exact rank-one pieces. In <span class="pill pill-lab">Lab 12</span>, rank-one splitting achieves <span class="num">0.0</span> reconstruction error, extracts a task submodel at <span class="num">37.5%</span> compute (<span class="num">0.0</span> squared error), and zeroes a memorized output (<span class="num">2.0 → 0.0</span>) with <span class="num">0.0</span> target drift.</p>
+        <p>On held-out causal variable swap benchmarks (Mueller et al., ICML 2025), supervised <strong>rotated-plane swaps</strong> recover the exact <span class="num">30.0°</span> plane and hit <span class="num">100.0%</span> match rate, whereas <strong>raw units</strong> score <span class="num">63.5%</span> and <strong>unsupervised sparse dictionaries</strong> trail at <span class="num">56.5%</span> (<span class="pill pill-lab">Lab 12</span>).</p>
 
         <figure class="wp-figure">
-          <!-- fig:wp-lab0812 --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 4 · LABS 08 &amp; 12: MONITOR ROTATION EVASION AND CAUSAL SWAP BENCHMARK VERDICT</p><div class="ms-pair"><div><p class="ms-chartbox__h">A. MONITOR ROTATION AFTER 150 STEPS (LAB 08)</p><ul class="ms-bars" aria-label="Monitor rotation after 150 steps, Lab 08"><li><span class="ms-bars__n">Frozen Start</span><span class="ms-bars__v">98.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:98.50%"></i></span></li><li><span class="ms-bars__n">Frozen Step 150</span><span class="ms-bars__v">47.5% (rotated 92.44°)</span><span class="ms-bars__t" aria-hidden="true"><i class="bar-h" style="--w:47.50%"></i></span></li><li><span class="ms-bars__n">Refitted Step 150</span><span class="ms-bars__v">98.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:98.50%"></i></span></li></ul><p class="ms-chartbox__n">Rule: A quiet frozen monitor proves nothing until refitted.</p></div><div><p class="ms-chartbox__h">B. HELD-OUT CAUSAL SWAP MATCH RATE (LAB 12)</p><ul class="ms-bars" aria-label="Held-out causal swap match rate, Lab 12"><li><span class="ms-bars__n">Rotated Swaps</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li><li><span class="ms-bars__n">Raw Model Units</span><span class="ms-bars__v">63.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:63.50%"></i></span></li><li><span class="ms-bars__n">Sparse Dictionary</span><span class="ms-bars__v">56.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:56.50%"></i></span></li></ul><p class="ms-chartbox__n">Unsupervised dictionaries trail raw units on causal swaps.</p></div></div></div><!-- /fig:wp-lab0812 -->
-          <figcaption><strong>Figure 4 · Safety &amp; Benchmark Verdict (Labs 08 &amp; 12):</strong> Both failures stem from optimizing a stand-in score instead of the true causal target. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
+          <!-- fig:wp-lab0812 --><div class="ms-chartbox"><p class="ms-chartbox__t">MONITOR ROTATION EVASION AND HELD-OUT CAUSAL SWAP BENCHMARK VERDICT</p><div class="ms-pair"><div><p class="ms-chartbox__h">MONITOR ROTATION AFTER 150 STEPS</p><ul class="ms-bars" aria-label="Monitor rotation after 150 steps"><li><span class="ms-bars__n">Frozen Start</span><span class="ms-bars__v">98.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:98.50%"></i></span></li><li><span class="ms-bars__n">Frozen Step 150</span><span class="ms-bars__v">47.5% (rotated 92.44°)</span><span class="ms-bars__t" aria-hidden="true"><i class="bar-h" style="--w:47.50%"></i></span></li><li><span class="ms-bars__n">Refitted Step 150</span><span class="ms-bars__v">98.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:98.50%"></i></span></li></ul><p class="ms-chartbox__n">A silent frozen monitor proves nothing until refitted.</p></div><div><p class="ms-chartbox__h">HELD-OUT CAUSAL SWAP MATCH RATE</p><ul class="ms-bars" aria-label="Held-out causal swap match rate"><li><span class="ms-bars__n">Rotated Swaps</span><span class="ms-bars__v">100.0%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:100.00%"></i></span></li><li><span class="ms-bars__n">Raw Model Units</span><span class="ms-bars__v">63.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:63.50%"></i></span></li><li><span class="ms-bars__n">Sparse Dictionary</span><span class="ms-bars__v">56.5%</span><span class="ms-bars__t" aria-hidden="true"><i class="bar" style="--w:56.50%"></i></span></li></ul><p class="ms-chartbox__n">Unsupervised dictionaries trail raw units on causal swaps.</p></div></div></div><!-- /fig:wp-lab0812 -->
+          <figcaption><strong>Safety and Benchmark Verdict (<code>lab08</code>, <code>lab12</code>):</strong> Both failures arise from optimizing a stand-in score instead of the true causal target. <span class="hk-pill hk-label" data-hk-label>Simulated</span></figcaption>
         </figure>
 
         <div class="why-box">
           <div class="why-box-head">
-            <span class="why-box-title">First-Principles Check · Modules 07, 08 &amp; 12</span>
-            <span class="pill pill-limit">Fundamental Limit: incentive_or_proxy_gap</span>
+            <span class="why-box-title">Verification Boundary</span>
+            <span class="pill pill-limit">Limit: incentive_or_proxy_gap</span>
           </div>
           <div class="why-grid">
-            <div class="why-item"><strong>Why It Works</strong>Reliance penalties target output slopes directly. Direct weight splitting breaks weight tables with 0.0 error.</div>
-            <div class="why-item"><strong>Disproof Test</strong>If a freshly refitted monitor also dropped to chance (~50%) after training against a frozen monitor, the concept would truly be erased rather than rotated.</div>
+            <div class="why-item"><strong>Causal Mechanism</strong>Reliance penalties target output slopes directly, and direct weight splitting decomposes weight tables with 0.0 error.</div>
+            <div class="why-item"><strong>Falsification Test</strong>If a freshly refitted monitor also dropped to chance (~50%) after training against a frozen monitor, the concept would truly be erased rather than rotated.</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 8: NEXT 3-5 YEARS (2027-2031) OUTLOOK & COMMERCIAL OPPORTUNITIES -->
+      <!-- ENGINEERING HORIZON AND COMMERCIAL DEMAND -->
       <section class="wp-section" id="sec8-outlook">
         <div class="sec-kicker">
-          <span>Section 8 · Next 3–5 Years (2027–2031)</span>
-          <span class="pill pill-paper">[3–5 Year Outlook]</span>
+          <span>Engineering Horizon and Commercial Demand</span>
         </div>
-        <h2>Next 3–5 Years (2027–2031): Where the Field Is Headed &amp; Commercial Opportunities</h2>
-        <p><strong>Projection Boundary (<span class="pill pill-paper">[3–5 Year Outlook]</span>):</strong> This section presents forward-looking engineering and commercial projections for 2027–2031. It is separate from the verified <span class="pill pill-lab">Lab Check</span> scripts and <span class="pill pill-paper">Published Paper</span> measurements above.</p>
+        <h2>Production Auditing Will Scale Through Weight Splitting and Swap Benchmarks While Two Mathematical Limits Remain Permanent</h2>
+        <p><em>Projection boundary:</em> This section presents forward-looking engineering and commercial projections for 2027–2031, strictly separated from the verified <span class="pill pill-lab">Lab Check</span> scripts and <span class="pill pill-paper">Published Paper</span> measurements above.</p>
 
-        <h3>What Scales by 2027–2031 vs. Which Mathematical Walls Remain</h3>
-        <p>Over the next five years, inner-model inspection will move from toy networks to large production models. Automated weight splitting will divide large weight tables into clean task submodels. These submodels will run at a fraction of full-model compute. Cross-layer path tracing will map multi-step chains across multi-expert models with smaller leftover error. Standardized causal swap benchmarks will grade tools on held-out variable swaps instead of manual checks.</p>
-        <p>These advances will cut manual auditing work. However, two mathematical limits will remain through 2031:</p>
+        <h3>Methods That Scale to Production Versus Limits That Remain Permanent</h3>
+        <p>Over the next five years, inner-model inspection will move from toy networks to production models. Automated weight splitting will divide large weight tables into narrow task submodels that run at a fraction of full-model compute. Cross-layer path tracing will map multi-step chains across multi-expert models with smaller leftover error, and standardized causal swap benchmarks will grade tools on held-out variable swaps rather than manual inspection.</p>
+        <p>Two mathematical limits will remain permanent through 2031:</p>
         <ul>
-          <li><strong>Passive correlation shortcuts stay ambiguous (<code>information</code>):</strong> Reading a concept from inner numbers never proves that later layers use it. Without controlled causal swaps, passive readouts still cause false confidence.</li>
-          <li><strong>Training-pressure rotation (~90°) stays mathematical (<code>incentive_or_proxy_gap</code>):</strong> Place a frozen linear monitor inside a training loss, and gradient updates rotate the unsafe signal nearly 90 degrees. The monitor reads zero while the unsafe output stays active.</li>
+          <li><strong>Passive correlation shortcuts remain ambiguous (<code>information</code>):</strong> Reading a concept from inner numbers never proves that later layers use it; without controlled causal swaps, passive readouts still produce false confidence.</li>
+          <li><strong>Training-pressure rotation (~90°) remains mathematical (<code>incentive_or_proxy_gap</code>):</strong> Placing a frozen linear monitor inside a training loss causes gradient updates to rotate the unsafe signal nearly 90 degrees so the monitor reads zero while the unsafe output stays active.</li>
         </ul>
 
         <figure class="wp-figure">
-          <!-- fig:wp-outlook --><div class="ms-chartbox"><p class="ms-chartbox__t">FIGURE 5 · [3-5 YEAR OUTLOOK] 2026 → 2028 → 2031 HORIZON &amp; COMMERCIAL OPPORTUNITY MAP</p><div class="ms-horizon" role="img" aria-label="2026 to 2028 to 2031 Horizon and Commercial Opportunity Map for Mechanistic Interpretability"><div class="ms-hzrow"><div class="ms-hz"><b>2026 · TODAY</b><ul><li>Toy-scale causal swap checks</li><li>Single-layer sparse dictionaries</li><li>Early targeted weight splitting</li></ul><em>Manual research audits</em></div><div class="ms-hz"><b>2028 · NEAR TERM</b><ul><li>Automated rank-1 weight splits</li><li>Cross-layer multi-expert paths</li><li>Standard causal swap grades</li></ul><em>Repeatable pre-release tests</em></div><div class="ms-hz"><b>2031 · MATURE</b><ul><li>Production weight-level audits</li><li>Held-out refitted safety gates</li><li>Clean task submodel extraction</li></ul><em>Regulated enterprise sign-off</em></div></div><div class="ms-walls"><b>MATHEMATICAL WALLS THAT REMAIN THROUGH 2031</b><span>Passive correlation shortcuts stay ambiguous · Training-pressure rotation (~90°) evades any frozen linear monitor</span></div><div class="ms-opps"><div class="ms-opp"><b>1. Shortcut Swap Audit</b><span>Buyer: Health &amp; bank risk teams</span><span>Catches hidden tag shortcuts</span><em>Pre-flight compliance audit</em></div><div class="ms-opp"><b>2. Anti-Rotation Safety</b><span>Buyer: Frontier &amp; enterprise AI</span><span>Refits held-out monitors post-tune</span><em>Managed safety service</em></div><div class="ms-opp"><b>3. Submodel Extractor</b><span>Buyer: Cloud serving platforms</span><span>Splits weights &amp; zeroes leaks</span><em>Per-cluster software license</em></div><div class="ms-opp"><b>4. Checkpoint Diff Suite</b><span>Buyer: Enterprise model teams</span><span>Flags post-tuning regressions</span><em>Per-cluster software license</em></div></div></div></div><!-- /fig:wp-outlook -->
-          <figcaption><strong>Figure 5 [3–5 Year Outlook]:</strong> Automated weight splitting, path tracing, and causal benchmarks scale to production by 2031, while passive shortcuts and ~90° monitor rotation remain permanent mathematical limits. <span class="hk-pill hk-label" data-hk-label>Planning estimate</span></figcaption>
+          <!-- fig:wp-outlook --><div class="ms-chartbox"><p class="ms-chartbox__t">2026 TO 2031 ENGINEERING HORIZON AND ENTERPRISE AUDITING DEMAND</p><div class="ms-horizon" role="img" aria-label="2026 to 2028 to 2031 Horizon and Enterprise Auditing Demand for Mechanistic Interpretability"><div class="ms-hzrow"><div class="ms-hz"><b>2026 · TODAY</b><ul><li>Toy-scale causal swap checks</li><li>Single-layer sparse dictionaries</li><li>Early targeted weight splitting</li></ul><em>Manual research audits</em></div><div class="ms-hz"><b>2028 · NEAR TERM</b><ul><li>Automated rank-1 weight splits</li><li>Cross-layer multi-expert paths</li><li>Standard causal swap grades</li></ul><em>Repeatable pre-release tests</em></div><div class="ms-hz"><b>2031 · MATURE</b><ul><li>Production weight-level audits</li><li>Held-out refitted safety gates</li><li>Clean task submodel extraction</li></ul><em>Regulated enterprise sign-off</em></div></div><div class="ms-walls"><b>PERMANENT MATHEMATICAL LIMITS THROUGH 2031</b><span>Passive correlation shortcuts stay ambiguous · Training-pressure rotation (~90°) evades any frozen linear monitor</span></div><div class="ms-opps"><div class="ms-opp"><b>Shortcut Swap Audit</b><span>Buyer: Health &amp; bank risk teams</span><span>Catches hidden tag shortcuts</span><em>Pre-flight compliance audit</em></div><div class="ms-opp"><b>Anti-Rotation Safety</b><span>Buyer: Frontier &amp; enterprise AI</span><span>Refits held-out monitors post-tune</span><em>Managed safety service</em></div><div class="ms-opp"><b>Submodel Extractor</b><span>Buyer: Cloud serving platforms</span><span>Splits weights &amp; zeroes leaks</span><em>Per-cluster software license</em></div><div class="ms-opp"><b>Checkpoint Diff Suite</b><span>Buyer: Enterprise model teams</span><span>Flags post-tuning regressions</span><em>Per-cluster software license</em></div></div></div></div><!-- /fig:wp-outlook -->
+          <figcaption><strong>Five-Year Horizon:</strong> Automated weight splitting, path tracing, and causal benchmarks scale to production by 2031, while passive shortcuts and ~90° monitor rotation remain permanent mathematical limits. <span class="hk-pill hk-label" data-hk-label>Planning estimate</span></figcaption>
         </figure>
 
-        <h3>Commercial Opportunities (2027–2031): Buyers, Products &amp; Moats</h3>
+        <h3>Enterprise Risk Gaps and Technical Barriers to Simple Monitoring</h3>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Product Category</th><th>Primary Buyer</th><th>Measurable Cost or Risk Cut</th><th>Why Simple Monitors Cannot Copy It</th><th>Business Model</th></tr>
+              <tr><th>Product Category</th><th>Primary Buyer</th><th>Measurable Cost or Risk Reduction</th><th>Why Simple Monitors Cannot Match It</th><th>Business Model</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. Pre-Release Shortcut &amp; Causal Swap Auditor</strong></td><td>Healthcare, banking, and insurance risk teams</td><td>Catches hidden training-tag shortcuts before silent accuracy collapse on new sites</td><td>Static accuracy suites and passive readouts pass shortcuts; controlled swaps expose them directly</td><td>Pre-flight compliance audit</td></tr>
-              <tr><td><strong>2. Anti-Rotation Safety Verification Service</strong></td><td>Frontier AI labs and enterprise AI governance teams</td><td>Detects internal safety evasion after fine-tuning via held-out refitted monitors</td><td>Frozen monitors drop to chance under 90° rotation; refitted checks plus reliance tests catch evasion</td><td>Managed safety and verification service</td></tr>
-              <tr><td><strong>3. Targeted Weight-Splitting Submodel Extractor</strong></td><td>Cloud serving teams and fine-tuning platforms</td><td>Extracts narrow task submodels at a fraction of full compute and zeroes memorized leakage</td><td>Prompt wrappers cannot shrink weights or erase memorization; rank-one splits edit weights cleanly</td><td>Per-cluster software license</td></tr>
-              <tr><td><strong>4. Checkpoint Diffing &amp; Regression Suite</strong></td><td>Enterprise engineering teams shipping model updates</td><td>Isolates exact behaviors added or broken between base and tuned checkpoints before launch</td><td>End-to-end chat tests miss rare regressions; shared two-model dictionaries expose new features directly</td><td>Per-cluster software license</td></tr>
+              <tr><td><strong>Pre-Release Shortcut &amp; Causal Swap Auditor</strong></td><td>Healthcare, banking, and insurance risk teams</td><td>Catches hidden training-tag shortcuts before silent accuracy collapse on new sites</td><td>Static accuracy suites and passive readouts pass shortcuts; controlled swaps expose them directly</td><td>Pre-flight compliance audit</td></tr>
+              <tr><td><strong>Anti-Rotation Safety Verification Service</strong></td><td>Frontier AI labs and enterprise AI governance teams</td><td>Detects internal safety evasion after fine-tuning via held-out refitted monitors</td><td>Frozen monitors drop to chance under 90° rotation; refitted checks plus reliance tests catch evasion</td><td>Managed safety and verification service</td></tr>
+              <tr><td><strong>Targeted Weight-Splitting Submodel Extractor</strong></td><td>Cloud serving teams and fine-tuning platforms</td><td>Extracts narrow task submodels at a fraction of full compute and zeroes memorized leakage</td><td>Prompt wrappers cannot shrink weights or erase memorization; rank-one splits edit weights cleanly</td><td>Per-cluster software license</td></tr>
+              <tr><td><strong>Checkpoint Diffing &amp; Regression Suite</strong></td><td>Enterprise engineering teams shipping model updates</td><td>Isolates exact behaviors added or broken between base and tuned checkpoints before launch</td><td>End-to-end chat tests miss rare regressions; shared two-model dictionaries expose new features directly</td><td>Per-cluster software license</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- SECTION 9: MATRIX & OPEN AGENDA -->
+      <!-- REFERENCE SYNTHESIS AND OPEN PROBLEMS -->
       <section class="wp-section" id="sec9">
-        <div class="sec-kicker"><span>Section 9 · Complete Reference Matrix &amp; 2026–2028 Agenda</span></div>
-        <h2>Complete 12-Module × 6-Limit Matrix &amp; Open Research Agenda</h2>
+        <div class="sec-kicker"><span>Reference Synthesis and Open Problems</span></div>
+        <h2>Verified Results Across All Twelve Mechanisms and the Open Verification Agenda</h2>
 
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Mod</th><th>Module Title</th><th>Primary Limit</th><th>Core Operation</th><th>Key Verified Result</th></tr>
+              <tr><th>Mechanism</th><th>Primary Limit</th><th>Core Operation</th><th>Key Verified Result</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>01</strong></td><td>Evidence Ladder &amp; Shortcuts</td><td><code>information</code></td><td>Causal cue swap; Raw score gap</td><td>New-hospital 15.75%; passive readout 100%; gap 7.87</td></tr>
-              <tr><td><strong>02</strong></td><td>Running Lists &amp; Routing</td><td><code>information</code></td><td>Additive list; Frozen re-scaling</td><td>2-pt gap → 88.1%; direct sum err 0.0; Head 8.6 direct 0.0</td></tr>
-              <tr><td><strong>03</strong></td><td>Paired Inner Swaps</td><td><code>feedback_or_delay</code></td><td>Paired swaps; Rotated swaps</td><td>Head 9.9 22.26%; slope err 85.34%; aligned swap 100%</td></tr>
-              <tr><td><strong>04</strong></td><td>Self-Repair &amp; Circuit Tests</td><td><code>boundary_constraint</code></td><td>Backup compensation; Frozen paths</td><td>Head 9.6 total -2.99% vs frozen +30.5%; backup gap 3.40</td></tr>
-              <tr><td><strong>05</strong></td><td>120° Packing &amp; Dictionaries</td><td><code>boundary_constraint</code></td><td>120° packing; Zero-negative cutoff</td><td>1-active err 0.0 vs 2-active 0.3333; 92% zero → +2.9% loss</td></tr>
-              <tr><td><strong>06</strong></td><td>Sparse Feature Maps</td><td><code>waiting_or_movement</code></td><td>Sparse block maps; Feature graphs</td><td>Low error faithfulness 94.79% vs high error 53.22%</td></tr>
-              <tr><td><strong>07</strong></td><td>Steering &amp; Linear Erasure</td><td><code>incentive_or_proxy_gap</code></td><td>Vector steering; Reliance loss</td><td>10× clamp drift 2.85 (9.5×); linear 50% vs nonlinear 100%</td></tr>
-              <tr><td><strong>08</strong></td><td>Monitors &amp; Safety Limits</td><td><code>incentive_or_proxy_gap</code></td><td>Presence vs use; 92.44° rotation</td><td>Frozen 98.5% → 47.5%; refitted 98.5%</td></tr>
-              <tr><td><strong>09</strong></td><td>Circuits During Training</td><td><code>feedback_or_delay</code></td><td>2-layer copy; Circle addition</td><td>mod 23 100%; mem norm 17.98 → 0.08; loss 3.04 → 0.05</td></tr>
-              <tr><td><strong>10</strong></td><td>Diffing &amp; Memorization</td><td><code>sample_support</code></td><td>2-model dictionary; 1-layer edit</td><td>Shared 0.50 vs chat-only 0.999; country stuck France 1.0</td></tr>
-              <tr><td><strong>11</strong></td><td>Context Decode &amp; Circles</td><td><code>information</code></td><td>Context decode; 2D circles</td><td>Context decode 100% vs raw 46.7%; 2D 99.2% vs 1D 22.5%</td></tr>
-              <tr><td><strong>12</strong></td><td>Weight Splitting &amp; Swaps</td><td><code>incentive_or_proxy_gap</code></td><td>Rank-1 weight split; Swap benchmark</td><td>Targeted ~7% cost; 0.0 err; Rotated 100% vs raw 63.5% vs dict 56.5%</td></tr>
+              <tr><td><strong>Shortcut Learning &amp; Evidence Hierarchy</strong></td><td><code>information</code></td><td>Causal cue swap; Raw score gap</td><td>New-hospital 15.75%; passive readout 100%; gap 7.87</td></tr>
+              <tr><td><strong>Running Lists &amp; Attention Routing</strong></td><td><code>information</code></td><td>Additive list; Frozen re-scaling</td><td>2-pt gap → 88.1%; direct sum err 0.0; Head 8.6 direct 0.0</td></tr>
+              <tr><td><strong>Paired Inner Swaps &amp; Rotated Planes</strong></td><td><code>feedback_or_delay</code></td><td>Paired swaps; Rotated swaps</td><td>Head 9.9 22.26%; slope err 85.34%; aligned swap 100%</td></tr>
+              <tr><td><strong>Backup Self-Repair &amp; Circuit Tests</strong></td><td><code>boundary_constraint</code></td><td>Backup compensation; Frozen paths</td><td>Head 9.6 total -2.99% vs frozen +30.5%; backup gap 3.40</td></tr>
+              <tr><td><strong>Wide-Angle Packing &amp; Dictionaries</strong></td><td><code>boundary_constraint</code></td><td>120° packing; Zero-negative cutoff</td><td>1-active err 0.0 vs 2-active 0.3333; 92% zero → +2.9% loss</td></tr>
+              <tr><td><strong>Sparse Feature Maps &amp; Graphs</strong></td><td><code>waiting_or_movement</code></td><td>Sparse block maps; Feature graphs</td><td>Low error faithfulness 94.79% vs high error 53.22%</td></tr>
+              <tr><td><strong>Steering, Linear Erasure &amp; Shaping</strong></td><td><code>incentive_or_proxy_gap</code></td><td>Vector steering; Reliance loss</td><td>10× clamp drift 2.85 (9.5×); linear 50% vs nonlinear 100%</td></tr>
+              <tr><td><strong>Monitors, Reliance &amp; 92.44° Rotation</strong></td><td><code>incentive_or_proxy_gap</code></td><td>Presence vs use; 92.44° rotation</td><td>Frozen 98.5% → 47.5%; refitted 98.5%</td></tr>
+              <tr><td><strong>Copying Heads, Circle Addition &amp; Basins</strong></td><td><code>feedback_or_delay</code></td><td>2-layer copy; Circle addition</td><td>mod 23 100%; mem norm 17.98 → 0.08; loss 3.04 → 0.05</td></tr>
+              <tr><td><strong>Checkpoint Diffing &amp; Fact Edits</strong></td><td><code>sample_support</code></td><td>2-model dictionary; 1-layer edit</td><td>Shared 0.50 vs chat-only 0.999; country stuck France 1.0</td></tr>
+              <tr><td><strong>Context Decoding &amp; 2D Circles</strong></td><td><code>information</code></td><td>Context decode; 2D circles</td><td>Context decode 100% vs raw 46.7%; 2D 99.2% vs 1D 22.5%</td></tr>
+              <tr><td><strong>Direct Weight Splitting &amp; Swaps</strong></td><td><code>incentive_or_proxy_gap</code></td><td>Rank-1 weight split; Swap benchmark</td><td>Targeted ~7% cost; 0.0 err; Rotated 100% vs raw 63.5% vs dict 56.5%</td></tr>
             </tbody>
           </table>
         </div>
 
         <figure class="wp-figure">
-          <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active 2025-2026 research areas across training dynamics, diffing, context decoding, and direct weight splitting" />
-          <figcaption><strong>2025–2026 Frontier Overview:</strong> Four active areas span training dynamics (Module 09), checkpoint diffing (Module 10), context decoding and 2D circles (Module 11), and direct weight splitting plus swap benchmarks (Module 12). <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
+          <img src="assets/mech_interp_sota_frontier_25d.png" alt="Four active research directions across training dynamics, checkpoint diffing, context decoding, and direct weight splitting" />
+          <figcaption><strong>Current Research Directions:</strong> Active work spans training dynamics, checkpoint diffing, context decoding with 2D circular geometry, and direct weight splitting plus causal swap benchmarks. <span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption>
         </figure>
 
-        <h3>Open Research Agenda (2026–2028)</h3>
-        <ol>
-          <li><strong>Report Leftover Error &amp; Variance:</strong> Every feature graph and circuit claim must report its unexplained residual share and cross-input variance bars (<code>arXiv:2510.00845v4</code>).</li>
-          <li><strong>Isolate Audit Monitors From Training Penalties:</strong> Keep held-out safety monitors outside training losses, and refit monitors after every training run to catch signal rotation.</li>
-          <li><strong>Scale Direct Weight Splitting:</strong> Extend targeted weight splitting (<span class="num">~7%</span> compute on narrow tasks) to large multi-expert and reasoning models.</li>
-          <li><strong>Verify Text Decoders With Causal Swaps:</strong> Pair open-ended text decoders with automated swap checks so fluent text cannot hide prompt-prior guesses.</li>
-        </ol>
+        <h3>Open Verification Priorities</h3>
+        <ul>
+          <li><strong>Report leftover error and cross-input variance:</strong> Every feature graph and circuit claim should report its unexplained residual share and cross-input variance bars (<code>arXiv:2510.00845v4</code>).</li>
+          <li><strong>Isolate audit monitors from training penalties:</strong> Keep held-out safety monitors outside training losses and refit monitors after every training run to detect signal rotation.</li>
+          <li><strong>Scale direct weight splitting:</strong> Extend targeted weight splitting (<span class="num">~7%</span> compute on narrow tasks) to large multi-expert and reasoning models.</li>
+          <li><strong>Verify text decoders with causal swaps:</strong> Pair open-ended text decoders with automated swap checks so fluent text cannot hide prompt-prior guesses.</li>
+        </ul>
 
-        <p><strong>Field-Wide Disproof Check:</strong> If outer behavioral tests alone caught hidden shortcuts without reading inner numbers, our thesis would fail. It would also fail if unsupervised sparse feature dictionaries beat supervised rotated-direction swaps on held-out causal swap tests.</p>
+        <p><strong>Field-Wide Falsification Condition:</strong> If outer behavioral tests alone caught hidden shortcuts without reading inner numbers, the central thesis of this whitepaper would fail. It would also fail if unsupervised sparse feature dictionaries beat supervised rotated-plane swaps on held-out causal swap tests.</p>
       </section>
 
     </main>
   </div>
 
   <footer class="wp-footer">
-    Draft awaiting human review · claims not yet approved · zero-GPU checks + published paper numbers (<code>review_status: "draft_awaiting_meaning_review"</code>, <code>claims_allowed: false</code>).
+    Colophon: Draft awaiting human meaning review · claims not yet approved (<code>review_status: "draft_awaiting_meaning_review"</code>, <code>claims_allowed: false</code>). Local verification scripts and published paper figures are kept strictly separate.
   </footer>
 </body>
 </html>
